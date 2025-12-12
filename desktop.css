@@ -1,0 +1,26 @@
+/* DESKTOP VIEW - Clean, minimalistic, white background */
+.desktop {
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    position: relative;
+    display: none;
+}
+
+.desktop.active {
+    display: block;
+}
+
+/* Desktop-specific folder label styling - fluorescent blue only on desktop */
+.desktop .folder-label {
+    color: #0066FF;
+    text-shadow: none;
+}
+
+/* Desktop-specific selected folder label styling */
+.desktop .folder-item.selected .folder-label {
+    color: #0066FF;
+    background: rgba(128, 128, 128, 0.15);
+    padding: 0;
+    border-radius: 2px;
+}

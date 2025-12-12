@@ -1,0 +1,7 @@
+/* ISSUE 7: Italia - Organic, rounded */
+
+/* Folder shapes */
+.issue-7-view .folder-icon {
+    border-radius: 14px;
+    border-width: 3px;
+}
