@@ -1,96 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ASPEN Magazine — Complete Collection 1965-1971</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <!-- DESKTOP VIEW -->
-    <div class="desktop active">
-        <div class="status-bar">
-            <div class="status-logo" id="logo">ASPEN.</div>
-            <div>1965–1971 • 10 ISSUES</div>
-        </div>
-        <div class="desktop-particles">
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-        </div>
-        <div class="folders-container" id="foldersContainer"></div>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   ASPEN Magazine — Complete Collection 1965-1971
+  </title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Archivo+Black&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="one_file_site.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <!-- DESKTOP VIEW -->
+  <div class="desktop active">
+   <div class="status-bar">
+    <div class="status-logo" id="logo">
+     ASPEN.
     </div>
-
-    <!-- FLOATING FILE PANELS CONTAINER -->
-    <div class="floating-panels-container" id="floatingPanelsContainer"></div>
-
-    <!-- ISSUE CONTENT PANE - MODAL -->
-    <div class="issue-pane" id="issuePane">
-        <div class="pane-window">
-            <div class="pane-header">
-                <div class="pane-header-left">
-                    <div class="pane-controls">
-                        <button class="pane-control-btn close" onclick="closeIssuePane()"></button>
-                    </div>
-                    <div class="pane-title" id="paneTitle">ISSUE</div>
-                </div>
-                <div class="pane-header-right">
-                    <div class="view-mode-container">
-                        <button class="view-icon-btn active" data-mode="icons" onclick="switchViewMode('icons')">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
-                                <rect x="3" y="3" width="7" height="7"/>
-                                <rect x="14" y="3" width="7" height="7"/>
-                                <rect x="3" y="14" width="7" height="7"/>
-                                <rect x="14" y="14" width="7" height="7"/>
-                            </svg>
-                        </button>
-                        <button class="view-icon-btn" data-mode="list" onclick="switchViewMode('list')">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
-                                <rect x="3" y="6" width="18" height="2"/>
-                                <rect x="3" y="11" width="18" height="2"/>
-                                <rect x="3" y="16" width="18" height="2"/>
-                            </svg>
-                        </button>
-                        <button class="view-icon-btn" data-mode="columns" onclick="switchViewMode('columns')">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
-                                <rect x="3" y="3" width="5" height="18"/>
-                                <rect x="10" y="3" width="5" height="18"/>
-                                <rect x="17" y="3" width="4" height="18"/>
-                            </svg>
-                        </button>
-                        <button class="view-icon-btn" data-mode="gallery" onclick="switchViewMode('gallery')">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
-                                <rect x="3" y="3" width="18" height="12"/>
-                                <circle cx="8.5" cy="8.5" r="1.5"/>
-                                <path d="M21 15l-5-5L5 21l16-6z"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <div class="pane-content" id="paneContent">
-                <div class="pane-folders-container mode-icons" id="paneFoldersContainer"></div>
-            </div>
-        </div>
+    <div>
+     1965–1971 • 10 ISSUES
     </div>
-
-    <!-- SCREENSAVER -->
-    <div class="screensaver" id="screensaver">
-        <div class="screensaver-folders" id="screensaverFolders"></div>
+   </div>
+   <div class="desktop-particles">
+    <div class="particle">
     </div>
-
-    <!-- FILE PREVIEW PANEL -->
-    <div class="file-preview-panel" id="filePreviewPanel">
-        <div class="file-preview-header">
-            <div class="file-preview-title" id="filePreviewTitle">FILE</div>
-            <button class="file-preview-close" onclick="closeFilePreview()">×</button>
-        </div>
-        <div class="file-preview-content" id="filePreviewContent"></div>
+    <div class="particle">
     </div>
-
-    <script src="script.js"></script>
-</body>
+    <div class="particle">
+    </div>
+    <div class="particle">
+    </div>
+    <div class="particle">
+    </div>
+   </div>
+   <div class="folders-container" id="foldersContainer">
+   </div>
+  </div>
+  <!-- FLOATING FILE PANELS CONTAINER -->
+  <div class="floating-panels-container" id="floatingPanelsContainer">
+  </div>
+  <!-- ISSUE CONTENT PANE - MODAL -->
+  <div class="issue-pane" id="issuePane">
+   <div class="pane-window">
+    <div class="pane-header">
+     <div class="pane-header-left">
+      <button class="pane-control-btn close" onclick="closeIssuePane()">
+      </button>
+      <div class="pane-title" id="paneTitle">
+       ISSUE
+      </div>
+     </div>
+     <div class="pane-header-right">
+      <div class="view-mode-container">
+       <!-- Gallery View (filmstrip style) -->
+       <button class="view-icon-btn" data-mode="gallery" onclick="setViewModeManual('gallery')" title="Gallery">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+         <rect height="11" rx="1.5" width="16" x="4" y="4">
+         </rect>
+         <circle cx="7" cy="19" r="1">
+         </circle>
+         <circle cx="11" cy="19" r="1">
+         </circle>
+         <circle cx="15" cy="19" r="1">
+         </circle>
+         <circle cx="19" cy="19" r="1">
+         </circle>
+        </svg>
+       </button>
+       <!-- Columns View (three vertical bars) -->
+       <button class="view-icon-btn" data-mode="columns" onclick="setViewModeManual('columns')" title="Columns">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+         <rect height="14" rx="1" width="4.5" x="4" y="5">
+         </rect>
+         <rect height="14" rx="1" width="4.5" x="9.75" y="5">
+         </rect>
+         <rect height="14" rx="1" width="4.5" x="15.5" y="5">
+         </rect>
+        </svg>
+       </button>
+       <!-- List View (lines with dots) -->
+       <button class="view-icon-btn" data-mode="list" onclick="setViewModeManual('list')" title="List">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+         <line x1="10" x2="20" y1="7" y2="7">
+         </line>
+         <line x1="10" x2="20" y1="12" y2="12">
+         </line>
+         <line x1="10" x2="20" y1="17" y2="17">
+         </line>
+         <circle cx="5.5" cy="7" fill="currentColor" r="1.25">
+         </circle>
+         <circle cx="5.5" cy="12" fill="currentColor" r="1.25">
+         </circle>
+         <circle cx="5.5" cy="17" fill="currentColor" r="1.25">
+         </circle>
+        </svg>
+       </button>
+       <!-- Icons View (2x2 grid) - the normal view -->
+       <button class="view-icon-btn active" data-mode="icons" onclick="setViewModeManual('icons')" title="Icons">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+         <rect height="6" rx="1" width="6" x="5" y="5">
+         </rect>
+         <rect height="6" rx="1" width="6" x="13" y="5">
+         </rect>
+         <rect height="6" rx="1" width="6" x="5" y="13">
+         </rect>
+         <rect height="6" rx="1" width="6" x="13" y="13">
+         </rect>
+        </svg>
+       </button>
+      </div>
+     </div>
+    </div>
+    <div class="pane-content" id="paneContent">
+    </div>
+   </div>
+  </div>
+  <!-- EXPERIENCE VIEW (Popup Window) -->
+  <div class="experience-view" id="experienceView">
+   <div class="window-container">
+    <div class="window-header">
+     <div class="window-title" id="windowTitle">
+      Dream of Goeralegan
+     </div>
+     <div class="window-controls">
+      <div class="window-button close" onclick="closeContent()">
+      </div>
+      <div class="window-button minimize">
+      </div>
+      <div class="window-button maximize">
+      </div>
+     </div>
+    </div>
+    <div class="content-canvas" id="contentCanvas">
+     <div class="color-base" id="colorBase">
+     </div>
+     <div class="content-scroll" id="contentScroll">
+      <div class="header-section" id="headerSection">
+      </div>
+      <div class="content-section" id="contentSection">
+      </div>
+     </div>
+     <div class="scroll-indicator" id="scrollIndicator">
+      0%
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- SCREENSAVER -->
+  <div class="screensaver" id="screensaver">
+  </div>
+  <!-- FILE PREVIEW PANEL -->
+  <div class="file-preview-panel" id="filePreviewPanel">
+   <div class="file-preview-header">
+    <div class="file-preview-title" id="filePreviewTitle">
+     FILE CONTENT
+    </div>
+    <button class="file-preview-close" id="filePreviewClose" onclick="closeFilePreview()">
+     ✕
+    </button>
+   </div>
+   <div class="file-preview-content" id="filePreviewContent">
+   </div>
+  </div>
+  <script src="one_file_site.js">
+  </script>
+ </body>
 </html>
