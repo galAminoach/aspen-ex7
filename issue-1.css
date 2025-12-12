@@ -1,8 +1,0 @@
-/* ISSUE 1: Monochrome - Sharp, crisp edges */
-
-/* Folder shapes */
-.issue-1-view .folder-icon {
-    border-radius: 3px;
-    border-width: 4px;
-    border-style: solid;
-}

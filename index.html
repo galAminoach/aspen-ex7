@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASPEN Magazine — Complete Collection 1965-1971</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- DESKTOP VIEW -->
+    <div class="desktop active">
+        <div class="status-bar">
+            <div class="status-logo" id="logo">ASPEN.</div>
+            <div>1965–1971 • 10 ISSUES</div>
+        </div>
+        <div class="desktop-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        <div class="folders-container" id="foldersContainer"></div>
+    </div>
+
+    <!-- FLOATING FILE PANELS CONTAINER -->
+    <div class="floating-panels-container" id="floatingPanelsContainer"></div>
+
+    <!-- ISSUE CONTENT PANE - MODAL -->
+    <div class="issue-pane" id="issuePane">
+        <div class="pane-window">
+            <div class="pane-header">
+                <div class="pane-header-left">
+                    <button class="pane-control-btn close" onclick="closeIssuePane()"></button>
+                    <div class="pane-title" id="paneTitle">ISSUE</div>
+                </div>
+                <div class="pane-header-right">
+                    <div class="view-mode-controls">
+                        <button class="view-mode-btn active" data-mode="icons" onclick="setViewMode('icons')">ICONS</button>
+                        <button class="view-mode-btn" data-mode="list" onclick="setViewMode('list')">LIST</button>
+                        <button class="view-mode-btn" data-mode="columns" onclick="setViewMode('columns')">COLUMNS</button>
+                        <button class="view-mode-btn" data-mode="gallery" onclick="setViewMode('gallery')">GALLERY</button>
+                    </div>
+                </div>
+            </div>
+            <div class="pane-content" id="paneContent">
+                <div class="pane-folders-container mode-icons" id="paneFoldersContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREENSAVER -->
+    <div class="screensaver" id="screensaver">
+        <div class="screensaver-folders" id="screensaverFolders"></div>
+    </div>
+
+    <!-- FILE PREVIEW PANEL -->
+    <div class="file-preview-panel" id="filePreviewPanel">
+        <div class="file-preview-header">
+            <div class="file-preview-title" id="filePreviewTitle">FILE</div>
+            <button class="file-preview-close" onclick="closeFilePreview()">×</button>
+        </div>
+        <div class="file-preview-content" id="filePreviewContent"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
