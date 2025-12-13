@@ -1,0 +1,300 @@
+/* View Modes Styles */
+
+.icon-folder-view.active {
+            display: flex;
+        }
+
+.icon-folder-top-bar {
+            padding: 12px 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-bottom: 2px solid var(--theme-accent, rgba(255, 180, 0, 0.2));
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+.view-mode-container {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+.view-icon-btn {
+            width: 26px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.15);
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            border-radius: 4px;
+            color: var(--theme-primary, rgba(255, 255, 255, 0.45));
+            opacity: 0.45;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+.view-icon-btn:hover {
+            background: rgba(0, 0, 0, 0.25);
+            border-color: var(--theme-primary, rgba(255, 255, 255, 0.25));
+            color: var(--theme-primary, rgba(255, 255, 255, 0.65));
+            opacity: 0.65;
+            transform: translateY(-0.5px);
+        }
+
+.view-icon-btn.active {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid var(--theme-primary, #FF8C00);
+            color: var(--theme-primary, #FF8C00);
+            opacity: 1;
+            box-shadow: 0 0 12px var(--theme-primary, rgba(255, 140, 0, 0.6)),
+                        inset 0 0 8px var(--theme-primary, rgba(255, 140, 0, 0.2));
+        }
+
+.view-icon-btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+.view-button:hover {
+            background: rgba(0, 0, 0, 0.3);
+            border-color: var(--theme-primary, rgba(255, 255, 255, 0.4));
+            transform: translateY(-1px);
+        }
+
+.view-option:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+.view-option.active {
+            background: var(--theme-hover-glow, rgba(255, 140, 0, 0.15));
+        }
+
+.view-option-check {
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            opacity: 0;
+        }
+
+.view-option.active .view-option-check {
+            opacity: 1;
+        }
+
+@keyframes listCollisionOdd {
+            0% {
+                transform: translateX(-100px);
+                opacity: 0;
+            }
+            60% {
+                transform: translateX(20px);
+            }
+            80% {
+                transform: translateX(-10px);
+            }
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+@keyframes listCollisionEven {
+            0% {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+            60% {
+                transform: translateX(-15px);
+            }
+            80% {
+                transform: translateX(8px);
+            }
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+@keyframes listCollisionThird {
+            0% {
+                transform: translateY(-50px) scale(1.3);
+                opacity: 0;
+            }
+            70% {
+                transform: translateY(10px) scale(0.95);
+            }
+            100% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+.list-header-icon {
+            width: 32px;
+            min-width: 32px;
+        }
+
+.list-header-name {
+            flex: 1;
+            min-width: 200px;
+        }
+
+.column-panel:last-child {
+            border-right: none;
+        }
+
+.column-panel::-webkit-scrollbar {
+            width: 8px;
+        }
+
+.column-panel::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+.column-panel::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+        }
+
+.column-panel::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+@keyframes columnWiggleOdd {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-3px); }
+            50% { transform: translateX(2px); }
+            75% { transform: translateX(-1px); }
+        }
+
+@keyframes columnWiggleEven {
+            0%, 100% { transform: translateX(0); }
+            30% { transform: translateX(3px); }
+            60% { transform: translateX(-2px); }
+            80% { transform: translateX(1px); }
+        }
+
+@keyframes columnWiggleThird {
+            0%, 100% { transform: translateY(0) scale(1); }
+            33% { transform: translateY(-2px) scale(1.01); }
+            66% { transform: translateY(2px) scale(0.99); }
+        }
+
+.gallery-main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            height: 100%;
+            min-width: 0;
+        }
+
+@keyframes galleryItemFloat {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+                filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.4));
+            }
+            33% {
+                transform: translateY(-10px) scale(1.02);
+                filter: drop-shadow(0 15px 40px rgba(255, 0, 255, 0.3)) brightness(1.1);
+            }
+            66% {
+                transform: translateY(-5px) scale(1.05);
+                filter: drop-shadow(0 20px 50px rgba(0, 255, 255, 0.3)) brightness(1.2);
+            }
+        }
+
+.gallery-info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding-bottom: 12px;
+        }
+
+.gallery-info-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            color: var(--theme-primary, #FF8C00);
+            line-height: 1.3;
+            margin-bottom: 4px;
+        }
+
+.gallery-info-divider {
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.15);
+            margin: 8px 0;
+        }
+
+.gallery-thumbnail-item {
+            /* Sized inline */
+            transition: all 0.2s ease;
+        }
+
+.gallery-thumbnail-item:hover {
+            transform: scale(1.05);
+            border-color: rgba(255, 255, 255, 0.3) !important;
+            animation: thumbnailGlitch 0.3s ease-in-out infinite;
+            filter: drop-shadow(0 0 15px var(--theme-hover-glow, rgba(255, 140, 0, 0.8))) brightness(1.3);
+        }
+
+.gallery-thumbnail-item.active {
+            animation: thumbnailActivePulse 1s ease-in-out infinite;
+            box-shadow:
+                0 0 25px var(--theme-hover-glow, rgba(255, 140, 0, 1)),
+                inset 0 0 20px var(--theme-hover-glow, rgba(255, 140, 0, 0.3));
+        }
+
+.gallery-thumbnails::-webkit-scrollbar {
+            height: 8px;
+        }
+
+.gallery-thumbnails::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+.gallery-thumbnails::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+        }
+
+.gallery-thumbnails::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+.gallery-info::-webkit-scrollbar {
+            width: 6px;
+        }
+
+.gallery-info::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+.gallery-info::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+        }
+
+.gallery-info::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+.screensaver.mode-invert {
+            filter: invert(1) hue-rotate(180deg);
+        }
+
+.screensaver.mode-glitch {
+            animation: screenGlitch 0.3s infinite;
+        }
+
+.screensaver.mode-zoom {
+            animation: screenZoom 2s ease-in-out infinite;
+        }
+
+.screensaver.mode-rotate {
+            animation: screenRotate 4s linear infinite;
+        }

@@ -1,0 +1,361 @@
+/* Issue Specific Styles */
+
+@keyframes psychedelicGlow {
+            0%, 100% {
+                box-shadow:
+                    0 4px 12px rgba(0, 0, 0, 0.3),
+                    inset 0 -2px 0 rgba(0, 0, 0, 0.2),
+                    0 0 20px var(--theme-hover-glow, rgba(0, 255, 0, 0.3));
+            }
+            50% {
+                box-shadow:
+                    0 4px 16px rgba(0, 0, 0, 0.4),
+                    inset 0 -2px 0 rgba(0, 0, 0, 0.2),
+                    0 0 40px var(--theme-hover-glow, rgba(0, 255, 0, 0.6)),
+                    0 0 60px var(--theme-accent, rgba(0, 204, 255, 0.4));
+            }
+        }
+
+@keyframes issue1ViewTransition {
+            0%, 100% { transform: scale(1); filter: invert(0); }
+            50% { transform: scale(1.02); filter: invert(1) contrast(2); }
+        }
+
+@keyframes issue2ViewTransition {
+            0%, 100% { opacity: 1; transform: translateY(0); }
+            50% { opacity: 0.7; transform: translateY(-5px); filter: blur(2px); }
+        }
+
+@keyframes issue3ViewTransition {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            33% { transform: scale(1.15) rotate(2deg); filter: drop-shadow(5px 0 0 #FF0066); }
+            66% { transform: scale(1.15) rotate(-2deg); filter: drop-shadow(-5px 0 0 #FFFF00); }
+        }
+
+@keyframes issue4ViewTransition {
+            0%, 100% { transform: translate(0, 0); clip-path: none; }
+            25% { transform: translate(-5px, 0); clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%); }
+            50% { transform: translate(5px, 0); clip-path: polygon(0 50%, 100% 50%, 100% 100%, 0 100%); }
+            75% { transform: translate(0, -3px); filter: drop-shadow(3px 0 0 var(--theme-primary, #FF8C00)) drop-shadow(-3px 0 0 #00CCFF); }
+        }
+
+@keyframes issue5ViewTransition {
+            0%, 100% { transform: translateX(0); border-radius: 0; }
+            50% { transform: translateX(20px); border-radius: 20px; }
+        }
+
+@keyframes issue6ViewTransition {
+            0% { transform: scale(1) rotateY(0deg); filter: brightness(1); }
+            50% { transform: scale(1.1) rotateY(10deg); filter: brightness(1.8) saturate(2); }
+            100% { transform: scale(1) rotateY(0deg); filter: brightness(1); }
+        }
+
+@keyframes issue7ViewTransition {
+            0%, 100% { transform: translateY(0); opacity: 1; }
+            50% { transform: translateY(-10px); opacity: 0.8; filter: drop-shadow(0 10px 20px rgba(65, 105, 225, 0.5)); }
+        }
+
+@keyframes issue8ViewTransition {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(5deg) scale(1.1) translateX(-10px); }
+            50% { transform: rotate(-5deg) scale(0.9) translateX(10px); filter: hue-rotate(180deg); }
+            75% { transform: rotate(3deg) scale(1.15) translateY(-10px); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+
+@keyframes paneShake {
+            0%, 100% {
+                transform: scale(1) translateY(0) translateX(0);
+                filter: brightness(1) saturate(1) hue-rotate(0deg);
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            }
+            10% {
+                transform: scale(1.02) translateY(-8px) translateX(-8px);
+                filter: brightness(1.5) saturate(2) hue-rotate(60deg);
+                box-shadow: 0 25px 70px rgba(255, 0, 255, 0.8);
+            }
+            20% {
+                transform: scale(0.98) translateY(8px) translateX(8px);
+                filter: brightness(2) saturate(3) hue-rotate(120deg);
+                box-shadow: 0 30px 80px rgba(0, 255, 255, 1);
+            }
+            30% {
+                transform: scale(1.03) translateY(-6px) translateX(-6px);
+                filter: brightness(1.7) saturate(2.5) hue-rotate(180deg);
+                box-shadow: 0 28px 75px var(--theme-hover-glow, rgba(255, 140, 0, 0.9));
+            }
+            40% {
+                transform: scale(0.97) translateY(6px) translateX(6px);
+                filter: brightness(1.8) saturate(2.8) hue-rotate(240deg);
+                box-shadow: 0 32px 85px rgba(255, 0, 128, 1);
+            }
+            50% {
+                transform: scale(1.04) translateY(-4px) translateX(-4px);
+                filter: brightness(2.2) saturate(3.5) hue-rotate(300deg);
+                box-shadow: 0 35px 90px rgba(0, 255, 128, 1.2);
+            }
+            60% {
+                transform: scale(0.96) translateY(4px) translateX(4px);
+                filter: brightness(1.9) saturate(3) hue-rotate(360deg);
+                box-shadow: 0 30px 80px rgba(255, 128, 0, 1);
+            }
+            70% {
+                transform: scale(1.02) translateY(-3px) translateX(-3px);
+                filter: brightness(1.6) saturate(2.3) hue-rotate(420deg);
+                box-shadow: 0 25px 70px rgba(128, 0, 255, 0.8);
+            }
+            80% {
+                transform: scale(0.98) translateY(3px) translateX(3px);
+                filter: brightness(1.4) saturate(1.8) hue-rotate(480deg);
+                box-shadow: 0 22px 65px rgba(0, 255, 255, 0.7);
+            }
+            90% {
+                transform: scale(1.01) translateY(-2px) translateX(-2px);
+                filter: brightness(1.2) saturate(1.3) hue-rotate(540deg);
+                box-shadow: 0 20px 60px var(--theme-hover-glow, rgba(255, 140, 0, 0.5));
+            }
+        }
+
+@keyframes issue10ViewTransition {
+            0%, 100% { transform: translateX(0); opacity: 1; }
+            50% { transform: translateX(-30px); opacity: 0.6; }
+        }
+
+.issue-1-hover:hover {
+            animation: issue1HoverSharp 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite !important;
+        }
+
+@keyframes issue1HoverSharp {
+            0%, 100% {
+                transform: scale(1) translateY(0);
+            }
+            50% {
+                transform: scale(1) translateY(-2px);
+            }
+        }
+
+.issue-2-hover:hover {
+            animation: issue2HoverSoft 2.5s ease-in-out infinite !important;
+        }
+
+@keyframes issue2HoverSoft {
+            0%, 100% {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.015) translateY(-1px);
+                opacity: 0.95;
+            }
+        }
+
+.issue-3-hover:hover {
+            animation: issue3HoverPop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite !important;
+            filter:
+                contrast(1.5)
+                saturate(2)
+                drop-shadow(2px 0 0 #00D9FF)
+                drop-shadow(-2px 0 0 #FF006E)
+                drop-shadow(0 2px 0 #FFED00) !important;
+        }
+
+@keyframes issue3HoverPop {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+            }
+            25% {
+                transform: scale(1.08) rotate(-2deg);
+            }
+            75% {
+                transform: scale(1.08) rotate(2deg);
+            }
+        }
+
+.issue-4-hover:hover {
+            animation: issue4HoverGlitchy 0.2s steps(3) infinite !important;
+        }
+
+@keyframes issue4HoverGlitchy {
+            0%, 100% {
+                transform: translate(0, 0);
+                filter: drop-shadow(0 0 8px #00FF41);
+            }
+            33% {
+                transform: translate(-2px, 1px);
+                filter: drop-shadow(0 0 8px #0047AB);
+            }
+            66% {
+                transform: translate(2px, -1px);
+                filter: drop-shadow(0 0 8px #FFED00);
+            }
+        }
+
+.issue-5-hover:hover {
+            animation: issue5HoverGeometric 3s cubic-bezier(0.45, 0, 0.55, 1) infinite !important;
+        }
+
+.issue-5-hover:hover::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 1px solid #000000;
+            pointer-events: none;
+            background:
+                repeating-linear-gradient(90deg, #000 0, #000 1px, transparent 1px, transparent 10px),
+                repeating-linear-gradient(0deg, #000 0, #000 1px, transparent 1px, transparent 10px);
+            opacity: 0.3;
+        }
+
+@keyframes issue5HoverGeometric {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-1px);
+            }
+        }
+
+.issue-6-hover:hover {
+            animation: issue6HoverTheatrical 0.8s ease-in-out infinite !important;
+        }
+
+@keyframes issue6HoverTheatrical {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(-2deg);
+            }
+            75% {
+                transform: rotate(2deg);
+            }
+        }
+
+.issue-7-hover:hover {
+            animation: issue7HoverElegant 1.8s ease-in-out infinite !important;
+            transform-style: preserve-3d;
+        }
+
+@keyframes issue7HoverElegant {
+            0%, 100% {
+                transform: perspective(800px) rotateY(0deg);
+            }
+            50% {
+                transform: perspective(800px) rotateY(8deg);
+            }
+        }
+
+.issue-8-hover:hover {
+            animation: issue8HoverPlayful 0.4s steps(4) infinite !important;
+        }
+
+@keyframes issue8HoverPlayful {
+            0% {
+                transform: perspective(600px) rotateY(0deg) skewY(0deg);
+            }
+            25% {
+                transform: perspective(600px) rotateY(2deg) skewY(1deg) translateX(-1px);
+            }
+            50% {
+                transform: perspective(600px) rotateY(-2deg) skewY(-1deg) translateX(1px);
+            }
+            75% {
+                transform: perspective(600px) rotateY(1deg) skewY(-0.5deg) translateY(-1px);
+            }
+            100% {
+                transform: perspective(600px) rotateY(0deg) skewY(0deg);
+            }
+        }
+
+.issue-9-hover:hover {
+            animation: issue9HoverPsychedelic 0.4s ease-in-out infinite !important;
+            filter: drop-shadow(0 0 20px var(--theme-hover-glow, rgba(0, 255, 0, 1))) hue-rotate(var(--psychedelic-hue, 0deg)) !important;
+        }
+
+@keyframes issue9HoverPsychedelic {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.05);
+                filter: drop-shadow(0 0 15px rgba(255, 0, 255, 1)) brightness(1.3) hue-rotate(90deg);
+            }
+            50% {
+                transform: scale(1.08);
+                filter: drop-shadow(0 0 15px rgba(0, 255, 255, 1)) brightness(1.5) hue-rotate(180deg);
+            }
+            75% {
+                transform: scale(1.03);
+                filter: drop-shadow(0 0 15px var(--theme-hover-glow, rgba(0, 255, 0, 1))) brightness(1.4) hue-rotate(270deg);
+            }
+        }
+
+.issue-10-hover:hover {
+            animation: issue10HoverZen 2.5s ease-in-out infinite !important;
+        }
+
+@keyframes issue10HoverZen {
+            0%, 100% {
+                transform: scaleX(1);
+            }
+            50% {
+                transform: scaleX(1.03);
+            }
+        }
+
+@keyframes issue1ClickFlash {
+            0%, 100% { filter: invert(0) brightness(1); }
+            50% { filter: invert(1) brightness(2); transform: scale(1.1); }
+        }
+
+@keyframes issue2ClickFlash {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(2) blur(2px); transform: scale(1.05); }
+        }
+
+@keyframes issue3ClickFlash {
+            0%, 100% { filter: saturate(1); }
+            50% { filter: saturate(5) contrast(2); transform: scale(1.15) rotate(5deg); }
+        }
+
+@keyframes issue4ClickFlash {
+            0%, 100% { transform: translate(0, 0); clip-path: none; }
+            25% { transform: translate(-5px, 0); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+            50% { transform: translate(5px, 0); clip-path: polygon(0 50%, 100% 50%, 100% 100%, 0 100%); }
+            75% { transform: translate(0, -5px); clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%); }
+        }
+
+@keyframes issue5ClickFlash {
+            0%, 100% { border-radius: 12px; transform: scale(1); }
+            50% { border-radius: 0; transform: scale(1.08); filter: drop-shadow(0 0 20px rgba(102, 153, 255, 1)); }
+        }
+
+@keyframes issue6ClickFlash {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15) rotateY(180deg); filter: drop-shadow(0 0 40px rgba(255, 215, 0, 1)) brightness(2); }
+        }
+
+@keyframes issue7ClickFlash {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); filter: drop-shadow(0 10px 30px rgba(255, 215, 0, 1)) brightness(1.5); }
+        }
+
+@keyframes issue8ClickFlash {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg) scale(1.2); }
+            50% { transform: rotate(-10deg) scale(0.9); }
+            75% { transform: rotate(5deg) scale(1.15); }
+        }
+
+@keyframes issue9ClickFlash {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(180deg) brightness(1.8); transform: scale(1.12); }
+        }
+
+@keyframes issue10ClickFlash {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.06); opacity: 0.7; filter: drop-shadow(0 0 30px rgba(255, 215, 0, 1)); }
+        }
