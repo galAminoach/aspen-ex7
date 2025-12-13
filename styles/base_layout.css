@@ -29,7 +29,7 @@ html, body {
             text-transform: uppercase;
             letter-spacing: 0.18em;
             color: #0B0B0D;
-            background: rgba(242, 243, 245, 0.85);
+            background: #F2F3F5;
             backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(11, 11, 13, 0.08);
             font-weight: 500;

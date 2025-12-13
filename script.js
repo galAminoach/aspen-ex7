@@ -2498,8 +2498,8 @@ contents.`
 
             // Restore neutral status bar
             if (statusBar) {
-                statusBar.style.background = 'rgba(26, 26, 26, 0.95)';
-                statusBar.style.borderBottomColor = 'rgba(255, 255, 255, 0.1)';
+                statusBar.style.background = '#F2F3F5';
+                statusBar.style.borderBottomColor = 'rgba(11, 11, 13, 0.08)';
             }
 
             // Reset CSS variables to neutral desktop colors
