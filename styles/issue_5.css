@@ -1,5 +1,22 @@
 /* Issue 5 - Minimalism: Pure white + hairline black + neutral grays */
 
+/* Background Color */
+body.issue-5-active,
+.issue-pane.issue-5-active {
+    background: #FFFFFF !important;
+}
+
+/* Universal border definition for Issue 5 */
+body.issue-5-active .border,
+body.issue-5-active .status-bar,
+body.issue-5-active .list-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+body.issue-5-active .status-bar {
+    background: #FFFFFF !important;
+}
+
 /* View Transition Animation */
 @keyframes issue5ViewTransition {
     0%, 100% { transform: translateX(0); border-radius: 0; }
@@ -39,4 +56,14 @@
 @keyframes issue5ClickFlash {
     0%, 100% { border-radius: 12px; transform: scale(1); }
     50% { border-radius: 0; transform: scale(1.08); filter: drop-shadow(0 0 20px rgba(102, 153, 255, 1)); }
+}
+
+/* Screensaver Animation - Minimalist Zoom */
+.screensaver-issue-5 .screensaver-folder {
+    animation: screenZoom 4s ease-in-out infinite;
+}
+
+@keyframes screenZoom {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
 }

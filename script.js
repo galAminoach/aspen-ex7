@@ -150,15 +150,15 @@
                 title: 'Black Box',
                 subtitle: 'George Lois',
                 imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo1.gif',
-                size: 140,
-                aspectRatio: 0.95  // slightly tall box
+                size: 120,
+                aspectRatio: 1.4  // slightly tall box
             },
             {
                 number: 2,
                 title: 'White Box',
                 subtitle: 'Phyllis Johnson',
                 imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif',
-                size: 220,
+                size: 180,
                 aspectRatio: 1.0  // LARGE square box
             },
             {
@@ -166,8 +166,8 @@
                 title: 'Pop Art Issue',
                 subtitle: 'Andy Warhol',
                 imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif',
-                size: 200,
-                aspectRatio: 1.05  // large, slightly wide
+                size: 210,
+                aspectRatio: 1.2  // large, slightly wide
             },
             {
                 number: 4,
@@ -182,8 +182,8 @@
                 title: 'Minimalism Issue',
                 subtitle: 'Brian O\'Doherty',
                 imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo1.gif',
-                size: 170,
-                aspectRatio: 0.85  // medium-large, slightly tall
+                size: 110,
+                aspectRatio: 0.7  // medium-large, slightly tall
             },
             {
                 number: 6,
@@ -191,63 +191,66 @@
                 subtitle: 'Mario Amaya',
                 imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif',
                 size: 240,
-                aspectRatio: 0.7  // LARGE, tall portfolio format
+                aspectRatio: 0.9  // LARGE, tall portfolio format
             },
             {
                 number: 7,
                 title: 'British Issue',
                 subtitle: 'Mario Amaya',
                 imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif',
-                size: 150,
-                aspectRatio: 1.1  // medium, slightly wide
+                size: 200,
+                aspectRatio: 0.9  // medium, slightly wide
             },
             {
                 number: 8,
                 title: 'Fluxus Issue',
                 subtitle: 'Dan Graham',
                 imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif',
-                size: 85,
-                aspectRatio: 0.8  // small, slightly tall
+                size: 70,
+                aspectRatio: 1.6  // small, slightly tall
             },
             {
                 number: 9,
                 title: 'Psychedelic Issue',
                 subtitle: 'Angus MacLise',
                 imageUrl: 'https://ubu.com/aspen/aspen9/images/index9illo1.gif',
-                size: 210,
-                aspectRatio: 1.2  // large, wide format
+                size: 220,
+                aspectRatio: 0.9  // large, wide format
             },
             {
                 number: 10,
                 title: 'Japanese Issue',
                 subtitle: 'Jon Hendricks',
                 imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg',
-                size: 145,
-                aspectRatio: 0.9  // medium, slightly tall
+                size: 120,
+                aspectRatio: 1.95  // medium, slightly tall
             },
             {
                 number: 'doc1',
                 title: 'About ASPEN',
-                subtitle: 'What it was and how it began',
+                // subtitle: 'What it was and how it began',
+                subtitle: '',
                 imageUrl: '📄',
-                size: 95,
-                aspectRatio: 0.75  // document portrait
+                size: 70,
+                aspectRatio: 0.9 // document portrait
             },
             {
                 number: 'doc2',
-                title: 'Audio Exhibits',
-                subtitle: 'The phonograph recordings',
-                imageUrl: '🎵',
-                size: 105,
+                title: 'About the<br>phonograph<br>recordings',
+                // subtitle: 'What's in the audio exhibits',
+                subtitle: '',
+                imageUrl: '📄',
+                size: 80,
                 aspectRatio: 1.0  // square document
             },
             {
                 number: 'doc3',
-                title: 'Film Exhibits',
-                subtitle: 'The Super-8 movies',
-                imageUrl: '🎬',
-                size: 90,
-                aspectRatio: 1.15  // document landscape
+                title: 'About the films',
+                // subtitle: 'What\'s in the movie exhibits',
+                subtitle: '',
+                imageUrl: '📄',
+                size: 70,
+                aspectRatio: 0.7  // document landscape
             }
         ];
 
@@ -1122,15 +1125,27 @@ contents.`
             const statusBar = document.querySelector('.status-bar');
             const body = document.body;
 
-            // Apply background to body and issue pane
+            // Remove all previous issue classes from body and issuePane
             if (body) {
-                body.style.background = theme.backgroundColor;
+                for (let i = 1; i <= 10; i++) {
+                    body.classList.remove(`issue-${i}-active`);
+                }
+            }
+            if (issuePane) {
+                for (let i = 1; i <= 10; i++) {
+                    issuePane.classList.remove(`issue-${i}-active`);
+                }
+            }
+
+            // Add current issue class to body and issue pane
+            if (body) {
+                body.classList.add(`issue-${issueNumber}-active`);
                 body.style.transition = 'background 0.5s ease';
             }
 
             // Apply theme to issue pane
             if (issuePane) {
-                issuePane.style.background = theme.backgroundColor;
+                issuePane.classList.add(`issue-${issueNumber}-active`);
             }
 
             // Apply theme to pane window
@@ -2047,8 +2062,8 @@ contents.`
                         gap: 2px;
                     `;
                     textWrapper.innerHTML = `
-                        <div style="font-size: 0.75rem; color: ${themeMoreFadedColor}; font-weight: 700;">ITEM ${itemData.number}</div>
-                        <div style="font-size: 0.8rem; color: ${themeColor}; font-weight: 600;">${itemData.title.replace(/<br>/g, ' ')}</div>
+                        <div class="folder-label" style="font-size: 0.5rem; opacity: 0.7; font-weight: 700;">ITEM ${itemData.number}</div>
+                        <div class="folder-label" style="font-size: 9px; font-weight: 600;">${itemData.title.replace(/<br>/g, ' ')}</div>
                     `;
                     itemClone.appendChild(textWrapper);
                 }
@@ -2488,7 +2503,20 @@ contents.`
         // Restore neutral desktop theme
         function restoreNeutralTheme() {
             const body = document.body;
+            const issuePane = document.getElementById('issuePane');
             const statusBar = document.querySelector('.status-bar');
+
+            // Remove all issue classes from body and issuePane
+            if (body) {
+                for (let i = 1; i <= 10; i++) {
+                    body.classList.remove(`issue-${i}-active`);
+                }
+            }
+            if (issuePane) {
+                for (let i = 1; i <= 10; i++) {
+                    issuePane.classList.remove(`issue-${i}-active`);
+                }
+            }
 
             // Restore neutral desktop background
             if (body) {
@@ -2503,7 +2531,7 @@ contents.`
             }
 
             // Reset CSS variables to neutral desktop colors
-            document.documentElement.style.setProperty('--theme-primary', 'rgba(255, 255, 255, 0.95)');
+            document.documentElement.style.setProperty('--theme-primary', '#0055FF');
             document.documentElement.style.setProperty('--theme-secondary', 'rgba(200, 200, 200, 0.8)');
             document.documentElement.style.setProperty('--theme-accent', 'rgba(255, 140, 0, 0.6)');
             document.documentElement.style.setProperty('--theme-hover-glow', 'rgba(255, 140, 0, 0.5)');
@@ -4818,10 +4846,13 @@ contents.`
         
         let screensaverTimeout;
         let screensaverActive = false;
-        const SCREENSAVER_DELAY = 5000; // 5 seconds
+        const SCREENSAVER_DELAY = 30000; // 30 seconds
         const screensaverEl = document.getElementById('screensaver');
         let screensaverFolders = [];
         let animationFrameId;
+
+        // Double-click 's' key to trigger screensaver
+        let lastSKeyTime = 0;
 
         function resetScreensaverTimer() {
             if (screensaverActive) {
@@ -4848,15 +4879,23 @@ contents.`
                 screensaverEl.classList.add(`screensaver-issue-${currentIssueNumber}`);
             } else {
                 // Neutral desktop screensaver
-                screensaverEl.style.background = 'linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%)';
+                screensaverEl.style.background = '#FFFFFF';
                 screensaverEl.className = 'screensaver active';
             }
 
-            // Clone all folder elements from desktop
-            const desktopFolders = document.querySelectorAll('.folders-container .folder-item');
+            // Clone folder elements from current context (issue pane or desktop)
+            let foldersToClone;
+            if (currentIssueNumber && document.querySelector('.issue-pane.active')) {
+                // If we're in an issue, clone folders from the active issue pane
+                foldersToClone = document.querySelectorAll('.issue-pane.active .folder-item');
+            } else {
+                // Otherwise clone from main desktop
+                foldersToClone = document.querySelectorAll('.folders-container .folder-item');
+            }
+
             screensaverFolders = [];
-            
-            desktopFolders.forEach((originalFolder, index) => {
+
+            foldersToClone.forEach((originalFolder, index) => {
                 // Clone the folder element
                 const folderClone = originalFolder.cloneNode(true);
                 folderClone.classList.add('screensaver-folder');
@@ -5100,6 +5139,7 @@ contents.`
         }
 
         // ESC key to close all floating panels
+        // Double-click 's' key to trigger screensaver
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 const allPanels = document.querySelectorAll('.file-panel');
@@ -5110,12 +5150,19 @@ contents.`
                         panel.remove();
                     }, 300);
                 });
-                
+
                 // Also close file preview if open
                 const preview = document.querySelector('.file-preview-panel');
                 if (preview) {
                     preview.classList.remove('active');
                 }
+            }
+
+            // Double-click 's' to activate screensaver
+            if (e.key === 's') {
+                const currentTime = Date.now();
+                activateScreensaver();
+                lastSKeyTime = currentTime;
             }
         });
 

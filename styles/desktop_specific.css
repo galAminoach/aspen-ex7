@@ -155,3 +155,11 @@
             filter: brightness(1.02);
         }
 
+.desktop .folder-item .folder-label {
+            color: #0055FF !important;
+        }
+
+.desktop .folder-item:hover .folder-label {
+            color: #0055FF !important;
+        }
+
