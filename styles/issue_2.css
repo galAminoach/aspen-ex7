@@ -1,0 +1,29 @@
+/* Issue 2 - White Box: Paper whites, warm gray, faint graphite */
+
+/* View Transition Animation */
+@keyframes issue2ViewTransition {
+    0%, 100% { opacity: 1; transform: translateY(0); }
+    50% { opacity: 0.7; transform: translateY(-5px); filter: blur(2px); }
+}
+
+/* Hover Effect - Soft and gentle */
+.issue-2-hover:hover {
+    animation: issue2HoverSoft 2.5s ease-in-out infinite !important;
+}
+
+@keyframes issue2HoverSoft {
+    0%, 100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.015) translateY(-1px);
+        opacity: 0.95;
+    }
+}
+
+/* Click Flash Animation */
+@keyframes issue2ClickFlash {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(2) blur(2px); transform: scale(1.05); }
+}

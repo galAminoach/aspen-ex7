@@ -1,0 +1,49 @@
+/* Issue 9 - Psychedelic: SOLID BLUE background with glitch effects */
+
+/* Background Color */
+body.issue-9-active,
+.issue-pane.issue-9-active {
+    background: #0066FF !important;
+}
+
+/* View Transition Animation */
+@keyframes issue10ViewTransition {
+    0%, 100% { transform: translateX(0); opacity: 1; }
+    50% { transform: translateX(-30px); opacity: 0.6; }
+}
+
+/* Hover Effect - Psychedelic glitch */
+.issue-9-hover:hover {
+    background: rgba(255, 255, 255, 0.08);
+    animation: issue9HoverPsychedelic 0.3s ease-in-out infinite;
+    filter: drop-shadow(3px 0 0 rgba(255, 0, 255, 0.5)) drop-shadow(-3px 0 0 rgba(0, 255, 255, 0.5));
+}
+
+@keyframes issue9HoverPsychedelic {
+    0%, 100% {
+        transform: translate(0, 0);
+        filter: drop-shadow(3px 0 0 rgba(255, 0, 255, 0.5)) drop-shadow(-3px 0 0 rgba(0, 255, 255, 0.5));
+    }
+    20% {
+        transform: translate(-2px, 1px);
+        filter: drop-shadow(5px 0 0 rgba(0, 255, 255, 0.8)) drop-shadow(-5px 0 0 rgba(255, 0, 255, 0.8)) hue-rotate(45deg);
+    }
+    40% {
+        transform: translate(2px, -1px);
+        filter: drop-shadow(-5px 0 0 rgba(0, 255, 0, 0.8)) drop-shadow(5px 0 0 rgba(255, 0, 0, 0.8)) hue-rotate(90deg);
+    }
+    60% {
+        transform: translate(-1px, -2px);
+        filter: drop-shadow(4px 0 0 rgba(0, 255, 0, 0.7)) drop-shadow(-4px 0 0 rgba(255, 0, 255, 0.7)) hue-rotate(135deg);
+    }
+    80% {
+        transform: translate(1px, 2px);
+        filter: drop-shadow(-3px 0 0 rgba(0, 255, 255, 0.6)) drop-shadow(3px 0 0 rgba(255, 128, 0, 0.6)) hue-rotate(180deg);
+    }
+}
+
+/* Click Flash Animation */
+@keyframes issue9ClickFlash {
+    0%, 100% { filter: hue-rotate(0deg); }
+    50% { filter: hue-rotate(180deg) brightness(1.8); transform: scale(1.12); }
+}
