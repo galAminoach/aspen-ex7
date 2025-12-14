@@ -229,28 +229,31 @@
                 number: 'doc1',
                 title: 'About ASPEN',
                 // subtitle: 'What it was and how it began',
+
                 subtitle: '',
-                imageUrl: '📄',
-                size: 70,
-                aspectRatio: 0.9 // document portrait
+                imageUrl: 'ℹ',  // info symbol (different style)
+                size: 85,
+                aspectRatio: 1.0 // square
             },
             {
                 number: 'doc2',
-                title: 'About the<br>phonograph<br>recordings',
+                title: 'About The<br>Phonograph<br>Recordings',
                 // subtitle: 'What's in the audio exhibits',
+
                 subtitle: '',
-                imageUrl: '📄',
-                size: 80,
-                aspectRatio: 1.0  // square document
+                imageUrl: '♫',  // beamed musical notes
+                size: 85,
+                aspectRatio: 1.0  // square
             },
             {
                 number: 'doc3',
-                title: 'About the films',
+                title: 'About The <br>Films',
                 // subtitle: 'What\'s in the movie exhibits',
+
                 subtitle: '',
-                imageUrl: '📄',
-                size: 70,
-                aspectRatio: 0.7  // document landscape
+                imageUrl: '▶',  // play button
+                size: 85,
+                aspectRatio: 1.0  // square
             }
         ];
 
@@ -433,6 +436,10 @@ Accordion-folded with captions on reverse</p>
                 const hoverClass = (item.number >= 1 && item.number <= 10) ? `issue-${item.number}-hover` : '';
                 folderItem.className = `folder-item clickable ${hoverClass}`.trim();
                 folderItem.dataset.number = item.number;
+                // Add data-issue attribute for styling (issues 1-10)
+                if (item.number >= 1 && item.number <= 10) {
+                    folderItem.dataset.issue = item.number;
+                }
                 folderItem.style.setProperty('--item-index', i);
 
                 // Apply responsive scaling to folder size
@@ -454,51 +461,24 @@ Accordion-folded with captions on reverse</p>
                 const folderIcon = document.createElement('div');
                 folderIcon.className = 'folder-icon';
                 
-                // For document files, show as text file icon with actual text
+                // For document files, show as light blue icon with symbol
                 if (item.number === 'doc1' || item.number === 'doc2' || item.number === 'doc3') {
                     folderIcon.style.cssText = `
                         width: ${iconWidth}px;
                         height: ${iconHeight}px;
-                        background: #00FFAA;
-                        border: none;
-                        border-radius: 4px;
+                        // background: none;
+                        border:  #000000ff;
+                        border-radius: 8px;
                         display: flex;
-                        flex-direction: column;
                         align-items: center;
                         justify-content: center;
-                        padding: 8px;
                         box-sizing: border-box;
-                        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 255, 170, 0.4);
-                        overflow: hidden;
+                        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), 0 0 20px rgba(168, 216, 234, 0.4);
+                        font-size: ${iconWidth * 0.5}px;
+                        color: #0055FF;
                     `;
-                    
-                    // Get the text lines from the title
-                    const textLines = item.title.split(' ');
-                    const firstLine = textLines.slice(0, Math.ceil(textLines.length / 2)).join(' ');
-                    const secondLine = textLines.slice(Math.ceil(textLines.length / 2)).join(' ');
-                    
-                    folderIcon.innerHTML = `
-                        <div style="
-                            width: 100%;
-                            height: 100%;
-                            display: flex;
-                            flex-direction: column;
-                            align-items: center;
-                            justify-content: center;
-                            gap: 3px;
-                            font-family: Arial, sans-serif;
-                            font-size: ${iconWidth * 0.11}px;
-                            font-weight: bold;
-                            color: #0055FF;
-                            text-align: center;
-                            line-height: 1.2;
-                            word-break: break-word;
-                            padding: 4px;
-                        ">
-                            <div>${firstLine}</div>
-                            <div>${secondLine}</div>
-                        </div>
-                    `;
+
+                    folderIcon.textContent = item.imageUrl;
                 } else {
                     folderIcon.style.cssText = `
                         width: ${iconWidth}px;
@@ -526,12 +506,12 @@ Accordion-folded with captions on reverse</p>
                 
                 // Calculate responsive font sizes
                 const baseFontSize = scaleFactor;
-                
-                // For documents, show different label format
+
+                // For documents, show title below (like issues)
                 if (item.number === 'doc1' || item.number === 'doc2' || item.number === 'doc3') {
+                    const titleParts = item.title.split('<br>').map(part => `<span>${part}</span>`).join('<br>');
                     folderLabel.innerHTML = `
-                        <span class="folder-title" style="font-size: ${0.9 * baseFontSize}rem; text-transform: capitalize;">${item.title}</span>
-                        <span class="folder-subtitle" style="font-size: ${0.75 * baseFontSize}rem;">${item.subtitle}</span>
+                        <span class="folder-title" style="font-size: ${0.9 * baseFontSize}rem;">${titleParts}</span>
                     `;
                 } else {
                     // Wrap each part between <br> tags in a span to prevent unwanted line breaks
@@ -664,17 +644,12 @@ Accordion-folded with captions on reverse</p>
                         content: `<h1>About ASPEN</h1>
 
 <p>Aspen was conceived by Phyllis Johnson, a former editor for Women's Wear Daily and Advertising Age. While wintering in Aspen, Colorado, she got the idea for a multimedia magazine, designed by artists, that would showcase "culture along with play." So in the winter of 1965, she published her first issue. "We wanted to get away from the bound magazine format, which is really quite restrictive," said Johnson.</p>
+<p>Each issue had a new designer and editor. "Aspen," Johnson said, "should be a time capsule of a certain period, point of view, or person." The subject matter of <a href="#" class="issue-link" data-issue="1" onclick="openIssueFromLink(event, 1)"><span class="issue-link-icon issue-1-icon"></span>issue number 1</a> and <a href="#" class="issue-link" data-issue="2" onclick="openIssueFromLink(event, 2)"><span class="issue-link-icon issue-2-icon"></span>issue number 2</a> stayed close to the magazine's namesake ski spa.</p>
 
-<h2>The Vision</h2>
-<p>Each issue had a new designer and editor. "Aspen," Johnson said, "should be a time capsule of a certain period, point of view, or person." The subject matter of issue number 1 and issue number 2 stayed close to the magazine's namesake ski spa.</p>
+<p>Andy Warhol and David Dalton broke that mold with <a href="#" class="issue-link" data-issue="3" onclick="openIssueFromLink(event, 3)"><span class="issue-link-icon issue-3-icon"></span>issue number 3</a>, the superb Pop Art issue. Quentin Fiore designed <a href="#" class="issue-link" data-issue="4" onclick="openIssueFromLink(event, 4)"><span class="issue-link-icon issue-4-icon"></span>issue number 4</a>, a McLuhanesque look at our media-made society. The next issue, a double <a href="#" class="issue-link" data-issue="5" onclick="openIssueFromLink(event, 5)"><span class="issue-link-icon issue-5-icon"></span>issue number 5+6</a>, was an imaginative, wide-ranging look at conceptual art, minimalist art, and postmodern critical theory.</p>
 
-<h2>The Groundbreakers</h2>
-<p>Andy Warhol and David Dalton broke that mold with issue number 3, the superb Pop Art issue. Quentin Fiore designed issue number 4, a McLuhanesque look at our media-made society. The next issue, a double issue number 5+6, was an imaginative, wide-ranging look at conceptual art, minimalist art, and postmodern critical theory.</p>
+<p><a href="#" class="issue-link" data-issue="6" onclick="openIssueFromLink(event, 6)"><span class="issue-link-icon issue-6-icon"></span>Issue number 6A</a> was a review of the performance art scene centered at New York's Judson Gallery. <a href="#" class="issue-link" data-issue="7" onclick="openIssueFromLink(event, 7)"><span class="issue-link-icon issue-7-icon"></span>Issue number 7</a> explored new voices in British arts and culture. <a href="#" class="issue-link" data-issue="8" onclick="openIssueFromLink(event, 8)"><span class="issue-link-icon issue-8-icon"></span>Issue number 8</a>, designed by George Maciunas and edited by Dan Graham, was dominated by artists of the Fluxus group. <a href="#" class="issue-link" data-issue="9" onclick="openIssueFromLink(event, 9)"><span class="issue-link-icon issue-9-icon"></span>Issue number 9</a> plumbed the art and literature of the psychedelic drug movement. The last Aspen, <a href="#" class="issue-link" data-issue="10" onclick="openIssueFromLink(event, 10)"><span class="issue-link-icon issue-10-icon"></span>issue number 10</a>, was devoted to Asian art and philosophy.</p>
 
-<h2>The Later Issues</h2>
-<p>Issue number 6A was a review of the performance art scene centered at New York's Judson Gallery. Issue number 7 explored new voices in British arts and culture. Issue number 8, designed by George Maciunas and edited by Dan Graham, was dominated by artists of the Fluxus group. Issue number 9 plumbed the art and literature of the psychedelic drug movement. The last Aspen, issue number 10, was devoted to Asian art and philosophy.</p>
-
-<h2>The Legacy</h2>
 <p>Perhaps Aspen was a folly, but it was a vastly pleasurable one, with a significant place in art history. Its contents are all but lost: few copies of Aspen have survived. The aim of this web site is to make these contents accessible again.</p>`
                     },
                     'doc2': {
@@ -820,22 +795,24 @@ contents.`
                     panel.className = 'file-panel';
                     panel.id = `panel-${docId}-${index}`;
                     panel.dataset.groupId = docId;
-                    
-                    // Better random positioning with more spread
-                    panel.style.left = (100 + Math.random() * 500) + 'px';
-                    panel.style.top = (100 + Math.random() * 300) + 'px';
-                    panel.style.zIndex = 10000 + index;
-                    
+
                     // Small size for text panels from desktop with scroll
                     const sizes = [
-                        { w: 400, h: 450 },
-                        { w: 420, h: 480 },
-                        { w: 380, h: 420 },
-                        { w: 410, h: 460 },
+                        { w: 600, h: 450 },
+                        { w: 620, h: 480 },
+                        { w: 480, h: 420 },
+                        { w: 700, h: 460 },
                     ];
                     const size = sizes[Math.floor(Math.random() * sizes.length)];
                     panel.style.width = size.w + 'px';
                     panel.style.maxHeight = size.h + 'px';
+
+                    // Center on screen
+                    const centerX = (window.innerWidth - size.w) / 2;
+                    const centerY = (window.innerHeight - size.h) / 2;
+                    panel.style.left = centerX + 'px';
+                    panel.style.top = centerY + 'px';
+                    panel.style.zIndex = 10000 + index;
                     panel.style.overflow = 'auto';
 
                     panel.style.setProperty('--panel-border-color', colors.border);
@@ -1108,7 +1085,7 @@ contents.`
                 glow1: 'rgba(255, 140, 0, 0.9)',
                 glow2: 'rgba(255, 140, 0, 0.5)',
                 bg: '#0055FF',
-                shadow: 'rgba(255, 140, 0, 0.6)'
+                // shadow: 'rgba(255, 140, 0, 0.6)'
             };
         }
 
@@ -1256,6 +1233,7 @@ contents.`
                     const folderItem = document.createElement('div');
                     folderItem.className = `folder-item clickable issue-${issueNumber}-hover`;
                     folderItem.dataset.number = item.number;
+                    folderItem.dataset.issue = issueNumber;  // Add data-issue for consistent styling
                     folderItem.dataset.index = i;
                     folderItem.dataset.imageUrl = item.imageUrl;  // Store URL in data attribute
 
@@ -1299,39 +1277,68 @@ contents.`
 
                     const folderIcon = document.createElement('div');
                     folderIcon.className = 'folder-icon';
-                    folderIcon.style.cssText = `
-                        width: ${iconWidth}px;
-                        height: ${iconHeight}px;
-                        background-image: url('${item.imageUrl}');
-                        background-color: #666;
-                    `;
-                    
-                    // Add image preloading
-                    const img = new Image();
-                    img.onload = () => {
-                        folderIcon.style.backgroundImage = `url('${item.imageUrl}')`;
-                    };
-                    img.onerror = () => {
-                        folderIcon.style.backgroundColor = '#999';
-                        folderIcon.innerHTML = '<div style="color: white; font-size: 24px; font-weight: bold;">?</div>';
-                    };
-                    img.src = item.imageUrl;
+
+                    // For document files, show as mint icon with symbol
+                    if (item.number === 'doc1' || item.number === 'doc2' || item.number === 'doc3') {
+                        folderIcon.style.cssText = `
+                            width: ${iconWidth}px;
+                            height: ${iconHeight}px;
+                            background: #00FFAA;
+                            border: none;
+                            border-radius: 8px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            box-sizing: border-box;
+                            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 255, 170, 0.4);
+                            font-size: ${iconWidth * 0.5}px;
+                            color: #0055FF;
+                        `;
+
+                        folderIcon.textContent = item.imageUrl;
+                    } else {
+                        folderIcon.style.cssText = `
+                            width: ${iconWidth}px;
+                            height: ${iconHeight}px;
+                            background-image: url('${item.imageUrl}');
+                            background-color: #666;
+                        `;
+
+                        // Add image preloading
+                        const img = new Image();
+                        img.onload = () => {
+                            folderIcon.style.backgroundImage = `url('${item.imageUrl}')`;
+                        };
+                        img.onerror = () => {
+                            folderIcon.style.backgroundColor = '#999';
+                            folderIcon.innerHTML = '<div style="color: white; font-size: 24px; font-weight: bold;">?</div>';
+                        };
+                        img.src = item.imageUrl;
+                    }
 
                     const folderLabel = document.createElement('div');
                     folderLabel.className = 'folder-label';
                     folderLabel.style.top = `${iconHeight + 12}px`;
-                    
+
                     // Calculate responsive font sizes (same as desktop)
                     const baseFontSize = scaleFactor;
-                    
-                    // Wrap each part between <br> tags in a span to prevent unwanted line breaks
-                    const titleParts = item.title.split('<br>').map(part => `<span>${part}</span>`).join('<br>');
-                    
-                    folderLabel.innerHTML = `
-                        <span class="folder-number" style="font-size: ${0.65 * baseFontSize}rem;">ITEM ${item.number}</span>
-                        <span class="folder-title" style="font-size: ${0.8 * baseFontSize}rem;">${titleParts}</span>
-                        <span class="folder-subtitle" style="font-size: ${0.65 * baseFontSize}rem;">${item.subtitle}</span>
-                    `;
+
+                    // For documents, show title below (like issues)
+                    if (item.number === 'doc1' || item.number === 'doc2' || item.number === 'doc3') {
+                        const titleParts = item.title.split('<br>').map(part => `<span>${part}</span>`).join('<br>');
+                        folderLabel.innerHTML = `
+                            <span class="folder-title" style="font-size: ${0.8 * baseFontSize}rem;">${titleParts}</span>
+                        `;
+                    } else {
+                        // Wrap each part between <br> tags in a span to prevent unwanted line breaks
+                        const titleParts = item.title.split('<br>').map(part => `<span>${part}</span>`).join('<br>');
+
+                        folderLabel.innerHTML = `
+                            <span class="folder-number" style="font-size: ${0.65 * baseFontSize}rem;">ITEM ${item.number}</span>
+                            <span class="folder-title" style="font-size: ${0.8 * baseFontSize}rem;">${titleParts}</span>
+                            <span class="folder-subtitle" style="font-size: ${0.65 * baseFontSize}rem;">${item.subtitle}</span>
+                        `;
+                    }
 
                     folderItem.appendChild(folderIcon);
                     folderItem.appendChild(folderLabel);
@@ -2470,6 +2477,22 @@ contents.`
             
             console.log('Gallery reorganization complete');
         }
+
+        // Open issue from inline link (for About ASPEN text links)
+        function openIssueFromLink(event, issueNumber) {
+            event.preventDefault();
+
+            // Close any open panels first
+            document.querySelectorAll('.file-panel').forEach(panel => {
+                panel.remove();
+            });
+
+            // Open the issue pane
+            openIssuePane(issueNumber);
+        }
+
+        // Expose to global scope for inline onclick handlers
+        window.openIssueFromLink = openIssueFromLink;
 
         // Close issue pane
         function closeIssuePane() {
@@ -4240,14 +4263,14 @@ contents.`
             let randomSize;
             if (position.z === 10050) {
                 // Main/large panel - much bigger
-                randomSize = { width: 1200, height: 1400 };
+                randomSize = { width: 1400, height: 1400 };
             } else {
                 // Smaller secondary panels - increased sizes for better readability
                 const smallSizes = [
-                    { width: 400, height: 500 },
-                    { width: 420, height: 480 },
-                    { width: 380, height: 550 },
-                    { width: 410, height: 520 },
+                    { width: 480, height: 500 },
+                    { width: 500, height: 480 },
+                    { width: 460, height: 550 },
+                    { width: 490, height: 520 },
                 ];
                 randomSize = smallSizes[Math.floor(Math.random() * smallSizes.length)];
             }
@@ -4728,7 +4751,7 @@ contents.`
             const breadcrumb = document.getElementById('navBreadcrumb');
             breadcrumb.addEventListener('click', exitIconFolderView);
             breadcrumb.addEventListener('mouseover', () => {
-                breadcrumb.style.filter = `drop-shadow(0 0 12px ${theme ? theme.hoverGlow : 'rgba(255, 140, 0, 0.6)'})`;
+                // breadcrumb.style.filter = `drop-shadow(0 0 12px ${theme ? theme.hoverGlow : 'rgba(255, 140, 0, 0.6)'})`;
             });
             breadcrumb.addEventListener('mouseout', () => {
                 breadcrumb.style.filter = 'none';
@@ -5076,6 +5099,43 @@ contents.`
                 folder.element.style.left = folder.x + 'px';
                 folder.element.style.top = folder.y + 'px';
             });
+
+            // ISSUE 9 COLLISION DETECTION - Psychedelic Flash
+            if (currentIssueNumber === 9) {
+                screensaverFolders.forEach((folder1, i) => {
+                    screensaverFolders.forEach((folder2, j) => {
+                        if (i >= j) return; // Avoid checking same pair twice
+
+                        // Simple bounding box collision detection
+                        const dx = folder1.x - folder2.x;
+                        const dy = folder1.y - folder2.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        const minDistance = (folder1.width + folder2.width) / 2;
+
+                        // If folders are colliding
+                        if (distance < minDistance) {
+                            // Add colliding class to both folders
+                            folder1.element.classList.add('colliding');
+                            folder2.element.classList.add('colliding');
+
+                            // Remove the class after animation duration (0.6s)
+                            setTimeout(() => {
+                                folder1.element.classList.remove('colliding');
+                                folder2.element.classList.remove('colliding');
+                            }, 600);
+
+                            // Optional: Make them bounce off each other
+                            const angle = Math.atan2(dy, dx);
+                            const force = (minDistance - distance) * 0.1;
+
+                            folder1.vx += Math.cos(angle) * force;
+                            folder1.vy += Math.sin(angle) * force;
+                            folder2.vx -= Math.cos(angle) * force;
+                            folder2.vy -= Math.sin(angle) * force;
+                        }
+                    });
+                });
+            }
 
             animationFrameId = requestAnimationFrame(animateScreensaver);
         }

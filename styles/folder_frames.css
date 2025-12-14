@@ -1,0 +1,609 @@
+/* ========================================
+   FOLDER FRAME SILHOUETTES SYSTEM
+   Distinct visual identities per issue
+   ======================================== */
+
+/**
+ * OVERVIEW
+ * --------
+ * This system creates 10 distinct folder frame silhouettes that differentiate
+ * each ASPEN issue without relying solely on cover images. Each issue has:
+ *
+ * - Unique silhouette/mask shape (rounded vs sharp, tabs, notches, etc.)
+ * - Distinctive edge treatment (hairline, thick border, glow, etc.)
+ * - Depth cues (shadow and thickness variations)
+ * - Signature hover animation (glint, scanline, stamp, warp, etc.)
+ *
+ * IMPLEMENTATION STRATEGY
+ * -----------------------
+ * Uses CSS custom properties (variables) for maintainability:
+ * - --frame-radius: Border radius control
+ * - --frame-stroke-width / --frame-stroke-color: Border styling
+ * - --frame-shadow: Box shadow / depth
+ * - --frame-bg: Background color
+ * - --frame-clip-path: Complex shapes via clip-path
+ *
+ * Pseudo-elements (::before, ::after) create additional decorative elements:
+ * - File folder tabs (Issue 8)
+ * - Folded corners (Issue 7)
+ * - Envelope flaps (Issue 6A - commented out)
+ * - Stamps and seals (Issues 8, 10)
+ *
+ * ACCESSIBILITY
+ * -------------
+ * - Keyboard focus styles with :focus-visible
+ * - Respects prefers-reduced-motion
+ * - High contrast mode support
+ *
+ * USAGE
+ * -----
+ * Styles automatically apply based on body class:
+ * body.issue-1-active .folder-icon { ... }
+ *
+ * Or via view class:
+ * .issue-3-view .folder-icon { ... }
+ */
+
+/* ========================================
+   BASE FOLDER FRAME SYSTEM
+   CSS Variables for customization
+   ======================================== */
+
+.folder-icon {
+    /* Shape */
+    --frame-radius: 8px;
+    --frame-clip-path: none;
+
+    /* Stroke & Border */
+    --frame-stroke-width: 2px;
+    --frame-stroke-color: rgba(11, 11, 13, 0.06);
+
+    /* Shadow & Depth */
+    --frame-shadow: 0 2px 8px rgba(0, 0, 0, 0.08),
+                    0 1px 3px rgba(0, 0, 0, 0.06),
+                    inset 0 -1px 0 rgba(0, 0, 0, 0.04);
+    --frame-elevation: 0;
+
+    /* Frame Background & Effects */
+    --frame-bg: #e8e9eb;
+    --frame-border-color: rgba(11, 11, 13, 0.06);
+    --fx-opacity: 0;
+    --fx-color: rgba(255, 255, 255, 0.15);
+
+    /* Apply variables */
+    border-radius: var(--frame-radius);
+    border: var(--frame-stroke-width) solid var(--frame-stroke-color);
+    box-shadow: var(--frame-shadow);
+    background-color: var(--frame-bg);
+    clip-path: var(--frame-clip-path);
+    position: relative;
+}
+
+/* ========================================
+   ISSUE 1: BLACK BOX
+   Sharp rectangle, thick rigid shadow, glossy glint
+   ======================================== */
+
+body.issue-1-active .folder-icon,
+.issue-1-view .folder-icon {
+    border-radius: 2px !important;
+    border: 3px solid rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.9),
+                0 8px 12px rgba(0, 0, 0, 0.7),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Glossy edge glint on hover */
+body.issue-1-active .folder-item:hover .folder-icon::before,
+.issue-1-view .folder-item:hover .folder-icon::before {
+    background: linear-gradient(120deg,
+        transparent 0%,
+        transparent 45%,
+        rgba(255, 255, 255, 0.9) 50%,
+        transparent 55%,
+        transparent 100%) !important;
+    animation: glossyGlint 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes glossyGlint {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* ========================================
+   ISSUE 2: WHITE BOX
+   Soft rounded, subtle hairline, inner emboss
+   ======================================== */
+
+body.issue-2-active .folder-icon,
+.issue-2-view .folder-icon {
+    border-radius: 12px !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04),
+                0 2px 6px rgba(0, 0, 0, 0.02),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Inner emboss on hover */
+body.issue-2-active .folder-item:hover .folder-icon,
+.issue-2-view .folder-item:hover .folder-icon {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04),
+                0 2px 6px rgba(0, 0, 0, 0.02),
+                inset 0 2px 4px rgba(0, 0, 0, 0.06),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* ========================================
+   ISSUE 3: POP / FAB
+   Very rounded like consumer packaging, thick white border, press/pop
+   ======================================== */
+
+body.issue-3-active .folder-icon,
+.issue-3-view .folder-icon {
+    border-radius: 24px !important;
+    border: 5px solid rgba(255, 255, 255, 0.95) !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25),
+                0 2px 4px rgba(0, 0, 0, 0.15),
+                inset 0 -3px 0 rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Press/pop hover effect */
+body.issue-3-active .folder-item:hover .folder-icon,
+.issue-3-view .folder-item:hover .folder-icon {
+    transform: scale(0.97) translateY(2px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2),
+                0 1px 2px rgba(0, 0, 0, 0.1),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* ========================================
+   ISSUE 4: McLUHAN
+   Clipped corner (circuit-card vibe), scanline sweep
+   ======================================== */
+
+body.issue-4-active .folder-icon,
+.issue-4-view .folder-icon {
+    border-radius: 4px !important;
+    border: 2px solid rgba(0, 255, 65, 0.4) !important;
+    box-shadow: 0 3px 8px rgba(0, 71, 171, 0.3),
+                inset 0 0 0 1px rgba(0, 255, 65, 0.2) !important;
+    clip-path: polygon(
+        0 0,
+        calc(100% - 20px) 0,
+        100% 20px,
+        100% 100%,
+        0 100%
+    ) !important;
+}
+
+/* Scanline sweep on hover */
+body.issue-4-active .folder-item:hover .folder-icon::after,
+.issue-4-view .folder-item:hover .folder-icon::after {
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 255, 65, 0.3) 45%,
+        rgba(0, 255, 65, 0.6) 50%,
+        rgba(0, 255, 65, 0.3) 55%,
+        transparent 100%
+    ) !important;
+    animation: scanlineSweep 1.5s ease-in-out infinite;
+}
+
+@keyframes scanlineSweep {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(200%); }
+}
+
+/* ========================================
+   ISSUE 5 & 6: MINIMALISM
+   Strict square, 1px hairline, measurement ticks on hover
+   ======================================== */
+
+body.issue-5-active .folder-icon,
+.issue-5-view .folder-icon,
+body.issue-6-active .folder-icon,
+.issue-6-view .folder-icon {
+    border-radius: 0 !important;
+    border: 1px solid rgba(0, 0, 0, 0.9) !important;
+    box-shadow: none !important;
+}
+
+/* Measurement ticks on hover */
+body.issue-5-active .folder-item:hover .folder-icon::before,
+.issue-5-view .folder-item:hover .folder-icon::before,
+body.issue-6-active .folder-item:hover .folder-icon::before,
+.issue-6-view .folder-item:hover .folder-icon::before {
+    background:
+        /* Top ticks */
+        repeating-linear-gradient(
+            to right,
+            transparent 0,
+            transparent 9px,
+            rgba(0, 0, 0, 0.3) 9px,
+            rgba(0, 0, 0, 0.3) 10px
+        ) 0 0 / 100% 3px,
+        /* Left ticks */
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 9px,
+            rgba(0, 0, 0, 0.3) 9px,
+            rgba(0, 0, 0, 0.3) 10px
+        ) 0 0 / 3px 100% !important;
+    background-repeat: no-repeat;
+}
+
+/* ========================================
+   ISSUE 6A: PERFORMANCE (alternative)
+   Envelope silhouette with triangular flap
+   ======================================== */
+
+/* Note: If Issue 6 needs envelope instead of minimalist,
+   uncomment this section and comment out Issue 6 minimalist above */
+
+/*
+body.issue-6-active .folder-icon,
+.issue-6-view .folder-icon {
+    --frame-radius: 3px;
+    --frame-stroke-width: 2px;
+    --frame-stroke-color: rgba(0, 0, 0, 0.15);
+    --frame-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    position: relative;
+}
+*/
+
+/* Envelope flap using ::before pseudo-element */
+/*
+body.issue-6-active .folder-icon::before,
+.issue-6-view .folder-icon::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.05), transparent);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: top center;
+    z-index: 10;
+}
+*/
+
+/* Flap lifts on hover */
+/*
+body.issue-6-active .folder-item:hover .folder-icon::before,
+.issue-6-view .folder-item:hover .folder-icon::before {
+    transform: rotateX(-15deg) translateY(-3px);
+}
+*/
+
+/* ========================================
+   ISSUE 7: BRITISH
+   Folded corner / crease lines (flat-pack)
+   ======================================== */
+
+body.issue-7-active .folder-icon,
+.issue-7-view .folder-icon {
+    border-radius: 4px !important;
+    border: 2px solid rgba(0, 0, 0, 0.12) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+    clip-path: polygon(
+        0 0,
+        calc(100% - 24px) 0,
+        100% 24px,
+        100% 100%,
+        0 100%
+    ) !important;
+    position: relative;
+}
+
+/* Fold triangle */
+body.issue-7-active .folder-icon::after,
+.issue-7-view .folder-icon::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(135deg,
+        rgba(0, 0, 0, 0.15) 0%,
+        rgba(0, 0, 0, 0.05) 100%);
+    clip-path: polygon(100% 0, 100% 100%, 0 0);
+    pointer-events: none;
+}
+
+/* Crease shadow appears on hover */
+body.issue-7-active .folder-item:hover .folder-icon::before,
+.issue-7-view .folder-item:hover .folder-icon::before {
+    background: linear-gradient(90deg,
+        rgba(0, 0, 0, 0.08) 0%,
+        transparent 2%,
+        transparent 48%,
+        rgba(0, 0, 0, 0.12) 50%,
+        transparent 52%,
+        transparent 98%,
+        rgba(0, 0, 0, 0.08) 100%) !important;
+    box-shadow: inset 4px 0 8px rgba(0, 0, 0, 0.15),
+                inset -4px 0 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ========================================
+   ISSUE 8: FLUXUS
+   File folder tab (top-left), stamp appears, xerox wobble
+   ======================================== */
+
+body.issue-8-active .folder-icon,
+.issue-8-view .folder-icon {
+    border-radius: 3px !important;
+    border: 2px solid rgba(0, 0, 0, 0.2) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1) !important;
+    overflow: visible !important; /* Allow tab to extend outside */
+    position: relative;
+}
+
+/* File folder tab using pseudo-element */
+body.issue-8-active .folder-icon::before,
+.issue-8-view .folder-icon::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 8px;
+    width: 60px;
+    height: 16px;
+    background: inherit;
+    border: 2px solid var(--frame-stroke-color);
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    z-index: -1;
+}
+
+/* Stamp appears on hover */
+body.issue-8-active .folder-item:hover .folder-icon::after,
+.issue-8-view .folder-item:hover .folder-icon::after {
+    content: 'COPY';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-12deg);
+    padding: 4px 12px;
+    border: 2px solid rgba(220, 38, 38, 0.6);
+    border-radius: 4px;
+    color: rgba(220, 38, 38, 0.6);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    animation: stampAppear 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    pointer-events: none;
+    z-index: 10;
+}
+
+@keyframes stampAppear {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(-12deg) scale(0.5);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(-12deg) scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(-12deg) scale(1);
+    }
+}
+
+/* Xerox wobble (very subtle) */
+body.issue-8-active .folder-item:hover .folder-icon,
+.issue-8-view .folder-item:hover .folder-icon {
+    animation: xeroxWobble 0.1s linear 3;
+}
+
+@keyframes xeroxWobble {
+    0%, 100% { transform: translateX(0) translateY(0); }
+    25% { transform: translateX(-0.5px) translateY(0.3px); }
+    50% { transform: translateX(0.5px) translateY(-0.3px); }
+    75% { transform: translateX(-0.3px) translateY(0.5px); }
+}
+
+/* ========================================
+   ISSUE 9: PSYCHEDELIC
+   Warped/variable radius, glow halo, border warp on hover
+   ======================================== */
+
+body.issue-9-active .folder-icon,
+.issue-9-view .folder-icon {
+    border-radius: 30% 70% 70% 30% / 40% 60% 40% 60% !important;
+    border: 3px solid rgba(255, 0, 255, 0.5) !important;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.4),
+                0 0 40px rgba(0, 255, 255, 0.3),
+                inset 0 0 20px rgba(255, 255, 0, 0.1) !important;
+}
+
+/* Glow halo animation */
+body.issue-9-active .folder-icon,
+.issue-9-view .folder-icon {
+    animation: psychedelicGlow 3s ease-in-out infinite;
+}
+
+@keyframes psychedelicGlow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 0, 255, 0.4),
+                    0 0 40px rgba(0, 255, 255, 0.3),
+                    inset 0 0 20px rgba(255, 255, 0, 0.1);
+    }
+    33% {
+        box-shadow: 0 0 25px rgba(0, 255, 255, 0.5),
+                    0 0 45px rgba(255, 255, 0, 0.4),
+                    inset 0 0 25px rgba(255, 0, 255, 0.15);
+    }
+    66% {
+        box-shadow: 0 0 30px rgba(255, 255, 0, 0.6),
+                    0 0 50px rgba(255, 0, 255, 0.5),
+                    inset 0 0 30px rgba(0, 255, 255, 0.2);
+    }
+}
+
+/* Border warp on hover */
+body.issue-9-active .folder-item:hover .folder-icon,
+.issue-9-view .folder-item:hover .folder-icon {
+    animation: psychedelicGlow 3s ease-in-out infinite,
+               borderWarp 1.5s ease-in-out infinite;
+}
+
+@keyframes borderWarp {
+    0%, 100% {
+        border-radius: 30% 70% 70% 30% / 40% 60% 40% 60%;
+    }
+    25% {
+        border-radius: 70% 30% 30% 70% / 60% 40% 60% 40%;
+    }
+    50% {
+        border-radius: 50% 50% 70% 30% / 30% 70% 30% 70%;
+    }
+    75% {
+        border-radius: 30% 70% 50% 50% / 70% 30% 70% 30%;
+    }
+}
+
+/* ========================================
+   ISSUE 10: ASIA
+   Calm paper card, slight radius, seal stamp accent, paper fiber texture
+   ======================================== */
+
+body.issue-10-active .folder-icon,
+.issue-10-view .folder-icon {
+    border-radius: 6px !important;
+    border: 1px solid rgba(26, 26, 26, 0.12) !important;
+    box-shadow: 0 2px 6px rgba(26, 26, 26, 0.08),
+                0 1px 3px rgba(26, 26, 26, 0.04) !important;
+    background: linear-gradient(135deg,
+        rgba(255, 253, 250, 1) 0%,
+        rgba(250, 248, 245, 1) 100%) !important;
+}
+
+/* Paper fiber texture */
+body.issue-10-active .folder-icon::after,
+.issue-10-view .folder-icon::after {
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0,
+            transparent 1px,
+            rgba(26, 26, 26, 0.02) 1px,
+            rgba(26, 26, 26, 0.02) 2px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0,
+            transparent 1px,
+            rgba(26, 26, 26, 0.015) 1px,
+            rgba(26, 26, 26, 0.015) 2px
+        ) !important;
+    mix-blend-mode: multiply;
+}
+
+/* Seal stamp appears on hover */
+body.issue-10-active .folder-item:hover .folder-icon::before,
+.issue-10-view .folder-item:hover .folder-icon::before {
+    content: '';
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    background: radial-gradient(circle,
+        rgba(220, 38, 38, 0.15) 0%,
+        rgba(220, 38, 38, 0.25) 40%,
+        rgba(220, 38, 38, 0.1) 70%,
+        transparent 100%);
+    border: 2px solid rgba(220, 38, 38, 0.4);
+    border-radius: 50%;
+    animation: sealStampAppear 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 10;
+}
+
+@keyframes sealStampAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-45deg);
+    }
+    60% {
+        opacity: 1;
+        transform: scale(1.15) rotate(5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* ========================================
+   ACCESSIBILITY
+   Keyboard focus styles and reduced motion support
+   ======================================== */
+
+/* Keyboard focus styles */
+.folder-item:focus-visible .folder-icon {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+}
+
+/* High contrast focus for accessibility */
+@media (prefers-contrast: high) {
+    .folder-item:focus-visible .folder-icon {
+        outline-width: 4px;
+        outline-offset: 6px;
+    }
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    .folder-icon,
+    .folder-icon::before,
+    .folder-icon::after,
+    .folder-item:hover .folder-icon,
+    .folder-item:hover .folder-icon::before,
+    .folder-item:hover .folder-icon::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    /* Keep essential transforms but remove animation */
+    body.issue-3-active .folder-item:hover .folder-icon,
+    .issue-3-view .folder-item:hover .folder-icon {
+        transform: none;
+    }
+
+    body.issue-8-active .folder-item:hover .folder-icon,
+    .issue-8-view .folder-item:hover .folder-icon {
+        transform: none;
+    }
+
+    /* Show stamps/seals immediately without animation */
+    body.issue-8-active .folder-item:hover .folder-icon::after,
+    .issue-8-view .folder-item:hover .folder-icon::after,
+    body.issue-10-active .folder-item:hover .folder-icon::before,
+    .issue-10-view .folder-item:hover .folder-icon::before {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(0deg) scale(1);
+    }
+}
+
+/* ========================================
+   UTILITY CLASSES
+   For testing individual frame styles
+   ======================================== */
+
+.folder-icon.frame-blackbox { /* Copy Issue 1 vars */ }
+.folder-icon.frame-whitebox { /* Copy Issue 2 vars */ }
+.folder-icon.frame-pop { /* Copy Issue 3 vars */ }
+.folder-icon.frame-mcluhan { /* Copy Issue 4 vars */ }
+.folder-icon.frame-minimal { /* Copy Issue 5/6 vars */ }
+.folder-icon.frame-british { /* Copy Issue 7 vars */ }
+.folder-icon.frame-fluxus { /* Copy Issue 8 vars */ }
+.folder-icon.frame-psychedelic { /* Copy Issue 9 vars */ }
+.folder-icon.frame-asia { /* Copy Issue 10 vars */ }

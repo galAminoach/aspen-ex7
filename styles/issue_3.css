@@ -1,4 +1,5 @@
 /* Issue 3 - Pop Art: Saturated CMYK, loud retail colors */
+/* Folder Frame: Very rounded like consumer packaging, thick white border, press/pop */
 
 /* Background Color */
 body.issue-3-active,
@@ -85,8 +86,29 @@ body.issue-3-active .view-icon-btn.active {
 /* .screensaver-issue-3 .screensaver-folder {
     animation: screenRotate 4s linear infinite;
 } */
-/* 
+/*
 @keyframes screenRotate {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
 } */
+
+/* Panel Control Buttons (for draggable file panels) */
+body.issue-3-active .panel-control-btn.close {
+    background: #FF0000 !important;
+}
+
+body.issue-3-active .panel-control-btn.close:hover {
+    background: #FF3333 !important;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+    transform: scale(1.15);
+}
+
+/* Pane Control Buttons (for fullscreen pane view) */
+body.issue-3-active .pane-control-btn.close {
+    background: #FF0000 !important;
+}
+
+body.issue-3-active .pane-control-btn.close:hover {
+    background: #FF3333 !important;
+    filter: brightness(1.3);
+}

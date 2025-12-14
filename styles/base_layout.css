@@ -9,9 +9,7 @@
 html, body {
             width: 100%;
             height: 100%;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: #F2F3F5;
-            overflow: hidden;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;            overflow: hidden;
         }
 
 .status-bar {
@@ -29,11 +27,11 @@ html, body {
             text-transform: uppercase;
             letter-spacing: 0.18em;
             color: #0066FF;
-            background: #F2F3F5;
+            background: #e1e1e1;
             backdrop-filter: blur(12px);
             border-bottom: 1.5px solid rgba(11, 11, 13, 0.08);
             font-weight: 500;
-            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            font-weight: 500;
         }
 
 .status-bar > div:last-child {
@@ -46,32 +44,31 @@ html, body {
             font-family: 'Space Grotesk', sans-serif;
             font-size: 1.4rem;
             font-weight: 700;
-            color: #0066FF;
             text-decoration: none;
             letter-spacing: -0.02em;
-            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            transition: all 0.4s cubic-bezier(0.73, 1, 0.32, 1);
             position: relative;
             display: inline-block;
             cursor: pointer;
         }
 
 .folder-icon {
-            border-radius: 8px;
+            /* Use CSS variables for frame customization (defined in folder_frames.css) */
+            border-radius: var(--frame-radius, 8px);
+            box-shadow: var(--frame-shadow, 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06), inset 0 -1px 0 rgba(0, 0, 0, 0.04));
+            border: var(--frame-stroke-width, 2px) solid var(--frame-stroke-color, rgba(11, 11, 13, 0.06));
+            background-color: var(--frame-bg, #e1e1e1);
+            clip-path: var(--frame-clip-path, none);
+
             display: flex;
             align-items: center;
             justify-content: center;
             background-size: cover;
             background-position: center;
-            background-color: #e8e9eb;
-            box-shadow:
-                0 2px 8px rgba(0, 0, 0, 0.08),
-                0 1px 3px rgba(0, 0, 0, 0.06),
-                inset 0 -1px 0 rgba(0, 0, 0, 0.04);
             transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-            border: 2px solid rgba(11, 11, 13, 0.06);
+
             position: relative;
-            overflow: hidden;
-            filter: blur(0.3px);
+            overflow: var(--frame-overflow, hidden); /* Allow overflow for tabs/stamps */
         }
 
 .folder-label {
@@ -83,7 +80,7 @@ html, body {
             letter-spacing: 0.15em;
             line-height: 1.2;
             color: var(--theme-primary, #0066FF);
-            /* text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9); */
+
             max-width: 200px;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -100,9 +97,8 @@ html, body {
 
 .folder-item.selected .folder-label {
             white-space: normal;
-            /* max-width: 280px; */
             overflow: visible;
-            color: var(--theme-primary, rgba(255, 255, 255, 1));
+            color: var(--theme-primary, #e1e1e1);
             background: rgba(135, 135, 135, 0.15);
             padding: 0;
             border-radius: 2px;
@@ -157,11 +153,12 @@ html, body {
             align-items: center;
             justify-content: center;
             border-radius: 16px;
-            border: 2px solid rgba(255, 255, 255, 0.15);
+                        border: 2px solid rgba(255, 255, 255, 0.15);
+
             overflow: hidden;
             backdrop-filter: blur(8px);
             transition: all 0.3s ease;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            /* box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1); */
             background-size: cover;
             background-position: center;
         }
@@ -180,10 +177,6 @@ html, body {
             font-size: 0.75rem;
             text-transform: uppercase;
             letter-spacing: 0.12em;
-            color: var(--theme-primary, #FF8C00);
-            text-shadow:
-                2px 2px 4px rgba(0, 0, 0, 0.8),
-                0 0 12px var(--theme-hover-glow, rgba(255, 140, 0, 0.5));
             max-width: 140px;
             word-break: break-word;
             line-height: 1.2;
@@ -196,8 +189,6 @@ html, body {
             left: 0;
             right: 0;
             height: 40px;
-            background: rgba(255, 255, 255, 0.2);
-            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
             display: flex;
             align-items: center;
             padding: 0 24px;
@@ -207,10 +198,9 @@ html, body {
             font-family: 'Inter', sans-serif;
             font-weight: 600;
             letter-spacing: 0.1em;
-            color: var(--theme-primary, #FF8C00);
+            color: var(--theme-primary, #0066FF);
             overflow-x: auto;
             overflow-y: hidden;
-            backdrop-filter: blur(8px);
         }
 
 .folder-subtitle {
@@ -246,8 +236,8 @@ html, body {
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            background: #0033FF;
-            border: 4px solid var(--theme-primary, #FF8C00);
+            /* background: #0033FF; */
+            border: 4px solid var(--theme-primary, #0033FF);
             border-radius: 0px;
             padding: 0px;
             max-width: 1000px;
@@ -258,53 +248,50 @@ html, body {
             z-index: 1001;
             display: none;
             flex-direction: column;
-            backdrop-filter: none;
-            box-shadow: 
-                0 0 80px rgba(0, 102, 255, 0.95),
-                0 0 160px rgba(0, 102, 255, 0.6),
-                0 40px 120px rgba(0, 0, 0, 0.8);
         }
 
 .file-preview-content {
-            flex: 1;
+            /* flex: 1;
             overflow: auto;
-            color: var(--theme-primary, #FF8C00);
+            color: #FF8C00;
             font-size: 0.9rem;
             line-height: 1.8;
             font-family: 'Arial', sans-serif;
             padding: 20px;
             background: #0033FF;
             white-space: normal;
-            word-break: break-word;
+            word-break: break-word; */
         }
 
 .file-panel {
             position: fixed;
-            background: #0033FF;
+            /* background: #0033FF;
             border: 4px solid var(--panel-border-color, #FF8C00);
             border-radius: 0px;
             box-shadow: 
                 0 0 80px var(--panel-shadow-color, rgba(0, 102, 255, 0.95)),
                 0 0 160px var(--panel-shadow-color, rgba(0, 102, 255, 0.6)),
-                0 40px 120px rgba(0, 0, 0, 0.8);
+                0 40px 120px rgba(0, 0, 0, 0.8); */
             pointer-events: auto;
             overflow: hidden;
-            animation: panelAppear 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            /* animation: panelAppear 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); */
+
             display: flex;
             flex-direction: column;
-            transition: box-shadow 0.2s ease, filter 0.2s ease;
+            /* transition: box-shadow 0.2s ease, filter 0.2s ease; */
+
             padding: 0px;
         }
 
 .file-panel.fullscreen .panel-content {
-            max-height: none !important;
+            /* max-height: none !important;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             padding: 40px 20px;
             overflow-y: auto;
-            background: transparent;
+            background: transparent; */
         }
 
 .panel-content {
@@ -323,54 +310,50 @@ html, body {
             font-size: 0.65rem;
             font-weight: 400;
             line-height: 1.3;
-            color: var(--theme-primary, #FF8C00);
+            color: var(--theme-primary, #0033FF);
+
             text-align: left;
             padding: 6px 5px 4px 5px;
             word-wrap: break-word;
-            text-shadow: 0 0 6px var(--theme-hover-glow, rgba(255, 140, 0, 0.3));
             letter-spacing: 0.02em;
             font-style: italic;
         }
 
 .panel-text {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            font-size: 0.7rem;
-            font-weight: 400;
-            line-height: 1.35;
-            color: var(--theme-primary, #FF8C00);
-            background: #0033FF;
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 1.5;
+            color: var(--theme-primary,#0033FF);
+            background:#e1e1e1;          
             padding: 20px;
             border-radius: 0px;
             word-break: break-word;
             white-space: normal;
             overflow-y: auto;
             flex: 1;
-            letter-spacing: 0.15px;
-            text-shadow: 0 0 8px var(--theme-hover-glow, rgba(255, 140, 0, 0.4));
+           
         }
 
 .panel-text h1 {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            font-size: 1.15rem;
+            font-size: 2.2rem;
             font-weight: 900;
-            color: var(--theme-primary, #FF8C00);
-            text-shadow: 0 0 12px var(--theme-hover-glow, rgba(255, 140, 0, 0.6));
+            color: var(--theme-primary, #e1e1e1);
             text-transform: uppercase;
-            letter-spacing: 0.02em;
-            line-height: 1.15;
-            margin: 0 0 15px 0;
+            letter-spacing: 0.01em;
+            line-height: 1.1;
+            margin: 0 0 20px 0;
         }
 
 .panel-text h2,
         .panel-text h3 {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            font-size: 0.7rem;
+            font-size: 1.3rem;
             font-weight: 700;
-            color: var(--theme-primary, #FF8C00);
-            text-shadow: 0 0 8px var(--theme-hover-glow, rgba(255, 140, 0, 0.4));
             text-transform: uppercase;
-            letter-spacing: 0.1em;
-            line-height: 1.25;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
             margin: 12px 0 6px 0;
         }
 
@@ -406,12 +389,9 @@ html, body {
             justify-content: space-between;
             cursor: pointer;
             user-select: none;
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
             position: relative;
             border-radius: 8px;
             overflow: hidden;
-            background: #0066FF;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
         }
 
 .file-item {
@@ -421,24 +401,18 @@ html, body {
             justify-content: flex-end;
             cursor: pointer;
             user-select: none;
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
             position: relative;
             border-radius: 6px;
             overflow: hidden;
-            background: var(--theme-hover-glow, rgba(255, 140, 0, 0.08));
-            border: 2px solid var(--theme-accent, rgba(255, 180, 0, 0.2));
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
         }
 
 .pane-window {
             position: relative;
             width: 100vw;
             height: 100vh;
-            background: transparent;
             display: flex;
             flex-direction: column;
             transform: scale(0.95) translateY(20px);
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease, background 0.5s ease;
             overflow: hidden;
             pointer-events: all;
             opacity: 0;
@@ -446,20 +420,15 @@ html, body {
 
 .pane-header {
             padding: 6px 24px;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(10px);
             flex-shrink: 0;
             font-size: 0.7rem;
             font-family: 'Inter', sans-serif;
             text-transform: uppercase;
             letter-spacing: 0.1em;
-            color: white;
             font-weight: 600;
-            transition: all 0.3s ease;
         }
 
 .view-button {
@@ -467,17 +436,13 @@ html, body {
             align-items: center;
             gap: 8px;
             padding: 8px 16px;
-            background: rgba(0, 0, 0, 0.2);
-            border: 2px solid rgba(255, 255, 255, 0.2);
             border-radius: 8px;
-            color: var(--theme-primary, #FFFFFF);
             font-family: 'Inter', sans-serif;
             font-size: 0.85rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.08em;
             cursor: pointer;
-            transition: all 0.2s ease;
             position: relative;
         }
 
@@ -486,13 +451,13 @@ html, body {
             align-items: center;
             gap: 12px;
             padding: 10px 12px;
-            color: var(--theme-primary, #FF8C00);
+            color: var(--theme-primary, #0066FF);
+
             font-family: 'Inter', sans-serif;
             font-size: 0.85rem;
             font-weight: 600;
             cursor: pointer;
             border-radius: 6px;
-            transition: all 0.15s ease;
             position: relative;
         }
 
@@ -503,7 +468,6 @@ html, body {
             color: var(--theme-primary, rgba(255, 255, 255, 0.9));
             text-transform: uppercase;
             letter-spacing: 0.15em;
-            text-shadow: none;
             user-select: none;
             cursor: default;
         }
@@ -526,17 +490,17 @@ html, body {
             display: flex;
             align-items: center;
             gap: 16px;
-            padding: 8px 12px;
-            margin-bottom: 8px;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+            padding: 12px 0;
             font-family: 'Inter', sans-serif;
             font-size: 0.75rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: var(--theme-primary, rgba(255, 140, 0, 0.8));
+            color: var(--theme-primary, #0066FF);
+
             opacity: 0.8;
-            animation: listHeaderGlitch 5s ease-in-out infinite;
+            /* animation: listHeaderGlitch 5s ease-in-out infinite; */
+
         }
 
 .pane-folders-container.mode-columns {
@@ -549,15 +513,14 @@ html, body {
         }
 
 .column-panel {
-            min-width: 280px;
-            max-width: 280px;
+            min-width: 420px;
+            /* max-width: 1000px; */
             border-right: 2px solid rgba(255, 255, 255, 0.15);
+
             display: flex;
             flex-direction: column;
-            background: transparent;
             padding: 12px;
             overflow-y: auto;
-            animation: none;
         }
 
 .gallery-preview {
@@ -627,10 +590,6 @@ html, body {
             aspect-ratio: 1;
             background-size: cover;
             background-position: center;
-            background-color: #ccc;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.2);
-            transition: all 0.2s ease;
-            border: 3px solid rgba(255, 255, 255, 0.2);
             position: relative;
             overflow: hidden;
         }
@@ -639,13 +598,14 @@ html, body {
             width: 90%;
             max-width: 900px;
             height: 85vh;
-            background: white;
             border-radius: 12px;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 50px 50px rgba(0, 0, 0, 1);
+
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            animation: windowSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+                        animation: windowSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
         }
 
 .window-title {
@@ -672,20 +632,20 @@ html, body {
         }
 
 .header-title {
-            font-size: 3.5rem;
+            font-size: 4.5rem;
             font-weight: 900;
             font-family: 'Archivo Black', sans-serif;
             text-transform: uppercase;
             letter-spacing: -0.02em;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
             line-height: 1;
         }
 
 .text-block p {
-            font-size: 1.35rem;
+            font-size: 1.8rem;
             line-height: 1.6;
             font-weight: 400;
-            margin-bottom: 25px;
+            margin-bottom: 30px;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         }
 
@@ -693,13 +653,13 @@ html, body {
         .text-block h2,
         .text-block h3 {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            font-size: 1.4rem;
+            font-size: 2.4rem;
             font-weight: 700;
-            color: var(--theme-primary, #FF8C00);
+            color: var(--theme-primary, #0066FF);
             text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin: 40px 0 20px 0;
-            line-height: 1.3;
+            letter-spacing: 0.03em;
+            margin: 40px 0 25px 0;
+            line-height: 1.2;
             font-style: normal;
         }
 
@@ -727,12 +687,10 @@ html, body {
 .screensaver {
             position: fixed;
             inset: 0;
-            background: #0066FF;
             z-index: 99998;
             display: none;
             overflow: hidden;
             cursor: none;
-            transition: filter 0.1s, transform 0.1s;
         }
 
 .issue-5-hover:hover::before {
@@ -807,4 +765,205 @@ html, body {
             opacity: 0.9;
             box-shadow: 0 2px 4px rgba(204, 51, 51, 0.3);
             z-index: 10;
+        }
+
+/* ========================================
+   INLINE ISSUE LINK ICONS
+   Mini folder shapes next to issue links in text
+   ======================================== */
+
+.issue-link {
+            position: relative;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            color: inherit;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+.issue-link:hover {
+            text-decoration-thickness: 2px;
+            opacity: 0.8;
+        }
+
+.issue-link-icon {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            position: relative;
+            top: 2px;
+        }
+
+.issue-link:hover .issue-link-icon {
+            transform: scale(1.15);
+        }
+
+/* Issue 1: Black Box - Bold monochrome */
+.issue-1-icon {
+            background: #000000;
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 0;
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.8);
+            clip-path: polygon(
+                0 3px, 3px 0,
+                calc(100% - 3px) 0, 100% 3px,
+                100% calc(100% - 3px), calc(100% - 3px) 100%,
+                3px 100%, 0 calc(100% - 3px)
+            );
+        }
+
+.issue-link:hover .issue-1-icon {
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.9);
+        }
+
+/* Issue 2: White Box - Soft paper white */
+.issue-2-icon {
+            background: #FAFAF8;
+            border: 0.5px solid rgba(0, 0, 0, 0.15);
+            border-radius: 3px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+/* Issue 3: Pop Art - Vibrant magenta explosion */
+.issue-3-icon {
+            background: radial-gradient(ellipse at center,
+                rgba(255, 255, 255, 0.9) 0%,
+                rgba(255, 255, 255, 0.6) 30%,
+                #FF1493 70%,
+                #DC143C 100%);
+            border: 2px solid #000000;
+            border-radius: 0;
+            box-shadow: 0 2px 0 #DC143C;
+            clip-path: polygon(
+                50% 0%, 56% 8%, 65% 5%, 70% 15%,
+                80% 12%, 88% 22%, 95% 35%, 92% 48%,
+                98% 58%, 92% 68%, 88% 80%, 78% 88%,
+                70% 95%, 60% 92%, 50% 100%, 40% 92%,
+                30% 95%, 22% 88%, 12% 80%, 8% 68%,
+                2% 58%, 8% 48%, 5% 35%, 12% 22%,
+                20% 12%, 30% 15%, 35% 5%, 44% 8%
+            );
+        }
+
+.issue-link:hover .issue-3-icon {
+            box-shadow: 0 3px 0 #DC143C;
+            transform: scale(1.15) rotate(3deg);
+        }
+
+/* Issue 4: McLuhan - Tech green circuit */
+.issue-4-icon {
+            background: #FFFFFF;
+            border: 1px solid rgba(0, 255, 65, 0.6);
+            border-radius: 0;
+            box-shadow: inset 0 0 0 1px rgba(0, 255, 65, 0.3),
+                        0 0 4px rgba(0, 255, 65, 0.4);
+            clip-path: polygon(
+                0 0,
+                calc(100% - 6px) 0,
+                100% 6px,
+                100% calc(100% - 6px),
+                calc(100% - 6px) 100%,
+                6px 100%,
+                0 calc(100% - 6px)
+            );
+        }
+
+.issue-link:hover .issue-4-icon {
+            box-shadow: inset 0 0 0 1px rgba(0, 255, 65, 0.5),
+                        0 0 6px rgba(0, 255, 65, 0.6);
+        }
+
+/* Issue 5: Minimalist - Pure white with hairline */
+.issue-5-icon {
+            background: #FFFFFF;
+            border: 0.5px solid rgba(0, 0, 0, 0.9);
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+/* Issue 6: Performance Art - Kraft envelope */
+.issue-6-icon {
+            background: #F5F2E8;
+            border: 0.5px solid rgba(0, 0, 0, 0.2);
+            border-radius: 0;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+        }
+
+/* Issue 7: British - Warm beige with fold */
+.issue-7-icon {
+            background: #F0EDE5;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            border-radius: 1px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            clip-path: polygon(
+                0 0,
+                calc(100% - 5px) 0,
+                100% 5px,
+                100% 100%,
+                0 100%
+            );
+        }
+
+.issue-7-icon::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 5px;
+            background: linear-gradient(135deg,
+                rgba(0, 0, 0, 0.15) 0%,
+                rgba(0, 0, 0, 0.08) 100%);
+            clip-path: polygon(100% 0, 100% 100%, 0 0);
+        }
+
+/* Issue 8: Fluxus - Manila folder with tab */
+.issue-8-icon {
+            background: #E8D5B7;
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            border-radius: 1px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+.issue-8-icon::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 2px;
+            width: 10px;
+            height: 4px;
+            background: #E8D5B7;
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            border-bottom: none;
+            border-radius: 1px 1px 0 0;
+        }
+
+/* Issue 9: Psychedelic - Vibrant blue blob */
+.issue-9-icon {
+            background: #0066FF;
+            border: 1.5px solid rgba(255, 0, 255, 0.8);
+            border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+            box-shadow: 0 0 6px rgba(255, 0, 255, 0.4),
+                        0 0 12px rgba(0, 255, 255, 0.3),
+                        inset 0 0 6px rgba(255, 0, 255, 0.2);
+        }
+
+.issue-link:hover .issue-9-icon {
+            box-shadow: 0 0 8px rgba(255, 0, 255, 0.6),
+                        0 0 16px rgba(0, 255, 255, 0.4),
+                        inset 0 0 8px rgba(255, 0, 255, 0.3);
+        }
+
+/* Issue 10: Asian - Warm paper beige */
+.issue-10-icon {
+            background: #E8DCC8;
+            border: 0.5px solid rgba(26, 26, 26, 0.15);
+            border-radius: 2px;
+            box-shadow: 0 1px 2px rgba(26, 26, 26, 0.06);
         }
