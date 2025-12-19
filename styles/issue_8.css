@@ -57,6 +57,12 @@ body.issue-8-active .status-bar {
     75% { transform: rotate(5deg) scale(1.15); }
 }
 
+/* Item 14 (Subscription Form) - Dashed border style */
+body.issue-8-active .folder-item[data-number="14"] .folder-icon {
+    border: 3px dashed #333 !important;
+    border-radius: 0 !important;
+}
+
 /* Screensaver Animation - Chaotic Wobble */
 .screensaver-issue-8 .screensaver-folder {
     animation: screenWobble 0.8s ease-in-out infinite;
@@ -68,3 +74,4 @@ body.issue-8-active .status-bar {
     50% { transform: rotate(-3deg) scale(0.95); }
     75% { transform: rotate(2deg) scale(1.02); }
 }
+

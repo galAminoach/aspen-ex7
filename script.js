@@ -33,7 +33,10 @@
                 { number: 9, title: 'Underground Film<br>Flip Book', subtitle: 'Jack Smith & Andy Warhol', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo4.gif', size: 95, aspectRatio: 1.3 },
                 { number: 10, title: 'Ten Trip<br>Ticket Book', subtitle: 'Various Speakers', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo5.gif', size: 125, aspectRatio: 0.85 },
                 { number: 11, title: 'The Plastic Exploding<br>Inevitable', subtitle: 'Warhol Factory', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 150, aspectRatio: 1.1 },
-                { number: 12, title: 'Advertisements', subtitle: 'Various Advertisers', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo2.gif', size: 80, aspectRatio: 1.0 }
+                { number: 12, title: 'Advertisements', subtitle: 'Various Advertisers', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo2.gif', size: 80, aspectRatio: 1.0 },
+                { number: 'doc1', title: 'Issue 3<br>Text File', subtitle: '', imageUrl: 'ℹ', size: 85, aspectRatio: 1.0 },
+                { number: 'doc2', title: 'Issue 3<br>Recording File', subtitle: '', imageUrl: '♫', size: 85, aspectRatio: 1.0 },
+                { number: 'doc3', title: 'Issue 3<br>Video File', subtitle: '', imageUrl: '▶', size: 85, aspectRatio: 1.0 }
             ],
             4: [
                 { number: 1, title: 'Box Container', subtitle: 'Quentin Fiore', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 140, aspectRatio: 0.8 },
@@ -111,7 +114,7 @@
                 { number: 11, title: 'Environmental Works', subtitle: 'Dennis Oppenheim & Robert Morris', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 160, aspectRatio: 1.1 },
                 { number: 12, title: 'Narrative Text', subtitle: 'Robert Smithson', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 135, aspectRatio: 0.9 },
                 { number: 13, title: 'Photography', subtitle: 'Edward Ruscha', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 145, aspectRatio: 1.2 },
-                { number: 14, title: 'Subscription Form', subtitle: 'Various', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 75, aspectRatio: 1.0 }
+                { number: 14, title: 'Subscription Form', subtitle: 'Mail Order', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 90, aspectRatio: 1.0 }
             ],
             9: [
                 { number: 1, title: 'Dream of<br>Goeralegan', subtitle: 'Don Snyder', imageUrl: 'https://ubu.com/aspen/aspen9/images/goeleregan02.gif', size: 200, aspectRatio: 1.25 },
@@ -384,6 +387,81 @@ Accordion-folded with captions on reverse</p>
 <p><em>Content placeholder - Full original content to be added</em></p>`,
                     size: 'large'
                 }
+            ],
+            '8-14': [
+                {
+                    id: 'subscription-form',
+                    name: 'Subscription Form',
+                    type: 'text',
+                    extension: 'html',
+                    panelSize: { width: 420, height: 580 },
+                    panelStyle: { border: '3px dashed #333', background: '#f5f5f0', boxShadow: 'none' },
+                    content: `<div class="subscription-form-container" style="font-family: 'Courier New', monospace; max-width: 380px; margin: 0 auto; padding: 15px;">
+    <div class="masthead" style="text-align: center; margin-bottom: 30px; border-bottom: 1px dotted #333; padding-bottom: 20px;">
+        <div style="font-size: 2.5em; font-weight: bold; letter-spacing: 0.1em;">Aspen</div>
+        <div style="font-size: 1.8em; margin-left: 0.5em;">spen</div>
+        <div style="font-size: 1.3em; margin-left: 1em;">pen</div>
+        <div style="font-size: 1em; margin-left: 1.5em;">en</div>
+        <div style="font-size: 0.8em; margin-left: 2em;">n</div>
+    </div>
+
+    <div class="form-section" style="margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px dotted #333;">
+        <h3 style="font-size: 0.9em; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 15px;">Multimedia Education Kits</h3>
+        <div style="margin: 10px 0;">
+            <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
+                <span style="font-size: 1.2em; line-height: 1;">[ ]</span>
+                <span style="font-size: 0.85em; line-height: 1.4;">I would like information about the availability of multimedia educational kits on subjects including: <br><input type="text" style="border: none; border-bottom: 1px solid #333; background: transparent; width: 80%; margin-top: 5px; font-family: inherit;" placeholder="_______________"></span>
+            </label>
+        </div>
+        <div style="margin: 10px 0;">
+            <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
+                <span style="font-size: 1.2em; line-height: 1;">[ ]</span>
+                <span style="font-size: 0.85em; line-height: 1.4;">I would be interested in receiving a complete catalog of available multimedia materials.</span>
+            </label>
+        </div>
+    </div>
+
+    <div class="form-section" style="margin-bottom: 30px;">
+        <h3 style="font-size: 0.9em; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 15px;">Subscription Rates</h3>
+
+        <div style="margin: 15px 0;">
+            <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
+                <span style="font-size: 1.2em; line-height: 1;">[ ]</span>
+                <span style="font-size: 0.85em; line-height: 1.4;"><strong>One Year (4 issues)</strong> — $14.00<br><span style="font-size: 0.8em; color: #666;">You save $2.00 off single copy price</span></span>
+            </label>
+        </div>
+
+        <div style="margin: 15px 0;">
+            <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
+                <span style="font-size: 1.2em; line-height: 1;">[ ]</span>
+                <span style="font-size: 0.85em; line-height: 1.4;"><strong>Two Years (8 issues)</strong> — $25.00<br><span style="font-size: 0.8em; color: #666;">You save $7.00 off single copy price</span></span>
+            </label>
+        </div>
+
+        <div style="margin: 20px 0; padding: 15px; background: #e8e8e0; border: 1px solid #ccc;">
+            <h4 style="font-size: 0.85em; margin-bottom: 10px; text-transform: uppercase;">Gift Subscription</h4>
+            <p style="font-size: 0.8em; line-height: 1.5;">Send ASPEN to a friend at the special gift rate of <strong>$10.95</strong> per year.</p>
+            <div style="margin-top: 10px;">
+                <div style="font-size: 0.8em;">Gift recipient: <input type="text" style="border: none; border-bottom: 1px solid #333; background: transparent; width: 60%; font-family: inherit;" placeholder="_______________"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mailing-info" style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px dotted #333;">
+        <p style="font-size: 0.9em; font-weight: bold; margin-bottom: 5px;">Mail to:</p>
+        <p style="font-size: 0.85em; line-height: 1.6;">
+            ASPEN Magazine<br>
+            Box 4249, Grand Central Station<br>
+            New York, N.Y. 10017
+        </p>
+    </div>
+
+    <div class="form-footer" style="margin-top: 25px; padding-top: 15px; border-top: 1px dotted #333; font-size: 0.75em; color: #666; text-align: center;">
+        <p>Issue 8 — The Fluxus Issue — Edited by Dan Graham</p>
+    </div>
+</div>`,
+                    size: 'large'
+                }
             ]
         };
 
@@ -393,9 +471,13 @@ Accordion-folded with captions on reverse</p>
         // Initialize desktop
         function initDesktop() {
             const container = document.getElementById('foldersContainer');
+
+            // Clear existing folders to prevent duplicates
+            container.innerHTML = '';
+
             const containerWidth = container.offsetWidth;
             const containerHeight = container.offsetHeight;
-            
+
             // Calculate responsive scale factor based on viewport width
             // Base scale is for 1920px width
             const baseWidth = 1920;
@@ -460,9 +542,18 @@ Accordion-folded with captions on reverse</p>
 
                 const folderIcon = document.createElement('div');
                 folderIcon.className = 'folder-icon';
-                
+
                 // For document files, show as light blue icon with symbol
                 if (item.number === 'doc1' || item.number === 'doc2' || item.number === 'doc3') {
+                    // Add data attribute for editorial icon styling
+                    if (item.imageUrl === 'ℹ') {
+                        folderItem.dataset.iconType = 'info';
+                    } else if (item.imageUrl === '♫') {
+                        folderItem.dataset.iconType = 'audio';
+                    } else if (item.imageUrl === '▶') {
+                        folderItem.dataset.iconType = 'video';
+                    }
+
                     folderIcon.style.cssText = `
                         width: ${iconWidth}px;
                         height: ${iconHeight}px;
@@ -1280,6 +1371,15 @@ contents.`
 
                     // For document files, show as mint icon with symbol
                     if (item.number === 'doc1' || item.number === 'doc2' || item.number === 'doc3') {
+                        // Add data attribute for editorial icon styling
+                        if (item.imageUrl === 'ℹ') {
+                            folderItem.dataset.iconType = 'info';
+                        } else if (item.imageUrl === '♫') {
+                            folderItem.dataset.iconType = 'audio';
+                        } else if (item.imageUrl === '▶') {
+                            folderItem.dataset.iconType = 'video';
+                        }
+
                         folderIcon.style.cssText = `
                             width: ${iconWidth}px;
                             height: ${iconHeight}px;
@@ -4260,8 +4360,11 @@ contents.`
             const colors = getPanelColorsForIssue(currentIssueNumber);
             
             // Determine size based on z-index (main panel has z-index 10050)
+            // Allow custom panel size via file.panelSize property
             let randomSize;
-            if (position.z === 10050) {
+            if (file.panelSize) {
+                randomSize = file.panelSize;
+            } else if (position.z === 10050) {
                 // Main/large panel - much bigger
                 randomSize = { width: 1400, height: 1400 };
             } else {
@@ -4294,6 +4397,11 @@ contents.`
             panel.style.setProperty('--panel-glow-color-2', colors.glow2);
             panel.style.setProperty('--panel-bg-gradient', colors.bg);
             panel.style.setProperty('--panel-shadow-color', colors.shadow);
+
+            // Apply custom panel styles if provided
+            if (file.panelStyle) {
+                Object.assign(panel.style, file.panelStyle);
+            }
             
             // File type determination and content generation
             let contentHTML = '';
@@ -4475,8 +4583,6 @@ contents.`
             // File type determination and content generation
             let fileType = 'document';
             let contentHTML = '';
-            let autoSizeWidth = null;
-            let autoSizeHeight = null;
             
             if (file.type === 'image') {
                 fileType = 'image';
@@ -4531,7 +4637,7 @@ contents.`
                 fileType = 'video';
                 contentHTML = `<div class="panel-video">▶</div>`;
             }
-            
+
             // Build panel HTML
             panel.innerHTML = `
                 <div class="panel-header">
@@ -4565,10 +4671,10 @@ contents.`
             
             // Add to container
             container.appendChild(panel);
-            
+
             // Make draggable
             makeElementDraggable(panel);
-            
+
             // Store the size info on the file object for thumbnail matching
             file.panelSize = randomSize;
         }

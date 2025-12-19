@@ -1,0 +1,404 @@
+/* ========================================
+   ISSUE-SPECIFIC FILE ICON THEMING
+   File icons adapt to each issue's visual identity
+   ======================================== */
+
+/* ========================================
+   ISSUE 1 - BLACK BOX
+   Monochrome, bold, high contrast
+   ======================================== */
+
+body.issue-1-active {
+    /* Text files - White on black */
+    --theme-file-text-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.04) 100%);
+    --theme-file-text-border: rgba(255, 255, 255, 0.35);
+    --theme-file-text-line: rgba(255, 255, 255, 0.4);
+    --theme-file-text-highlight: rgba(255, 255, 255, 0.08);
+    --theme-file-text-rotation: 0deg;
+
+    /* Audio files - White vinyl */
+    --theme-file-audio-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(230, 230, 230, 0.08) 100%);
+    --theme-file-audio-border: rgba(255, 255, 255, 0.3);
+    --theme-file-audio-groove: rgba(255, 255, 255, 0.25);
+    --theme-file-audio-shadow: rgba(255, 255, 255, 0.12);
+    --theme-file-audio-glow: rgba(255, 255, 255, 0.2);
+    --theme-file-audio-center: rgba(0, 0, 0, 0.5);
+
+    /* Video files - Stark white frames */
+    --theme-file-video-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(240, 240, 240, 0.08) 100%);
+    --theme-file-video-border: rgba(255, 255, 255, 0.35);
+    --theme-file-video-frame: rgba(255, 255, 255, 0.4);
+    --theme-file-video-sprocket: rgba(0, 0, 0, 0.2);
+    --theme-file-video-inner: rgba(255, 255, 255, 0.1);
+    --theme-file-video-glow: rgba(255, 255, 255, 0.2);
+    --theme-file-video-play: rgba(255, 255, 255, 0.5);
+
+    /* Image files - White frame on black */
+    --theme-file-image-border: rgba(255, 255, 255, 0.4);
+    --theme-file-image-frame: rgba(255, 255, 255, 0.45);
+    --theme-file-image-highlight: rgba(255, 255, 255, 0.1);
+    --theme-file-image-inner: rgba(255, 255, 255, 0.1);
+    --theme-file-image-glow: rgba(255, 255, 255, 0.1);
+    --theme-file-image-outer-glow: rgba(255, 255, 255, 0.2);
+    --theme-file-image-mark: rgba(255, 255, 255, 0.35);
+    --theme-file-image-rotation: 0deg;
+
+    --file-icon-radius: 0px; /* Sharp corners for Issue 1 */
+}
+
+/* ========================================
+   ISSUE 2 - WHITE BOX
+   Paper white, soft, minimal
+   ======================================== */
+
+body.issue-2-active {
+    /* Text files - Dark on white paper */
+    --theme-file-text-bg: linear-gradient(135deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.02) 100%);
+    --theme-file-text-border: rgba(0, 0, 0, 0.2);
+    --theme-file-text-line: rgba(0, 0, 0, 0.25);
+    --theme-file-text-highlight: rgba(0, 0, 0, 0.04);
+    --theme-file-text-rotation: 0deg;
+
+    /* Audio files - Subtle dark grooves */
+    --theme-file-audio-bg: linear-gradient(135deg, rgba(0, 0, 0, 0.03) 0%, rgba(0, 0, 0, 0.02) 100%);
+    --theme-file-audio-border: rgba(0, 0, 0, 0.18);
+    --theme-file-audio-groove: rgba(0, 0, 0, 0.15);
+    --theme-file-audio-shadow: rgba(0, 0, 0, 0.08);
+    --theme-file-audio-glow: rgba(0, 0, 0, 0.1);
+    --theme-file-audio-center: rgba(0, 0, 0, 0.25);
+
+    /* Video files - Soft gray frames */
+    --theme-file-video-bg: linear-gradient(135deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.02) 100%);
+    --theme-file-video-border: rgba(0, 0, 0, 0.2);
+    --theme-file-video-frame: rgba(0, 0, 0, 0.22);
+    --theme-file-video-sprocket: rgba(0, 0, 0, 0.08);
+    --theme-file-video-inner: rgba(0, 0, 0, 0.05);
+    --theme-file-video-glow: rgba(0, 0, 0, 0.08);
+    --theme-file-video-play: rgba(0, 0, 0, 0.3);
+
+    --file-icon-radius: 3px; /* Soft corners */
+}
+
+/* ========================================
+   ISSUE 3 - POP ART EXPLOSION
+   Vibrant magenta, explosive, distorted
+   ======================================== */
+
+body.issue-3-active {
+    /* Text files - Magenta pop */
+    --theme-file-text-bg: linear-gradient(135deg, rgba(255, 20, 147, 0.12) 0%, rgba(220, 20, 60, 0.08) 100%);
+    --theme-file-text-border: rgba(255, 20, 147, 0.5);
+    --theme-file-text-line: rgba(255, 20, 147, 0.6);
+    --theme-file-text-highlight: rgba(255, 255, 255, 0.15);
+    --theme-file-text-rotation: 2deg;
+
+    /* Audio files - Vibrant vinyl */
+    --theme-file-audio-bg: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.15) 0%, rgba(255, 20, 147, 0.1) 50%, rgba(220, 20, 60, 0.12) 100%);
+    --theme-file-audio-border: rgba(255, 20, 147, 0.6);
+    --theme-file-audio-groove: rgba(255, 20, 147, 0.35);
+    --theme-file-audio-shadow: rgba(255, 20, 147, 0.2);
+    --theme-file-audio-glow: rgba(255, 20, 147, 0.4);
+    --theme-file-audio-center: rgba(0, 0, 0, 0.4);
+
+    /* Video files - Pop art frames */
+    --theme-file-video-bg: linear-gradient(135deg, rgba(255, 20, 147, 0.12) 0%, rgba(220, 20, 60, 0.12) 100%);
+    --theme-file-video-border: rgba(0, 0, 0, 0.5);
+    --theme-file-video-frame: rgba(0, 0, 0, 0.6);
+    --theme-file-video-sprocket: rgba(255, 20, 147, 0.3);
+    --theme-file-video-inner: rgba(255, 255, 255, 0.15);
+    --theme-file-video-glow: rgba(255, 20, 147, 0.4);
+    --theme-file-video-play: rgba(0, 0, 0, 0.6);
+
+    /* Image files - Explosive frame */
+    --theme-file-image-border: rgba(0, 0, 0, 0.5);
+    --theme-file-image-frame: rgba(255, 20, 147, 0.6);
+    --theme-file-image-highlight: rgba(255, 255, 255, 0.2);
+    --theme-file-image-inner: rgba(255, 255, 255, 0.15);
+    --theme-file-image-glow: rgba(255, 20, 147, 0.2);
+    --theme-file-image-outer-glow: rgba(255, 20, 147, 0.5);
+    --theme-file-image-mark: rgba(0, 0, 0, 0.4);
+    --theme-file-image-rotation: -3deg;
+
+    --file-icon-radius: 0px;
+}
+
+/* Add distortion effect to Issue 3 file icons */
+body.issue-3-active .file-icon-wrapper::before {
+    animation: issue3Pulse 3s ease-in-out infinite;
+}
+
+@keyframes issue3Pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    50% { transform: translate(-50%, -50%) scale(1.02) rotate(1deg); }
+}
+
+/* ========================================
+   ISSUE 4 - McLUHAN / TECH
+   Circuit green, digital, glowing
+   ======================================== */
+
+body.issue-4-active {
+    /* Text files - Tech green lines */
+    --theme-file-text-bg: linear-gradient(135deg, rgba(0, 255, 65, 0.08) 0%, rgba(0, 220, 55, 0.04) 100%);
+    --theme-file-text-border: rgba(0, 255, 65, 0.4);
+    --theme-file-text-line: rgba(0, 255, 65, 0.45);
+    --theme-file-text-highlight: rgba(0, 255, 65, 0.08);
+    --theme-file-text-rotation: 0deg;
+
+    /* Audio files - Digital grooves */
+    --theme-file-audio-bg: linear-gradient(135deg, rgba(0, 255, 65, 0.08) 0%, rgba(0, 220, 55, 0.08) 100%);
+    --theme-file-audio-border: rgba(0, 255, 65, 0.5);
+    --theme-file-audio-groove: rgba(0, 255, 65, 0.3);
+    --theme-file-audio-shadow: rgba(0, 255, 65, 0.15);
+    --theme-file-audio-glow: rgba(0, 255, 65, 0.35);
+    --theme-file-audio-center: rgba(0, 0, 0, 0.3);
+
+    /* Video files - Circuit frames */
+    --theme-file-video-bg: linear-gradient(135deg, rgba(0, 255, 65, 0.08) 0%, rgba(0, 220, 55, 0.08) 100%);
+    --theme-file-video-border: rgba(0, 255, 65, 0.5);
+    --theme-file-video-frame: rgba(0, 255, 65, 0.5);
+    --theme-file-video-sprocket: rgba(0, 255, 65, 0.15);
+    --theme-file-video-inner: rgba(0, 255, 65, 0.1);
+    --theme-file-video-glow: rgba(0, 255, 65, 0.4);
+    --theme-file-video-play: rgba(0, 255, 65, 0.6);
+
+    --file-icon-radius: 0px;
+}
+
+/* Glow effect for Issue 4 */
+body.issue-4-active .file-icon-wrapper {
+    box-shadow:
+        inset 0 0 0 1px rgba(0, 255, 65, 0.3),
+        0 0 8px rgba(0, 255, 65, 0.3);
+}
+
+body.issue-4-active .file-item:hover .file-icon-wrapper {
+    box-shadow:
+        inset 0 0 0 1px rgba(0, 255, 65, 0.5),
+        0 0 12px rgba(0, 255, 65, 0.5);
+}
+
+/* ========================================
+   ISSUE 5 - MINIMALIST
+   Pure white, hairline borders, extreme simplicity
+   ======================================== */
+
+body.issue-5-active {
+    /* Text files - Hairline precision */
+    --theme-file-text-bg: transparent;
+    --theme-file-text-border: rgba(0, 0, 0, 0.85);
+    --theme-file-text-line: rgba(0, 0, 0, 0.9);
+    --theme-file-text-highlight: rgba(0, 0, 0, 0.02);
+    --theme-file-text-rotation: 0deg;
+
+    /* Audio files - Minimal circles */
+    --theme-file-audio-bg: transparent;
+    --theme-file-audio-border: rgba(0, 0, 0, 0.85);
+    --theme-file-audio-groove: rgba(0, 0, 0, 0.5);
+    --theme-file-audio-shadow: rgba(0, 0, 0, 0.03);
+    --theme-file-audio-glow: rgba(0, 0, 0, 0.05);
+    --theme-file-audio-center: rgba(0, 0, 0, 0.9);
+
+    /* Video files - Clean frames */
+    --theme-file-video-bg: transparent;
+    --theme-file-video-border: rgba(0, 0, 0, 0.85);
+    --theme-file-video-frame: rgba(0, 0, 0, 0.85);
+    --theme-file-video-sprocket: rgba(0, 0, 0, 0.05);
+    --theme-file-video-inner: rgba(0, 0, 0, 0.02);
+    --theme-file-video-glow: rgba(0, 0, 0, 0.05);
+    --theme-file-video-play: rgba(0, 0, 0, 0.7);
+
+    --file-icon-border-width: 0.5px;
+    --file-icon-radius: 0px;
+}
+
+/* Remove all shadows for Issue 5 */
+body.issue-5-active .file-icon-wrapper {
+    box-shadow: none;
+}
+
+body.issue-5-active .file-item:hover .file-icon-wrapper {
+    box-shadow: none;
+}
+
+/* ========================================
+   ISSUE 6 - PERFORMANCE ART
+   Kraft paper, envelope aesthetic, tactile
+   ======================================== */
+
+body.issue-6-active {
+    /* Text files - Kraft paper texture */
+    --theme-file-text-bg: linear-gradient(135deg, rgba(0, 0, 0, 0.03) 0%, rgba(0, 0, 0, 0.01) 100%);
+    --theme-file-text-border: rgba(0, 0, 0, 0.25);
+    --theme-file-text-line: rgba(0, 0, 0, 0.3);
+    --theme-file-text-highlight: rgba(0, 0, 0, 0.02);
+    --theme-file-text-rotation: 1deg;
+
+    /* Audio files - Postal stamp style */
+    --theme-file-audio-bg: linear-gradient(135deg, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.01) 100%);
+    --theme-file-audio-border: rgba(0, 0, 0, 0.22);
+    --theme-file-audio-groove: rgba(0, 0, 0, 0.18);
+    --theme-file-audio-shadow: rgba(0, 0, 0, 0.06);
+    --theme-file-audio-glow: rgba(0, 0, 0, 0.08);
+    --theme-file-audio-center: rgba(0, 0, 0, 0.3);
+
+    /* Video files - Envelope flap */
+    --theme-file-video-bg: linear-gradient(135deg, rgba(0, 0, 0, 0.03) 0%, rgba(0, 0, 0, 0.01) 100%);
+    --theme-file-video-border: rgba(0, 0, 0, 0.25);
+    --theme-file-video-frame: rgba(0, 0, 0, 0.25);
+    --theme-file-video-sprocket: rgba(0, 0, 0, 0.08);
+    --theme-file-video-inner: rgba(0, 0, 0, 0.03);
+    --theme-file-video-glow: rgba(0, 0, 0, 0.08);
+    --theme-file-video-play: rgba(0, 0, 0, 0.35);
+
+    --file-icon-border-width: 0.5px;
+    --file-icon-radius: 0px;
+}
+
+/* ========================================
+   ISSUE 7 - BRITISH
+   Warm beige, folded corners, editorial
+   ======================================== */
+
+body.issue-7-active {
+    /* Text files - Warm paper */
+    --theme-file-text-bg: linear-gradient(135deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.02) 100%);
+    --theme-file-text-border: rgba(0, 0, 0, 0.22);
+    --theme-file-text-line: rgba(0, 0, 0, 0.28);
+    --theme-file-text-highlight: rgba(0, 0, 0, 0.03);
+    --theme-file-text-rotation: -1deg;
+
+    /* Audio files - Vintage vinyl */
+    --theme-file-audio-bg: linear-gradient(135deg, rgba(0, 0, 0, 0.03) 0%, rgba(0, 0, 0, 0.02) 100%);
+    --theme-file-audio-border: rgba(0, 0, 0, 0.2);
+    --theme-file-audio-groove: rgba(0, 0, 0, 0.16);
+    --theme-file-audio-shadow: rgba(0, 0, 0, 0.08);
+    --theme-file-audio-glow: rgba(0, 0, 0, 0.1);
+    --theme-file-audio-center: rgba(0, 0, 0, 0.28);
+
+    --file-icon-border-width: 1px;
+    --file-icon-radius: 1px;
+}
+
+/* ========================================
+   ISSUE 8 - FLUXUS
+   Manila folder, tabs, archival
+   ======================================== */
+
+body.issue-8-active {
+    /* Text files - Manila tan */
+    --theme-file-text-bg: linear-gradient(135deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.02) 100%);
+    --theme-file-text-border: rgba(0, 0, 0, 0.25);
+    --theme-file-text-line: rgba(0, 0, 0, 0.3);
+    --theme-file-text-highlight: rgba(0, 0, 0, 0.02);
+    --theme-file-text-rotation: 0deg;
+
+    /* Audio files - Archive grooves */
+    --theme-file-audio-bg: linear-gradient(135deg, rgba(0, 0, 0, 0.03) 0%, rgba(0, 0, 0, 0.02) 100%);
+    --theme-file-audio-border: rgba(0, 0, 0, 0.23);
+    --theme-file-audio-groove: rgba(0, 0, 0, 0.18);
+    --theme-file-audio-shadow: rgba(0, 0, 0, 0.08);
+    --theme-file-audio-glow: rgba(0, 0, 0, 0.1);
+    --theme-file-audio-center: rgba(0, 0, 0, 0.3);
+
+    --file-icon-border-width: 1px;
+    --file-icon-radius: 1px;
+}
+
+/* ========================================
+   ISSUE 9 - PSYCHEDELIC
+   Vibrant blue, morphing shapes, glowing
+   ======================================== */
+
+body.issue-9-active {
+    /* Text files - Electric blue */
+    --theme-file-text-bg: linear-gradient(135deg, rgba(255, 0, 255, 0.12) 0%, rgba(0, 255, 255, 0.08) 100%);
+    --theme-file-text-border: rgba(255, 0, 255, 0.6);
+    --theme-file-text-line: rgba(0, 255, 255, 0.7);
+    --theme-file-text-highlight: rgba(255, 255, 255, 0.15);
+    --theme-file-text-rotation: 3deg;
+
+    /* Audio files - Psychedelic grooves */
+    --theme-file-audio-bg: radial-gradient(ellipse at center, rgba(255, 0, 255, 0.15) 0%, rgba(0, 255, 255, 0.12) 50%, rgba(255, 0, 255, 0.1) 100%);
+    --theme-file-audio-border: rgba(255, 0, 255, 0.7);
+    --theme-file-audio-groove: rgba(0, 255, 255, 0.4);
+    --theme-file-audio-shadow: rgba(255, 0, 255, 0.2);
+    --theme-file-audio-glow: rgba(0, 255, 255, 0.5);
+    --theme-file-audio-center: rgba(0, 0, 0, 0.4);
+
+    /* Video files - Morphing frames */
+    --theme-file-video-bg: linear-gradient(135deg, rgba(255, 0, 255, 0.12) 0%, rgba(0, 255, 255, 0.12) 100%);
+    --theme-file-video-border: rgba(255, 0, 255, 0.6);
+    --theme-file-video-frame: rgba(0, 255, 255, 0.6);
+    --theme-file-video-sprocket: rgba(255, 0, 255, 0.2);
+    --theme-file-video-inner: rgba(255, 255, 255, 0.15);
+    --theme-file-video-glow: rgba(0, 255, 255, 0.5);
+    --theme-file-video-play: rgba(255, 0, 255, 0.7);
+
+    /* Image files - Psychedelic frame */
+    --theme-file-image-border: rgba(255, 0, 255, 0.7);
+    --theme-file-image-frame: rgba(0, 255, 255, 0.6);
+    --theme-file-image-highlight: rgba(255, 255, 255, 0.2);
+    --theme-file-image-inner: rgba(255, 0, 255, 0.15);
+    --theme-file-image-glow: rgba(0, 255, 255, 0.2);
+    --theme-file-image-outer-glow: rgba(255, 0, 255, 0.6);
+    --theme-file-image-mark: rgba(0, 255, 255, 0.5);
+    --theme-file-image-rotation: -5deg;
+}
+
+/* Psychedelic morphing animation */
+body.issue-9-active .file-icon-wrapper {
+    border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+    animation: issue9Morph 6s ease-in-out infinite;
+    box-shadow:
+        0 0 12px rgba(255, 0, 255, 0.4),
+        0 0 24px rgba(0, 255, 255, 0.3),
+        inset 0 0 12px rgba(255, 0, 255, 0.2);
+}
+
+@keyframes issue9Morph {
+    0%, 100% { border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%; }
+    33% { border-radius: 48% 52% 42% 58% / 60% 45% 55% 40%; }
+    66% { border-radius: 55% 45% 62% 38% / 43% 57% 43% 57%; }
+}
+
+body.issue-9-active .file-item:hover .file-icon-wrapper {
+    box-shadow:
+        0 0 16px rgba(255, 0, 255, 0.6),
+        0 0 32px rgba(0, 255, 255, 0.4),
+        inset 0 0 16px rgba(255, 0, 255, 0.3);
+}
+
+/* ========================================
+   ISSUE 10 - ASIAN
+   Warm paper beige, delicate, traditional
+   ======================================== */
+
+body.issue-10-active {
+    /* Text files - Rice paper texture */
+    --theme-file-text-bg: linear-gradient(135deg, rgba(26, 26, 26, 0.03) 0%, rgba(26, 26, 26, 0.01) 100%);
+    --theme-file-text-border: rgba(26, 26, 26, 0.2);
+    --theme-file-text-line: rgba(26, 26, 26, 0.25);
+    --theme-file-text-highlight: rgba(26, 26, 26, 0.02);
+    --theme-file-text-rotation: 0deg;
+
+    /* Audio files - Traditional grooves */
+    --theme-file-audio-bg: linear-gradient(135deg, rgba(26, 26, 26, 0.02) 0%, rgba(26, 26, 26, 0.01) 100%);
+    --theme-file-audio-border: rgba(26, 26, 26, 0.18);
+    --theme-file-audio-groove: rgba(26, 26, 26, 0.15);
+    --theme-file-audio-shadow: rgba(26, 26, 26, 0.06);
+    --theme-file-audio-glow: rgba(26, 26, 26, 0.08);
+    --theme-file-audio-center: rgba(26, 26, 26, 0.25);
+
+    /* Video files - Delicate frames */
+    --theme-file-video-bg: linear-gradient(135deg, rgba(26, 26, 26, 0.03) 0%, rgba(26, 26, 26, 0.01) 100%);
+    --theme-file-video-border: rgba(26, 26, 26, 0.2);
+    --theme-file-video-frame: rgba(26, 26, 26, 0.22);
+    --theme-file-video-sprocket: rgba(26, 26, 26, 0.06);
+    --theme-file-video-inner: rgba(26, 26, 26, 0.02);
+    --theme-file-video-glow: rgba(26, 26, 26, 0.08);
+    --theme-file-video-play: rgba(26, 26, 26, 0.3);
+
+    --file-icon-border-width: 0.5px;
+    --file-icon-radius: 2px;
+}

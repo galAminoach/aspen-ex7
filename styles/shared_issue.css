@@ -76,3 +76,23 @@
         box-shadow: 0 20px 60px var(--theme-hover-glow, rgba(255, 140, 0, 0.5));
     }
 }
+/* Panel Control Buttons (for draggable file panels) */
+.panel-control-btn.close {
+    background: #FF0000 !important;
+}
+
+.panel-control-btn.close:hover {
+    background: #FF3333 !important;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+    transform: scale(1.15);
+}
+
+/* Pane Control Buttons (for fullscreen pane view) */
+.pane-control-btn.close {
+    background: #FF0000 !important;
+}
+
+.pane-control-btn.close:hover {
+    background: #FF3333 !important;
+    filter: brightness(1.3);
+}

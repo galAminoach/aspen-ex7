@@ -507,17 +507,19 @@
             justify-content: space-between;
             align-items: center;
             padding: 12px 14px;
-            background: #0055FF;
-            border-bottom: 3px solid var(--theme-primary, #FF8C00);
+            background: #FFFFFF !important;
+            border-bottom: 3px solid rgba(0, 0, 0, 0.1) !important;
         }
 
 .file-preview-title {
             font-size: 2.2rem;
             font-weight: 900;
-            color: var(--theme-primary, #FF8C00);
+            color: var(--theme-primary, #0055FF);
             text-transform: uppercase;
             letter-spacing: 0.2em;
-            text-shadow: 0 0 20px var(--theme-hover-glow, rgba(255, 140, 0, 0.8));
+            text-shadow: none !important;
+            text-shadow: 0 0 20px var(--theme-hover-glow, rgba(0, 0, 0, 0.8));
+
         }
 
 .file-preview-close {
@@ -537,8 +539,8 @@
         }
 
 .file-preview-close:hover {
-            color: var(--theme-primary, #FF8C00);
-            filter: drop-shadow(0 0 8px var(--theme-hover-glow, rgba(255, 140, 0, 0.5)));
+            color: var(--theme-primary, #0055FF);
+            filter: drop-shadow(--theme-hover-glow, rgba(0, 85, 255, 0.5)) !important;
         }
 
 .file-preview-image {
@@ -550,13 +552,14 @@
 
 .breadcrumb {
             padding: 6px 12px;
-            color: var(--theme-primary, #FF8C00);
+            color: var(--theme-primary, #0055FF);
             font-size: 0.7rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            background: var(--theme-hover-glow, rgba(255, 140, 0, 0.05));
-            border-bottom: 1px solid var(--theme-accent, rgba(255, 180, 0, 0.2));
+            background: drop-shadow(--theme-hover-glow, rgba(0, 46, 138, 0.5));
+
+            border-bottom: 1px solid var(--theme-hover-glow, rgba(0, 85, 255, 0.5));            
             display: flex;
             align-items: center;
             gap: 8px;
@@ -775,3 +778,143 @@
             opacity: 0.6;
             z-index: 2;
         }
+
+/* ========================================
+   ISSUE-SPECIFIC FILE PREVIEW PANEL STYLES
+   Match file preview colors to each issue's theme
+   ======================================== */
+
+/* Issue 1 - Black background */
+body.issue-1-active .file-preview-header {
+    background: #000000 !important;
+    border-bottom: 3px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+body.issue-1-active .file-preview-title {
+    color: #0055FF !important;
+}
+
+/* Issue 2 - Off-white/Paper white background */
+body.issue-2-active .file-preview-header {
+    background: #FAFAF8 !important;
+    border-bottom: 3px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+body.issue-2-active .file-preview-title {
+    color: #0055FF !important;
+}
+
+/* Issue 3 - Deep Pink background, Blue text */
+body.issue-3-active .file-preview-header {
+    background: #FF1493 !important;
+    border-bottom: 3px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+body.issue-3-active .file-preview-title {
+    color: rgb(0, 85, 255) !important;
+}
+
+/* Issue 4 - White background */
+body.issue-4-active .file-preview-header {
+    background: #FFFFFF !important;
+    border-bottom: 3px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+body.issue-4-active .file-preview-title {
+    color: #0055FF !important;
+}
+
+/* Issue 5 - White background */
+body.issue-5-active .file-preview-header {
+    background: #FFFFFF !important;
+    border-bottom: 3px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+body.issue-5-active .file-preview-title {
+    color: #0055FF !important;
+}
+
+/* Issue 6 - Kraft/Off-white background */
+body.issue-6-active .file-preview-header {
+    background: #F5F2E8 !important;
+    border-bottom: 3px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+body.issue-6-active .file-preview-title {
+    color: #0055FF !important;
+}
+
+/* Issue 7 - Warm beige background */
+body.issue-7-active .file-preview-header {
+    background: #F0EDE5 !important;
+    border-bottom: 3px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+body.issue-7-active .file-preview-title {
+    color: #0055FF !important;
+}
+
+/* Issue 8 - Manila tan background */
+body.issue-8-active .file-preview-header {
+    background: #E8D5B7 !important;
+    border-bottom: 3px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+body.issue-8-active .file-preview-title {
+    color: #0055FF !important;
+}
+
+/* Issue 9 - Solid Blue background */
+body.issue-9-active .file-preview-header {
+    background: #0066FF !important;
+    border-bottom: 3px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+body.issue-9-active .file-preview-title {
+    color: #FFFFFF !important;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9) !important;
+}
+
+/* Issue 10 - Paper beige background */
+body.issue-10-active .file-preview-header {
+    background: #E8DCC8 !important;
+    border-bottom: 3px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+body.issue-10-active .file-preview-title {
+    color: #0055FF !important;
+}
+
+/* Issue-specific breadcrumb and close button colors */
+body.issue-3-active .breadcrumb {
+    color: rgb(0, 85, 255) !important;
+    background: rgba(0, 85, 255, 0.05) !important;
+    border-bottom: 1px solid rgba(0, 85, 255, 0.2) !important;
+}
+
+body.issue-3-active .file-preview-close:hover {
+    color: rgb(0, 85, 255) !important;
+    filter: drop-shadow(0 0 8px rgba(0, 85, 255, 0.5)) !important;
+}
+
+body.issue-9-active .breadcrumb {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+body.issue-9-active .file-preview-close:hover {
+    color: #FFFFFF !important;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5)) !important;
+}
+
+@keyframes audioBar {
+    0%, 100% { 
+        transform: scaleY(0.3); 
+        opacity: 0.5; 
+    }
+    50% { 
+        transform: scaleY(1); 
+        opacity: 1; 
+    }
+}
