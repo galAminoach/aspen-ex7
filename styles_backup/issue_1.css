@@ -1,0 +1,55 @@
+/* Issue 1 - Black Box: Bold monochrome with blue accent */
+
+/* Background Color */
+body.issue-1-active,
+.issue-pane.issue-1-active {
+    background: #000000 !important;
+}
+
+/* Universal border definition for Issue 1 */
+body.issue-1-active .border,
+body.issue-1-active .status-bar,
+body.issue-1-active .list-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+body.issue-1-active .status-bar {
+    background: #000000 !important;
+}
+
+/* View Transition Animation */
+@keyframes issue1ViewTransition {
+    0%, 100% { transform: scale(1); filter: invert(0); }
+    50% { transform: scale(1.02); filter: invert(1) contrast(2); }
+}
+
+/* Hover Effect - Sharp and minimal */
+.issue-1-hover:hover {
+    animation: issue1HoverSharp 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite !important;
+}
+
+@keyframes issue1HoverSharp {
+    0%, 100% {
+        transform: scale(1) translateY(0);
+    }
+    50% {
+        transform: scale(1) translateY(-2px);
+    }
+}
+
+/* Click Flash Animation */
+@keyframes issue1ClickFlash {
+    0%, 100% { filter: invert(0) brightness(1); }
+    50% { filter: invert(1) brightness(2); transform: scale(1.1); }
+}
+
+/* Screensaver Animation - Sharp Monochrome Inversion */
+.screensaver-issue-1 .screensaver-folder {
+    animation: screenInvert 2s ease-in-out infinite;
+}
+
+@keyframes screenInvert {
+    0%, 100% { filter: invert(0) brightness(1); }
+    50% { filter: invert(1) brightness(1.5); }
+}
+

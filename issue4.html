@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>ASPEN Magazine — Issue 4: McLuhan Issue</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Archivo+Black&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700;1,800&amp;display=swap" rel="stylesheet"/>
+
+  <!-- CSS Structure -->
+  <link href="styles/base_layout.css" rel="stylesheet"/>
+  <link href="styles/desktop_general.css" rel="stylesheet"/>
+  <link href="styles/view_modes.css" rel="stylesheet"/>
+  <link href="styles/screensaver.css" rel="stylesheet"/>
+  <link href="styles/panels.css" rel="stylesheet"/>
+  <link href="styles/text_panel.css" rel="stylesheet"/>
+  <link href="styles/doc_panel.css" rel="stylesheet"/>
+  <link href="styles/long_form_panel.css" rel="stylesheet"/>
+  <link href="styles/diagrams_lists_panel.css" rel="stylesheet"/>
+  <link href="styles/audio_panel.css" rel="stylesheet"/>
+  <link href="styles/letterprint_panel.css" rel="stylesheet"/>
+  <link href="styles/registration_form_panel.css" rel="stylesheet"/>
+  <link href="styles/icons.css" rel="stylesheet"/>
+  <link href="styles/desktop_main.css" rel="stylesheet"/>
+  <link href="styles/issue_4.css" rel="stylesheet"/>
+ </head>
+ <body class="issue-4-active">
+  <!-- ISSUE DATA -->
+  <script type="application/json" id="issueData">
+  {
+    "issueNumber": 4,
+    "items": [
+      { "number": 1, "title": "Box Container", "subtitle": "Quentin Fiore", "imageUrl": "https://ubu.com/aspen/aspen4/images/index4illo1.gif", "size": 140, "aspectRatio": 0.8 },
+      { "number": 2, "title": "The Medium Is<br>the Massage", "subtitle": "Marshall McLuhan & Quentin Fiore", "imageUrl": "https://ubu.com/aspen/aspen4/images/index4illo2.gif", "size": 170, "aspectRatio": 1.2 },
+      { "number": 3, "title": "The TV Generation", "subtitle": "Various Contributors", "imageUrl": "https://ubu.com/aspen/aspen4/images/index4illo3.gif", "size": 120, "aspectRatio": 0.95 },
+      { "number": 4, "title": "Diary", "subtitle": "John Cage", "imageUrl": "https://ubu.com/aspen/aspen4/images/index4illo1.gif", "size": 110, "aspectRatio": 1.1 },
+      { "number": 5, "title": "The Electronics<br>of Music", "subtitle": "Faubion Bowers & Daniel Kunin", "imageUrl": "https://ubu.com/aspen/aspen4/images/index4illo2.gif", "size": 100, "aspectRatio": 0.9 },
+      { "number": 6, "title": "A Recorded Sampler<br>of Electronic Music", "subtitle": "Mario Davidovsky & Gordon Mumma", "imageUrl": "https://ubu.com/aspen/aspen4/images/index4illo3.gif", "size": 130, "aspectRatio": 1.0 },
+      { "number": 7, "title": "The Braille Trail", "subtitle": "Bob Lewis & Alfred Etter", "imageUrl": "https://ubu.com/aspen/aspen4/images/index4illo1.gif", "size": 85, "aspectRatio": 1.15 },
+      { "number": 8, "title": "Psycles", "subtitle": "Danny Lyon", "imageUrl": "https://ubu.com/aspen/aspen4/images/index4illo2.gif", "size": 150, "aspectRatio": 0.85 },
+      { "number": 9, "title": "Advertisements<br>Folder", "subtitle": "Various Advertisers", "imageUrl": "https://ubu.com/aspen/aspen4/images/index4illo3.gif", "size": 95, "aspectRatio": 1.25 }
+    ],
+    "itemFiles": {}
+  }
+  </script>
+
+  <!-- ISSUE VIEW -->
+  <div class="issue-pane active" id="issuePane">
+   <div class="pane-window">
+    <div class="status-bar">
+     <div class="pane-header-left">
+      <a href="index.html" class="pane-control-btn close"></a>
+      <div class="pane-title" id="paneTitle">
+       ISSUE 4 — MCLUHAN ISSUE
+      </div>
+     </div>
+     <div class="pane-header-right">
+      <div class="view-mode-container">
+       <button class="view-icon-btn" data-mode="gallery" onclick="setViewModeManual('gallery')" title="Gallery">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+         <rect height="11" rx="1.5" width="16" x="4" y="4"></rect>
+         <circle cx="7" cy="19" r="1"></circle>
+         <circle cx="11" cy="19" r="1"></circle>
+         <circle cx="15" cy="19" r="1"></circle>
+         <circle cx="19" cy="19" r="1"></circle>
+        </svg>
+       </button>
+       <button class="view-icon-btn" data-mode="columns" onclick="setViewModeManual('columns')" title="Columns">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+         <rect height="14" rx="1" width="4.5" x="4" y="5"></rect>
+         <rect height="14" rx="1" width="4.5" x="9.75" y="5"></rect>
+         <rect height="14" rx="1" width="4.5" x="15.5" y="5"></rect>
+        </svg>
+       </button>
+       <button class="view-icon-btn" data-mode="list" onclick="setViewModeManual('list')" title="List">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+         <line x1="10" x2="20" y1="7" y2="7"></line>
+         <line x1="10" x2="20" y1="12" y2="12"></line>
+         <line x1="10" x2="20" y1="17" y2="17"></line>
+         <circle cx="5.5" cy="7" fill="currentColor" r="1.25"></circle>
+         <circle cx="5.5" cy="12" fill="currentColor" r="1.25"></circle>
+         <circle cx="5.5" cy="17" fill="currentColor" r="1.25"></circle>
+        </svg>
+       </button>
+       <button class="view-icon-btn active" data-mode="icons" onclick="setViewModeManual('icons')" title="Icons">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+         <rect height="6" rx="1" width="6" x="5" y="5"></rect>
+         <rect height="6" rx="1" width="6" x="13" y="5"></rect>
+         <rect height="6" rx="1" width="6" x="5" y="13"></rect>
+         <rect height="6" rx="1" width="6" x="13" y="13"></rect>
+        </svg>
+       </button>
+      </div>
+     </div>
+    </div>
+    <div class="pane-content" id="paneContent">
+    </div>
+   </div>
+  </div>
+  <!-- FLOATING FILE PANELS CONTAINER -->
+  <div class="floating-panels-container" id="floatingPanelsContainer">
+  </div>
+  <!-- EXPERIENCE VIEW (Popup Window) -->
+  <div class="experience-view" id="experienceView">
+   <div class="window-container">
+    <div class="window-header">
+     <div class="window-title" id="windowTitle">Content</div>
+     <div class="window-controls">
+      <div class="window-button close" onclick="closeContent()"></div>
+      <div class="window-button minimize"></div>
+      <div class="window-button maximize"></div>
+     </div>
+    </div>
+    <div class="content-canvas" id="contentCanvas">
+     <div class="color-base" id="colorBase"></div>
+     <div class="content-scroll" id="contentScroll">
+      <div class="header-section" id="headerSection"></div>
+      <div class="content-section" id="contentSection"></div>
+     </div>
+     <div class="scroll-indicator" id="scrollIndicator">0%</div>
+    </div>
+   </div>
+  </div>
+  <!-- SCREENSAVER -->
+  <div class="screensaver" id="screensaver"></div>
+  <!-- FILE PREVIEW PANEL -->
+  <div class="file-preview-panel" id="filePreviewPanel">
+   <div class="file-preview-header">
+    <div class="file-preview-title" id="filePreviewTitle">FILE CONTENT</div>
+    <button class="file-preview-close" id="filePreviewClose" onclick="closeFilePreview()">✕</button>
+   </div>
+   <div class="file-preview-content" id="filePreviewContent"></div>
+  </div>
+  <script>
+   const CURRENT_ISSUE = 4;
+   const PAGE_MODE = 'issue';
+  </script>
+  <script src="script.js"></script>
+ </body>
+</html>

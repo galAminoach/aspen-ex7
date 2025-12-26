@@ -1,31 +1,34 @@
-/* Issue 3 - Pop Art: Saturated CMYK, loud retail colors */
-/* Folder Frame: Very rounded like consumer packaging, thick white border, press/pop */
+/* ========================================
+   ISSUE 3 - POP ART
+   Saturated CMYK, loud retail colors
+   Comic book explosion burst shapes
+   ======================================== */
 
-/* Background Color */
+/* === BACKGROUND & BASE === */
 body.issue-3-active,
 .issue-pane.issue-3-active {
     background: #ff0088 !important;
-}
-
-/* Universal border definition for Issue 3 */
-body.issue-3-active .border,
-body.issue-3-active .status-bar,
-body.issue-3-active .list-header {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.3) !important;
 }
 
 body.issue-3-active .status-bar {
     background: #FF1493 !important;
 }
 
-/* Text color for Issue 3 */
+/* === BORDERS === */
+body.issue-3-active .border,
+body.issue-3-active .status-bar,
+body.issue-3-active .list-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+/* === TEXT COLORS === */
 body.issue-3-active .folder-label,
 body.issue-3-active .pane-title {
     color: rgb(0, 85, 255) !important;
-   
 }
-body.issue-3-active .pane-title{
-     filter:
+
+body.issue-3-active .pane-title {
+    filter:
         contrast(1.5)
         saturate(2)
         drop-shadow(2px 0 0 #00D9FF)
@@ -33,8 +36,6 @@ body.issue-3-active .pane-title{
         drop-shadow(0 2px 0 #FFED00) !important;
 }
 
-
-/* View icons inherit text color */
 body.issue-3-active .view-icon-btn {
     color: rgb(0, 85, 255) !important;
 }
@@ -42,18 +43,193 @@ body.issue-3-active .view-icon-btn {
 body.issue-3-active .view-icon-btn.active {
     border-color: rgb(0, 85, 255) !important;
     color: rgb(0, 85, 255) !important;
-    /* box-shadow: 0 0 12px rgba(0, 85, 255, 0.6),
-                inset 0 0 8px rgba(0, 85, 255, 0.1) !important; */
 }
 
-/* View Transition Animation */
-@keyframes issue3ViewTransition {
-    0%, 100% { transform: scale(1) rotate(0deg); }
-    33% { transform: scale(1.15) rotate(2deg); filter: drop-shadow(5px 0 0 #FF0066); }
-    66% { transform: scale(1.15) rotate(-2deg); filter: drop-shadow(-5px 0 0 #FFFF00); }
+/* === FOLDER FRAMES - Comic Explosion Burst === */
+body.issue-3-active .folder-icon,
+.issue-3-view .folder-icon,
+.desktop .folder-item[data-issue="3"] .folder-icon,
+.screensaver .folder-item[data-issue="3"] .folder-icon {
+    border-radius: 0 !important;
+    border: 6px solid #000000 !important;
+    box-shadow: 0 8px 0 #DC143C,
+                0 8px 20px rgba(0, 0, 0, 0.4) !important;
+    /* Starburst Explosion */
+    clip-path: polygon(
+        50% 0%, 56% 8%, 65% 5%, 70% 15%,
+        80% 12%, 88% 22%, 95% 35%, 92% 48%,
+        98% 58%, 92% 68%, 88% 80%, 78% 88%,
+        70% 95%, 60% 92%, 50% 100%, 40% 92%,
+        30% 95%, 22% 88%, 12% 80%, 8% 68%,
+        2% 58%, 8% 48%, 5% 35%, 12% 22%,
+        20% 12%, 30% 15%, 35% 5%, 44% 8%
+    ) !important;
+    position: relative;
 }
 
-/* Hover Effect - Pop and energetic */
+/* Red-to-white gradient overlay */
+body.issue-3-active .folder-icon::before,
+.issue-3-view .folder-icon::before,
+.desktop .folder-item[data-issue="3"] .folder-icon::before,
+.screensaver .folder-item[data-issue="3"] .folder-icon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center,
+        rgba(255, 255, 255, 0.85) 0%,
+        rgba(255, 255, 255, 0.6) 30%,
+        rgba(220, 20, 60, 0.5) 70%,
+        rgba(196, 18, 48, 0.6) 100%);
+    mix-blend-mode: normal;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Variation 1: Star Burst "POW!" */
+body.issue-3-active .folder-item:nth-child(5n+1) .folder-icon,
+.issue-3-view .folder-item:nth-child(5n+1) .folder-icon,
+.desktop .folder-item[data-issue="3"]:nth-child(5n+1) .folder-icon,
+.screensaver .folder-item[data-issue="3"]:nth-child(5n+1) .folder-icon {
+    clip-path: polygon(
+        50% 0%, 58% 20%, 80% 15%, 65% 35%,
+        90% 50%, 65% 65%, 80% 85%, 58% 80%,
+        50% 100%, 42% 80%, 20% 85%, 35% 65%,
+        10% 50%, 35% 35%, 20% 15%, 42% 20%
+    ) !important;
+}
+
+/* Variation 2: Jagged Explosion "BOOM!" */
+body.issue-3-active .folder-item:nth-child(5n+2) .folder-icon,
+.issue-3-view .folder-item:nth-child(5n+2) .folder-icon,
+.desktop .folder-item[data-issue="3"]:nth-child(5n+2) .folder-icon,
+.screensaver .folder-item[data-issue="3"]:nth-child(5n+2) .folder-icon {
+    clip-path: polygon(
+        50% 5%, 65% 8%, 70% 20%, 85% 18%,
+        92% 35%, 88% 50%, 95% 65%, 82% 75%,
+        75% 90%, 62% 88%, 50% 98%, 38% 88%,
+        25% 90%, 18% 75%, 5% 65%, 12% 50%,
+        8% 35%, 15% 18%, 30% 20%, 35% 8%
+    ) !important;
+}
+
+/* Variation 3: Spiky Burst "ZAP!" */
+body.issue-3-active .folder-item:nth-child(5n+3) .folder-icon,
+.issue-3-view .folder-item:nth-child(5n+3) .folder-icon,
+.desktop .folder-item[data-issue="3"]:nth-child(5n+3) .folder-icon,
+.screensaver .folder-item[data-issue="3"]:nth-child(5n+3) .folder-icon {
+    clip-path: polygon(
+        50% 0%, 55% 15%, 70% 10%, 68% 25%,
+        85% 30%, 78% 42%, 95% 50%, 78% 58%,
+        85% 70%, 68% 75%, 70% 90%, 55% 85%,
+        50% 100%, 45% 85%, 30% 90%, 32% 75%,
+        15% 70%, 22% 58%, 5% 50%, 22% 42%,
+        15% 30%, 32% 25%, 30% 10%, 45% 15%
+    ) !important;
+}
+
+/* Variation 4: Speech Bubble "BAM!" */
+body.issue-3-active .folder-item:nth-child(5n+4) .folder-icon,
+.issue-3-view .folder-item:nth-child(5n+4) .folder-icon,
+.desktop .folder-item[data-issue="3"]:nth-child(5n+4) .folder-icon,
+.screensaver .folder-item[data-issue="3"]:nth-child(5n+4) .folder-icon {
+    clip-path: polygon(
+        50% 0%, 62% 5%, 75% 3%, 85% 10%,
+        92% 20%, 96% 35%, 98% 50%, 96% 65%,
+        92% 78%, 85% 87%, 70% 92%, 60% 95%,
+        55% 100%, 48% 92%, 45% 92%, 30% 90%,
+        18% 85%, 10% 75%, 5% 62%, 3% 48%,
+        5% 35%, 10% 22%, 20% 12%, 32% 5%, 42% 2%
+    ) !important;
+}
+
+/* Press/pop hover effect */
+body.issue-3-active .folder-item:hover .folder-icon,
+.issue-3-view .folder-item:hover .folder-icon,
+.desktop .folder-item[data-issue="3"]:hover .folder-icon,
+.screensaver .folder-item[data-issue="3"] .folder-icon {
+    transform: scale(1.08) rotate(5deg) !important;
+    box-shadow: 0 12px 0 #DC143C,
+                0 12px 30px rgba(0, 0, 0, 0.5) !important;
+    border: 8px solid #000000 !important;
+}
+
+/* Halftone dots overlay - hidden by default */
+body.issue-3-active .folder-icon::after,
+.issue-3-view .folder-icon::after,
+.desktop .folder-item[data-issue="3"] .folder-icon::after,
+.screensaver .folder-item[data-issue="3"] .folder-icon::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle, #0066FF 25%, transparent 25%),
+        radial-gradient(circle, #FFED00 25%, transparent 25%),
+        radial-gradient(circle, #00D9FF 20%, transparent 20%);
+    background-size: 8px 8px, 10px 10px, 6px 6px;
+    background-position: 0 0, 4px 4px, 7px 2px;
+    opacity: 0;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 2;
+    transition: opacity 0.2s ease;
+}
+
+/* Grid pattern on hover */
+body.issue-3-active .folder-item:hover .folder-icon::after,
+.issue-3-view .folder-item:hover .folder-icon::after,
+.desktop .folder-item[data-issue="3"]:hover .folder-icon::after,
+.screensaver .folder-item[data-issue="3"] .folder-icon::after {
+    background:
+        repeating-conic-gradient(#000 0% 25%, transparent 0% 50%) 50% / 16px 16px,
+        repeating-conic-gradient(#000 0% 25%, transparent 0% 50%) 50% / 16px 16px;
+    background-position: 0 0, 8px 8px;
+    opacity: 0.15;
+}
+
+/* === GALLERY THUMBNAILS === */
+body.issue-3-active .gallery-thumbnail-item,
+.issue-3-view .gallery-thumbnail-item {
+    border-radius: 0 !important;
+    border: 4px solid #000000 !important;
+    box-shadow: 0 4px 0 #DC143C,
+                0 4px 12px rgba(0, 0, 0, 0.3) !important;
+    position: relative;
+    overflow: visible !important;
+    clip-path: polygon(
+        50% 0%, 56% 8%, 65% 5%, 70% 15%,
+        80% 12%, 88% 22%, 95% 35%, 92% 48%,
+        98% 58%, 92% 68%, 88% 80%, 78% 88%,
+        70% 95%, 60% 92%, 50% 100%, 40% 92%,
+        30% 95%, 22% 88%, 12% 80%, 8% 68%,
+        2% 58%, 8% 48%, 5% 35%, 12% 22%,
+        20% 12%, 30% 15%, 35% 5%, 44% 8%
+    ) !important;
+}
+
+body.issue-3-active .gallery-thumbnail-item::before,
+.issue-3-view .gallery-thumbnail-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center,
+        rgba(255, 255, 255, 0.7) 0%,
+        rgba(255, 255, 255, 0.4) 30%,
+        rgba(220, 20, 60, 0.4) 70%,
+        rgba(196, 18, 48, 0.5) 100%);
+    mix-blend-mode: normal;
+    pointer-events: none;
+    z-index: 1;
+}
+
+body.issue-3-active .gallery-thumbnail-item:hover,
+.issue-3-view .gallery-thumbnail-item:hover {
+    transform: scale(1.05) rotate(3deg) !important;
+    box-shadow: 0 6px 0 #DC143C,
+                0 6px 18px rgba(0, 0, 0, 0.4) !important;
+    border: 6px solid #000000 !important;
+}
+
+/* === HOVER ANIMATIONS === */
 .issue-3-hover:hover {
     animation: issue3HoverPop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite !important;
     filter:
@@ -76,23 +252,20 @@ body.issue-3-active .view-icon-btn.active {
     }
 }
 
-/* Click Flash Animation */
+/* === VIEW TRANSITION === */
+@keyframes issue3ViewTransition {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    33% { transform: scale(1.15) rotate(2deg); filter: drop-shadow(5px 0 0 #FF0066); }
+    66% { transform: scale(1.15) rotate(-2deg); filter: drop-shadow(-5px 0 0 #FFFF00); }
+}
+
+/* === CLICK FLASH === */
 @keyframes issue3ClickFlash {
     0%, 100% { filter: saturate(1); }
     50% { filter: saturate(5) contrast(2); transform: scale(1.15) rotate(5deg); }
 }
 
-/* Screensaver Animation - Pop Art Rotation */
-/* .screensaver-issue-3 .screensaver-folder {
-    animation: screenRotate 4s linear infinite;
-} */
-/*
-@keyframes screenRotate {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-} */
-
-/* Panel Control Buttons (for draggable file panels) */
+/* === CONTROL BUTTONS === */
 body.issue-3-active .panel-control-btn.close {
     background: #FF0000 !important;
 }
@@ -103,7 +276,6 @@ body.issue-3-active .panel-control-btn.close:hover {
     transform: scale(1.15);
 }
 
-/* Pane Control Buttons (for fullscreen pane view) */
 body.issue-3-active .pane-control-btn.close {
     background: #FF0000 !important;
 }
@@ -111,4 +283,327 @@ body.issue-3-active .pane-control-btn.close {
 body.issue-3-active .pane-control-btn.close:hover {
     background: #FF3333 !important;
     filter: brightness(1.3);
+}
+
+/* ========================================
+   LETTERPRINT PANEL - Issue 3 Theme
+   Pop Art / Comic Book aesthetic
+   Bold colors, saturated CMYK, halftone
+   ======================================== */
+
+/* === LETTERPRINT CONTAINER === */
+body.issue-3-active .letterprint-panel,
+.issue-3-view .letterprint-panel {
+    background: transparent;
+}
+
+
+/* Panel content border/shadow handled in letterprint_panel.css file-panel overrides */
+
+/* === LETTERHEAD === */
+/* body.issue-3-active .letterprint-letterhead,
+.issue-3-view .letterprint-letterhead {
+    border-bottom: 4px solid #0055FF;
+} */
+
+body.issue-3-active .letterhead-logo,
+.issue-3-view .letterhead-logo {
+    color: #0055FF;
+    text-shadow: 3px 3px 0 #FFED00,
+                 -2px -2px 0 #FF006E;
+    letter-spacing: 0.2em;
+}
+
+body.issue-3-active .letterhead-tagline,
+.issue-3-view .letterhead-tagline {
+    color: #FF006E;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* === TITLE BLOCK === */
+body.issue-3-active .letterprint-title,
+.issue-3-view .letterprint-title {
+    color:#FF006E;
+    text-shadow: 2px 2px 0 #FFED00,
+                 4px 4px 0 #00D9FF;
+}
+
+body.issue-3-active .letterprint-byline,
+.issue-3-view .letterprint-byline {
+    color: #FF006E;
+    font-weight: 600;
+}
+
+body.issue-3-active .letterprint-byline .author,
+.issue-3-view .letterprint-byline .author {
+    color: #DC143C;
+}
+
+/* === SUBTITLE === */
+body.issue-3-active .letterprint-subtitle,
+.issue-3-view .letterprint-subtitle {
+    color: #FF006E;
+    font-weight: 600;
+    font-style: italic;
+}
+
+/* === BODY TEXT === */
+body.issue-3-active .letterprint-body,
+.issue-3-view .letterprint-body {
+    color: #FF006E;
+}
+
+body.issue-3-active .letterprint-body > p:first-of-type::first-letter,
+.issue-3-view .letterprint-body > p:first-of-type::first-letter {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 4em;
+    float: left;
+    line-height: 0.75;
+    padding-right: 8px;
+    padding-top: 5px;
+    font-weight: 600;
+    color: #FF006E;
+}
+
+/* Remove drop cap from verse paragraphs */
+body.issue-3-active .letterprint-verse p::first-letter,
+.issue-3-view .letterprint-verse p::first-letter {
+    font-size: inherit;
+    float: none;
+    line-height: inherit;
+    padding: 0;
+    font-weight: inherit;
+    color: inherit;
+}
+
+/* === PAGE NUMBERS === */
+body.issue-3-active .letterprint-page-number,
+.issue-3-view .letterprint-page-number {
+    color: #FF006E;
+    font-weight: 800;
+}
+
+body.issue-3-active .letterprint-page-number::before,
+body.issue-3-active .letterprint-page-number::after,
+.issue-3-view .letterprint-page-number::before,
+.issue-3-view .letterprint-page-number::after {
+    content: '★';
+    color: #FFED00;
+    text-shadow: 1px 1px 0 #000000;
+}
+
+/* === DIVIDERS === */
+body.issue-3-active .letterprint-divider,
+.issue-3-view .letterprint-divider {
+    color: #0055FF;
+    font-size: 2rem;
+}
+
+body.issue-3-active .letterprint-divider.line,
+.issue-3-view .letterprint-divider.line {
+    height: 4px;
+    background: linear-gradient(90deg,
+        #FF006E 0%,
+        #FFED00 25%,
+        #00D9FF 50%,
+        #0055FF 75%,
+        #FF006E 100%);
+}
+
+/* === VERSE/POEM === */
+body.issue-3-active .letterprint-verse,
+.issue-3-view .letterprint-verse {
+    /* border-left: 6px solid #0055FF; */
+    /* background: linear-gradient(90deg,
+        rgba(0, 85, 255, 0.08) 0%,
+        transparent 100%); */
+    padding: 30px 40px;
+}
+
+/* === QUOTE === */
+body.issue-3-active .letterprint-quote,
+.issue-3-view .letterprint-quote {
+    /* color: #1a1a1a; */
+    /* background: linear-gradient(135deg,
+        rgba(255, 237, 0, 0.15) 0%,
+        rgba(0, 217, 255, 0.1) 100%); */
+    /* border: 3px solid #000000; */
+padding: 30px 40px;
+}
+
+body.issue-3-active .letterprint-quote::before,
+.issue-3-view .letterprint-quote::before {
+    color: #FF006E;
+    font-size: 5rem;
+    text-shadow: 2px 2px 0 #FFED00;
+}
+
+body.issue-3-active .letterprint-quote cite,
+.issue-3-view .letterprint-quote cite {
+    color: #0055FF;
+    font-weight: 700;
+}
+
+/* === IMAGE PLATES === */
+body.issue-3-active .letterprint-plate img,
+.issue-3-view .letterprint-plate img {
+    border: 4px solid #000000;
+    box-shadow: 6px 6px 0 #DC143C;
+    /* Pop art halftone effect */
+    filter: contrast(1.1) saturate(1.2);
+}
+
+body.issue-3-active .letterprint-plate img:hover,
+.issue-3-view .letterprint-plate img:hover {
+    transform: rotate(2deg) scale(1.02);
+    box-shadow: 8px 8px 0 #0055FF;
+}
+
+body.issue-3-active .letterprint-plate-caption,
+.issue-3-view .letterprint-plate-caption {
+    color: #DC143C;
+    font-weight: 600;
+}
+
+body.issue-3-active .letterprint-plate-number,
+.issue-3-view .letterprint-plate-number {
+    color: #0055FF;
+    background: #FFED00;
+    padding: 2px 8px;
+    display: inline-block;
+}
+
+/* === FOOTNOTES === */
+body.issue-3-active .letterprint-footnotes,
+.issue-3-view .letterprint-footnotes {
+    border-top: 4px solid #000000;
+    color: #333333;
+}
+
+body.issue-3-active .letterprint-body sup,
+.issue-3-view .letterprint-body sup {
+    color: #DC143C;
+    font-weight: 700;
+}
+
+/* === COLOPHON === */
+body.issue-3-active .letterprint-colophon,
+.issue-3-view .letterprint-colophon {
+    background: #FFED00;
+    border: 3px solid #000000;
+    color: #000000;
+}
+
+body.issue-3-active .letterprint-colophon strong,
+.issue-3-view .letterprint-colophon strong {
+    color: #DC143C;
+}
+
+/* === SIGNATURE === */
+body.issue-3-active .letterprint-signature,
+.issue-3-view .letterprint-signature {
+    color: #0055FF;
+    text-shadow: 1px 1px 0 #FFED00;
+}
+
+/* === DATE === */
+body.issue-3-active .letterprint-date,
+.issue-3-view .letterprint-date {
+    color: #DC143C;
+}
+
+/* === SHEET INDICATOR === */
+body.issue-3-active .letterprint-sheet-indicator,
+.issue-3-view .letterprint-sheet-indicator {
+    background: linear-gradient(90deg,
+        #00D9FF 0%,
+        #FFED00 50%,
+        #FF006E 100%);
+    color: #000000;
+    font-weight: 800;
+    border: 2px solid #000000;
+}
+
+/* === POP ART HOVER EFFECTS === */
+body.issue-3-active .file-panel.letterprint-panel > .panel-content:hover,
+.issue-3-view .file-panel.letterprint-panel > .panel-content:hover {
+    box-shadow:
+        /* Shifted layered pop art shadow on hover */
+        8px 8px 0 #FFED00,
+        14px 14px 0 #0055FF,
+        20px 20px 0 #DC143C,
+        26px 26px 0 #000000,
+        /* Enhanced paper shadow */
+        4px 6px 16px rgba(0,0,0,0.2);
+    transform: translate(-2px, -2px);
+    transition: all 0.2s ease;
+}
+
+/* === HALFTONE OVERLAY ON IMAGES === */
+body.issue-3-active .letterprint-plate::after,
+.issue-3-view .letterprint-plate::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle, rgba(0, 0, 0, 0.1) 20%, transparent 20%);
+    background-size: 4px 4px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+body.issue-3-active .letterprint-plate:hover::after,
+.issue-3-view .letterprint-plate:hover::after {
+    opacity: 0.5;
+}
+
+/* === ALL FILE PANELS - Pop Art Header Style === */
+body.issue-3-active .file-panel > .panel-header,
+.issue-3-view .file-panel > .panel-header {
+    border: none;
+    background: #FFFEF5;
+    border-radius: 2px 2px 0 0;
+    box-shadow: none;
+    position: relative;
+    padding: 8px 12px;
+}
+
+/* Consistent button size for all panels */
+body.issue-3-active .file-panel .panel-control-btn,
+.issue-3-view .file-panel .panel-control-btn {
+    width: 14px;
+    height: 14px;
+}
+
+/* Staple holes on all panel headers */
+body.issue-3-active .file-panel > .panel-header::before,
+.issue-3-view .file-panel > .panel-header::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background: #DC143C;
+    border-radius: 50%;
+    box-shadow:
+        14px 0 0 #0055FF,
+        28px 0 0 #FFED00;
+}
+
+/* Pop art style for all panel content */
+body.issue-3-active .file-panel > .panel-content,
+.issue-3-view .file-panel > .panel-content {
+    border: none;
+    background: #FFFEF5 !important;
+    position: relative;
+    box-shadow:
+        6px 6px 0 #DC143C,
+        12px 12px 0 #0055FF,
+        18px 18px 0 #000000,
+        2px 4px 12px rgba(0,0,0,0.15);
+    border-radius: 0 0 2px 2px;
 }

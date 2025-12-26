@@ -1,0 +1,439 @@
+/* ========================================
+   REGISTRATION FORM PANEL
+   Inherits base panel structure from panels.css
+   For subscription/registration forms
+   ======================================== */
+
+/* === REGISTRATION PANEL CONTAINER === */
+.registration-panel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.registration-panel .panel-content {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 40px 50px;
+}
+
+/* === FORM HEADER === */
+.registration-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.registration-logo {
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0 0 5px 0;
+    line-height: 1;
+}
+
+.registration-logo-cascade {
+    font-size: 0.9rem;
+    letter-spacing: 0.3em;
+    margin-bottom: 20px;
+}
+
+.registration-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 0;
+}
+
+/* === FORM CONTAINER === */
+.registration-form {
+    border: 2px solid var(--theme-primary, #0055FF);
+    padding: 35px;
+}
+
+/* === FORM SECTION === */
+.form-section {
+    margin-bottom: 35px;
+    padding-bottom: 30px;
+    border-bottom: 1px dashed var(--theme-border, #cccccc);
+}
+
+.form-section:last-of-type {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.form-section-title {
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 20px 0;
+}
+
+/* === FORM DESCRIPTION === */
+.form-description {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* === CHECKBOX OPTIONS === */
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.checkbox-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.checkbox-option input[type="checkbox"],
+.checkbox-option input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.checkbox-label {
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.checkbox-label strong {
+    font-weight: 700;
+}
+
+/* === SUBSCRIPTION OPTIONS === */
+.subscription-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.subscription-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border: 2px solid var(--theme-border, #e0e0e0);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.subscription-option:hover {
+    border-color: var(--theme-primary, #0055FF);
+}
+
+.subscription-option.selected {
+    border-color: var(--theme-primary, #0055FF);
+}
+
+.subscription-option input[type="radio"] {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.subscription-details {
+    flex: 1;
+}
+
+.subscription-name {
+    font-weight: 700;
+    font-size: 1rem;
+    margin: 0 0 5px 0;
+}
+
+.subscription-desc {
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+.subscription-price {
+    font-size: 1.4rem;
+    font-weight: 900;
+    flex-shrink: 0;
+}
+
+.subscription-price .period {
+    font-size: 0.7rem;
+    font-weight: 500;
+    display: block;
+    text-align: right;
+}
+
+/* === TEXT INPUTS === */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+}
+
+.input-field {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--theme-border, #cccccc);
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: var(--theme-primary, #0055FF);
+    box-shadow: 0 0 0 3px rgba(0, 85, 255, 0.1);
+}
+
+/* === TEXTAREA === */
+.textarea-field {
+    width: 100%;
+    min-height: 100px;
+    padding: 14px 16px;
+    border: 2px solid var(--theme-border, #cccccc);
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    transition: all 0.2s ease;
+}
+
+.textarea-field:focus {
+    outline: none;
+    border-color: var(--theme-primary, #0055FF);
+    box-shadow: 0 0 0 3px rgba(0, 85, 255, 0.1);
+}
+
+/* === SELECT DROPDOWN === */
+.select-field {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--theme-border, #cccccc);
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: inherit;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+}
+
+.select-field:focus {
+    outline: none;
+    border-color: var(--theme-primary, #0055FF);
+}
+
+/* === INLINE INPUTS === */
+.input-row {
+    display: flex;
+    gap: 15px;
+}
+
+.input-row .input-group {
+    flex: 1;
+}
+
+/* === QUANTITY INPUT === */
+.quantity-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.quantity-input {
+    width: 80px;
+    padding: 10px;
+    text-align: center;
+    border: 2px solid var(--theme-border, #cccccc);
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.quantity-label {
+    font-size: 0.95rem;
+}
+
+/* === SUBMIT BUTTON === */
+.submit-btn {
+    width: 100%;
+    padding: 18px 30px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 85, 255, 0.3);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+/* === COUPON/PROMO CODE === */
+.promo-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.promo-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid var(--theme-border, #cccccc);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.promo-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+/* === PERFORATED EDGE EFFECT === */
+.perforation {
+    height: 20px;
+    background-image: radial-gradient(
+        circle at 10px 0,
+        transparent 8px,
+        var(--theme-bg, #f5f5f5) 8px
+    );
+    background-size: 20px 20px;
+    background-position: center;
+    margin: 0 -35px;
+}
+
+/* === LEGAL TEXT === */
+.legal-text {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.legal-text a {
+    text-decoration: underline;
+}
+
+/* === MAIL ADDRESS === */
+.mail-address {
+    margin-top: 30px;
+    padding: 20px;
+    border: 1px dashed var(--theme-border, #cccccc);
+    text-align: center;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.mail-address strong {
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+    .registration-panel .panel-content {
+        padding: 30px 25px;
+    }
+
+    .registration-logo {
+        font-size: 2.2rem;
+    }
+
+    .registration-title {
+        font-size: 1.2rem;
+    }
+
+    .registration-form {
+        padding: 25px;
+    }
+
+    .subscription-option {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .subscription-price {
+        align-self: flex-end;
+    }
+
+    .input-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .perforation {
+        margin: 0 -25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .registration-panel .panel-content {
+        padding: 20px 15px;
+    }
+
+    .registration-logo {
+        font-size: 1.8rem;
+    }
+
+    .registration-title {
+        font-size: 1rem;
+    }
+
+    .registration-form {
+        padding: 20px;
+    }
+
+    .form-section-title {
+        font-size: 0.9rem;
+    }
+
+    .submit-btn {
+        padding: 16px 25px;
+        font-size: 1rem;
+    }
+
+    .perforation {
+        margin: 0 -20px;
+    }
+}

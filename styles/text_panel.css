@@ -1,0 +1,322 @@
+/* ========================================
+   TEXT PANEL - Text Content Styling
+   Inherits base panel structure from panels.css
+   ======================================== */
+
+/* === PANEL TEXT CONTENT === */
+.panel-text {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--theme-primary, #0033FF);
+    background: #e1e1e1;
+
+    padding: 20px;
+      /* word-break: break-word; */
+    flex: 1;
+    white-space: normal;
+}
+
+.panel-text p {
+    margin-bottom: 12px;
+}
+
+.panel-text h1 {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    font-size: 2.2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    margin: 0 0 20px 0;
+}
+
+.panel-text h2{
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    margin: 15px 0 3px 0;
+}
+
+.panel-text strong {
+    font-weight: 700;
+}
+
+/* === PANEL TEXT HEADING === */
+.panel-text-heading {
+    font-size: 1.3rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 15px;
+}
+
+/* === BYLINE === */
+.byline {
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-align: right;
+    margin-top: 40px;
+    font-style: italic;
+}
+
+/* === TEXT BLOCK STYLES === */
+.text-block h1 {
+    font-size: 3rem;
+    margin: 0 0 60px 0;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+}
+
+/* === PANEL INFO === */
+.panel-info-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.panel-info-label {
+    font-weight: bold;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 1024px) {
+    .text-block p {
+        font-size: 1.25rem;
+        line-height: 1.58;
+    }
+
+    .text-block h1 {
+        font-size: 2.6rem;
+        margin: 0 0 50px 0;
+    }
+
+    .text-block h2,
+    .text-block h3 {
+        font-size: 1.3rem;
+        margin: 35px 0 18px 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .panel-text {
+        font-size: 16px;
+        padding: 15px;
+        /* overflow-y: auto;
+        -webkit-overflow-scrolling: touch; */
+    }
+
+    .panel-text h1 {
+        font-size: 1.8rem;
+    }
+
+    .panel-text h2,
+    .panel-text h3 {
+        font-size: 16px;
+    }
+}
+
+/* ========================================
+   ISSUE LINK ICONS
+   Colored icons next to issue links in About text
+   ======================================== */
+
+.issue-link {
+    text-decoration: underline;
+    color: inherit;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.issue-link:hover {
+    text-decoration-thickness: 2px;
+    opacity: 0.8;
+}
+
+.issue-link-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    position: relative;
+    top: 2px;
+}
+
+.issue-link:hover .issue-link-icon {
+    transform: scale(1.15);
+}
+
+/* Issue 1: Black Box - Bold monochrome */
+.issue-1-icon {
+    background: #000000;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 0;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.8);
+    clip-path: polygon(
+        0 3px, 3px 0,
+        calc(100% - 3px) 0, 100% 3px,
+        100% calc(100% - 3px), calc(100% - 3px) 100%,
+        3px 100%, 0 calc(100% - 3px)
+    );
+}
+
+.issue-link:hover .issue-1-icon {
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.9);
+}
+
+/* Issue 2: White Box - Soft paper white */
+.issue-2-icon {
+    background: #FAFAF8;
+    border: 0.5px solid rgba(0, 0, 0, 0.15);
+    border-radius: 3px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Issue 3: Pop Art - Vibrant magenta explosion */
+.issue-3-icon {
+    background: radial-gradient(ellipse at center,
+        rgba(255, 255, 255, 0.9) 0%,
+        rgba(255, 255, 255, 0.6) 30%,
+        #FF1493 70%,
+        #DC143C 100%);
+    border: 2px solid #000000;
+    border-radius: 0;
+    box-shadow: 0 2px 0 #DC143C;
+    clip-path: polygon(
+        50% 0%, 56% 8%, 65% 5%, 70% 15%,
+        80% 12%, 88% 22%, 95% 35%, 92% 48%,
+        98% 58%, 92% 68%, 88% 80%, 78% 88%,
+        70% 95%, 60% 92%, 50% 100%, 40% 92%,
+        30% 95%, 22% 88%, 12% 80%, 8% 68%,
+        2% 58%, 8% 48%, 5% 35%, 12% 22%,
+        20% 12%, 30% 15%, 35% 5%, 44% 8%
+    );
+}
+
+.issue-link:hover .issue-3-icon {
+    box-shadow: 0 3px 0 #DC143C;
+    transform: scale(1.15) rotate(3deg);
+}
+
+/* Issue 4: McLuhan - Tech green circuit */
+.issue-4-icon {
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 255, 65, 0.6);
+    border-radius: 0;
+    box-shadow: inset 0 0 0 1px rgba(0, 255, 65, 0.3),
+                0 0 4px rgba(0, 255, 65, 0.4);
+    clip-path: polygon(
+        0 0,
+        calc(100% - 6px) 0,
+        100% 6px,
+        100% calc(100% - 6px),
+        calc(100% - 6px) 100%,
+        6px 100%,
+        0 calc(100% - 6px)
+    );
+}
+
+.issue-link:hover .issue-4-icon {
+    box-shadow: inset 0 0 0 1px rgba(0, 255, 65, 0.5),
+                0 0 6px rgba(0, 255, 65, 0.6);
+}
+
+/* Issue 5: Minimalist - Pure white with hairline */
+.issue-5-icon {
+    background: #FFFFFF;
+    border: 0.5px solid rgba(0, 0, 0, 0.9);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Issue 6: Performance Art - Kraft envelope */
+.issue-6-icon {
+    background: #F5F2E8;
+    border: 0.5px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* Issue 7: British - Warm beige with fold */
+.issue-7-icon {
+    background: #F0EDE5;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 1px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    clip-path: polygon(
+        0 0,
+        calc(100% - 5px) 0,
+        100% 5px,
+        100% 100%,
+        0 100%
+    );
+}
+
+.issue-7-icon::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 5px;
+    height: 5px;
+    background: linear-gradient(135deg,
+        rgba(0, 0, 0, 0.15) 0%,
+        rgba(0, 0, 0, 0.08) 100%);
+    clip-path: polygon(100% 0, 100% 100%, 0 0);
+}
+
+/* Issue 8: Fluxus - Manila folder with tab */
+.issue-8-icon {
+    background: #E8D5B7;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 1px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.issue-8-icon::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: 2px;
+    width: 10px;
+    height: 4px;
+    background: #E8D5B7;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-bottom: none;
+    border-radius: 1px 1px 0 0;
+}
+
+/* Issue 9: Psychedelic - Vibrant blue blob */
+.issue-9-icon {
+    background: #0066FF;
+    border: 1.5px solid rgba(255, 0, 255, 0.8);
+    border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+    box-shadow: 0 0 6px rgba(255, 0, 255, 0.4),
+                0 0 12px rgba(0, 255, 255, 0.3),
+                inset 0 0 6px rgba(255, 0, 255, 0.2);
+}
+
+.issue-link:hover .issue-9-icon {
+    box-shadow: 0 0 8px rgba(255, 0, 255, 0.6),
+                0 0 16px rgba(0, 255, 255, 0.4),
+                inset 0 0 8px rgba(255, 0, 255, 0.3);
+}
+
+/* Issue 10: Asian - Warm paper beige */
+.issue-10-icon {
+    background: #E8DCC8;
+    border: 0.5px solid rgba(26, 26, 26, 0.15);
+    border-radius: 2px;
+    box-shadow: 0 1px 2px rgba(26, 26, 26, 0.06);
+}

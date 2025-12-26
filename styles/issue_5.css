@@ -1,29 +1,72 @@
-/* Issue 5 - Minimalism: Pure white + hairline black + neutral grays */
+/* ========================================
+   ISSUE 5 - MINIMALISM
+   Pure white + hairline black + neutral grays
+   Strict square, 1px hairline, measurement ticks
+   ======================================== */
 
-/* Background Color */
+/* === BACKGROUND & BASE === */
 body.issue-5-active,
 .issue-pane.issue-5-active {
     background: #FFFFFF !important;
-}
-
-/* Universal border definition for Issue 5 */
-body.issue-5-active .border,
-body.issue-5-active .status-bar,
-body.issue-5-active .list-header {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
 }
 
 body.issue-5-active .status-bar {
     background: #FFFFFF !important;
 }
 
-/* View Transition Animation */
-@keyframes issue5ViewTransition {
-    0%, 100% { transform: translateX(0); border-radius: 0; }
-    50% { transform: translateX(20px); border-radius: 20px; }
+/* === BORDERS === */
+body.issue-5-active .border,
+body.issue-5-active .status-bar,
+body.issue-5-active .list-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
 }
 
-/* Hover Effect - Geometric and precise */
+/* === FOLDER FRAMES === */
+body.issue-5-active .folder-icon,
+.issue-5-view .folder-icon,
+.desktop .folder-item[data-issue="5"] .folder-icon,
+.screensaver .folder-item[data-issue="5"] .folder-icon {
+    border-radius: 0 !important;
+    border: 1px solid rgba(0, 0, 0, 0.9) !important;
+    box-shadow: none !important;
+}
+
+/* Measurement ticks on hover */
+body.issue-5-active .folder-item:hover .folder-icon::before,
+.issue-5-view .folder-item:hover .folder-icon::before,
+.desktop .folder-item[data-issue="5"]:hover .folder-icon::before,
+.screensaver .folder-item[data-issue="5"] .folder-icon::before {
+    background:
+        /* Top ticks */
+        repeating-linear-gradient(
+            to right,
+            transparent 0,
+            transparent 9px,
+            rgba(0, 0, 0, 0.3) 9px,
+            rgba(0, 0, 0, 0.3) 10px
+        ) 0 0 / 100% 3px,
+        /* Left ticks */
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 9px,
+            rgba(0, 0, 0, 0.3) 9px,
+            rgba(0, 0, 0, 0.3) 10px
+        ) 0 0 / 3px 100% !important;
+    background-repeat: no-repeat;
+}
+
+/* === GALLERY THUMBNAILS === */
+body.issue-5-active .gallery-thumbnail-item,
+body.issue-5-active .gallery-thumbnail-item > div,
+.issue-5-view .gallery-thumbnail-item,
+.issue-5-view .gallery-thumbnail-item > div {
+    border-radius: 0 !important;
+    border: 1px solid rgba(0, 0, 0, 0.9) !important;
+    box-shadow: none !important;
+}
+
+/* === HOVER ANIMATIONS === */
 .issue-5-hover:hover {
     animation: issue5HoverGeometric 3s cubic-bezier(0.45, 0, 0.55, 1) infinite !important;
 }
@@ -52,13 +95,19 @@ body.issue-5-active .status-bar {
     }
 }
 
-/* Click Flash Animation */
+/* === VIEW TRANSITION === */
+@keyframes issue5ViewTransition {
+    0%, 100% { transform: translateX(0); border-radius: 0; }
+    50% { transform: translateX(20px); border-radius: 20px; }
+}
+
+/* === CLICK FLASH === */
 @keyframes issue5ClickFlash {
     0%, 100% { border-radius: 12px; transform: scale(1); }
     50% { border-radius: 0; transform: scale(1.08); filter: drop-shadow(0 0 20px rgba(102, 153, 255, 1)); }
 }
 
-/* Screensaver Animation - Minimalist Zoom */
+/* === SCREENSAVER === */
 .screensaver-issue-5 .screensaver-folder {
     animation: screenZoom 4s ease-in-out infinite;
 }

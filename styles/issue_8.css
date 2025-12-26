@@ -1,32 +1,146 @@
-/* Issue 8 - Fluxus: Manila tan, black ink, rubber-stamp red/blue */
+/* ========================================
+   ISSUE 8 - FLUXUS
+   Manila tan, black ink, rubber-stamp red/blue
+   File folder tab, stamp appears, xerox wobble
+   ======================================== */
 
-/* Background Color */
+/* === BACKGROUND & BASE === */
 body.issue-8-active,
 .issue-pane.issue-8-active {
     background: #E8D5B7 !important;
-}
-
-/* Universal border definition for Issue 8 */
-body.issue-8-active .border,
-body.issue-8-active .status-bar,
-body.issue-8-active .list-header {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
 }
 
 body.issue-8-active .status-bar {
     background: #E8D5B7 !important;
 }
 
-/* View Transition Animation */
-@keyframes issue8ViewTransition {
-    0% { transform: rotate(0deg) scale(1); }
-    25% { transform: rotate(5deg) scale(1.1) translateX(-10px); }
-    50% { transform: rotate(-5deg) scale(0.9) translateX(10px); filter: hue-rotate(180deg); }
-    75% { transform: rotate(3deg) scale(1.15) translateY(-10px); }
-    100% { transform: rotate(0deg) scale(1); }
+/* === BORDERS === */
+body.issue-8-active .border,
+body.issue-8-active .status-bar,
+body.issue-8-active .list-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
 }
 
-/* Hover Effect - Playful and chaotic */
+/* === FOLDER FRAMES === */
+body.issue-8-active .folder-icon,
+.issue-8-view .folder-icon,
+.desktop .folder-item[data-issue="8"] .folder-icon,
+.screensaver .folder-item[data-issue="8"] .folder-icon {
+    border-radius: 3px !important;
+    border: 2px solid rgba(0, 0, 0, 0.2) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1) !important;
+    overflow: visible !important;
+    position: relative;
+}
+
+
+
+/* File folder tab */
+body.issue-8-active .folder-icon::before,
+.issue-8-view .folder-icon::before,
+.desktop .folder-item[data-issue="8"] .folder-icon::before,
+.screensaver .folder-item[data-issue="8"] .folder-icon::before {
+    content: '';
+    position: absolute;
+    top: -16px;
+    left: 12px;
+    width: 80px;
+    height: 24px;
+    background: inherit;
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    z-index: -1;
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Stamp appears on hover */
+body.issue-8-active .folder-item:hover .folder-icon::after,
+.issue-8-view .folder-item:hover .folder-icon::after,
+.desktop .folder-item[data-issue="8"]:hover .folder-icon::after,
+.screensaver .folder-item[data-issue="8"] .folder-icon::after {
+    content: 'COPY';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-12deg);
+    padding: 4px 12px;
+    border: 2px solid rgba(220, 38, 38, 0.6);
+    border-radius: 4px;
+    color: rgba(220, 38, 38, 0.6);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    animation: stampAppear 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    pointer-events: none;
+    z-index: 10;
+}
+
+@keyframes stampAppear {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(-12deg) scale(0.5);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(-12deg) scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(-12deg) scale(1);
+    }
+}
+
+/* Xerox wobble on hover */
+/* body.issue-8-active .folder-item:hover .folder-icon,
+.issue-8-view .folder-item:hover .folder-icon,
+.desktop .folder-item[data-issue="8"]:hover .folder-icon,
+.screensaver .folder-item[data-issue="8"] .folder-icon {
+    animation: xeroxWobble 0.1s linear 3;
+} */
+
+/* @keyframes xeroxWobble {
+    0%, 100% { transform: translateX(0) translateY(0); }
+    25% { transform: translateX(-0.5px) translateY(0.3px); }
+    50% { transform: translateX(0.5px) translateY(-0.3px); }
+    75% { transform: translateX(-0.3px) translateY(0.5px); }
+} */
+
+/* === GALLERY THUMBNAILS === */
+/* body.issue-8-active .gallery-thumbnail-item,
+body.issue-8-active .gallery-thumbnail-item > div,
+.issue-8-view .gallery-thumbnail-item,
+.issue-8-view .gallery-thumbnail-item > div {
+    border-radius: 2px !important;
+    border: 2px solid rgba(0, 0, 0, 0.2) !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1) !important;
+    overflow: visible !important;
+    position: relative;
+} */
+
+/* body.issue-8-active .gallery-thumbnail-item::before,
+.issue-8-view .gallery-thumbnail-item::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 8px;
+    width: 50px;
+    height: 15px;
+    background: inherit;
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    z-index: -1;
+    box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.1);
+} */
+
+/* === ITEM 14 SPECIAL - Subscription Form dashed border === */
+body.issue-8-active .folder-item[data-number="14"] .folder-icon {
+    border: 3px dashed #333 !important;
+    border-radius: 0 !important;
+}
+
+/* === HOVER ANIMATIONS === */
 .issue-8-hover:hover {
     animation: issue8HoverPlayful 0.4s steps(4) infinite !important;
 }
@@ -49,7 +163,16 @@ body.issue-8-active .status-bar {
     }
 }
 
-/* Click Flash Animation */
+/* === VIEW TRANSITION === */
+@keyframes issue8ViewTransition {
+    0% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(5deg) scale(1.1) translateX(-10px); }
+    50% { transform: rotate(-5deg) scale(0.9) translateX(10px); filter: hue-rotate(180deg); }
+    75% { transform: rotate(3deg) scale(1.15) translateY(-10px); }
+    100% { transform: rotate(0deg) scale(1); }
+}
+
+/* === CLICK FLASH === */
 @keyframes issue8ClickFlash {
     0%, 100% { transform: rotate(0deg); }
     25% { transform: rotate(10deg) scale(1.2); }
@@ -57,13 +180,7 @@ body.issue-8-active .status-bar {
     75% { transform: rotate(5deg) scale(1.15); }
 }
 
-/* Item 14 (Subscription Form) - Dashed border style */
-body.issue-8-active .folder-item[data-number="14"] .folder-icon {
-    border: 3px dashed #333 !important;
-    border-radius: 0 !important;
-}
-
-/* Screensaver Animation - Chaotic Wobble */
+/* === SCREENSAVER === */
 .screensaver-issue-8 .screensaver-folder {
     animation: screenWobble 0.8s ease-in-out infinite;
 }
@@ -74,4 +191,3 @@ body.issue-8-active .folder-item[data-number="14"] .folder-icon {
     50% { transform: rotate(-3deg) scale(0.95); }
     75% { transform: rotate(2deg) scale(1.02); }
 }
-

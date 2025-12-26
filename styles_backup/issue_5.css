@@ -1,0 +1,69 @@
+/* Issue 5 - Minimalism: Pure white + hairline black + neutral grays */
+
+/* Background Color */
+body.issue-5-active,
+.issue-pane.issue-5-active {
+    background: #FFFFFF !important;
+}
+
+/* Universal border definition for Issue 5 */
+body.issue-5-active .border,
+body.issue-5-active .status-bar,
+body.issue-5-active .list-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+body.issue-5-active .status-bar {
+    background: #FFFFFF !important;
+}
+
+/* View Transition Animation */
+@keyframes issue5ViewTransition {
+    0%, 100% { transform: translateX(0); border-radius: 0; }
+    50% { transform: translateX(20px); border-radius: 20px; }
+}
+
+/* Hover Effect - Geometric and precise */
+.issue-5-hover:hover {
+    animation: issue5HoverGeometric 3s cubic-bezier(0.45, 0, 0.55, 1) infinite !important;
+}
+
+.issue-5-hover:hover::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 1px solid #000000;
+    pointer-events: none;
+    background:
+        repeating-linear-gradient(90deg, #000 0, #000 1px, transparent 1px, transparent 10px),
+        repeating-linear-gradient(0deg, #000 0, #000 1px, transparent 1px, transparent 10px);
+    opacity: 0.3;
+}
+
+@keyframes issue5HoverGeometric {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-1px);
+    }
+}
+
+/* Click Flash Animation */
+@keyframes issue5ClickFlash {
+    0%, 100% { border-radius: 12px; transform: scale(1); }
+    50% { border-radius: 0; transform: scale(1.08); filter: drop-shadow(0 0 20px rgba(102, 153, 255, 1)); }
+}
+
+/* Screensaver Animation - Minimalist Zoom */
+.screensaver-issue-5 .screensaver-folder {
+    animation: screenZoom 4s ease-in-out infinite;
+}
+
+@keyframes screenZoom {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+}

@@ -1,29 +1,62 @@
-/* Issue 2 - White Box: Paper whites, warm gray, faint graphite */
+/* ========================================
+   ISSUE 2 - WHITE BOX
+   Paper whites, warm gray, faint graphite
+   Soft rounded, subtle hairline, inner emboss
+   ======================================== */
 
-/* Background Color */
+/* === BACKGROUND & BASE === */
 body.issue-2-active,
 .issue-pane.issue-2-active {
     background: #FAFAF8 !important;
-}
-
-/* Universal border definition for Issue 2 */
-body.issue-2-active .border,
-body.issue-2-active .status-bar,
-body.issue-2-active .list-header {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
 }
 
 body.issue-2-active .status-bar {
     background: #FAFAF8 !important;
 }
 
-/* View Transition Animation */
-@keyframes issue2ViewTransition {
-    0%, 100% { opacity: 1; transform: translateY(0); }
-    50% { opacity: 0.7; transform: translateY(-5px); filter: blur(2px); }
+/* === BORDERS === */
+body.issue-2-active .border,
+body.issue-2-active .status-bar,
+body.issue-2-active .list-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
 }
 
-/* Hover Effect - Soft and gentle */
+/* === FOLDER FRAMES === */
+/* body.issue-2-active .folder-icon,
+.issue-2-view .folder-icon,
+.desktop .folder-item[data-issue="2"] .folder-icon,
+.screensaver .folder-item[data-issue="2"] .folder-icon {
+    border-radius: 12px !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04),
+                0 2px 6px rgba(0, 0, 0, 0.02),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+} */
+
+/* Inner emboss on hover */
+/* body.issue-2-active .folder-item:hover .folder-icon,
+.issue-2-view .folder-item:hover .folder-icon,
+.desktop .folder-item[data-issue="2"]:hover .folder-icon,
+.screensaver .folder-item[data-issue="2"] .folder-icon {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04),
+                0 2px 6px rgba(0, 0, 0, 0.02),
+                inset 0 2px 4px rgba(0, 0, 0, 0.06),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.9);
+} */
+
+/* === GALLERY THUMBNAILS === */
+/* body.issue-2-active .gallery-thumbnail-item,
+body.issue-2-active .gallery-thumbnail-item > div,
+.issue-2-view .gallery-thumbnail-item,
+.issue-2-view .gallery-thumbnail-item > div {
+    border-radius: 10px !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04),
+                0 2px 4px rgba(0, 0, 0, 0.02),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+} */
+
+/* === HOVER ANIMATIONS === */
 .issue-2-hover:hover {
     animation: issue2HoverSoft 2.5s ease-in-out infinite !important;
 }
@@ -39,13 +72,19 @@ body.issue-2-active .status-bar {
     }
 }
 
-/* Click Flash Animation */
+/* === VIEW TRANSITION === */
+@keyframes issue2ViewTransition {
+    0%, 100% { opacity: 1; transform: translateY(0); }
+    50% { opacity: 0.7; transform: translateY(-5px); filter: blur(2px); }
+}
+
+/* === CLICK FLASH === */
 @keyframes issue2ClickFlash {
     0%, 100% { filter: brightness(1); }
     50% { filter: brightness(2) blur(2px); transform: scale(1.05); }
 }
 
-/* Screensaver Animation - Soft Grayscale Fade */
+/* === SCREENSAVER === */
 .screensaver-issue-2 .screensaver-folder {
     animation: screenFade 3s ease-in-out infinite;
 }
@@ -55,3 +94,142 @@ body.issue-2-active .status-bar {
     50% { opacity: 0.7; filter: grayscale(0.8); }
 }
 
+/* ========================================
+   LONG FORM PANEL - Issue 2 Theme
+   Scholarly, archival aesthetic
+   Paper whites, warm grays, graphite accents
+   ======================================== */
+
+/* === LONG FORM CONTAINER === */
+/* body.issue-2-active .long-form-panel,
+.issue-2-view .long-form-panel {
+    background: #FAFAF8;
+}
+
+body.issue-2-active .long-form-panel .panel-content,
+.issue-2-view .long-form-panel .panel-content {
+    background: #FFFFFF;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04),
+                0 2px 8px rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 8px;
+} */
+
+/* === HEADER === */
+/* body.issue-2-active .long-form-header,
+.issue-2-view .long-form-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+body.issue-2-active .long-form-title,
+.issue-2-view .long-form-title {
+    color: #1a1a1a;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+}
+
+body.issue-2-active .long-form-subtitle,
+.issue-2-view .long-form-subtitle {
+    color: #555555;
+}
+
+body.issue-2-active .long-form-author,
+.issue-2-view .long-form-author {
+    color: #333333;
+    font-weight: 500;
+} */
+
+/* === BODY TEXT === */
+/* body.issue-2-active .long-form-body,
+.issue-2-view .long-form-body {
+    color: #1a1a1a;
+}
+
+body.issue-2-active .long-form-body p:first-of-type::first-letter,
+.issue-2-view .long-form-body p:first-of-type::first-letter {
+    color: #333333;
+} */
+
+/* === HEADINGS === */
+/* body.issue-2-active .long-form-body h2,
+.issue-2-view .long-form-body h2 {
+    color: #1a1a1a;
+    border-bottom-color: rgba(0, 0, 0, 0.1);
+}
+
+body.issue-2-active .long-form-body h3,
+.issue-2-view .long-form-body h3 {
+    color: #333333;
+} */
+
+/* === IMAGES === */
+/* body.issue-2-active .long-form-image img,
+.issue-2-view .long-form-image img {
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border-radius: 4px;
+    filter: grayscale(100%);
+    transition: filter 0.4s ease;
+} */
+
+/* body.issue-2-active .long-form-image img:hover,
+.issue-2-view .long-form-image img:hover {
+    filter: grayscale(0%);
+}
+
+body.issue-2-active .long-form-caption,
+.issue-2-view .long-form-caption {
+    color: #666666;
+} */
+
+/* === BLOCKQUOTES === */
+/* body.issue-2-active .long-form-body blockquote,
+.issue-2-view .long-form-body blockquote {
+    background: rgba(0, 0, 0, 0.02);
+    border-left: 3px solid #999999;
+    color: #333333;
+}
+
+body.issue-2-active .long-form-body blockquote cite,
+.issue-2-view .long-form-body blockquote cite {
+    color: #555555;
+} */
+
+/* === DIVIDERS === */
+/* body.issue-2-active .long-form-divider,
+.issue-2-view .long-form-divider {
+    background: rgba(0, 0, 0, 0.15);
+}
+
+body.issue-2-active .long-form-divider.ornament,
+.issue-2-view .long-form-divider.ornament {
+    color: rgba(0, 0, 0, 0.2);
+} */
+
+/* === FOOTNOTES === */
+/* body.issue-2-active .long-form-footnotes,
+.issue-2-view .long-form-footnotes {
+    border-top-color: rgba(0, 0, 0, 0.08);
+    color: #666666;
+}
+
+body.issue-2-active .long-form-footnotes h4,
+.issue-2-view .long-form-footnotes h4 {
+    color: #555555;
+} */
+
+/* === PUBLICATION INFO === */
+/* body.issue-2-active .long-form-publication-info,
+.issue-2-view .long-form-publication-info {
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 6px;
+    color: #666666;
+} */
+
+/* === HOVER EFFECTS === */
+/* body.issue-2-active .long-form-panel .panel-content:hover,
+.issue-2-view .long-form-panel .panel-content:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06),
+                0 4px 12px rgba(0, 0, 0, 0.03),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+} */

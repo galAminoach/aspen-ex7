@@ -1,30 +1,72 @@
-/* Issue 6 - Performance Art: Off-white, kraft, stamps (red/blue), photocopy gray */
+/* ========================================
+   ISSUE 6 - PERFORMANCE ART
+   Off-white, kraft, stamps (red/blue), photocopy gray
+   Strict square, 1px hairline (shared with Issue 5)
+   ======================================== */
 
-/* Background Color */
+/* === BACKGROUND & BASE === */
 body.issue-6-active,
 .issue-pane.issue-6-active {
     background: #F5F2E8 !important;
-}
-
-/* Universal border definition for Issue 6 */
-body.issue-6-active .border,
-body.issue-6-active .status-bar,
-body.issue-6-active .list-header {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
 }
 
 body.issue-6-active .status-bar {
     background: #F5F2E8 !important;
 }
 
-/* View Transition Animation */
-@keyframes issue6ViewTransition {
-    0% { transform: scale(1) rotateY(0deg); filter: brightness(1); }
-    50% { transform: scale(1.1) rotateY(10deg); filter: brightness(1.8) saturate(2); }
-    100% { transform: scale(1) rotateY(0deg); filter: brightness(1); }
+/* === BORDERS === */
+body.issue-6-active .border,
+body.issue-6-active .status-bar,
+body.issue-6-active .list-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
 }
 
-/* Hover Effect - Theatrical */
+/* === FOLDER FRAMES === */
+body.issue-6-active .folder-icon,
+.issue-6-view .folder-icon,
+.desktop .folder-item[data-issue="6"] .folder-icon,
+.screensaver .folder-item[data-issue="6"] .folder-icon {
+    border-radius: 0 !important;
+    border: 1px solid rgba(0, 0, 0, 0.9) !important;
+    box-shadow: none !important;
+}
+
+/* Measurement ticks on hover */
+body.issue-6-active .folder-item:hover .folder-icon::before,
+.issue-6-view .folder-item:hover .folder-icon::before,
+.desktop .folder-item[data-issue="6"]:hover .folder-icon::before,
+.screensaver .folder-item[data-issue="6"] .folder-icon::before {
+    background:
+        /* Top ticks */
+        repeating-linear-gradient(
+            to right,
+            transparent 0,
+            transparent 9px,
+            rgba(0, 0, 0, 0.3) 9px,
+            rgba(0, 0, 0, 0.3) 10px
+        ) 0 0 / 100% 3px,
+        /* Left ticks */
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 9px,
+            rgba(0, 0, 0, 0.3) 9px,
+            rgba(0, 0, 0, 0.3) 10px
+        ) 0 0 / 3px 100% !important;
+    background-repeat: no-repeat;
+}
+
+/* === GALLERY THUMBNAILS === */
+/* body.issue-6-active .gallery-thumbnail-item,
+body.issue-6-active .gallery-thumbnail-item > div,
+.issue-6-view .gallery-thumbnail-item,
+.issue-6-view .gallery-thumbnail-item > div {
+    border-radius: 0 !important;
+    border: 1px solid rgba(0, 0, 0, 0.9) !important;
+    box-shadow: none !important;
+} */
+
+/* === HOVER ANIMATIONS === */
 .issue-6-hover:hover {
     animation: issue6HoverTheatrical 0.8s ease-in-out infinite !important;
 }
@@ -41,13 +83,20 @@ body.issue-6-active .status-bar {
     }
 }
 
-/* Click Flash Animation */
+/* === VIEW TRANSITION === */
+@keyframes issue6ViewTransition {
+    0% { transform: scale(1) rotateY(0deg); filter: brightness(1); }
+    50% { transform: scale(1.1) rotateY(10deg); filter: brightness(1.8) saturate(2); }
+    100% { transform: scale(1) rotateY(0deg); filter: brightness(1); }
+}
+
+/* === CLICK FLASH === */
 @keyframes issue6ClickFlash {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.15) rotateY(180deg); filter: drop-shadow(0 0 40px rgba(255, 215, 0, 1)) brightness(2); }
 }
 
-/* Screensaver Animation - Theatrical Pulse */
+/* === SCREENSAVER === */
 .screensaver-issue-6 .screensaver-folder {
     animation: screenPulse 2s ease-in-out infinite;
 }

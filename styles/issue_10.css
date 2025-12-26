@@ -1,29 +1,111 @@
-/* Issue 10 - Japanese: Paper beige, ink black, muted indigo, vermilion seal */
+/* ========================================
+   ISSUE 10 - ASIA / JAPANESE
+   Paper beige, ink black, muted indigo, vermilion seal
+   Calm paper card, slight radius, seal stamp accent
+   ======================================== */
 
-/* Background Color */
+/* === BACKGROUND & BASE === */
 body.issue-10-active,
 .issue-pane.issue-10-active {
     background: #E8DCC8 !important;
-}
-
-/* Universal border definition for Issue 10 */
-body.issue-10-active .border,
-body.issue-10-active .status-bar,
-body.issue-10-active .list-header {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
 }
 
 body.issue-10-active .status-bar {
     background: #E8DCC8 !important;
 }
 
-/* View Transition Animation */
-@keyframes issue10ViewTransition {
-    0%, 100% { transform: translateX(0); opacity: 1; }
-    50% { transform: translateX(-30px); opacity: 0.6; }
+/* === BORDERS === */
+body.issue-10-active .border,
+body.issue-10-active .status-bar,
+body.issue-10-active .list-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
 }
 
-/* Hover Effect - Zen and minimal */
+/* === FOLDER FRAMES === */
+body.issue-10-active .folder-icon,
+.issue-10-view .folder-icon,
+.desktop .folder-item[data-issue="10"] .folder-icon,
+.screensaver .folder-item[data-issue="10"] .folder-icon {
+    border-radius: 6px !important;
+    border: 1px solid rgba(26, 26, 26, 0.12) !important;
+    box-shadow: 0 2px 6px rgba(26, 26, 26, 0.08),
+                0 1px 3px rgba(26, 26, 26, 0.04) !important;
+    background-color: rgba(250, 248, 245, 1);
+}
+
+/* Paper fiber texture */
+body.issue-10-active .folder-icon::after,
+.issue-10-view .folder-icon::after,
+.desktop .folder-item[data-issue="10"] .folder-icon::after,
+.screensaver .folder-item[data-issue="10"] .folder-icon::after {
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0,
+            transparent 1px,
+            rgba(26, 26, 26, 0.02) 1px,
+            rgba(26, 26, 26, 0.02) 2px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0,
+            transparent 1px,
+            rgba(26, 26, 26, 0.015) 1px,
+            rgba(26, 26, 26, 0.015) 2px
+        ) !important;
+    mix-blend-mode: multiply;
+}
+
+/* Seal stamp appears on hover */
+body.issue-10-active .folder-item:hover .folder-icon::before,
+.issue-10-view .folder-item:hover .folder-icon::before,
+.desktop .folder-item[data-issue="10"]:hover .folder-icon::before,
+.screensaver .folder-item[data-issue="10"] .folder-icon::before {
+    content: '';
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    background: radial-gradient(circle,
+        rgba(220, 38, 38, 0.15) 0%,
+        rgba(220, 38, 38, 0.25) 40%,
+        rgba(220, 38, 38, 0.1) 70%,
+        transparent 100%);
+    border: 2px solid rgba(220, 38, 38, 0.4);
+    border-radius: 50%;
+    animation: sealStampAppear 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 10;
+}
+
+@keyframes sealStampAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-45deg);
+    }
+    60% {
+        opacity: 1;
+        transform: scale(1.15) rotate(5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* === GALLERY THUMBNAILS === */
+body.issue-10-active .gallery-thumbnail-item,
+body.issue-10-active .gallery-thumbnail-item > div,
+.issue-10-view .gallery-thumbnail-item,
+.issue-10-view .gallery-thumbnail-item > div {
+    border-radius: 4px !important;
+    border: 1px solid rgba(26, 26, 26, 0.12) !important;
+    box-shadow: 0 1px 4px rgba(26, 26, 26, 0.08),
+                0 1px 2px rgba(26, 26, 26, 0.04) !important;
+    background-color: rgba(250, 248, 245, 1);
+}
+
+/* === HOVER ANIMATIONS === */
 .issue-10-hover:hover {
     animation: issue10HoverZen 2.5s ease-in-out infinite !important;
 }
@@ -37,13 +119,19 @@ body.issue-10-active .status-bar {
     }
 }
 
-/* Click Flash Animation */
+/* === VIEW TRANSITION === */
+@keyframes issue10ViewTransition {
+    0%, 100% { transform: translateX(0); opacity: 1; }
+    50% { transform: translateX(-30px); opacity: 0.6; }
+}
+
+/* === CLICK FLASH === */
 @keyframes issue10ClickFlash {
     0%, 100% { transform: scale(1); opacity: 1; }
     50% { transform: scale(1.06); opacity: 0.7; filter: drop-shadow(0 0 30px rgba(255, 215, 0, 1)); }
 }
 
-/* Screensaver Animation - Zen Fade */
+/* === SCREENSAVER === */
 .screensaver-issue-10 .screensaver-folder {
     animation: screenZenFade 5s ease-in-out infinite;
 }

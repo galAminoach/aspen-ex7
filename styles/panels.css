@@ -1,0 +1,537 @@
+/* ========================================
+   PANELS - Base Panel Structure
+   Floating panels, windows, controls, resize handles
+   ======================================== */
+
+/* === FLOATING PANELS CONTAINER === */
+.floating-panels-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10000;
+}
+
+/* === FILE PANEL BASE === */
+.file-panel {
+    position: fixed;
+    background: var(--theme-bg, #FFFFFF);
+    border: 3px solid var(--theme-primary, #000000);
+    border-radius: 0px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3),
+                0 4px 12px rgba(0, 0, 0, 0.2);
+    pointer-events: auto;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 0px;
+    animation: panelFadeIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes panelFadeIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes panelAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.85) translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.file-panel.dragging {
+    z-index: 1000;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4),
+                0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* === PANEL HEADER === */
+.panel-header {
+    padding: 12px 14px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    cursor: grab;
+    user-select: none;
+    border-bottom: 3px solid var(--panel-border-color, #0055FF);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.panel-header:active {
+    cursor: grabbing;
+}
+
+/* === PANEL CONTROLS === */
+.panel-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.panel-control-btn {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.panel-control-btn.close {
+    background: #FF5F57;
+}
+
+.panel-control-btn.minimize {
+    background: #FFBD2E;
+}
+
+.panel-control-btn.maximize {
+    background: #28CA41;
+}
+
+.panel-control-btn:hover {
+    transform: scale(1.15);
+    filter: brightness(1.2);
+}
+
+/* === PANEL CONTENT === */
+.panel-content {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: stretch;
+    justify-content: flex-start;
+}
+
+/* === PANEL CONTENT TYPOGRAPHY (shared across all panels) === */
+.panel-content {
+    --panel-font-system: 'MS Sans Serif', 'Segoe UI', Tahoma, sans-serif;
+    --panel-font-serif: 'EB Garamond', Georgia, serif;
+    --panel-font-sans: 'Inter', -apple-system, sans-serif;
+    --panel-font-display: 'Archivo Black', sans-serif;
+
+    /* Base font sizes */
+    --panel-font-size-xs: 10px;
+    --panel-font-size-sm: 11px;
+    --panel-font-size-base: 13px;
+    --panel-font-size-md: 14px;
+    --panel-font-size-lg: 16px;
+
+    /* Spacing */
+    --panel-spacing-xs: 4px;
+    --panel-spacing-sm: 8px;
+    --panel-spacing-md: 12px;
+    --panel-spacing-lg: 16px;
+    --panel-spacing-xl: 24px;
+
+    /* Colors */
+    --panel-color-text: #000000;
+    --panel-color-text-muted: #808080;
+    --panel-color-link: #0000FF;
+    --panel-color-link-hover: #FF0000;
+    --panel-color-bg-gray: #C0C0C0;
+    --panel-color-bg-white: #FFFFFF;
+    --panel-color-border: #808080;
+    --panel-color-border-light: #DFDFDF;
+}
+
+/* === IMAGE PANEL - No Padding === */
+.file-panel .panel-content:has(.panel-image) {
+    padding: 0;
+    gap: 0;
+}
+
+.panel-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.panel-image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #ffffff;
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+/* === FULLSCREEN MODE === */
+.file-panel.fullscreen {
+    position: fixed !important;
+    inset: 20px !important;
+    width: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    left: 20px !important;
+    top: 60px !important;
+    right: 20px !important;
+    bottom: 20px !important;
+    z-index: 99999 !important;
+}
+
+.file-panel.fullscreen .panel-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.file-panel.fullscreen .panel-content {
+    max-height: none !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 20px;
+    overflow-y: auto;
+}
+
+/* === RESIZE HANDLES === */
+.resize-handle {
+    position: absolute;
+    background: transparent;
+}
+
+.resize-handle.right {
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    cursor: e-resize;
+}
+
+.resize-handle.bottom {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    cursor: s-resize;
+}
+
+.resize-handle.corner {
+    bottom: 0;
+    right: 0;
+    width: 12px;
+    height: 12px;
+    cursor: se-resize;
+}
+
+/* === ISSUE PANE === */
+.issue-pane {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.issue-pane::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: all;
+}
+
+.issue-pane.active {
+    display: flex;
+    opacity: 1;
+    pointer-events: all;
+}
+
+.issue-pane.active .pane-window {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+/* === PANE HEADER === */
+.pane-header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.pane-header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.pane-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.pane-control-btn {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pane-control-btn.close {
+    background: #FF5F57;
+}
+
+.pane-control-btn.minimize,
+.pane-control-btn.maximize {
+    display: none;
+}
+
+.pane-control-btn:hover {
+    transform: scale(1.2);
+    filter: brightness(1.2);
+}
+
+/* === PANE WINDOW SIZES === */
+.pane-window.size-small {
+    width: 65vw;
+    height: 60vh;
+    min-width: 600px;
+    min-height: 450px;
+}
+
+.pane-window.size-medium {
+    width: 80vw;
+    height: 75vh;
+    min-width: 800px;
+    min-height: 600px;
+}
+
+.pane-window.size-large {
+    width: 90vw;
+    height: 85vh;
+    min-width: 1000px;
+    min-height: 750px;
+}
+
+/* === EXPERIENCE VIEW === */
+.experience-view {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.experience-view.active {
+    display: flex;
+}
+
+/* === WINDOW HEADER === */
+.window-header {
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.window-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.window-button {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.window-button:hover {
+    transform: scale(1.15);
+}
+
+/* === CONTENT SECTIONS === */
+.color-base {
+    position: absolute;
+    inset: 0;
+}
+
+.header-section {
+    padding: 60px 80px 40px;
+    text-align: center;
+}
+
+.content-section {
+    padding: 0 200px 80px;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+#textContent {
+    margin-bottom: 60px;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 1024px) {
+    .pane-window {
+        width: 100vw;
+        height: 100vh;
+    }
+
+    .pane-content {
+        padding: 24px;
+    }
+
+    .content-section {
+        padding: 0 100px 80px;
+        max-width: 750px;
+    }
+}
+
+@media (max-width: 768px) {
+    .content-section {
+        padding: 0 40px 60px;
+    }
+
+    .header-section {
+        padding: 40px 30px 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .content-section {
+        padding: 0 20px 40px;
+    }
+
+    .header-section {
+        padding: 30px 20px 20px;
+    }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE - Panel Sizing
+   ======================================== */
+
+@media (max-width: 768px) {
+    /* Floating panels container - scrollable vertical layout */
+    .floating-panels-container {
+        position: fixed;
+        /* top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0; */
+        width: 100%;
+        /* height: 80%; */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 16px 16px;
+        overflow-x: hidden;
+        overflow-y: scroll !important;
+        -webkit-overflow-scrolling: touch;
+        pointer-events: none;
+        box-sizing: border-box;
+        z-index: 10000;
+        overscroll-behavior: contain;
+    }
+
+    /* Enable pointer events only when there are panels */
+    .floating-panels-container:has(.file-panel) {
+        pointer-events: auto;
+    }
+
+    /* Each panel takes most of screen width */
+    .file-panel {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        transform: none !important;
+    }
+
+    /* Panel content scrolls within the panel */
+    .file-panel .panel-content {
+        max-height: none;
+        overflow-y: scroll !important;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        touch-action: auto;
+    }
+
+    /* Ensure panel-text allows scrolling through it */
+    .file-panel .panel-content .panel-text {
+        overflow: visible;
+        height: auto;
+        min-height: 0;
+        flex: 0 0 auto;
+    }
+
+    /* Images in panels should fit */
+    .file-panel .panel-content img,
+    .file-panel .panel-image {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Disable resize handles on mobile */
+    .resize-handle {
+        display: none !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .floating-panels-container {
+        padding: 70px 8px 90px;
+    }
+
+    .file-panel {
+        width: 94vw !important;
+        min-width: 94vw !important;
+        max-width: 94vw !important;
+        min-height: 180px;
+        max-height: none !important;
+        /* margin-bottom: 50px; */
+        position: relative !important;
+        left: auto !important;
+        right: auto !important;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .file-panel .panel-content {
+        max-height: none;
+        touch-action: auto;
+    }
+
+    .panel-header {
+        padding: 10px 12px;
+    }
+
+    .panel-content {
+        padding: 12px;
+    }
+}
+
+/* Panel pagination indicator - hidden */
+.panel-pagination {
+    display: none !important;
+}

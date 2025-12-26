@@ -1,0 +1,239 @@
+/* ========================================
+   EDITORIAL-STYLE "ABOUT" BUTTON ICONS
+   Replacing digital UI symbols with print-inspired designs
+   Matching Aspen's avant-garde aesthetic
+   ======================================== */
+
+/* ========================================
+   BASE STYLING FOR ABOUT ICONS
+   ======================================== */
+
+/* Target the "About" folder icons specifically */
+.folder-item[data-icon-type="info"] .folder-icon,
+.folder-item[data-icon-type="audio"] .folder-icon,
+.folder-item[data-icon-type="video"] .folder-icon {
+    position: relative;
+    overflow: visible !important;
+    font-size: 0 !important; /* Hide the original Unicode character */
+    color: transparent !important;
+}
+
+/* Reset text content visibility */
+.folder-item[data-icon-type="info"] .folder-icon::before,
+.folder-item[data-icon-type="audio"] .folder-icon::before,
+.folder-item[data-icon-type="video"] .folder-icon::before {
+    font-size: 0;
+    content: '';
+}
+
+/* ========================================
+   INFO/TEXT ICON - Stylized Document
+   Editorial layout with asymmetric grid and typewriter lines
+   ======================================== */
+
+/* Document frame with editorial margin */
+.folder-item[data-icon-type="info"] .folder-icon::after {
+    content: '';
+    position: absolute;
+    inset: 15%;
+    border: 2.5px solid var(--theme-primary, rgba(0, 0, 255, 0.7));
+    border-left-width: 5px; /* Editorial margin emphasis */
+    border-radius: 2px;
+    background: linear-gradient(
+        135deg,
+        var(--theme-primary-faded, rgba(0, 0, 255, 0.08)) 0%,
+        transparent 100%
+    );
+    box-shadow:
+        inset 0 0 0 1px var(--theme-primary-faded, rgba(0, 0, 255, 0.15)),
+        0 0 12px var(--theme-primary-faded, rgba(0, 0, 255, 0.2));
+    background-image: repeating-linear-gradient(
+        0deg,
+        var(--theme-primary, rgba(0, 0, 255, 0.3)) 0px,
+        var(--theme-primary, rgba(0, 0, 255, 0.3)) 1.5px,
+        transparent 1.5px,
+        transparent 7px
+    );
+    background-position: 12% 50%;
+    background-size: 70% 65%;
+    background-repeat: no-repeat;
+    transform: rotate(var(--about-icon-rotation, -1deg));
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Hover state for info icon */
+.folder-item[data-icon-type="info"]:hover .folder-icon::after {
+    border-color: var(--theme-primary, rgba(0, 0, 255, 0.9));
+    transform: rotate(0deg) scale(1.05);
+    box-shadow:
+        inset 0 0 0 1px var(--theme-primary-faded, rgba(0, 0, 255, 0.25)),
+        0 0 20px var(--theme-primary-faded, rgba(0, 0, 255, 0.4));
+}
+
+/* ========================================
+   AUDIO ICON - Vinyl Record
+   Concentric grooves and analog aesthetic
+   ======================================== */
+
+/* Vinyl record outer circle */
+.folder-item[data-icon-type="audio"] .folder-icon::after {
+    content: '';
+    position: absolute;
+    inset: 12%;
+    border-radius: 50%;
+    background: repeating-radial-gradient(
+        circle at center,
+        transparent 0%,
+        transparent 10%,
+        var(--theme-primary, rgba(0, 0, 255, 0.25)) 10%,
+        var(--theme-primary, rgba(0, 0, 255, 0.25)) 12%
+    );
+    border: 3px solid var(--theme-primary, rgba(0, 0, 255, 0.6));
+    box-shadow:
+        inset 0 0 20px var(--theme-primary-faded, rgba(0, 0, 255, 0.15)),
+        inset 0 0 0 2px var(--theme-primary-faded, rgba(0, 0, 255, 0.2)),
+        0 0 15px var(--theme-primary-faded, rgba(0, 0, 255, 0.3));
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Center spindle hole with label area */
+.folder-item[data-icon-type="audio"] .folder-icon::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 22%;
+    height: 22%;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 35% 35%,
+        var(--theme-primary-faded, rgba(0, 0, 255, 0.15)) 0%,
+        var(--theme-bg, rgba(0, 0, 0, 0.4)) 50%
+    );
+    border: 2.5px solid var(--theme-primary, rgba(0, 0, 255, 0.7));
+    box-shadow:
+        inset 0 3px 8px rgba(0, 0, 0, 0.5),
+        inset 0 0 0 1px var(--theme-primary-faded, rgba(0, 0, 255, 0.2)),
+        0 0 12px var(--theme-primary-faded, rgba(0, 0, 255, 0.4));
+    z-index: 2;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Hover state for audio icon */
+.folder-item[data-icon-type="audio"]:hover .folder-icon::after {
+    border-color: var(--theme-primary, rgba(0, 0, 255, 0.8));
+    box-shadow:
+        inset 0 0 25px var(--theme-primary-faded, rgba(0, 0, 255, 0.2)),
+        inset 0 0 0 2px var(--theme-primary-faded, rgba(0, 0, 255, 0.3)),
+        0 0 25px var(--theme-primary-faded, rgba(0, 0, 255, 0.5));
+    transform: scale(1.05);
+}
+
+.folder-item[data-icon-type="audio"]:hover .folder-icon::before {
+    border-color: var(--theme-primary, rgba(0, 0, 255, 0.9));
+    box-shadow:
+        inset 0 3px 8px rgba(0, 0, 0, 0.6),
+        inset 0 0 0 1px var(--theme-primary-faded, rgba(0, 0, 255, 0.3)),
+        0 0 18px var(--theme-primary-faded, rgba(0, 0, 255, 0.6));
+}
+
+/* ========================================
+   VIDEO ICON - Film Sprocket Frame
+   Cinema aesthetic with retro film reel look
+   ======================================== */
+
+/* Film frame border */
+.folder-item[data-icon-type="video"] .folder-icon::after {
+    content: '';
+    position: absolute;
+    inset: 15%;
+    border: 3px solid var(--theme-primary, rgba(0, 0, 255, 0.65));
+    border-radius: 3px;
+    background:
+        /* Sprocket holes on sides */
+        repeating-linear-gradient(
+            0deg,
+            transparent 0%,
+            transparent 18%,
+            var(--theme-bg, rgba(0, 0, 0, 0.25)) 18%,
+            var(--theme-bg, rgba(0, 0, 0, 0.25)) 22%,
+            transparent 22%,
+            transparent 100%
+        ),
+        linear-gradient(
+            135deg,
+            var(--theme-primary-faded, rgba(0, 0, 255, 0.06)) 0%,
+            transparent 100%
+        );
+    box-shadow:
+        inset 0 0 0 2px var(--theme-primary-faded, rgba(0, 0, 255, 0.15)),
+        0 0 15px var(--theme-primary-faded, rgba(0, 0, 255, 0.25));
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Play triangle symbol */
+.folder-item[data-icon-type="video"] .folder-icon::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-40%, -50%);
+    width: 0;
+    height: 0;
+    border-left: 20px solid var(--theme-primary, rgba(0, 0, 255, 0.6));
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    filter: drop-shadow(0 0 10px var(--theme-primary-faded, rgba(0, 0, 255, 0.4)));
+    z-index: 2;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Hover state for video icon */
+.folder-item[data-icon-type="video"]:hover .folder-icon::after {
+    border-color: var(--theme-primary, rgba(0, 0, 255, 0.85));
+    box-shadow:
+        inset 0 0 0 2px var(--theme-primary-faded, rgba(0, 0, 255, 0.25)),
+        0 0 20px var(--theme-primary-faded, rgba(0, 0, 255, 0.4));
+    transform: scale(1.05);
+}
+
+.folder-item[data-icon-type="video"]:hover .folder-icon::before {
+    border-left-color: var(--theme-primary, rgba(0, 0, 255, 0.8));
+    filter: drop-shadow(0 0 15px var(--theme-primary-faded, rgba(0, 0, 255, 0.6)));
+}
+
+/* ========================================
+   OPTIONAL: ROTATION ANIMATION FOR AUDIO
+   Subtle vinyl spinning effect on hover
+   ======================================== */
+
+@keyframes vinylSpin {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+.folder-item[data-icon-type="audio"]:hover .folder-icon::before {
+    animation: vinylSpin 4s linear infinite;
+}
+
+/* ========================================
+   THEME ADAPTATION NOTES
+   The About icons automatically adapt to issue themes through CSS custom properties.
+   These icons inherit the --theme-primary color from the active issue's theme.
+
+   Default theme (no issue active):
+   - Info: Blue editorial document
+   - Audio: Blue vinyl record
+   - Video: Blue film frame
+
+   When an issue is active (body.issue-X-active):
+   - Icons inherit that issue's primary color scheme
+   - Example: Issue 3 (Pop Art) = Magenta icons
+   - Example: Issue 4 (McLuhan) = Tech green icons
+   - Example: Issue 9 (Psychedelic) = Color-shifting icons
+   ======================================== */

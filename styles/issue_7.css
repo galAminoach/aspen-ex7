@@ -1,29 +1,116 @@
-/* Issue 7 - British: Mod brights + muted print-era tones */
+/* ========================================
+   ISSUE 7 - BRITISH
+   Mod brights + muted print-era tones
+   Folded corner / crease lines (flat-pack)
+   ======================================== */
 
-/* Background Color */
+/* === BACKGROUND & BASE === */
 body.issue-7-active,
 .issue-pane.issue-7-active {
     background: #F0EDE5 !important;
-}
-
-/* Universal border definition for Issue 7 */
-body.issue-7-active .border,
-body.issue-7-active .status-bar,
-body.issue-7-active .list-header {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
 }
 
 body.issue-7-active .status-bar {
     background: #F0EDE5 !important;
 }
 
-/* View Transition Animation */
-@keyframes issue7ViewTransition {
-    0%, 100% { transform: translateY(0); opacity: 1; }
-    50% { transform: translateY(-10px); opacity: 0.8; filter: drop-shadow(0 10px 20px rgba(65, 105, 225, 0.5)); }
+/* === BORDERS === */
+body.issue-7-active .border,
+body.issue-7-active .status-bar,
+body.issue-7-active .list-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
 }
 
-/* Hover Effect - Elegant and refined */
+/* === FOLDER FRAMES === */
+body.issue-7-active .folder-icon,
+.issue-7-view .folder-icon,
+.desktop .folder-item[data-issue="7"] .folder-icon,
+.screensaver .folder-item[data-issue="7"] .folder-icon {
+    border-radius: 4px !important;
+    border: 3px solid rgba(0, 0, 0, 0.15) !important;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12) !important;
+    /* Dramatic dog-ear fold */
+    clip-path: polygon(
+        0 0,
+        calc(100% - 36px) 0,
+        100% 36px,
+        100% 100%,
+        0 100%
+    ) !important;
+    position: relative;
+}
+
+/* Fold triangle */
+body.issue-7-active .folder-icon::after,
+.issue-7-view .folder-icon::after,
+.desktop .folder-item[data-issue="7"] .folder-icon::after,
+.screensaver .folder-item[data-issue="7"] .folder-icon::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg,
+        rgba(0, 0, 0, 0.25) 0%,
+        rgba(0, 0, 0, 0.12) 100%);
+    clip-path: polygon(100% 0, 100% 100%, 0 0);
+    pointer-events: none;
+    border-left: 2px solid rgba(0, 0, 0, 0.15);
+    border-bottom: 2px solid rgba(0, 0, 0, 0.15);
+}
+
+/* Crease shadow on hover */
+/* body.issue-7-active .folder-item:hover .folder-icon::before,
+.issue-7-view .folder-item:hover .folder-icon::before,
+.desktop .folder-item[data-issue="7"]:hover .folder-icon::before,
+.screensaver .folder-item[data-issue="7"] .folder-icon::before {
+    background: linear-gradient(90deg,
+        rgba(0, 0, 0, 0.08) 0%,
+        transparent 2%,
+        transparent 48%,
+        rgba(0, 0, 0, 0.12) 50%,
+        transparent 52%,
+        transparent 98%,
+        rgba(0, 0, 0, 0.08) 100%) !important;
+    box-shadow: inset 4px 0 8px rgba(0, 0, 0, 0.15),
+                inset -4px 0 8px rgba(0, 0, 0, 0.15);
+} */
+
+/* === GALLERY THUMBNAILS === */
+/* body.issue-7-active .gallery-thumbnail-item,
+body.issue-7-active .gallery-thumbnail-item > div,
+.issue-7-view .gallery-thumbnail-item,
+.issue-7-view .gallery-thumbnail-item > div {
+    border-radius: 3px !important;
+    border: 2px solid rgba(0, 0, 0, 0.15) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12) !important;
+    clip-path: polygon(
+        0 0, calc(100% - 24px) 0, 100% 24px,
+        100% 100%, 0 100%
+    ) !important;
+    position: relative;
+} */
+
+/* body.issue-7-active .gallery-thumbnail-item::after,
+.issue-7-view .gallery-thumbnail-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(135deg,
+        rgba(0, 0, 0, 0.2) 0%,
+        rgba(0, 0, 0, 0.1) 100%);
+    clip-path: polygon(100% 0, 100% 100%, 0 0);
+    pointer-events: none;
+    border-left: 1px solid rgba(0, 0, 0, 0.15);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    z-index: 10;
+} */
+
+/* === HOVER ANIMATIONS === */
 .issue-7-hover:hover {
     animation: issue7HoverElegant 1.8s ease-in-out infinite !important;
     transform-style: preserve-3d;
@@ -38,13 +125,19 @@ body.issue-7-active .status-bar {
     }
 }
 
-/* Click Flash Animation */
+/* === VIEW TRANSITION === */
+@keyframes issue7ViewTransition {
+    0%, 100% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(-10px); opacity: 0.8; filter: drop-shadow(0 10px 20px rgba(65, 105, 225, 0.5)); }
+}
+
+/* === CLICK FLASH === */
 @keyframes issue7ClickFlash {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-10px); filter: drop-shadow(0 10px 30px rgba(255, 215, 0, 1)) brightness(1.5); }
 }
 
-/* Screensaver Animation - Elegant Float */
+/* === SCREENSAVER === */
 .screensaver-issue-7 .screensaver-folder {
     animation: screenFloat 3s ease-in-out infinite;
 }
@@ -54,3 +147,141 @@ body.issue-7-active .status-bar {
     50% { transform: translateY(-15px); }
 }
 
+/* ========================================
+   AUDIO PANEL - Issue 7 Theme
+   British mod aesthetic - Matching letterprint panel style
+   ======================================== */
+
+/* === FILE PANEL WRAPPER - Frameless like letterprint === */
+/* body.issue-7-active .file-panel.audio-panel,
+.issue-7-view .file-panel.audio-panel {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+} */
+
+/* === PANEL HEADER - Letterprint Style === */
+/* body.issue-7-active .file-panel.audio-panel > .panel-header,
+.issue-7-view .file-panel.audio-panel > .panel-header {
+    background: #FFFFFF !important;
+    border: 3px solid #000000 !important;
+    border-bottom: none !important;
+    padding: 8px 12px;
+    box-shadow: none !important;
+} */
+
+/* === PANEL CONTROLS === */
+/* body.issue-7-active .file-panel.audio-panel .panel-controls,
+.issue-7-view .file-panel.audio-panel .panel-controls {
+    gap: 8px;
+} */
+/* 
+body.issue-7-active .file-panel.audio-panel .panel-control-btn,
+.issue-7-view .file-panel.audio-panel .panel-control-btn {
+    width: 14px;
+    height: 14px;
+} */
+
+/* === PANEL CONTENT - Letterprint Style with White Background === */
+/* body.issue-7-active .file-panel.audio-panel > .panel-content,
+.issue-7-view .file-panel.audio-panel > .panel-content {
+    background: #FFFFFF !important;
+    border: 3px solid #000000 !important;
+    border-top: none !important;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    padding: 32px 36px;
+    overflow-y: auto;
+    overflow-x: hidden;
+} */
+
+/* === AUDIO PANEL INNER - Override dark theme for Issue 7 === */
+/* body.issue-7-active .audio-panel,
+.issue-7-view .audio-panel {
+    background: transparent !important;
+    color: #1a1a1a;
+} */
+
+/* body.issue-7-active .audio-panel .panel-content,
+.issue-7-view .audio-panel .panel-content {
+    background: transparent !important;
+    max-width: none;
+    width: 100%;
+} */
+
+/* === TEXT COLORS - Dark on light === */
+/* body.issue-7-active .audio-title,
+.issue-7-view .audio-title,
+body.issue-7-active .artist-name,
+.issue-7-view .artist-name {
+    color: #1a1a1a;
+}
+
+body.issue-7-active .album-title,
+.issue-7-view .album-title {
+    color: #333333;
+}
+
+body.issue-7-active .audio-artist,
+.issue-7-view .audio-artist,
+body.issue-7-active .album-credits,
+.issue-7-view .album-credits {
+    color: #555555;
+}
+
+body.issue-7-active .audio-meta,
+.issue-7-view .audio-meta {
+    color: #777777;
+}
+
+body.issue-7-active .artist-name::before,
+.issue-7-view .artist-name::before,
+body.issue-7-active .album-title::before,
+.issue-7-view .album-title::before {
+    color: #888888;
+} */
+
+/* === TRACK LIST - Issue 7 Color Overrides Only === */
+/* body.issue-7-active .track-title,
+.issue-7-view .track-title {
+    color: #1a1a1a;
+}
+
+body.issue-7-active .track-subtitle,
+.issue-7-view .track-subtitle {
+    color: #555555;
+}
+
+body.issue-7-active .track-link,
+.issue-7-view .track-link {
+    color: #C9A66B;
+}
+
+body.issue-7-active .track-link:hover,
+.issue-7-view .track-link:hover {
+    background: #1a1a1a;
+    color: #FFFFFF;
+} */
+
+/* === ALBUM ART === */
+/* body.issue-7-active .audio-album-art,
+.issue-7-view .audio-album-art {
+    border: 2px solid #1a1a1a;
+} */
+
+/* === Artist Info === */
+/* body.issue-7-active .artist-name,
+.issue-7-view .artist-name {
+    color: #1a1a1a;
+}
+
+body.issue-7-active .album-title,
+.issue-7-view .album-title {
+    color: #333333;
+}
+
+body.issue-7-active .artist-name::before,
+.issue-7-view .artist-name::before,
+body.issue-7-active .album-title::before,
+.issue-7-view .album-title::before {
+    color: #888888;
+} */

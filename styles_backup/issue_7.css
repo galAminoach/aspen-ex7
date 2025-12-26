@@ -1,0 +1,56 @@
+/* Issue 7 - British: Mod brights + muted print-era tones */
+
+/* Background Color */
+body.issue-7-active,
+.issue-pane.issue-7-active {
+    background: #F0EDE5 !important;
+}
+
+/* Universal border definition for Issue 7 */
+body.issue-7-active .border,
+body.issue-7-active .status-bar,
+body.issue-7-active .list-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+body.issue-7-active .status-bar {
+    background: #F0EDE5 !important;
+}
+
+/* View Transition Animation */
+@keyframes issue7ViewTransition {
+    0%, 100% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(-10px); opacity: 0.8; filter: drop-shadow(0 10px 20px rgba(65, 105, 225, 0.5)); }
+}
+
+/* Hover Effect - Elegant and refined */
+.issue-7-hover:hover {
+    animation: issue7HoverElegant 1.8s ease-in-out infinite !important;
+    transform-style: preserve-3d;
+}
+
+@keyframes issue7HoverElegant {
+    0%, 100% {
+        transform: perspective(800px) rotateY(0deg);
+    }
+    50% {
+        transform: perspective(800px) rotateY(8deg);
+    }
+}
+
+/* Click Flash Animation */
+@keyframes issue7ClickFlash {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); filter: drop-shadow(0 10px 30px rgba(255, 215, 0, 1)) brightness(1.5); }
+}
+
+/* Screensaver Animation - Elegant Float */
+.screensaver-issue-7 .screensaver-folder {
+    animation: screenFloat 3s ease-in-out infinite;
+}
+
+@keyframes screenFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+

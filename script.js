@@ -1,5 +1,94 @@
-// Items database with varied sizes and rotations for edgy look
-        // Content for each issue
+// Mobile detection and responsive utilities
+        const isMobile = () => {
+            return window.innerWidth <= 768;
+        };
+
+        // Check if device has touch capability
+        const hasTouchCapability = () => {
+            return ('ontouchstart' in window) ||
+                   (navigator.maxTouchPoints > 0) ||
+                   (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+        };
+
+        // Track if we're in a touch environment
+        let isTouchDevice = hasTouchCapability();
+
+        // Also set on first touch for certainty
+        window.addEventListener('touchstart', function onFirstTouch() {
+            isTouchDevice = true;
+            document.body.classList.add('touch-device');
+            window.removeEventListener('touchstart', onFirstTouch);
+        }, { passive: true });
+
+        // Add touch-device class immediately if detected
+        if (isTouchDevice) {
+            document.body.classList.add('touch-device');
+        }
+
+        // ========================================
+        // GLOBAL DRAG MODE for mobile
+        // ========================================
+        let isGlobalDragMode = false;
+        let globalLongPressTimer = null;
+        const GLOBAL_LONG_PRESS_DURATION = 500;
+
+        function enterGlobalDragMode() {
+            if (isGlobalDragMode) return;
+            isGlobalDragMode = true;
+            document.body.classList.add('drag-mode');
+
+            // Add wiggle to ALL draggable items
+            document.querySelectorAll('.folder-item').forEach(item => {
+                item.classList.add('wiggle');
+            });
+            document.querySelectorAll('.file-panel').forEach(panel => {
+                panel.classList.add('wiggle');
+            });
+
+            // Haptic feedback
+            if (navigator.vibrate) navigator.vibrate(50);
+        }
+
+        function exitGlobalDragMode() {
+            if (!isGlobalDragMode) return;
+            isGlobalDragMode = false;
+            document.body.classList.remove('drag-mode');
+
+            // Remove wiggle from ALL items
+            document.querySelectorAll('.folder-item').forEach(item => {
+                item.classList.remove('wiggle', 'dragging');
+            });
+            document.querySelectorAll('.file-panel').forEach(panel => {
+                panel.classList.remove('wiggle', 'dragging');
+            });
+        }
+
+        // Exit drag mode when tapping on empty space
+        document.addEventListener('touchstart', (e) => {
+            if (!isGlobalDragMode) return;
+
+            const target = e.target;
+            const isOnDraggable = target.closest('.folder-item') || target.closest('.file-panel');
+
+            if (!isOnDraggable) {
+                // Tapped outside - exit drag mode
+                exitGlobalDragMode();
+            }
+        }, { passive: true });
+
+        // Also exit on click for desktop testing
+        document.addEventListener('click', (e) => {
+            if (!isGlobalDragMode) return;
+
+            const target = e.target;
+            const isOnDraggable = target.closest('.folder-item') || target.closest('.file-panel');
+
+            if (!isOnDraggable) {
+                exitGlobalDragMode();
+            }
+        });
+
+        // Items database
         const issueContents = {
             1: [
                 { number: 1, title: 'The Container', subtitle: 'George Lois, Tom Courtos, Ralph Tuzzo', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo1.gif', size: 140, aspectRatio: 1.1 },
@@ -146,321 +235,271 @@
             ]
         };
 
-        // ASPEN MAGAZINE - All 10 Issues (1965-1971)
-        const items = [
-            {
-                number: 1,
-                title: 'Black Box',
-                subtitle: 'George Lois',
-                imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo1.gif',
-                size: 120,
-                aspectRatio: 1.4  // slightly tall box
-            },
-            {
-                number: 2,
-                title: 'White Box',
-                subtitle: 'Phyllis Johnson',
-                imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif',
-                size: 180,
-                aspectRatio: 1.0  // LARGE square box
-            },
-            {
-                number: 3,
-                title: 'Pop Art Issue',
-                subtitle: 'Andy Warhol',
-                imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif',
-                size: 210,
-                aspectRatio: 1.2  // large, slightly wide
-            },
-            {
-                number: 4,
-                title: 'McLuhan Issue',
-                subtitle: 'Quentin Fiore',
-                imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif',
-                size: 90,
-                aspectRatio: 1.15  // small, slightly wide
-            },
-            {
-                number: 5,
-                title: 'Minimalism Issue',
-                subtitle: 'Brian O\'Doherty',
-                imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo1.gif',
-                size: 110,
-                aspectRatio: 0.7  // medium-large, slightly tall
-            },
-            {
-                number: 6,
-                title: 'Performance Art Issue',
-                subtitle: 'Mario Amaya',
-                imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif',
-                size: 240,
-                aspectRatio: 0.9  // LARGE, tall portfolio format
-            },
-            {
-                number: 7,
-                title: 'British Issue',
-                subtitle: 'Mario Amaya',
-                imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif',
-                size: 200,
-                aspectRatio: 0.9  // medium, slightly wide
-            },
-            {
-                number: 8,
-                title: 'Fluxus Issue',
-                subtitle: 'Dan Graham',
-                imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif',
-                size: 70,
-                aspectRatio: 1.6  // small, slightly tall
-            },
-            {
-                number: 9,
-                title: 'Psychedelic Issue',
-                subtitle: 'Angus MacLise',
-                imageUrl: 'https://ubu.com/aspen/aspen9/images/index9illo1.gif',
-                size: 220,
-                aspectRatio: 0.9  // large, wide format
-            },
-            {
-                number: 10,
-                title: 'Japanese Issue',
-                subtitle: 'Jon Hendricks',
-                imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg',
-                size: 120,
-                aspectRatio: 1.95  // medium, slightly tall
-            },
-            {
-                number: 'doc1',
-                title: 'About ASPEN',
-                // subtitle: 'What it was and how it began',
-
-                subtitle: '',
-                imageUrl: 'ℹ',  // info symbol (different style)
-                size: 85,
-                aspectRatio: 1.0 // square
-            },
-            {
-                number: 'doc2',
-                title: 'About The<br>Phonograph<br>Recordings',
-                // subtitle: 'What's in the audio exhibits',
-
-                subtitle: '',
-                imageUrl: '♫',  // beamed musical notes
-                size: 85,
-                aspectRatio: 1.0  // square
-            },
-            {
-                number: 'doc3',
-                title: 'About The <br>Films',
-                // subtitle: 'What\'s in the movie exhibits',
-
-                subtitle: '',
-                imageUrl: '▶',  // play button
-                size: 85,
-                aspectRatio: 1.0  // square
-            }
+        // Desktop items (for main index page)
+        let items = [
+            { number: 1, title: 'The Groundbreakers', subtitle: 'Fall 1965', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo1.gif', size: 140, aspectRatio: 1.1 },
+            { number: 2, title: 'White Box', subtitle: 'Winter 1966', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 130, aspectRatio: 0.9 },
+            { number: 3, title: 'Pop Art Issue', subtitle: 'Fall 1966', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 160, aspectRatio: 1.25 },
+            { number: 4, title: 'McLuhan Issue', subtitle: 'Fall 1966', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 140, aspectRatio: 0.8 },
+            { number: 5, title: 'Minimalism Issue', subtitle: 'Fall 1967', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo1.gif', size: 140, aspectRatio: 1.15 },
+            { number: 6, title: 'Performance Art', subtitle: 'Fall 1967', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 120, aspectRatio: 0.75 },
+            { number: 7, title: 'British Issue', subtitle: 'Fall 1970', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif', size: 130, aspectRatio: 1.3 },
+            { number: 8, title: 'Conceptual Art', subtitle: 'Fall 1970', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 120, aspectRatio: 0.85 },
+            { number: 9, title: 'Psychedelic Issue', subtitle: 'Fall 1970', imageUrl: 'https://ubu.com/aspen/aspen9/images/goeleregan02.gif', size: 200, aspectRatio: 1.25 },
+            { number: 10, title: 'Japanese Issue', subtitle: 'Fall 1970', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 140, aspectRatio: 0.95 },
+            { number: 'doc1', title: 'About ASPEN', subtitle: '', imageUrl: 'ℹ', size: 85, aspectRatio: 1.0 },
+            { number: 'doc2', title: 'About The<br>Phonograph<br>Recordings', subtitle: '', imageUrl: '♫', size: 85, aspectRatio: 1.0 },
+            { number: 'doc3', title: 'About The<br>Films', subtitle: '', imageUrl: '▶', size: 85, aspectRatio: 1.0 }
         ];
 
-        // FILES SYSTEM - Files within items (keyed by 'issueNumber-itemNumber')
+        // Item files (documents attached to specific items in issues)
         const itemFiles = {
-            '9-2': [
+            '3-3': [
                 {
-                    id: 'invasion-1',
-                    name: 'Maya wakes to pigeons',
-                    type: 'image',
-                    extension: 'jpg',
-                    url: 'https://ubu.com/aspen/aspen9/images/invasion1.jpg',
-                    caption: 'Maya wakes to pigeons in a ghostly light.',
-                    size: 'medium'  // small, medium, large
-                },
-                {
-                    id: 'invasion-2',
-                    name: 'Lightnings descend',
-                    type: 'image',
-                    extension: 'jpg',
-                    url: 'https://ubu.com/aspen/aspen9/images/invasion2.jpg',
-                    caption: 'Lightnings descend in cascades of liquid gold.',
-                    size: 'large'
-                },
-                {
-                    id: 'invasion-3',
-                    name: 'Palace of light',
-                    type: 'image',
-                    extension: 'jpg',
-                    url: 'https://ubu.com/aspen/aspen9/images/invasion3.jpg',
-                    caption: 'The Palace of Light opens its portals.',
-                    size: 'small'
-                },
-                {
-                    id: 'invasion-4',
-                    name: 'Celestial spheres',
-                    type: 'image',
-                    extension: 'jpg',
-                    url: 'https://ubu.com/aspen/aspen9/images/invasion4.jpg',
-                    caption: 'Celestial spheres rotate in sacred geometry.',
-                    size: 'medium'
-                },
-                {
-                    id: 'invasion-5',
-                    name: 'Metamorphosis begins',
-                    type: 'image',
-                    extension: 'jpg',
-                    url: 'https://ubu.com/aspen/aspen9/images/invasion5.jpg',
-                    caption: 'Metamorphosis begins in the eternal moment.',
-                    size: 'large'
-                },
-                {
-                    id: 'invasion-6',
-                    name: 'Return to source',
-                    type: 'image',
-                    extension: 'jpg',
-                    url: 'https://ubu.com/aspen/aspen9/images/invasion6.jpg',
-                    caption: 'Return to source. All beginnings are here.',
-                    size: 'medium'
-                },
-                {
-                    id: 'metadata-txt',
-                    name: 'Metadata.txt',
+                    id: 'bandstand-page-1',
+                    name: 'Page 1',
                     type: 'text',
                     extension: 'txt',
-                    content: `<h1>From The Invasion of Thunderbolt Pagoda</h1>
+                    panelType: 'letterprint-panel',
+                    panelSize: { width: 480, height: 600 },
+                    content: `<div class="letterprint-panel">
+                        <div class="panel-content">
+                            <header class="letterprint-letterhead">
+                             <div class="letterprint-title-block">
+                                <h1 class="letterprint-title">The View from the Bandstand</h1>
+                                <p class="letterprint-byline">by <span class="autor">Lou Reed</span></p>
+                            </div>
+                            </header>
 
-<h3>Credits</h3>
-<p><strong>Photography:</strong> Ira Cohen and Bill Devore<br>
-<strong>Year:</strong> 1971<br>
-<strong>Issue:</strong> ASPEN 9 - The Psychedelic Issue</p>
+                           
 
-<h2>Format</h2>
-<p><strong>Six Perforated Postcards</strong><br>
-Accordion-folded with captions on reverse</p>
+                            <article class="letterprint-body">
+                            <div class="letterhead-tagline">Sheet 1 of 4</div>
 
-<h2>About This Work</h2>
-<p>This series documents the visionary experience of the Invasion of Thunderbolt Pagoda, a meditation on transformation and transcendence captured through psychedelic color photography.</p>
+                             <div class="letterprint-verse">
+                                    <p>Life among the Poobahs or ""I love you Eddie, but so does Betty, 'cause you're such a handsome guy.... "</p>   
+                            </div>
 
-<p>The postcards serve as individual meditations, each revealing a layer of spiritual metamorphosis. The perforations allow viewers to separate and collect individual moments of enlightenment.</p>
+                                <p>Of course it had to happen, it really had to happen, it was the natural end to Beethoven's Ninth. Everyone was getting sicker and looking like a wolverine while the people pushed colleges. Dirty buildings with lawns for people to lie on blankets. Well-groomed wasps or purposefully disheveled sensitives reading Spengler. But meanwhile everything was dead. Writing was dead, movies were dead. Everybody sat like an unpeeled orange. But the music was so beautiful.</p>
 
-<h2>Visual Language</h2>
-<p>The color palette shifts through warm oranges, cool blues, and luminous magentas—representing the passage through different states of consciousness.</p>
+                                <p>All the bastards that you were supposed to feel sorry for and fight wars for were screaming, "Look at the freaks in Central Park with transistors up their heads. " Tom Wolfe drew clever cartoons and people admired his vocabulary, forgetting he was dead and sucking blood. William B. Williams, circa 1400, appeared on David Susskind, benevolent, genial ("Please don't hate me, I must play the devil's advocate") trying to put down Phil Spector, maker of the beautiful music with those beautiful drum tag endings, Phillie's drummers reaching at the end of each chorus for the moment. And William B. wanted to tell Phil about coloured music, with his slick parted hair and tie pins and Nat King Cole mumblings.</p>
 
-<p><strong>Editors:</strong> Angus MacLise and Hetty MacLise</p>`,
-                    size: 'small'
+                                <p>And through all those years were those beautiful rock groups, tweeting and chirping like mesmerized sparrows, and if you weren't dead, you psyched in now, because it was now and no one had made a good book, a good movie, just bullshit over and over. Only the music, and now Robert Lowell, up for a poetry prize without a decent word ever written. The only decent poetry of this century was that recorded on rock-and-roll records. Everybody knew that. Who you going to rap with. Little Bobby Lowell or Richard Penniman alias Little Richard, our thrice-retired preacher. The incomparable E. McDaniels, otherwise known as Bo Diddley.</p>
+
+                                <p>Giving Robert Lowell any kind of poetry prize is obscene. Ditto worrying about Ezra Pound. And the Yale Poetry series. The colleges are meant to kill. Four years in which to kill you. And if you don't extend your stay, the draft, by and for old people, waits to kill you. Kill your instincts, your love, the music. The music is the only live, living thing. Draft only those over forty. It's their war, let them kill each other.</p>
+
+                                <p>The music going on and on. When Johnny Ace died, everyone was sad. Black arm bands in school. The early fifties, the first race music to make it to N. Y. white station. Alan Freed, the great father, clipped, fast speech and table pounding. The Jesters, Diablos, Coney Island Kids, Elica and the Rockaways. Old people in Hollywood rock-and-roll movies wearing their pants around their nipples.</p>
+                            
+                                <div class="letterprint-verse">
+                                    <p>	""OOOOooooooohhhh wwwwhhhheeeeeee oooohhh, it's later for you baby. "</p> 
+                                    <p>	""Fred you can't go to N.Y. and expect to live on $75 a week. "</p>     
+                            </div>
+                               
+                            </article>
+
+                            <div class="letterprint-page-number">— 1 —</div>
+                        </div>
+                    </div>`,
+                    size: 'medium'
                 },
                 {
-                    id: 'notes-txt',
-                    name: 'Artist Notes.txt',
+                    id: 'bandstand-page-2',
+                    name: 'Page 2',
                     type: 'text',
                     extension: 'txt',
-                    content: `<h1>Artist Statement</h1>
-<h3>Ira Cohen and Bill DeVore</h3>
+                    panelType: 'letterprint-panel',
+                    panelSize: { width: 480, height: 600 },
+                    content: `<div class="letterprint-panel">
+                        <div class="panel-content">
+                            <div class="letterhead-tagline">Sheet 2 of 4</div>
 
-<h2>The Vision</h2>
-<p>The Invasion of Thunderbolt Pagoda represents a collaborative journey into the visual language of transcendence. Working with psychedelic color film processes, we sought to capture the ineffable experience of spiritual awakening.</p>
+                            <article class="letterprint-body">
+                            <p> The dead way of doing it, it, the word it, no talking, titillation, but no coming across. And William B. Williams knows coloured music. The only poetry of the last 20 years was and is in the music on the radio. The colleges have to be destroyed. They're dangerous. Music appreciation courses. Metaphysical poetry. Theology. Playboy jazz polls. Tests. Papers. Psychological tests. Doctors trying to "cure" the freaks while they gulp pills. Rushing with the music. It's the music that kept us all intact. It's the music that kept us from going crazy. Folk music. That's music on the radio. You should have two radios. In case one gets broken. Live music is bad these days because records are better. Life in a speaker. </p>
 
-<h2>Portal to Consciousness</h2>
-<p>Each image is a portal—a gateway into the consciousness-expanding realm where the mundane world dissolves into pure light and geometric harmony. The "Thunderbolt Pagoda" exists both as a physical location and as a metaphorical structure—a mandala of enlightenment.</p>
+                            <p>Rock-and-roll gobbled up all influences. Better blues musicians than the folk blues people. Better electronic music than the electronic people (i.e. England's the Who; N.Y. 's Velvet Underground.) Classical music's so simple. Really, anyone can write it. Anyone. It's a phase like teething. If you tie a contact mike to a new-born baby and spin it by the umbilical cord, think of the sound. The freaks are winning, there's no doubt about it, everyone better empty their pockets.</p>
 
-<h2>The Format as Medium</h2>
-<p>The accordion-fold format allows viewers to experience the work both as a singular meditation and as a sequence of revelations. Like the petals of a lotus, each postcard unfolds to reveal new dimensions.</p>
+                            <p>In the fifties there was the four chord school, C, Am, F, G. If you knew these you could play 400 songs and the top 20 - "Blanche, " "Why Don't You Write Me, " "In the Still of the Night. " Elvis was three chords, E, A, B. 7 billion groups, the music was inescapable, it sank into everyone's blood and Fender was the guitar. Then for awhile bullshit music. Pat Boone. Pat Boone imitating, covering every Fats Domino and Little Richard Record, putting down the freaks. White bucks and Columbia Teachers College ("I'd rather see my children dead than live under communism"). Balding Pat.</p>
 
-<h2>Technical Process</h2>
-<p>The technical process involved extensive work with color saturation, light diffusion, and temporal layering to create images that seem to vibrate with their own inner luminescence.</p>
+                                <div class="letterprint-divider line"> </div>
+                                <div class="letterprint-verse">
+                                <p>woke up this morning with a feeling of despair
+looking for my baby and she wasn't there
+heard someone knockin and much to my surprise
+there stood my baby lookin in my eyes
+crazy little momma come knock knock knockin
+just like she did before
+ya ya ya ya ya
+ya ya ya ya ya yae yi yayayayayaya
+eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>  
+                              </div>
 
-<h2>Spirit of ASPEN</h2>
-<p>This work was created in the spirit of ASPEN Magazine's mission: to be "the first three-dimensional magazine," expanding beyond the flat page into experiential, multi-sensory art.</p>`,
+                              <p> How can they give Robert Lowell a poetry prize. Richard Wilbur. It's a joke. What about the EXCELLENTS, Martha end the Vandellas (Holland, Dozier, Holland; Jeff Barry, Wile Greenwich; Bachrach and David; Carol King and Gerry Goffin, the best song-writing teams in America. ) Will none of the powers that be realize what Brian Wilson did with THE CHORDS. Phil Spector being made out to be some kind of aberration when he put out the best record ever made, "You've Lost that Lovin Feeling. "</p>
+
+                              <p>We all made love to the music. And the word love was used and used and used in all the music. Over used, again and again, because that's where it was at. Still lingering idiots over Cole Porter, cheap cocktail sentiment and wit, Julie Styne, Irving Berlin, Rodgers and Hammerstein.</p>
+
+                                
+                                    <p>Rock-and-roll is honest. It's the only honest thing left. When a kid stands up and sings, he means it. There's no pretense, no academic garbage, no grant money. Just the truth.</p>
+                            <div class="letterprint-quote">
+                            <p> ""Shake it up baby."</p>
+                            </div>
+                                                                         
+
+                              </article>
+
+                            <div class="letterprint-page-number">— 2 —</div>
+                        </div>
+                    </div>`,
                     size: 'medium'
+                },
+                {
+                    id: 'bandstand-page-3',
+                    name: 'Page 3',
+                    type: 'text',
+                    extension: 'txt',
+                    panelType: 'letterprint-panel',
+                    panelSize: { width: 480, height: 600 },
+                    content: `<div class="letterprint-panel">
+                        <div class="panel-content">
+                            <div class="letterhead-tagline">Sheet 3 of 4</div>
+
+                            <article class="letterprint-body">
+                            <p>Bo Diddley, unheralded genius of our time, who developed guitar techniques and sounds that just now are being appropriated.</p>
+                            <p>Today you know music when you play. But there'd be nothing now without then. And there was a reaction against the Broadway music, middle of the road radio cretin music. How sad Richie Valens died. Give him a prize.</p>
+                                
+                            <div class="letterprint-verse">
+                                    <p>	""ooohhhhhh Donna '/br'ooohhhhhh Donna"</p>
+                                </div>
+
+                                <p>Have you ever listened to "You've Lost That Lovin Feeling, " where the girls are saying oohhhh and suddenly, naturally, just right, come in with "Baby, " against Bill Medley's building vocal line. Repetition. Every head in America must know the last three drum choruses of "Dawn" by the Four Seasons. Paradiddles. Repetition.</p>
+
+                                <p>Repetition is so fantastic, anti-glop. Listening to a dial tone in Bb, until American Tel & Tel messed and turned it into a mediocre whistle, was fine. Short waves minus an antenna give off various noises, band wave pops and drones, hums, that can be tuned at will and which are very beautiful. Eastern music is allowed to have repetition. That's ok for glops with strawhats and dulcimers between their blue legs... they don't listen to it, or see it, but they sanction it. Andy Warhol's movies are so repetitious sometimes, so so beautiful. Probably the only interesting films made in the U. S. Rock-and-roll films. Over and over and over. Reducing things to their final joke. Which is so pretty.</p>
+
+                                <div class="letterprint-verse">
+                                    <p>	""Sally go 'round the roses '/br'roses they won't hurt you"</p>
+                                </div>
+
+                                הייתי פה
+
+                                <div class="letterprint-divider ornament">★ ★ ★</div>
+
+                                <p>The glops don't understand any of this. The glops are the people who run things. The professors and the critics and the people who give out awards. They don't understand that something important is happening. They can't hear it. Their ears are full of their own importance.</p>
+
+                                <p>Pat Boone is a criminal. He took "Tutti Frutti" and made it safe for white people. He took the soul out of it and left nothing. That's what happens when the glops get hold of something real. They bleach it. They neuter it. They kill it.</p>
+                            </article>
+
+                            <div class="letterprint-page-number">— 3 —</div>
+                        </div>
+                    </div>`,
+                    size: 'medium'
+                },
+                {
+                    id: 'bandstand-page-4',
+                    name: 'Page 4',
+                    type: 'text',
+                    extension: 'txt',
+                    panelType: 'letterprint-panel',
+                    panelSize: { width: 480, height: 600 },
+                    content: `<div class="letterprint-panel">
+                        <div class="panel-content">
+                            <div class="letterhead-tagline">Sheet 4 of 4</div>
+
+                            <article class="letterprint-body">
+                                <p>Andy Warhol understands repetition. His movies are about repetition. Eight hours of the Empire State Building. That's beautiful. That's what rock-and-roll does too—it repeats. It hypnotizes. It takes you somewhere else through the sheer power of repetition.</p>
+
+                                <p>The colleges are useless. They don't teach anything worth knowing. They're just day care for grown-ups. If you want to learn something, go to a club. Listen to a band. That's where the education is. That's where the truth is being told.</p>
+
+                                <div class="letterprint-divider line"></div>
+
+                                <p>The tradition is breaking. All those old forms—poetry readings, gallery openings, academic journals—they're dead. Nobody cares anymore. The only thing that matters is what's happening right now, in the music, on the streets.</p>
+
+                                <p>The Velvet Underground plays truth. Every note is true. There's no compromise, no selling out, no making it safe. Just the raw thing itself. That's what matters. That's all that matters.</p>
+
+                                <div class="letterprint-quote">
+                                    <p>The sensory experience of rock-and-roll is more important than all the poetry ever written. When you feel that beat, when you hear that sound—that's when you know you're alive.</p>
+                                </div>
+
+                                <div class="letterprint-signature">Lou Reed</div>
+                            </article>
+
+                            <footer class="letterprint-colophon">
+                                <strong>ASPEN No. 3 — Section 3</strong>
+                                <p>Four sheets, 8½ × 11 inches, stapled at corner</p>
+                                <p>The Pop Art Issue • Designed by Andy Warhol & David Dalton</p>
+                            </footer>
+                        </div>
+                    </div>`,
+                    size: 'medium'
+                },
+                {
+                    id: 'bandstand-image-1',
+                    name: 'Bandstand Image 1',
+                    type: 'image',
+                    extension: 'gif',
+                    url: 'https://ubu.com/aspen/aspen3/images/bandstand1.gif',
+                    // caption: 'The View from the Bandstand - Image 1',
+                    panelSize: { width: 320, height: 400 }
+                },
+                {
+                    id: 'bandstand-image-2',
+                    name: 'Bandstand Image 2',
+                    type: 'image',
+                    extension: 'gif',
+                    url: 'https://ubu.com/aspen/aspen3/images/bandstand2.gif',
+                    // caption: 'The View from the Bandstand - Image 2',
+                    panelSize: { width: 320, height: 400 }
+                },
+                {
+                    id: 'bandstand-image-3',
+                    name: 'Bandstand Image 3',
+                    type: 'image',
+                    extension: 'gif',
+                    url: 'https://ubu.com/aspen/aspen3/images/bandstand3.gif',
+                    // caption: 'The View from the Bandstand - Image 3',
+                    panelSize: { width: 320, height: 400 }
+                },
+                {
+                    id: 'bandstand-image-4',
+                    name: 'Bandstand Image 4',
+                    type: 'image',
+                    extension: 'jpg',
+                    url: 'https://ubu.com/aspen/aspen3/images/bandstand4.jpg',
+                    // caption: 'The View from the Bandstand - Image 4',
+                    panelSize: { width: 320, height: 400 }
                 }
             ],
-            '2-2': [
+            '7-10': [
                 {
-                    id: 'jazz-1',
-                    name: 'Jazz Document',
+                    id: 'audio-tavener',
+                    name: 'John Tavener',
                     type: 'text',
                     extension: 'txt',
-                    content: `<h1>Jazz: A Cool Duel</h1>
-<h3>From ASPEN Issue 2</h3>
-
-<h2>About This Contribution</h2>
-<p>Issue 2 of ASPEN Magazine featured various jazz-related content, exploring the intersection of music, art, and culture in the mid-1960s.</p>
-
-<h2>The Cool Duel</h2>
-<p>This piece represents the innovative spirit of ASPEN's approach to multimedia magazine publishing, combining text, sound, and visual elements in unique ways.</p>
-
-<p><em>Content placeholder - Full original content to be added</em></p>`,
-                    size: 'large'
-                }
-            ],
-            '8-14': [
+                    panelType: 'audio-panel',
+                    panelSize: { width: 520, height: 580 },
+                    content: `<div class="audio-panel"><div class="panel-content"><section class="audio-artist-section"><div class="artist-header"><img src="https://ubu.com/aspen/aspen7/images/aspen7-10-1.gif" alt="Vinyl Record" class="audio-album-art"><div class="artist-info"><h2 class="artist-name">John Tavener</h2><p class="album-title"><strong>Three Songs for Surrealists</strong></p><p class="album-credits">Lyrics by Edward Lucie-Smith</p><p class="album-credits">For <a href="#" class="lyrics-link">lyrics</a>, read item 9</p></div></div><div class="track-list"><div class="track-item"><div class="track-info"><span class="track-title"><strong>For Rene Magritte</strong></span><span class="track-subtitle">2 mins. 9 secs.</span></div><a href="https://ubu.com/media/sound/aspen/Aspen_7_Tavener_For-Rene-Magritte.mp3" class="track-link" target="_blank">▶ mp3</a><span class="track-meta">636 KB file, bitrate 40 Kbits/sec</span></div><div class="track-item"><div class="track-info"><span class="track-title"><strong>For Max Ernst</strong></span><span class="track-subtitle">3 mins. 27 secs.</span></div><a href="https://ubu.com/media/sound/aspen/Aspen_7_Tavener_For-Max-Ernst.mp3" class="track-link" target="_blank">▶ mp3</a><span class="track-meta">1.0 MB file, bitrate 40 Kbits/sec</span></div><div class="track-item"><div class="track-info"><span class="track-title"><strong>For Salvador Dali</strong></span><span class="track-subtitle">3 mins. 8 secs.</span></div><a href="https://ubu.com/media/sound/aspen/Aspen_7_Tavener_For-Salvador-Dali.mp3" class="track-link" target="_blank">▶ mp3</a><span class="track-meta">924 KB file, bitrate 40 Kbits/sec</span></div></div></section></div></div>`,
+                    size: 'medium'
+                },
                 {
-                    id: 'subscription-form',
-                    name: 'Subscription Form',
+                    id: 'audio-logue',
+                    name: 'Christopher Logue',
                     type: 'text',
-                    extension: 'html',
-                    panelSize: { width: 420, height: 580 },
-                    panelStyle: { border: '3px dashed #333', background: '#f5f5f0', boxShadow: 'none' },
-                    content: `<div class="subscription-form-container" style="font-family: 'Courier New', monospace; max-width: 380px; margin: 0 auto; padding: 15px;">
-    <div class="masthead" style="text-align: center; margin-bottom: 30px; border-bottom: 1px dotted #333; padding-bottom: 20px;">
-        <div style="font-size: 2.5em; font-weight: bold; letter-spacing: 0.1em;">Aspen</div>
-        <div style="font-size: 1.8em; margin-left: 0.5em;">spen</div>
-        <div style="font-size: 1.3em; margin-left: 1em;">pen</div>
-        <div style="font-size: 1em; margin-left: 1.5em;">en</div>
-        <div style="font-size: 0.8em; margin-left: 2em;">n</div>
-    </div>
-
-    <div class="form-section" style="margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px dotted #333;">
-        <h3 style="font-size: 0.9em; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 15px;">Multimedia Education Kits</h3>
-        <div style="margin: 10px 0;">
-            <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
-                <span style="font-size: 1.2em; line-height: 1;">[ ]</span>
-                <span style="font-size: 0.85em; line-height: 1.4;">I would like information about the availability of multimedia educational kits on subjects including: <br><input type="text" style="border: none; border-bottom: 1px solid #333; background: transparent; width: 80%; margin-top: 5px; font-family: inherit;" placeholder="_______________"></span>
-            </label>
-        </div>
-        <div style="margin: 10px 0;">
-            <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
-                <span style="font-size: 1.2em; line-height: 1;">[ ]</span>
-                <span style="font-size: 0.85em; line-height: 1.4;">I would be interested in receiving a complete catalog of available multimedia materials.</span>
-            </label>
-        </div>
-    </div>
-
-    <div class="form-section" style="margin-bottom: 30px;">
-        <h3 style="font-size: 0.9em; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 15px;">Subscription Rates</h3>
-
-        <div style="margin: 15px 0;">
-            <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
-                <span style="font-size: 1.2em; line-height: 1;">[ ]</span>
-                <span style="font-size: 0.85em; line-height: 1.4;"><strong>One Year (4 issues)</strong> — $14.00<br><span style="font-size: 0.8em; color: #666;">You save $2.00 off single copy price</span></span>
-            </label>
-        </div>
-
-        <div style="margin: 15px 0;">
-            <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
-                <span style="font-size: 1.2em; line-height: 1;">[ ]</span>
-                <span style="font-size: 0.85em; line-height: 1.4;"><strong>Two Years (8 issues)</strong> — $25.00<br><span style="font-size: 0.8em; color: #666;">You save $7.00 off single copy price</span></span>
-            </label>
-        </div>
-
-        <div style="margin: 20px 0; padding: 15px; background: #e8e8e0; border: 1px solid #ccc;">
-            <h4 style="font-size: 0.85em; margin-bottom: 10px; text-transform: uppercase;">Gift Subscription</h4>
-            <p style="font-size: 0.8em; line-height: 1.5;">Send ASPEN to a friend at the special gift rate of <strong>$10.95</strong> per year.</p>
-            <div style="margin-top: 10px;">
-                <div style="font-size: 0.8em;">Gift recipient: <input type="text" style="border: none; border-bottom: 1px solid #333; background: transparent; width: 60%; font-family: inherit;" placeholder="_______________"></div>
-            </div>
-        </div>
-    </div>
-
-    <div class="mailing-info" style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px dotted #333;">
-        <p style="font-size: 0.9em; font-weight: bold; margin-bottom: 5px;">Mail to:</p>
-        <p style="font-size: 0.85em; line-height: 1.6;">
-            ASPEN Magazine<br>
-            Box 4249, Grand Central Station<br>
-            New York, N.Y. 10017
-        </p>
-    </div>
-
-    <div class="form-footer" style="margin-top: 25px; padding-top: 15px; border-top: 1px dotted #333; font-size: 0.75em; color: #666; text-align: center;">
-        <p>Issue 8 — The Fluxus Issue — Edited by Dan Graham</p>
-    </div>
-</div>`,
-                    size: 'large'
+                    extension: 'txt',
+                    panelType: 'audio-panel',
+                    panelSize: { width: 520, height: 540 },
+                    content: `
+                    <div class="audio-panel">
+                        <div class="panel-content">
+                            <section class="audio-artist-section">
+                                <div class="artist-header">
+                                    <img src="https://ubu.com/aspen/aspen7/images/audio7Aa.gif" alt="Vinyl Record" class="audio-album-art">
+                                    <div class="artist-info">
+                                        <h2 class="artist-name">Christopher Logue</h2>
+                                        <p class="album-title">reads <strong>New Numbers</strong></p>
+                                    </div>
+                                </div>
+                                <div class="track-list">
+                                    <div class="track-item">
+                                        <div class="track-info"><span class="track-title"><strong>"This is the final statement..."</strong></span><span class="track-subtitle">2 mins. 39 secs.</span></div><a href="https://ubu.com/media/sound/aspen/Aspen_7_Logue_This-Is-The-Final-Statement.mp3" class="track-link" target="_blank">▶ mp3</a><span class="track-meta">784 KB file, bitrate 40 Kbits/sec</span></div><div class="track-item"><div class="track-info"><span class="track-title"><strong>"A policeman is walking..."</strong></span><span class="track-subtitle">1 min. 7 secs.</span></div><a href="https://ubu.com/media/sound/aspen/Aspen_7_Logue_A-Policeman-Is-Walking.mp3" class="track-link" target="_blank">▶ mp3</a><span class="track-meta">336 KB file, bitrate 40 Kbits/sec</span></div><div class="track-item"><div class="track-info"><span class="track-title"><strong>"He was a youth from the suburbs..."</strong></span><span class="track-subtitle">4 mins. 56 secs.</span></div><a href="https://ubu.com/media/sound/aspen/Aspen_7_Logue_He-Was-A-Youth-From-The-Suburbs.mp3" class="track-link" target="_blank">▶ mp3</a><span class="track-meta">1.4 MB file, bitrate 40 Kbits/sec</span></div></div></section></div></div>`,
+                    size: 'medium'
                 }
             ]
         };
@@ -618,29 +657,121 @@ Accordion-folded with captions on reverse</p>
                 folderItem.appendChild(folderIcon);
                 folderItem.appendChild(folderLabel);
 
-                // Click handlers
+                // Click handlers - on mobile, single click opens immediately
+                // On desktop, single click selects, double click opens
+                let touchMoved = false;
+                let longPressTimer = null;
+                let touchStartX, touchStartY, touchStartLeft, touchStartTop;
+                let isBeingDragged = false;
+
+                folderItem.addEventListener('touchstart', (e) => {
+                    touchMoved = false;
+                    isBeingDragged = false;
+                    const touch = e.touches[0];
+                    touchStartX = touch.clientX;
+                    touchStartY = touch.clientY;
+                    touchStartLeft = folderItem.offsetLeft;
+                    touchStartTop = folderItem.offsetTop;
+
+                    // If already in drag mode, can drag immediately
+                    if (isGlobalDragMode) {
+                        isBeingDragged = true;
+                        folderItem.classList.add('dragging');
+                    } else {
+                        // Start long press timer to enter global drag mode
+                        longPressTimer = setTimeout(() => {
+                            enterGlobalDragMode();
+                        }, GLOBAL_LONG_PRESS_DURATION);
+                    }
+                }, { passive: true });
+
+                folderItem.addEventListener('touchmove', (e) => {
+                    const touch = e.touches[0];
+                    const dx = touch.clientX - touchStartX;
+                    const dy = touch.clientY - touchStartY;
+
+                    // If moved before long press, cancel it
+                    if (!isGlobalDragMode && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+                        clearTimeout(longPressTimer);
+                        touchMoved = true;
+                    }
+
+                    // If in drag mode and dragging this item, move it
+                    if (isGlobalDragMode && isBeingDragged) {
+                        e.preventDefault();
+                        folderItem.style.left = (touchStartLeft + dx) + 'px';
+                        folderItem.style.top = (touchStartTop + dy) + 'px';
+                    }
+                }, { passive: false });
+
+                folderItem.addEventListener('touchend', (e) => {
+                    clearTimeout(longPressTimer);
+
+                    if (isBeingDragged) {
+                        isBeingDragged = false;
+                        folderItem.classList.remove('dragging');
+                        return;
+                    }
+
+                    // If in drag mode but not dragging, do nothing (stay in drag mode)
+                    if (isGlobalDragMode) return;
+
+                    if (touchMoved) return; // Was a scroll, not a tap
+
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    // On touch: single tap opens directly
+                    folderItem.classList.add('selected');
+                    setTimeout(() => {
+                        openItem(item.number);
+                    }, 100);
+                });
+
+                folderItem.addEventListener('touchcancel', () => {
+                    clearTimeout(longPressTimer);
+                    isBeingDragged = false;
+                    folderItem.classList.remove('dragging');
+                });
+
                 folderItem.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    selectFolder(item.number);
+
+                    // If in drag mode, don't open
+                    if (isGlobalDragMode) return;
+
+                    if (isMobile() || isTouchDevice) {
+                        // On mobile: single tap opens directly
+                        folderItem.classList.add('selected');
+                        setTimeout(() => {
+                            openItem(item.number);
+                        }, 150);
+                    } else {
+                        // On desktop: single click selects
+                        selectFolder(item.number);
+                    }
                 });
 
                 folderItem.addEventListener('dblclick', (e) => {
                     e.stopPropagation();
-                    openItem(item.number);
+                    // Double click always opens (for desktop)
+                    if (!isMobile() && !isTouchDevice) {
+                        openItem(item.number);
+                    }
                 });
 
-                // Drag functionality
+                // Drag functionality - mouse for desktop
                 let isDragging = false;
                 let startX, startY, startLeft, startTop;
 
                 folderItem.addEventListener('mousedown', (e) => {
-                    if (e.target.classList.contains('folder-label') || 
-                        e.target.classList.contains('folder-number') || 
-                        e.target.classList.contains('folder-title') || 
+                    if (e.target.classList.contains('folder-label') ||
+                        e.target.classList.contains('folder-number') ||
+                        e.target.classList.contains('folder-title') ||
                         e.target.classList.contains('folder-subtitle')) {
                         return;
                     }
-                    
+
                     isDragging = true;
                     folderItem.classList.add('dragging');
                     startX = e.clientX;
@@ -652,7 +783,7 @@ Accordion-folded with captions on reverse</p>
 
                 document.addEventListener('mousemove', (e) => {
                     if (!isDragging) return;
-                    
+
                     const dx = e.clientX - startX;
                     const dy = e.clientY - startY;
                     folderItem.style.left = (startLeft + dx) + 'px';
@@ -751,37 +882,37 @@ Accordion-folded with captions on reverse</p>
 
 <p>One of the most distinctive features of ASPEN Magazine was its inclusion of "flexidisc" phonograph recordings. Nearly every issue contained at least one recording, making ASPEN a pioneering multimedia publication that integrated sound into the reading experience.</p>
 
-<h2>The Format</h2>
+<h2>| The Format</h2>
 <p>Flexidiscs were thin, flexible vinyl records that could fit into a magazine box without taking up much space. ASPEN used 8-inch flexidiscs as the primary format, though some issues also included standard 7-inch records. The format allowed for experimental recording and was perfect for the magazine's avant-garde aesthetic.</p>
 
-<h2>The Recordings</h2>
+<h2>| The Recordings</h2>
 <p>ASPEN published 13 flexidiscs featuring 24 different artists. All recordings were created specifically for ASPEN, except for two: a jazz performance by the Bill Evans Trio and a reading by William S. Burroughs. The collection included:</p>
 
-<h3>Experimental Music</h3>
+<h2>| Experimental Music</h2>
 <p>John Cage: "Fontana Mix - Feed" (November 6, 1967) • Morton Feldman: "The King of Denmark" • La Monte Young: Multiple experimental compositions • Philip Glass: Minimalist compositions • John Tavener: "Three Songs for Surrealists" • Jackson MacLow: Chance-based compositions</p>
 
-<h3>Jazz and Popular Music</h3>
+<h2>| Jazz and Popular Music</h2>
 <p>Bill Evans Trio: Live jazz performance • John Cale (Velvet Underground): Guitar flexidisc with locked-groove experimental piece • Jazz performances from the Aspen Jazz Party</p>
 
-<h3>Spoken Word and Literature</h3>
+<h2>| Spoken Word and Literature</h2>
 <p>William S. Burroughs: Readings • Christopher Logue: Poetry readings • Various experimental poets and performers</p>
 
-<h3>Electronic and Avant-Garde</h3>
+<h2>| Electronic and Avant-Garde</h2>
 <p>La Monte Young: Pure electronic experimentation • Fluxus artists: Chance operations and sonic exploration • Experimental sound and performance pieces</p>
 
-<h3>Psychedelic and Contemporary</h3>
+<h2>| Psychedelic and Contemporary</h2>
 <p>Yoko Ono: Previously unreleased songs (Issue 7) • John Lennon: Contributions (Issue 7) • Spontaneous Sound: Improvised psychedelic recordings (Issue 9) • Musical scores and experimental pieces by various artists</p>
 
-<h2>The Listening Experience</h2>
+<h2>| The Listening Experience</h2>
 <p>Each recording was carefully integrated with the visual and textual content of its issue. Some came with printed scores and instructions for listening. Others were meant to be experienced as standalone sonic events. The recordings transformed ASPEN from a visual publication into a truly multimedia experience.</p>
 
-<h2>The Artists</h2>
+<h2>| The Artists</h2>
 <p>The roster of artists who created recordings for ASPEN reads like a who's who of avant-garde and experimental music: John Cage, one of the century's most influential composers; La Monte Young, a pioneering minimalist; Morton Feldman, the serialist master; and many others who were pushing the boundaries of what music and sound could be.</p>
 
-<h2>Historical Significance</h2>
+<h2>| Historical Significance</h2>
 <p>ASPEN's phonograph recordings are historically important documents of 1960s experimental music and performance art. Many recordings were never released commercially and exist only in ASPEN issues. The collection represents a crucial moment in the history of sound art, when artists were discovering new ways to integrate audio into the broader art world.</p>
 
-<h2>Where They Are Now</h2>
+<h2>| Where They Are Now</h2>
 <p>The complete audio archive of ASPEN is available at UbuWeb, presented in both RealAudio and MP3 formats. A total of forty audio exhibits preserve these groundbreaking recordings for contemporary audiences.</p>`
                     },
                     'doc3': {
@@ -887,24 +1018,21 @@ contents.`
                     panel.id = `panel-${docId}-${index}`;
                     panel.dataset.groupId = docId;
 
-                    // Small size for text panels from desktop with scroll
-                    const sizes = [
-                        { w: 600, h: 450 },
-                        { w: 620, h: 480 },
-                        { w: 480, h: 420 },
-                        { w: 700, h: 460 },
-                    ];
-                    const size = sizes[Math.floor(Math.random() * sizes.length)];
-                    panel.style.width = size.w + 'px';
-                    panel.style.maxHeight = size.h + 'px';
+                    // Fixed size for About panels - consistent every time
+                    const size = { w: 600, h: 480 };
 
-                    // Center on screen
-                    const centerX = (window.innerWidth - size.w) / 2;
-                    const centerY = (window.innerHeight - size.h) / 2;
-                    panel.style.left = centerX + 'px';
-                    panel.style.top = centerY + 'px';
+                    // On mobile, don't set any sizing - CSS handles full width and auto height
+                    if (!isMobile()) {
+                        panel.style.width = size.w + 'px';
+                        panel.style.maxHeight = size.h + 'px';
+                        // Center on screen
+                        const centerX = (window.innerWidth - size.w) / 2;
+                        const centerY = (window.innerHeight - size.h) / 2;
+                        panel.style.left = centerX + 'px';
+                        panel.style.top = centerY + 'px';
+                        panel.style.overflow = 'auto';
+                    }
                     panel.style.zIndex = 10000 + index;
-                    panel.style.overflow = 'auto';
 
                     panel.style.setProperty('--panel-border-color', colors.border);
                     panel.style.setProperty('--panel-glow-color-1', colors.glow1);
@@ -1446,15 +1574,59 @@ contents.`
                     // Add staggered animation delay
                     folderItem.style.animationDelay = `${i * 0.05}s`;
 
-                    // Add click to select
-                    folderItem.addEventListener('click', (e) => {
+                    // Touch handlers for mobile
+                    let paneTouchMoved = false;
+
+                    folderItem.addEventListener('touchstart', () => {
+                        paneTouchMoved = false;
+                    }, { passive: true });
+
+                    folderItem.addEventListener('touchmove', () => {
+                        paneTouchMoved = true;
+                    }, { passive: true });
+
+                    folderItem.addEventListener('touchend', (e) => {
+                        if (paneTouchMoved) return;
+
+                        e.preventDefault();
                         e.stopPropagation();
-                        selectPaneFolder(item.number);
+
+                        const itemNumber = item.number;
+                        const key = `${currentIssueNumber}-${itemNumber}`;
+
+                        folderItem.classList.add('selected');
+                        if (itemFiles[key]) {
+                            setTimeout(() => {
+                                openAllFilePanes(itemNumber);
+                            }, 100);
+                        }
                     });
 
-                    // Add double-click to open all file panes
+                    // Add click handler - on mobile, single tap opens directly
+                    folderItem.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const itemNumber = item.number;
+                        const key = `${currentIssueNumber}-${itemNumber}`;
+
+                        if (isMobile() || isTouchDevice) {
+                            // On mobile: single tap opens directly (if has files)
+                            folderItem.classList.add('selected');
+                            if (itemFiles[key]) {
+                                setTimeout(() => {
+                                    openAllFilePanes(itemNumber);
+                                }, 150);
+                            }
+                        } else {
+                            // On desktop: single click selects
+                            selectPaneFolder(item.number);
+                        }
+                    });
+
+                    // Add double-click to open all file panes (desktop only)
                     folderItem.addEventListener('dblclick', (e) => {
                         e.stopPropagation();
+                        if (isMobile() || isTouchDevice) return;
+
                         const itemNumber = item.number;
                         // Check if this item has files
                         const key = `${currentIssueNumber}-${itemNumber}`;
@@ -1464,13 +1636,15 @@ contents.`
                         }
                     });
 
-                    // Add drag functionality (only in icons mode)
+                    // Add drag functionality (only in icons mode, disabled on mobile)
                     let isDragging = false;
                     let dragStarted = false;
                     let startX, startY, startLeft, startTop;
                     const DRAG_THRESHOLD = 5; // pixels to move before starting drag
 
                     folderItem.addEventListener('mousedown', (e) => {
+                        // Disable drag on mobile
+                        if (isMobile() || isTouchDevice) return;
                         if (currentViewMode !== 'icons') return; // Only drag in icons mode
 
                         if (e.target.classList.contains('folder-label') ||
@@ -1490,7 +1664,7 @@ contents.`
                     });
 
                     document.addEventListener('mousemove', (e) => {
-                        if (!isDragging) return;
+                        if (!isDragging || isMobile() || isTouchDevice) return;
 
                         const dx = e.clientX - startX;
                         const dy = e.clientY - startY;
@@ -1818,9 +1992,93 @@ contents.`
                     }
                 });
 
-                // Click to select
+                // Touch handlers for mobile with long-press drag support
+                let explodeTouchMoved = false;
+                let itemLongPressTimer = null;
+                let itemTouchStartX, itemTouchStartY, itemTouchStartLeft, itemTouchStartTop;
+                let itemIsBeingDragged = false;
+
+                item.addEventListener('touchstart', (e) => {
+                    explodeTouchMoved = false;
+                    itemIsBeingDragged = false;
+                    const touch = e.touches[0];
+                    itemTouchStartX = touch.clientX;
+                    itemTouchStartY = touch.clientY;
+                    itemTouchStartLeft = item.offsetLeft;
+                    itemTouchStartTop = item.offsetTop;
+
+                    // If already in drag mode, can drag immediately
+                    if (isGlobalDragMode) {
+                        itemIsBeingDragged = true;
+                        item.classList.add('dragging');
+                    } else {
+                        // Start long press timer to enter global drag mode
+                        itemLongPressTimer = setTimeout(() => {
+                            enterGlobalDragMode();
+                        }, GLOBAL_LONG_PRESS_DURATION);
+                    }
+                }, { passive: true });
+
+                item.addEventListener('touchmove', (e) => {
+                    const touch = e.touches[0];
+                    const dx = touch.clientX - itemTouchStartX;
+                    const dy = touch.clientY - itemTouchStartY;
+
+                    // If moved before long press, cancel it
+                    if (!isGlobalDragMode && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+                        clearTimeout(itemLongPressTimer);
+                        explodeTouchMoved = true;
+                    }
+
+                    // If in drag mode and dragging this item, move it
+                    if (isGlobalDragMode && itemIsBeingDragged) {
+                        e.preventDefault();
+                        item.style.left = (itemTouchStartLeft + dx) + 'px';
+                        item.style.top = (itemTouchStartTop + dy) + 'px';
+                    }
+                }, { passive: false });
+
+                item.addEventListener('touchend', (e) => {
+                    clearTimeout(itemLongPressTimer);
+
+                    if (itemIsBeingDragged) {
+                        itemIsBeingDragged = false;
+                        item.classList.remove('dragging');
+                        return;
+                    }
+
+                    // If in drag mode but not dragging, do nothing (stay in drag mode)
+                    if (isGlobalDragMode) return;
+
+                    if (explodeTouchMoved) return; // Was a scroll, not a tap
+
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    const itemNumber = parseInt(item.dataset.number);
+                    const key = `${currentIssueNumber}-${itemNumber}`;
+
+                    item.classList.add('selected');
+                    if (itemFiles[key]) {
+                        setTimeout(() => {
+                            openAllFilePanes(itemNumber);
+                        }, 100);
+                    }
+                });
+
+                item.addEventListener('touchcancel', () => {
+                    clearTimeout(itemLongPressTimer);
+                    itemIsBeingDragged = false;
+                    item.classList.remove('dragging');
+                });
+
+                // Click handler - mobile: single tap opens, desktop: click selects
                 item.addEventListener('click', (e) => {
                     e.stopPropagation();
+
+                    // If in drag mode, don't open
+                    if (isGlobalDragMode) return;
+
                     const itemNumber = parseInt(item.dataset.number);
 
                     // FLASH EFFECT on click - Issue-specific animation
@@ -1829,12 +2087,25 @@ contents.`
                         item.style.animation = '';
                     }, 300);
 
-                    selectPaneFolder(itemNumber);
+                    if (isMobile() || isTouchDevice) {
+                        // On mobile: single tap opens directly (if has files)
+                        const key = `${currentIssueNumber}-${itemNumber}`;
+                        item.classList.add('selected');
+                        if (itemFiles[key]) {
+                            setTimeout(() => {
+                                openAllFilePanes(itemNumber);
+                            }, 150);
+                        }
+                    } else {
+                        selectPaneFolder(itemNumber);
+                    }
                 });
 
-                // Double-click to open files (if item has files)
+                // Double-click to open files (desktop only)
                 item.addEventListener('dblclick', (e) => {
                     e.stopPropagation();
+                    if (isMobile() || isTouchDevice) return;
+
                     const itemNumber = parseInt(item.dataset.number);
 
                     // Check if this item has files
@@ -1845,13 +2116,15 @@ contents.`
                     }
                 });
 
-                // Drag functionality
+                // Drag functionality - disabled on mobile
                 let isDragging = false;
                 let dragStarted = false;
                 let startX, startY, startLeft, startTop;
                 const DRAG_THRESHOLD = 5; // pixels to move before starting drag
 
                 item.addEventListener('mousedown', (e) => {
+                    // Disable drag on mobile
+                    if (isMobile() || isTouchDevice) return;
                     if (currentViewMode !== 'icons') return; // Only drag in icons mode
 
                     if (e.target.classList.contains('folder-label') ||
@@ -1871,7 +2144,7 @@ contents.`
                 });
 
                 document.addEventListener('mousemove', (e) => {
-                    if (!isDragging) return;
+                    if (!isDragging || isMobile() || isTouchDevice) return;
 
                     const dx = e.clientX - startX;
                     const dy = e.clientY - startY;
@@ -1889,7 +2162,7 @@ contents.`
 
                     item.style.left = (startLeft + dx) + 'px';
                     item.style.top = (startTop + dy) + 'px';
-                    
+
                     // Update scared folders as we move
                     makeNearbyFoldersScared(item);
                 });
@@ -2283,7 +2556,7 @@ contents.`
                             fileRow.appendChild(fileIcon);
                             fileRow.appendChild(fileName);
 
-                            // Single click to select
+                            // Click handler - mobile: single tap opens, desktop: click selects
                             fileRow.addEventListener('click', (e) => {
                                 e.stopPropagation();
                                 filesColumn.querySelectorAll('[data-file-id]').forEach(el => {
@@ -2292,11 +2565,19 @@ contents.`
                                 });
                                 fileRow.style.background = themeFaded20;
                                 fileRow.style.border = `1px solid ${themeFaded70}`;
+
+                                // On mobile: single tap opens directly
+                                if (isMobile() || isTouchDevice) {
+                                    setTimeout(() => {
+                                        openFileWithSize(itemNum, file.id, file.size);
+                                    }, 150);
+                                }
                             });
 
-                            // Double click to open
+                            // Double click to open (desktop only)
                             fileRow.addEventListener('dblclick', (e) => {
                                 e.stopPropagation();
+                                if (isMobile() || isTouchDevice) return;
                                 openFileWithSize(itemNum, file.id, file.size);
                             });
 
@@ -2547,10 +2828,39 @@ contents.`
                     thumbContainer.style.background = 'rgba(255, 255, 255, 0.15)';
                 });
                 
-                // Double-click handler - open item
+                // Double-click handler - open item (on mobile, handled via click)
                 thumbContainer.addEventListener('dblclick', (e) => {
                     e.stopPropagation();
-                    openItem(itemData.number);
+                    if (isMobile() || isTouchDevice) return;
+
+                    // Check if this item has files
+                    const key = `${currentIssueNumber}-${itemData.number}`;
+                    if (itemFiles[key]) {
+                        openAllFilePanes(itemData.number);
+                    }
+                });
+
+                // Add mobile long-press or second tap to open files
+                let tapCount = 0;
+                let tapTimer = null;
+                thumbContainer.addEventListener('click', () => {
+                    if (!isMobile() && !isTouchDevice) return;
+
+                    tapCount++;
+                    if (tapCount === 1) {
+                        // First tap - already handles preview
+                        tapTimer = setTimeout(() => {
+                            tapCount = 0;
+                        }, 400);
+                    } else if (tapCount === 2) {
+                        // Second tap - open files
+                        clearTimeout(tapTimer);
+                        tapCount = 0;
+                        const key = `${currentIssueNumber}-${itemData.number}`;
+                        if (itemFiles[key]) {
+                            openAllFilePanes(itemData.number);
+                        }
+                    }
                 });
                 
                 // Hover effect
@@ -2586,6 +2896,8 @@ contents.`
             document.querySelectorAll('.file-panel').forEach(panel => {
                 panel.remove();
             });
+            // Reset cascade position
+            cascadeIndex = 0;
 
             // Open the issue pane
             openIssuePane(issueNumber);
@@ -4265,18 +4577,26 @@ contents.`
                 label.textContent = fileName;
                 folderItem.appendChild(label);
 
-                // Click to select
+                // Click handler - mobile: single tap opens, desktop: click selects
                 folderItem.addEventListener('click', (e) => {
                     e.stopPropagation();
                     fileGrid.querySelectorAll('.image-folder-item').forEach(f => {
                         f.classList.remove('selected');
                     });
                     folderItem.classList.add('selected');
+
+                    // On mobile: single tap opens directly
+                    if (isMobile() || isTouchDevice) {
+                        setTimeout(() => {
+                            openAllFilePanes(itemNumber);
+                        }, 150);
+                    }
                 });
 
-                // Double-click to open ALL files in this item
+                // Double-click to open ALL files in this item (desktop only)
                 folderItem.addEventListener('dblclick', (e) => {
                     e.stopPropagation();
+                    if (isMobile() || isTouchDevice) return;
                     openAllFilePanes(itemNumber);
                 });
 
@@ -4293,46 +4613,109 @@ contents.`
                 console.log(`No files found for issue ${currentIssueNumber}, item ${itemNumber}`);
                 return;
             }
-            
-            // Get the pane window dimensions to calculate good positions
-            const paneWindow = document.querySelector('.pane-window');
-            if (!paneWindow) return;
-            
-            const paneRect = paneWindow.getBoundingClientRect();
-            const paneLeft = paneRect.left;
-            const paneTop = paneRect.top;
-            const paneWidth = paneRect.width;
-            const paneHeight = paneRect.height;
-            const centerX = paneLeft + paneWidth / 2;
-            const centerY = paneTop + paneHeight / 2;
-            
+
+            // Get viewport dimensions for positioning
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+
+            // Pre-defined artistic positions - "messy but intentional" editorial layout
+            // Positions are percentages of viewport - creates scattered but curated look
+            const artPositions = [
+                { xPercent: 0.05, yPercent: 0.08 },   // Top-left
+                { xPercent: 0.32, yPercent: 0.05 },   // Top-center-left
+                { xPercent: 0.58, yPercent: 0.08 },   // Top-center-right
+                { xPercent: 0.12, yPercent: 0.35 },   // Middle-left
+                { xPercent: 0.40, yPercent: 0.30 },   // Center
+                { xPercent: 0.65, yPercent: 0.25 },   // Middle-right
+                { xPercent: 0.03, yPercent: 0.58 },   // Bottom-left
+                { xPercent: 0.28, yPercent: 0.52 },   // Bottom-center-left
+                { xPercent: 0.52, yPercent: 0.48 },   // Bottom-center
+                { xPercent: 0.72, yPercent: 0.55 },   // Bottom-right
+            ];
+
             // Open each file with calculated position
             files.forEach((file, index) => {
                 setTimeout(() => {
-                    // First file (index 0) - large and centered
-                    if (index === 0) {
-                        const position = {
-                            x: centerX - 450, // Center horizontally
-                            y: centerY - 300, // Move down further to prevent cutoff
-                            z: 10050
-                        };
-                        createFloatingPanelAtPosition(file, itemNumber, position);
-                    } else {
-                        // Other files - smaller, scattered around the center
-                        const angle = (index / (files.length - 1)) * Math.PI * 2;
-                        const radius = 500;
-                        const x = centerX + Math.cos(angle) * radius - 150;
-                        const y = centerY + Math.sin(angle) * radius - 150;
-                        
-                        const position = {
-                            x: Math.max(paneLeft + 20, Math.min(x, paneLeft + paneWidth - 300)),
-                            y: Math.max(paneTop + 60, Math.min(y, paneTop + paneHeight - 200)),
-                            z: 10010 + index * 10
-                        };
-                        createFloatingPanelAtPosition(file, itemNumber, position);
-                    }
-                }, index * 50); // 50ms stagger
+                    // Use pre-defined position, cycle if more files than positions
+                    const posIndex = index % artPositions.length;
+                    const artPos = artPositions[posIndex];
+
+                    const position = {
+                        x: viewportWidth * artPos.xPercent,
+                        y: Math.max(50, viewportHeight * artPos.yPercent), // Min 50px from top
+                        z: 10010 + index * 10
+                    };
+                    createFloatingPanelAtPosition(file, itemNumber, position);
+                }, index * 80); // Staggered appearance
             });
+
+            // On mobile, create pagination dots after all panels are created
+            if (isMobile() && files.length > 1) {
+                setTimeout(() => {
+                    createPanelPagination(files.length);
+                }, files.length * 80 + 100);
+            }
+        }
+
+        // Mobile panel pagination
+        function createPanelPagination(panelCount) {
+            // Remove existing pagination
+            const existing = document.querySelector('.panel-pagination');
+            if (existing) existing.remove();
+
+            const container = document.getElementById('floatingPanelsContainer');
+            if (!container) return;
+
+            // Create pagination container
+            const pagination = document.createElement('div');
+            pagination.className = 'panel-pagination';
+
+            // Create dots
+            for (let i = 0; i < panelCount; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'panel-pagination-dot' + (i === 0 ? ' active' : '');
+                dot.dataset.index = i;
+                dot.addEventListener('click', () => {
+                    const panels = container.querySelectorAll('.file-panel');
+                    if (panels[i]) {
+                        panels[i].scrollIntoView({ behavior: 'smooth', inline: 'center' });
+                    }
+                });
+                pagination.appendChild(dot);
+            }
+
+            document.body.appendChild(pagination);
+
+            // Update active dot on scroll
+            container.addEventListener('scroll', () => {
+                const panels = container.querySelectorAll('.file-panel');
+                const containerRect = container.getBoundingClientRect();
+                const centerX = containerRect.left + containerRect.width / 2;
+
+                let closestIndex = 0;
+                let closestDistance = Infinity;
+
+                panels.forEach((panel, index) => {
+                    const panelRect = panel.getBoundingClientRect();
+                    const panelCenter = panelRect.left + panelRect.width / 2;
+                    const distance = Math.abs(panelCenter - centerX);
+                    if (distance < closestDistance) {
+                        closestDistance = distance;
+                        closestIndex = index;
+                    }
+                });
+
+                // Update active dot
+                pagination.querySelectorAll('.panel-pagination-dot').forEach((dot, index) => {
+                    dot.classList.toggle('active', index === closestIndex);
+                });
+            }, { passive: true });
+        }
+
+        // Remove pagination when panels are closed
+        function removePanelPagination() {
+            const pagination = document.querySelector('.panel-pagination');
+            if (pagination) pagination.remove();
         }
 
         function createFloatingPanelAtPosition(file, itemNumber, position) {
@@ -4359,37 +4742,44 @@ contents.`
             // Get colors based on current issue theme
             const colors = getPanelColorsForIssue(currentIssueNumber);
             
-            // Determine size based on z-index (main panel has z-index 10050)
-            // Allow custom panel size via file.panelSize property
-            let randomSize;
+            // Determine size based on file.panelSize or defaults
+            let baseSize;
             if (file.panelSize) {
-                randomSize = file.panelSize;
+                baseSize = file.panelSize;
             } else if (position.z === 10050) {
-                // Main/large panel - much bigger
-                randomSize = { width: 1400, height: 1400 };
+                // Main/large panel
+                baseSize = { width: 1400, height: 1400 };
             } else {
-                // Smaller secondary panels - increased sizes for better readability
+                // Smaller secondary panels
                 const smallSizes = [
                     { width: 480, height: 500 },
                     { width: 500, height: 480 },
                     { width: 460, height: 550 },
                     { width: 490, height: 520 },
                 ];
-                randomSize = smallSizes[Math.floor(Math.random() * smallSizes.length)];
+                baseSize = smallSizes[Math.floor(Math.random() * smallSizes.length)];
             }
-            
+
+            // Apply responsive scaling
+            const responsiveSize = getResponsiveSize(baseSize.width, baseSize.height);
+
             // Use provided z-index for correct stacking order
             const zIndex = position.z;
-            
+
             // Create panel element
             const panel = document.createElement('div');
-            panel.className = 'file-panel';
+            // Add panelType class if specified (e.g., long-form-panel, audio-panel, letterprint-panel)
+            const panelTypeClass = file.panelType ? ` ${file.panelType}` : '';
+            panel.className = `file-panel${panelTypeClass}`;
             panel.id = `panel-${panelCounter++}`;
-            panel.style.left = position.x + 'px';
-            panel.style.top = position.y + 'px';
+            // On mobile, don't set any sizing - CSS handles full width and auto height
+            if (!isMobile()) {
+                panel.style.left = position.x + 'px';
+                panel.style.top = position.y + 'px';
+                panel.style.width = responsiveSize.width + 'px';
+                panel.style.maxHeight = responsiveSize.height + 'px';
+            }
             panel.style.zIndex = zIndex;
-            panel.style.width = randomSize.width + 'px';
-            panel.style.maxHeight = randomSize.height + 'px';
             
             // Set custom color properties
             panel.style.setProperty('--panel-border-color', colors.border);
@@ -4413,7 +4803,7 @@ contents.`
                     img.onload = function() {
                         // Calculate panel size based on image aspect ratio
                         const imgAspectRatio = this.width / this.height;
-                        
+
                         // Variable image sizes - more differentiation in sizes and proportions
                         const imageSizes = [
                             { maxW: 180, maxH: 200 }, // small square
@@ -4429,24 +4819,28 @@ contents.`
                             { maxW: 300, maxH: 170 }, // extra wide
                             { maxW: 190, maxH: 280 }, // extra tall
                         ];
-                        
-                        // Pick a random size
+
+                        // Pick a random size and apply responsive scaling
                         const sizeChoice = imageSizes[Math.floor(Math.random() * imageSizes.length)];
-                        
-                        let imgWidth = sizeChoice.maxW;
+                        const responsiveImgSize = getResponsiveSize(sizeChoice.maxW, sizeChoice.maxH);
+
+                        let imgWidth = responsiveImgSize.width;
                         let imgHeight = imgWidth / imgAspectRatio;
-                        
-                        if (imgHeight > sizeChoice.maxH) {
-                            imgHeight = sizeChoice.maxH;
+
+                        if (imgHeight > responsiveImgSize.height) {
+                            imgHeight = responsiveImgSize.height;
                             imgWidth = imgHeight * imgAspectRatio;
                         }
-                        
+
                         // Add space for caption, padding, and header
                         const totalPanelWidth = imgWidth + 40; // increased padding
                         const totalPanelHeight = imgHeight + 120; // more space for caption + padding + header
-                        
-                        panel.style.width = totalPanelWidth + 'px';
-                        panel.style.maxHeight = totalPanelHeight + 'px';
+
+                        // On mobile, don't set sizing - CSS handles full width and auto height
+                        if (!isMobile()) {
+                            panel.style.width = totalPanelWidth + 'px';
+                            panel.style.maxHeight = totalPanelHeight + 'px';
+                        }
                     };
                     img.src = file.url;
                     
@@ -4457,7 +4851,8 @@ contents.`
                 }
             } else if (file.type === 'text' || (file.name && file.name.match(/\.(txt|md|text)$/i))) {
                 const textContent = file.content || `[Text file: ${file.name}]`;
-                contentHTML = `<div class="panel-text">${textContent}</div>`;
+                // If panelType is specified, content already has its own wrapper (e.g., letterprint-panel)
+                contentHTML = file.panelType ? textContent : `<div class="panel-text">${textContent}</div>`;
             } else if (file.name && file.name.match(/\.pdf$/i)) {
                 contentHTML = `<div class="panel-pdf">📄 PDF</div>`;
             } else if (file.name && file.name.match(/\.(mp3|wav|aac|flac|ogg)$/i)) {
@@ -4547,39 +4942,110 @@ contents.`
             { width: 160, height: 320, label: 'very-tall' },
         ];
 
+        // Responsive panel sizing - scales based on viewport
+        function getResponsiveSize(baseWidth, baseHeight) {
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+
+            // Reference resolution (designed for 1920x1080)
+            const refWidth = 1920;
+            const refHeight = 1080;
+
+            // Calculate scale factors
+            const scaleX = vw / refWidth;
+            const scaleY = vh / refHeight;
+
+            // Use the smaller scale to maintain proportions, with limits
+            const scaleFactor = Math.min(scaleX, scaleY);
+
+            // Clamp between 0.5 (minimum 50%) and 1.5 (maximum 150%)
+            const clampedScale = Math.max(0.5, Math.min(1.5, scaleFactor));
+
+            // Apply scaling
+            const scaledWidth = Math.round(baseWidth * clampedScale);
+            const scaledHeight = Math.round(baseHeight * clampedScale);
+
+            // Ensure minimum readable size
+            const minWidth = 140;
+            const minHeight = 120;
+
+            return {
+                width: Math.max(minWidth, scaledWidth),
+                height: Math.max(minHeight, scaledHeight)
+            };
+        }
+
+        // Track panel positions for organized grid-like layout
+        let cascadeIndex = 0;
+        const gridColumns = 4; // Number of columns in the grid
+        const gridStartX = 60;
+        const gridStartY = 60;
+        const gridSpacingX = 380; // Horizontal spacing between panels
+        const gridSpacingY = 420; // Vertical spacing between rows
+        const cascadeOffset = 25; // Small offset within each grid cell for visual interest
+
+        // Track item panels for header panel auto-close behavior
+        // Maps item numbers to { headerPanelId, contentPanelIds: [] }
+        const itemPanelGroups = {};
+
         function createFloatingPanel(file, itemNumber) {
             const container = document.getElementById('floatingPanelsContainer');
             if (!container) {
                 console.error('Floating panels container not found!');
                 return;
             }
-            
-            // Generate random position
-            const minX = 50;
-            const minY = 150;
-            const maxX = window.innerWidth - 200;
-            const maxY = window.innerHeight - 200;
-            
-            const x = Math.random() * (maxX - minX) + minX;
-            const y = Math.random() * (maxY - minY) + minY;
-            
+
+            // Calculate grid position (columns first, then rows)
+            const col = cascadeIndex % gridColumns;
+            const row = Math.floor(cascadeIndex / gridColumns);
+            // Add small cascade offset within each position
+            const offsetMultiplier = cascadeIndex % 3;
+            const x = gridStartX + (col * gridSpacingX) + (offsetMultiplier * cascadeOffset);
+            const y = gridStartY + (row * gridSpacingY) + (offsetMultiplier * cascadeOffset);
+            cascadeIndex++;
+
             // Generate VARIABLE sizes (much smaller)
             const randomSize = panelSizeOptions[Math.floor(Math.random() * panelSizeOptions.length)];
-            
+
             // Always use the HIGHEST z-index so new panels appear on top
             maxZIndex += 10;
             const zIndex = maxZIndex;
-            
+
             // Create panel element
             const panel = document.createElement('div');
-            panel.className = 'file-panel';
+            // Add panelType class if specified (e.g., long-form-panel, audio-panel, letterprint-panel)
+            const panelTypeClass = file.panelType ? ` ${file.panelType}` : '';
+            panel.className = `file-panel${panelTypeClass}`;
             panel.id = `panel-${panelCounter++}`;
-            panel.style.left = x + 'px';
-            panel.style.top = y + 'px';
             panel.style.zIndex = zIndex;
-            panel.style.width = randomSize.width + 'px';
-            panel.style.maxHeight = randomSize.height + 'px';
-            
+            // Use file's panelSize if specified, otherwise use random size
+            const baseSize = file.panelSize || randomSize;
+            // Apply responsive scaling
+            const finalSize = getResponsiveSize(baseSize.width, baseSize.height);
+            // On mobile, don't set any sizing - CSS handles full width and auto height
+            if (!isMobile()) {
+                panel.style.left = x + 'px';
+                panel.style.top = y + 'px';
+                panel.style.width = finalSize.width + 'px';
+                panel.style.maxHeight = finalSize.height + 'px';
+            }
+
+            // Track panel for header auto-close behavior
+            panel.dataset.itemNumber = itemNumber;
+            panel.dataset.isHeaderPanel = file.isHeaderPanel ? 'true' : 'false';
+
+            // Initialize item panel group if needed
+            if (!itemPanelGroups[itemNumber]) {
+                itemPanelGroups[itemNumber] = { headerPanelId: null, contentPanelIds: [] };
+            }
+
+            // Register panel in the appropriate group
+            if (file.isHeaderPanel) {
+                itemPanelGroups[itemNumber].headerPanelId = panel.id;
+            } else {
+                itemPanelGroups[itemNumber].contentPanelIds.push(panel.id);
+            }
+
             // File type determination and content generation
             let fileType = 'document';
             let contentHTML = '';
@@ -4592,24 +5058,29 @@ contents.`
                     img.onload = function() {
                         // Calculate minimum panel size based on image aspect ratio
                         const imgAspectRatio = this.width / this.height;
-                        // Base on a reasonable minimum but respect aspect ratio
-                        const maxImgWidth = 280;
-                        const maxImgHeight = 240;
-                        
-                        let imgWidth = maxImgWidth;
+                        // Base on a reasonable minimum but respect aspect ratio - with responsive scaling
+                        const baseMaxWidth = 280;
+                        const baseMaxHeight = 240;
+                        const responsiveMax = getResponsiveSize(baseMaxWidth, baseMaxHeight);
+
+                        let imgWidth = responsiveMax.width;
                         let imgHeight = imgWidth / imgAspectRatio;
-                        
-                        if (imgHeight > maxImgHeight) {
-                            imgHeight = maxImgHeight;
+
+                        if (imgHeight > responsiveMax.height) {
+                            imgHeight = responsiveMax.height;
                             imgWidth = imgHeight * imgAspectRatio;
                         }
-                        
+
                         // Add space for caption and padding
-                        const panelWidth = Math.max(200, imgWidth + 30);
-                        const panelHeight = Math.max(180, imgHeight + 70); // extra for caption
-                        
-                        panel.style.width = panelWidth + 'px';
-                        panel.style.maxHeight = panelHeight + 'px';
+                        const minSize = getResponsiveSize(200, 180);
+                        const panelWidth = Math.max(minSize.width, imgWidth + 30);
+                        const panelHeight = Math.max(minSize.height, imgHeight + 70); // extra for caption
+
+                        // On mobile, don't set sizing - CSS handles full width and auto height
+                        if (!isMobile()) {
+                            panel.style.width = panelWidth + 'px';
+                            panel.style.maxHeight = panelHeight + 'px';
+                        }
                     };
                     img.src = file.url;
                     
@@ -4677,12 +5148,317 @@ contents.`
 
             // Store the size info on the file object for thumbnail matching
             file.panelSize = randomSize;
+
+            // Attach double-click listeners to track items for audio player
+            console.log('Calling attachTrackItemListeners for panel:', panel.id, 'panelType:', file.panelType);
+            attachTrackItemListeners(panel);
+        }
+
+        // Function to attach double-click listeners to track items
+        function attachTrackItemListeners(panel) {
+            const trackItems = panel.querySelectorAll('.track-item');
+            console.log('attachTrackItemListeners - Found track items:', trackItems.length, 'in panel:', panel.id);
+
+            trackItems.forEach((trackItem, index) => {
+                // Get track info - check both inside track-info and as siblings
+                const titleEl = trackItem.querySelector('.track-title');
+                const linkEl = trackItem.querySelector('.track-link');
+                const subtitleEl = trackItem.querySelector('.track-subtitle');
+
+                // Get audio URL from href attribute
+                const audioUrl = linkEl ? linkEl.getAttribute('href') : null;
+
+                console.log(`Track ${index}:`, {
+                    title: titleEl?.textContent,
+                    url: audioUrl,
+                    linkEl: linkEl
+                });
+
+                // Check if it's an audio file URL
+                if (audioUrl && audioUrl !== '#') {
+                    const trackTitle = titleEl ? titleEl.textContent.trim() : 'Audio Track';
+                    const trackDuration = subtitleEl ? subtitleEl.textContent.trim() : '';
+
+                    // Make track item draggable within panel
+                    makeTrackItemDraggable(trackItem, trackTitle, trackDuration, audioUrl);
+
+                    // Double-click on track item opens player
+                    trackItem.addEventListener('dblclick', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        console.log('Double-click detected, opening player for:', trackTitle);
+                        openAudioPlayerPanel(trackTitle, trackDuration, audioUrl);
+                    });
+
+                    // Single click for selection
+                    trackItem.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        // Toggle selection
+                        trackItems.forEach(t => t.classList.remove('selected'));
+                        trackItem.classList.add('selected');
+                    });
+                }
+            });
+        }
+
+        // Make track items draggable - creates floating player when dropped outside panel
+        function makeTrackItemDraggable(trackItem, title, duration, audioUrl) {
+            let isDragging = false;
+            let dragClone = null;
+            let startX, startY;
+
+            trackItem.addEventListener('mousedown', (e) => {
+                if (e.button !== 0) return; // Only left click
+
+                isDragging = false;
+                startX = e.clientX;
+                startY = e.clientY;
+
+                const onMouseMove = (moveE) => {
+                    const dx = moveE.clientX - startX;
+                    const dy = moveE.clientY - startY;
+
+                    // Start drag after moving 5px
+                    if (!isDragging && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
+                        isDragging = true;
+
+                        // Create drag clone
+                        dragClone = trackItem.cloneNode(true);
+                        dragClone.style.position = 'fixed';
+                        dragClone.style.left = (startX - 50) + 'px';
+                        dragClone.style.top = (startY - 40) + 'px';
+                        dragClone.style.width = '100px';
+                        dragClone.style.opacity = '0.8';
+                        dragClone.style.pointerEvents = 'none';
+                        dragClone.style.zIndex = '99999';
+                        dragClone.style.background = 'rgba(255,255,255,0.9)';
+                        dragClone.style.borderRadius = '4px';
+                        dragClone.style.boxShadow = '0 4px 12px rgba(0,0,0,0.3)';
+                        document.body.appendChild(dragClone);
+                    }
+
+                    if (isDragging && dragClone) {
+                        dragClone.style.left = (moveE.clientX - 50) + 'px';
+                        dragClone.style.top = (moveE.clientY - 40) + 'px';
+                    }
+                };
+
+                const onMouseUp = (upE) => {
+                    document.removeEventListener('mousemove', onMouseMove);
+                    document.removeEventListener('mouseup', onMouseUp);
+
+                    if (dragClone) {
+                        dragClone.remove();
+                        dragClone = null;
+                    }
+
+                    if (isDragging) {
+                        // Check if dropped outside the parent panel
+                        const parentPanel = trackItem.closest('.file-panel');
+                        const dropX = upE.clientX;
+                        const dropY = upE.clientY;
+
+                        if (parentPanel) {
+                            const rect = parentPanel.getBoundingClientRect();
+                            const isOutside = dropX < rect.left || dropX > rect.right ||
+                                            dropY < rect.top || dropY > rect.bottom;
+
+                            if (isOutside) {
+                                // Open audio player at drop position
+                                openAudioPlayerPanelAtPosition(title, duration, audioUrl, dropX - 160, dropY - 100);
+                            }
+                        }
+                        isDragging = false;
+                    }
+                };
+
+                document.addEventListener('mousemove', onMouseMove);
+                document.addEventListener('mouseup', onMouseUp);
+            });
+        }
+
+        // Function to create a simple audio player panel
+        function openAudioPlayerPanel(title, duration, audioUrl) {
+            // Calculate position using grid
+            const col = cascadeIndex % gridColumns;
+            const row = Math.floor(cascadeIndex / gridColumns);
+            const offsetMultiplier = cascadeIndex % 3;
+            const x = gridStartX + (col * gridSpacingX) + (offsetMultiplier * cascadeOffset);
+            const y = gridStartY + (row * gridSpacingY) + (offsetMultiplier * cascadeOffset);
+            cascadeIndex++;
+
+            openAudioPlayerPanelAtPosition(title, duration, audioUrl, x, y);
+        }
+
+        // Function to create audio player panel at specific position
+        function openAudioPlayerPanelAtPosition(title, duration, audioUrl, x, y) {
+            const container = document.getElementById('floatingPanelsContainer');
+            if (!container) return;
+
+            maxZIndex += 10;
+            const zIndex = maxZIndex;
+
+            // Create panel
+            const panel = document.createElement('div');
+            panel.className = 'file-panel audio-player-panel';
+            panel.id = `panel-${panelCounter++}`;
+            panel.style.zIndex = zIndex;
+            // On mobile, don't set any sizing - CSS handles full width and auto height
+            if (!isMobile()) {
+                panel.style.left = x + 'px';
+                panel.style.top = y + 'px';
+                panel.style.width = '320px';
+                panel.style.maxHeight = '200px';
+            }
+
+            // Generate unique audio ID
+            const audioId = `audio-${Date.now()}`;
+
+            panel.innerHTML = `
+                <div class="panel-header">
+                    <div class="panel-controls">
+                        <button class="panel-control-btn close" title="Close"></button>
+                        <button class="panel-control-btn minimize" title="Minimize"></button>
+                        <button class="panel-control-btn maximize" title="Fullscreen"></button>
+                    </div>
+                </div>
+                <div class="panel-content audio-player-content">
+                    <div class="audio-player-info">
+                        <div class="audio-player-title">${title}</div>
+                        <div class="audio-player-duration">${duration}</div>
+                    </div>
+                    <audio id="${audioId}" src="${audioUrl}" preload="metadata"></audio>
+                    <div class="audio-player-controls">
+                        <button class="audio-btn play-btn" data-audio="${audioId}">▶</button>
+                        <button class="audio-btn stop-btn" data-audio="${audioId}">■</button>
+                        <div class="audio-progress-container">
+                            <div class="audio-progress-bar" data-audio="${audioId}">
+                                <div class="audio-progress-fill"></div>
+                            </div>
+                            <span class="audio-time">0:00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="resize-handle right"></div>
+                <div class="resize-handle bottom"></div>
+                <div class="resize-handle corner"></div>
+            `;
+
+            // Add to container
+            container.appendChild(panel);
+
+            // Make draggable
+            makeElementDraggable(panel);
+
+            // Get elements
+            const closeBtn = panel.querySelector('.panel-control-btn.close');
+            const maxBtn = panel.querySelector('.panel-control-btn.maximize');
+            const playBtn = panel.querySelector('.play-btn');
+            const stopBtn = panel.querySelector('.stop-btn');
+            const audioEl = panel.querySelector(`#${audioId}`);
+            const progressFill = panel.querySelector('.audio-progress-fill');
+            const timeDisplay = panel.querySelector('.audio-time');
+
+            // Close button
+            closeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (audioEl) audioEl.pause();
+                panel.remove();
+            });
+
+            // Maximize button
+            maxBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                togglePanelFullscreen(panel.id);
+            });
+
+            // Play button
+            playBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (audioEl.paused) {
+                    audioEl.play();
+                    playBtn.textContent = '❚❚';
+                } else {
+                    audioEl.pause();
+                    playBtn.textContent = '▶';
+                }
+            });
+
+            // Stop button
+            stopBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                audioEl.pause();
+                audioEl.currentTime = 0;
+                playBtn.textContent = '▶';
+                progressFill.style.width = '0%';
+                timeDisplay.textContent = '0:00';
+            });
+
+            // Update progress
+            audioEl.addEventListener('timeupdate', () => {
+                if (audioEl.duration) {
+                    const percent = (audioEl.currentTime / audioEl.duration) * 100;
+                    progressFill.style.width = percent + '%';
+                    const mins = Math.floor(audioEl.currentTime / 60);
+                    const secs = Math.floor(audioEl.currentTime % 60);
+                    timeDisplay.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+                }
+            });
+
+            // Reset on end
+            audioEl.addEventListener('ended', () => {
+                playBtn.textContent = '▶';
+                progressFill.style.width = '0%';
+            });
         }
 
         function closeFilePanel(panelId) {
             const panel = document.getElementById(panelId);
-            if (panel) {
-                panel.remove();
+            if (!panel) return;
+
+            const itemNumber = panel.dataset.itemNumber;
+            const isHeaderPanel = panel.dataset.isHeaderPanel === 'true';
+
+            // Remove the panel
+            panel.remove();
+
+            // On mobile, check if pagination needs to be updated or removed
+            if (isMobile()) {
+                const container = document.getElementById('floatingPanelsContainer');
+                const remainingPanels = container ? container.querySelectorAll('.file-panel').length : 0;
+                if (remainingPanels <= 1) {
+                    removePanelPagination();
+                }
+            }
+
+            // Update panel tracking and check if header should auto-close
+            if (itemNumber && itemPanelGroups[itemNumber]) {
+                const group = itemPanelGroups[itemNumber];
+
+                if (isHeaderPanel) {
+                    // If closing header manually, clear the header reference
+                    group.headerPanelId = null;
+                } else {
+                    // Remove this panel from content panels list
+                    group.contentPanelIds = group.contentPanelIds.filter(id => id !== panelId);
+
+                    // Check if all content panels are closed
+                    const remainingContentPanels = group.contentPanelIds.filter(id =>
+                        document.getElementById(id) !== null
+                    );
+
+                    // If no content panels remain and there's a header panel, close it
+                    if (remainingContentPanels.length === 0 && group.headerPanelId) {
+                        const headerPanel = document.getElementById(group.headerPanelId);
+                        if (headerPanel) {
+                            headerPanel.remove();
+                        }
+                        group.headerPanelId = null;
+                    }
+
+                    // Update the list to only include existing panels
+                    group.contentPanelIds = remainingContentPanels;
+                }
             }
         }
 
@@ -4722,20 +5498,76 @@ contents.`
 
         function makeElementDraggable(element) {
             const header = element.querySelector('.panel-header');
-            
-            // Dragging from header
+
+            // Touch drag for mobile - uses global drag mode
+                let panelLongPressTimer = null;
+                let isPanelBeingDragged = false;
+                let panelTouchStartX, panelTouchStartY, panelTouchStartLeft, panelTouchStartTop;
+
+                header.addEventListener('touchstart', (e) => {
+                    const touch = e.touches[0];
+                    panelTouchStartX = touch.clientX;
+                    panelTouchStartY = touch.clientY;
+                    panelTouchStartLeft = element.offsetLeft;
+                    panelTouchStartTop = element.offsetTop;
+
+                    // If already in drag mode, can drag immediately
+                    if (isGlobalDragMode) {
+                        isPanelBeingDragged = true;
+                        element.classList.add('dragging');
+                        maxZIndex += 10;
+                        element.style.zIndex = maxZIndex;
+                    } else {
+                        // Start long press timer to enter global drag mode
+                        panelLongPressTimer = setTimeout(() => {
+                            enterGlobalDragMode();
+                        }, GLOBAL_LONG_PRESS_DURATION);
+                    }
+                }, { passive: true });
+
+                header.addEventListener('touchmove', (e) => {
+                    const touch = e.touches[0];
+                    const dx = touch.clientX - panelTouchStartX;
+                    const dy = touch.clientY - panelTouchStartY;
+
+                    if (!isGlobalDragMode && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+                        clearTimeout(panelLongPressTimer);
+                    }
+
+                    if (isGlobalDragMode && isPanelBeingDragged) {
+                        e.preventDefault();
+                        element.style.left = (panelTouchStartLeft + dx) + 'px';
+                        element.style.top = (panelTouchStartTop + dy) + 'px';
+                    }
+                }, { passive: false });
+
+                header.addEventListener('touchend', () => {
+                    clearTimeout(panelLongPressTimer);
+                    if (isPanelBeingDragged) {
+                        isPanelBeingDragged = false;
+                        element.classList.remove('dragging');
+                    }
+                });
+
+                header.addEventListener('touchcancel', () => {
+                    clearTimeout(panelLongPressTimer);
+                    isPanelBeingDragged = false;
+                    element.classList.remove('dragging');
+                });
+
+            // Dragging from header (mouse for desktop)
             header.addEventListener('mousedown', (e) => {
                 draggedElement = element;
                 dragOffsetX = e.clientX - element.offsetLeft;
                 dragOffsetY = e.clientY - element.offsetTop;
-                
+
                 element.classList.add('dragging');
                 element.style.cursor = 'grabbing';
-                
+
                 // Bring panel to top when dragging starts
                 maxZIndex += 10;
                 element.style.zIndex = maxZIndex;
-                
+
                 document.addEventListener('mousemove', dragElement);
                 document.addEventListener('mouseup', stopDragging);
             });
@@ -5316,6 +6148,8 @@ contents.`
                         panel.remove();
                     }, 300);
                 });
+                // Reset cascade position when all panels are closed
+                cascadeIndex = 0;
 
                 // Also close file preview if open
                 const preview = document.querySelector('.file-preview-panel');
@@ -5332,8 +6166,175 @@ contents.`
             }
         });
 
-        // Initialize
-        initDesktop();
+        // Initialize issue page function
+        function initIssuePage(issueNumber) {
+            currentIssueNumber = issueNumber;
+            applyIssueTheme(issueNumber);
+
+            const paneContent = document.getElementById('paneContent');
+            if (!paneContent) return;
+
+            // Clear previous content
+            paneContent.innerHTML = '<div class="pane-folders-container mode-icons" id="paneFoldersContainer"></div>';
+
+            // Wait for pane to render, then populate
+            setTimeout(() => {
+                const content = issueContents[issueNumber] || [];
+                currentIssueItems = content;
+                const container = document.getElementById('paneFoldersContainer');
+                if (!container) return;
+
+                const containerWidth = container.offsetWidth;
+                const containerHeight = container.offsetHeight;
+
+                // Calculate responsive scale factor
+                const baseWidth = 1920;
+                const currentWidth = window.innerWidth;
+                let scaleFactor = currentWidth / baseWidth;
+                scaleFactor = Math.max(0.4, Math.min(scaleFactor, 1.2));
+
+                if (currentWidth <= 768) {
+                    scaleFactor = Math.max(0.5, currentWidth / 1200);
+                }
+                if (currentWidth <= 480) {
+                    scaleFactor = Math.max(0.35, currentWidth / 1400);
+                }
+
+                // Generate positions for content folders
+                const numItems = content.length;
+                const cols = Math.ceil(Math.sqrt(numItems * 1.5));
+                const rows = Math.ceil(numItems / cols);
+                const cellWidth = containerWidth / cols;
+                const cellHeight = containerHeight / rows;
+
+                // Shuffle items for variety
+                const shuffledIndices = Array.from({length: numItems}, (_, i) => i);
+                for (let i = shuffledIndices.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffledIndices[i], shuffledIndices[j]] = [shuffledIndices[j], shuffledIndices[i]];
+                }
+
+                content.forEach((item, i) => {
+                    const folderItem = document.createElement('div');
+                    folderItem.className = `folder-item clickable issue-${issueNumber}-hover`;
+                    folderItem.dataset.number = item.number;
+                    folderItem.dataset.issue = issueNumber;
+                    folderItem.dataset.index = i;
+                    folderItem.dataset.imageUrl = item.imageUrl;
+
+                    const baseSize = item.size || 100;
+                    const size = baseSize * scaleFactor;
+                    const aspectRatio = item.aspectRatio || 1;
+                    const iconWidth = size;
+                    const iconHeight = size * aspectRatio;
+
+                    const gridIndex = shuffledIndices[i];
+                    const gridCol = gridIndex % cols;
+                    const gridRow = Math.floor(gridIndex / cols);
+
+                    const cellCenterX = (gridCol + 0.5) * cellWidth;
+                    const cellCenterY = (gridRow + 0.5) * cellHeight;
+
+                    const scatterFactor = 0.4 + Math.random() * 0.4;
+                    const randomOffsetX = (Math.random() - 0.5) * cellWidth * scatterFactor;
+                    const randomOffsetY = (Math.random() - 0.5) * cellHeight * scatterFactor;
+
+                    let left = cellCenterX + randomOffsetX - iconWidth / 2;
+                    let top = cellCenterY + randomOffsetY - iconHeight / 2;
+
+                    const padding = 20;
+                    left = Math.max(padding, Math.min(containerWidth - iconWidth - padding, left));
+                    top = Math.max(padding, Math.min(containerHeight - iconHeight - padding, top));
+
+                    folderItem.style.cssText = `
+                        left: ${left}px;
+                        top: ${top}px;
+                    `;
+                    folderItem.dataset.originalLeft = left;
+                    folderItem.dataset.originalTop = top;
+
+                    const folderIcon = document.createElement('div');
+                    folderIcon.className = 'folder-icon';
+
+                    if (item.number === 'doc1' || item.number === 'doc2' || item.number === 'doc3') {
+                        if (item.imageUrl === 'ℹ') {
+                            folderItem.dataset.iconType = 'info';
+                        } else if (item.imageUrl === '♫') {
+                            folderItem.dataset.iconType = 'audio';
+                        } else if (item.imageUrl === '▶') {
+                            folderItem.dataset.iconType = 'video';
+                        }
+
+                        folderIcon.style.cssText = `
+                            width: ${iconWidth}px;
+                            height: ${iconHeight}px;
+                            background: #00FFAA;
+                            border: none;
+                            border-radius: 8px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            box-sizing: border-box;
+                            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 255, 170, 0.4);
+                            font-size: ${iconWidth * 0.5}px;
+                            color: #0055FF;
+                        `;
+
+                        folderIcon.textContent = item.imageUrl;
+                    } else {
+                        folderIcon.style.cssText = `
+                            width: ${iconWidth}px;
+                            height: ${iconHeight}px;
+                            background-image: url('${item.imageUrl}');
+                            background-size: cover;
+                            background-position: center;
+                            background-color: #666;
+                        `;
+                    }
+
+                    const folderLabel = document.createElement('div');
+                    folderLabel.className = 'folder-label';
+                    folderLabel.style.top = `${iconHeight + 12}px`;
+
+                    const baseFontSize = scaleFactor;
+                    const titleParts = item.title.split('<br>').map(part => `<span>${part}</span>`).join('<br>');
+
+                    folderLabel.innerHTML = `
+                        <span class="folder-number" style="font-size: ${0.75 * baseFontSize}rem;">ITEM ${item.number}</span>
+                        <span class="folder-title" style="font-size: ${0.85 * baseFontSize}rem;">${titleParts}</span>
+                        <span class="folder-subtitle" style="font-size: ${0.65 * baseFontSize}rem;">${item.subtitle}</span>
+                    `;
+
+                    folderItem.appendChild(folderIcon);
+                    folderItem.appendChild(folderLabel);
+                    container.appendChild(folderItem);
+
+                    // Click handler - mobile: single tap opens, desktop: click selects
+                    folderItem.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        document.querySelectorAll('.folder-item').forEach(el => {
+                            el.classList.remove('selected');
+                        });
+                        folderItem.classList.add('selected');
+                        selectedFolderNumber = item.number;
+
+                        // On mobile: single tap opens directly
+                        if (isMobile() || isTouchDevice) {
+                            setTimeout(() => {
+                                navigateToItem(item.number);
+                            }, 150);
+                        }
+                    });
+
+                    // Double-click to open item (desktop only)
+                    folderItem.addEventListener('dblclick', (e) => {
+                        e.stopPropagation();
+                        if (isMobile() || isTouchDevice) return;
+                        navigateToItem(item.number);
+                    });
+                });
+            }, 100);
+        }
 
         // Handle window resize - reinitialize folders with new sizes
         let resizeTimeout;
@@ -5355,3 +6356,13 @@ contents.`
                 }
             }, 250); // Debounce resize events
         });
+
+        // Initialize based on page mode
+        // PAGE_MODE and CURRENT_ISSUE are defined in each HTML file before script.js
+        if (typeof PAGE_MODE !== 'undefined' && PAGE_MODE === 'issue' && typeof CURRENT_ISSUE !== 'undefined') {
+            // Issue page - initialize the issue content directly
+            initIssuePage(CURRENT_ISSUE);
+        } else {
+            // Desktop page - initialize the main desktop
+            initDesktop();
+        }

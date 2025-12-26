@@ -1,0 +1,375 @@
+/* ========================================
+   DIAGRAMS & LISTS PANEL
+   Inherits base panel structure from panels.css
+   For content with diagrams, numbered lists, trails
+   ======================================== */
+
+/* === DIAGRAMS LISTS CONTAINER === */
+.diagrams-lists-panel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.diagrams-lists-panel .panel-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 50px;
+}
+
+/* === HEADER === */
+.diagrams-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.diagrams-title {
+    font-size: 2.2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.15;
+    margin: 0 0 15px 0;
+}
+
+.diagrams-intro {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* === MAP/DIAGRAM CONTAINER === */
+.diagram-map-container {
+    margin: 40px 0;
+    text-align: center;
+}
+
+.diagram-map-container img {
+    max-width: 100%;
+    height: auto;
+    border: 2px solid var(--theme-primary, #0055FF);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.diagram-map-caption {
+    font-size: 1rem;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+/* === STATION/NUMBERED LIST ITEM === */
+.station-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: station-counter;
+}
+
+.station-item {
+    display: flex;
+    gap: 25px;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--theme-border, rgba(0, 0, 0, 0.1));
+    counter-increment: station-counter;
+}
+
+.station-item:last-child {
+    border-bottom: none;
+}
+
+/* === STATION NUMBER === */
+.station-number {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 900;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 85, 255, 0.3);
+}
+
+.station-number::before {
+    content: counter(station-counter);
+}
+
+/* === STATION CONTENT === */
+.station-content {
+    flex: 1;
+}
+
+.station-heading {
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin: 0 0 8px 0;
+}
+
+.station-direction {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.station-direction::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 2px;
+}
+
+.station-description {
+    font-size: 1.1rem;
+    line-height: 1.75;
+}
+
+.station-description p {
+    margin: 0 0 12px 0;
+}
+
+.station-description p:last-child {
+    margin-bottom: 0;
+}
+
+/* === STATION IMAGE === */
+.station-image {
+    margin-top: 20px;
+}
+
+.station-image img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--theme-border, #e0e0e0);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.station-image-caption {
+    font-size: 0.9rem;
+    font-style: italic;
+    margin-top: 8px;
+}
+
+/* === INLINE DIAGRAMS === */
+.inline-diagram {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    margin: 30px 0;
+    padding: 25px;
+    border: 1px solid var(--theme-border, rgba(0, 85, 255, 0.15));
+    border-radius: 4px;
+}
+
+.inline-diagram img {
+    max-width: 200px;
+    height: auto;
+    flex-shrink: 0;
+}
+
+.inline-diagram-text {
+    flex: 1;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+/* === LEGEND BOX === */
+.diagram-legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid var(--theme-border, #e0e0e0);
+    margin: 30px 0;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+.legend-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.7rem;
+    border-radius: 4px;
+}
+
+/* === STEP-BY-STEP LIST === */
+.step-list {
+    list-style: none;
+    padding: 0;
+    margin: 30px 0;
+}
+
+.step-item {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    border-left: 3px solid var(--theme-primary, #0055FF);
+    padding-left: 25px;
+    margin-left: 10px;
+    position: relative;
+}
+
+.step-item::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 25px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.step-number {
+    font-size: 0.85rem;
+    font-weight: 800;
+    min-width: 40px;
+}
+
+.step-text {
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+/* === DATA TABLE === */
+.diagram-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 30px 0;
+    font-size: 0.95rem;
+}
+
+.diagram-table th {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 12px 15px;
+    text-align: left;
+}
+
+.diagram-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--theme-border, #e0e0e0);
+}
+
+/* === INFO BOX === */
+.info-box {
+    padding: 25px;
+    border-left: 4px solid var(--theme-primary, #0055FF);
+    margin: 30px 0;
+}
+
+.info-box-title {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.info-box p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* === QUOTE BLOCK === */
+.diagram-quote {
+    margin: 40px 0;
+    padding: 30px;
+    text-align: center;
+    font-size: 1.3rem;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.diagram-quote cite {
+    display: block;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    font-style: normal;
+    font-weight: 600;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 1024px) {
+    .diagrams-lists-panel .panel-content {
+        padding: 30px 35px;
+    }
+
+    .diagrams-title {
+        font-size: 1.8rem;
+    }
+
+    .station-number {
+        width: 50px;
+        height: 50px;
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .diagrams-lists-panel .panel-content {
+        padding: 25px 20px;
+    }
+
+    .diagrams-title {
+        font-size: 1.5rem;
+    }
+
+    .station-item {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .station-number {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+
+    .inline-diagram {
+        flex-direction: column;
+    }
+
+    .inline-diagram img {
+        max-width: 100%;
+    }
+
+    .diagram-legend {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .diagrams-lists-panel .panel-content {
+        padding: 20px 15px;
+    }
+
+    .diagrams-title {
+        font-size: 1.3rem;
+    }
+
+    .station-heading {
+        font-size: 1rem;
+    }
+
+    .station-description {
+        font-size: 0.9rem;
+    }
+}

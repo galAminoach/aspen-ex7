@@ -1,0 +1,532 @@
+/* ========================================
+   LONG FORM PANEL - Article & Form Content
+   Uses site's existing typography system
+   ======================================== */
+
+/* === LONG FORM CONTAINER === */
+.long-form-panel {
+    display: flex;
+    flex-direction: column;
+    background: var(--panel-color-bg-white, #FFFFFF);
+}
+
+.long-form-panel .panel-content {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: var(--panel-spacing-xl, 24px) var(--panel-spacing-lg, 16px);
+}
+
+/* === ARTICLE HEADER === */
+.long-form-header {
+    text-align: left;
+    margin-bottom: var(--panel-spacing-lg, 16px);
+    padding-bottom: var(--panel-spacing-md, 12px);
+    border-bottom: 2px solid var(--theme-primary, #0055FF);
+}
+
+.long-form-title {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: var(--panel-font-size-lg, 16px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    line-height: 1.15;
+    margin: 0 0 var(--panel-spacing-sm, 8px) 0;
+    color: var(--theme-primary, #0055FF);
+}
+
+.long-form-subtitle {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: var(--panel-font-size-md, 14px);
+    font-weight: 500;
+    font-style: italic;
+    margin: 0;
+    color: var(--panel-color-text, #000000);
+}
+
+.long-form-author {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: var(--panel-font-size-xs, 10px);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-top: var(--panel-spacing-md, 12px);
+    color: var(--panel-color-text-muted, #808080);
+}
+
+/* === SHEET LABELS === */
+.long-form-sheet-label {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: var(--panel-font-size-xs, 10px);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--theme-primary, #0055FF);
+    margin-bottom: var(--panel-spacing-md, 12px);
+}
+
+/* === ARTICLE BODY === */
+.long-form-body {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: var(--panel-font-size-base, 13px);
+    line-height: 1.6;
+    color: var(--panel-color-text, #000000);
+}
+
+.long-form-body p {
+    margin-bottom: 1.2em;
+    text-align: left;
+}
+
+/* === SECTION HEADINGS === */
+.long-form-body h2 {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: var(--panel-font-size-md, 14px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: var(--panel-spacing-xl, 24px) 0 var(--panel-spacing-md, 12px) 0;
+    padding-bottom: var(--panel-spacing-xs, 4px);
+    border-bottom: 1px solid var(--theme-primary, #0055FF);
+    color: var(--theme-primary, #0055FF);
+}
+
+.long-form-body h3 {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: var(--panel-font-size-base, 13px);
+    font-weight: 700;
+    font-style: italic;
+    margin: var(--panel-spacing-lg, 16px) 0 var(--panel-spacing-sm, 8px) 0;
+    color: var(--panel-color-text, #000000);
+}
+
+/* === IMAGE BLOCKS === */
+.long-form-image {
+    margin: var(--panel-spacing-lg, 16px) 0;
+    text-align: center;
+}
+
+.long-form-image img {
+    max-width: 100%;
+    height: auto;
+    border: 2px solid var(--panel-color-border, #808080);
+}
+
+.long-form-image.float-left {
+    float: left;
+    margin: var(--panel-spacing-xs, 4px) var(--panel-spacing-lg, 16px) var(--panel-spacing-md, 12px) 0;
+    max-width: 42%;
+}
+
+.long-form-image.float-right {
+    float: right;
+    margin: var(--panel-spacing-xs, 4px) 0 var(--panel-spacing-md, 12px) var(--panel-spacing-lg, 16px);
+    max-width: 42%;
+}
+
+/* === IMAGE CAPTION === */
+.long-form-caption {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: var(--panel-font-size-xs, 10px);
+    font-style: italic;
+    margin-top: var(--panel-spacing-sm, 8px);
+    line-height: 1.4;
+    color: var(--panel-color-text-muted, #808080);
+}
+
+/* === BLOCKQUOTES === */
+.long-form-body blockquote {
+    margin: var(--panel-spacing-lg, 16px) 0;
+    padding: var(--panel-spacing-md, 12px) var(--panel-spacing-lg, 16px);
+    border-left: 3px solid var(--theme-primary, #0055FF);
+    font-style: italic;
+    background: rgba(0, 85, 255, 0.03);
+}
+
+.long-form-body blockquote p {
+    margin-bottom: 0.6em;
+    font-size: var(--panel-font-size-base, 13px);
+}
+
+.long-form-body blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+.long-form-body blockquote cite {
+    display: block;
+    margin-top: var(--panel-spacing-sm, 8px);
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: var(--panel-font-size-xs, 10px);
+    font-style: normal;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* === DIVIDERS === */
+.long-form-divider {
+    width: 40px;
+    height: 2px;
+    margin: var(--panel-spacing-xl, 24px) auto;
+    background: var(--theme-primary, #0055FF);
+}
+
+.long-form-divider.ornament {
+    width: 100%;
+    height: auto;
+    background: none;
+    text-align: center;
+    font-size: var(--panel-font-size-base, 13px);
+    letter-spacing: 0.8em;
+    color: var(--theme-primary, #0055FF);
+}
+
+/* === FOOTNOTES === */
+.long-form-footnotes {
+    margin-top: var(--panel-spacing-xl, 24px);
+    padding-top: var(--panel-spacing-lg, 16px);
+    border-top: 1px solid var(--panel-color-border-light, #DFDFDF);
+    font-size: var(--panel-font-size-xs, 10px);
+}
+
+.long-form-footnotes h4 {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: var(--panel-font-size-xs, 10px);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    margin-bottom: var(--panel-spacing-sm, 8px);
+    color: var(--theme-primary, #0055FF);
+}
+
+/* === PUBLICATION INFO === */
+.long-form-publication-info {
+    margin-top: var(--panel-spacing-xl, 24px);
+    padding: var(--panel-spacing-md, 12px);
+    background: var(--panel-color-bg-gray, #C0C0C0);
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: var(--panel-font-size-xs, 10px);
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* === CLEARFIX FOR FLOATS === */
+.long-form-body::after {
+    content: '';
+    display: table;
+    clear: both;
+}
+
+/* ========================================
+   FORM ELEMENTS
+   Using site's panel typography system
+   ======================================== */
+
+/* === FORM GROUPS === */
+.long-form-body .form-group {
+    margin-bottom: var(--panel-spacing-lg, 16px);
+}
+
+.long-form-body .form-group label {
+    display: block;
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: var(--panel-font-size-xs, 10px);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--panel-spacing-xs, 4px);
+    color: var(--panel-color-text, #000000);
+}
+
+.long-form-body .form-group label.inline,
+.long-form-body label.inline {
+    display: inline;
+    text-transform: none;
+    letter-spacing: normal;
+    font-weight: 500;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: var(--panel-font-size-base, 13px);
+}
+
+/* === TEXT INPUTS === */
+.long-form-body input[type="text"],
+.long-form-body input[type="email"],
+.long-form-body input[type="tel"],
+.long-form-body input[type="number"] {
+    width: 100%;
+    padding: var(--panel-spacing-sm, 8px) var(--panel-spacing-md, 12px);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: var(--panel-font-size-base, 13px);
+    border: 2px solid var(--panel-color-border, #808080);
+    background: var(--panel-color-bg-white, #FFFFFF);
+    color: var(--panel-color-text, #000000);
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+
+.long-form-body input[type="text"]:focus,
+.long-form-body input[type="email"]:focus,
+.long-form-body input[type="tel"]:focus,
+.long-form-body input[type="number"]:focus {
+    outline: none;
+    border-color: var(--theme-primary, #0055FF);
+}
+
+.long-form-body input::placeholder {
+    color: var(--panel-color-text-muted, #808080);
+    font-style: italic;
+}
+
+/* === TEXTAREA === */
+.long-form-body textarea {
+    width: 100%;
+    padding: var(--panel-spacing-sm, 8px) var(--panel-spacing-md, 12px);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: var(--panel-font-size-base, 13px);
+    border: 2px solid var(--panel-color-border, #808080);
+    background: var(--panel-color-bg-white, #FFFFFF);
+    color: var(--panel-color-text, #000000);
+    box-sizing: border-box;
+    min-height: 80px;
+    resize: vertical;
+    transition: border-color 0.2s ease;
+}
+
+.long-form-body textarea:focus {
+    outline: none;
+    border-color: var(--theme-primary, #0055FF);
+}
+
+.long-form-body textarea::placeholder {
+    color: var(--panel-color-text-muted, #808080);
+    font-style: italic;
+}
+
+/* === SELECT DROPDOWN === */
+.long-form-body select {
+    width: 100%;
+    padding: var(--panel-spacing-sm, 8px) var(--panel-spacing-md, 12px);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: var(--panel-font-size-base, 13px);
+    border: 2px solid var(--panel-color-border, #808080);
+    background: var(--panel-color-bg-white, #FFFFFF);
+    color: var(--panel-color-text, #000000);
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.long-form-body select:focus {
+    outline: none;
+    border-color: var(--theme-primary, #0055FF);
+}
+
+/* === CHECKBOXES & RADIO BUTTONS === */
+.long-form-body input[type="checkbox"],
+.long-form-body input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    margin-right: var(--panel-spacing-sm, 8px);
+    cursor: pointer;
+    accent-color: var(--theme-primary, #0055FF);
+    vertical-align: middle;
+}
+
+/* === CHECKLIST STYLE === */
+.long-form-body .long-form-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.long-form-body .long-form-checklist li {
+    padding: var(--panel-spacing-sm, 8px) 0;
+    border-bottom: 1px solid var(--panel-color-border-light, #DFDFDF);
+    display: flex;
+    align-items: center;
+}
+
+.long-form-body .long-form-checklist li:last-child {
+    border-bottom: none;
+}
+
+.long-form-body .long-form-checklist label {
+    cursor: pointer;
+    flex: 1;
+}
+
+/* === FIELDSET & LEGEND === */
+.long-form-body fieldset {
+    border: 2px solid var(--theme-primary, #0055FF);
+    padding: var(--panel-spacing-lg, 16px);
+    margin: var(--panel-spacing-lg, 16px) 0;
+}
+
+.long-form-body fieldset legend {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: var(--panel-font-size-sm, 11px);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0 var(--panel-spacing-sm, 8px);
+    color: var(--theme-primary, #0055FF);
+}
+
+.long-form-body fieldset > div {
+    margin-bottom: var(--panel-spacing-sm, 8px);
+}
+
+.long-form-body fieldset > div:last-child {
+    margin-bottom: 0;
+}
+
+/* === BUTTONS === */
+.long-form-body button {
+    padding: var(--panel-spacing-md, 12px) var(--panel-spacing-xl, 24px);
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: var(--panel-font-size-sm, 11px);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border: 2px solid var(--theme-primary, #0055FF);
+    background: var(--theme-primary, #0055FF);
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.long-form-body button:hover {
+    background: var(--panel-color-text, #000000);
+    border-color: var(--panel-color-text, #000000);
+}
+
+.long-form-body button:active {
+    transform: translateY(1px);
+}
+
+.long-form-body button.secondary {
+    background: transparent;
+    color: var(--panel-color-text, #000000);
+    border-color: var(--panel-color-border, #808080);
+}
+
+.long-form-body button.secondary:hover {
+    background: var(--panel-color-text, #000000);
+    color: #FFFFFF;
+    border-color: var(--panel-color-text, #000000);
+}
+
+/* === ORDER FORM SPECIFIC === */
+.long-form-body .order-form-logo {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 0.85;
+    margin-bottom: var(--panel-spacing-lg, 16px);
+    color: var(--panel-color-text, #000000);
+}
+
+.long-form-body .order-form-rates {
+    margin-bottom: var(--panel-spacing-lg, 16px);
+}
+
+.long-form-body .order-form-rates table {
+    width: 100%;
+    font-size: var(--panel-font-size-base, 13px);
+    border-collapse: collapse;
+}
+
+.long-form-body .order-form-rates td {
+    padding: var(--panel-spacing-xs, 4px) 0;
+    vertical-align: top;
+}
+
+.long-form-body .order-form-row {
+    display: flex;
+    gap: var(--panel-spacing-md, 12px);
+    margin-bottom: var(--panel-spacing-md, 12px);
+}
+
+.long-form-body .order-form-row > div {
+    flex: 1;
+}
+
+.long-form-body .order-form-row > div.wide {
+    flex: 2;
+}
+
+.long-form-body .order-form-gift-box {
+    border: 1px solid var(--panel-color-border, #808080);
+    padding: var(--panel-spacing-lg, 16px);
+    margin: var(--panel-spacing-lg, 16px) 0;
+}
+
+.long-form-body .order-form-footer {
+    text-align: center;
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: var(--panel-font-size-sm, 11px);
+    margin-top: var(--panel-spacing-lg, 16px);
+    padding-top: var(--panel-spacing-md, 12px);
+    border-top: 1px solid var(--panel-color-border-light, #DFDFDF);
+}
+
+/* === FORM SENTENCE (inline form) === */
+.long-form-body .form-sentence {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: var(--panel-font-size-md, 14px);
+    line-height: 2.2;
+    margin-bottom: var(--panel-spacing-md, 12px);
+}
+
+.long-form-body .form-sentence input,
+.long-form-body .form-sentence select {
+    display: inline-block;
+    width: auto;
+    vertical-align: baseline;
+    margin: 0 var(--panel-spacing-xs, 4px);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+    .long-form-panel .panel-content {
+        padding: var(--panel-spacing-lg, 16px) var(--panel-spacing-md, 12px);
+    }
+
+    .long-form-title {
+        font-size: var(--panel-font-size-md, 14px);
+    }
+
+    .long-form-body {
+        font-size: var(--panel-font-size-sm, 11px);
+    }
+
+    .long-form-image.float-left,
+    .long-form-image.float-right {
+        float: none;
+        max-width: 100%;
+        margin: var(--panel-spacing-lg, 16px) 0;
+    }
+
+    .long-form-body .order-form-row {
+        flex-direction: column;
+        gap: var(--panel-spacing-sm, 8px);
+    }
+}
+
+@media (max-width: 480px) {
+    .long-form-panel .panel-content {
+        padding: var(--panel-spacing-md, 12px) var(--panel-spacing-sm, 8px);
+    }
+
+    .long-form-title {
+        font-size: var(--panel-font-size-base, 13px);
+    }
+
+    .long-form-body {
+        font-size: var(--panel-font-size-xs, 10px);
+    }
+
+    .long-form-body .order-form-logo {
+        font-size: 20px;
+    }
+}

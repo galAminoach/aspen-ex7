@@ -6,42 +6,37 @@
   <title>
    ASPEN Magazine — Complete Collection 1965-1971
   </title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Archivo+Black&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-  
-  <!-- 1. Base styles first -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Archivo+Black&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700;1,800&amp;display=swap" rel="stylesheet"/>
+
+  <!-- ========================================
+       CONSOLIDATED CSS STRUCTURE
+       ======================================== -->
+
+  <!-- 1. Foundation -->
   <link href="styles/base_layout.css" rel="stylesheet"/>
-  
-  <!-- 2. Desktop environment and background -->
-  <link href="styles/desktop_specific.css" rel="stylesheet"/>
-  
-  <!-- 3. Status bar and navigation -->
-  <link href="styles/status_bar.css" rel="stylesheet"/>
-  
-  <!-- 4. Core folder system -->
-  <link href="styles/folders.css" rel="stylesheet"/>
 
-  <!-- 4.5 Folder frame silhouettes (distinct shapes per issue) -->
-  <link href="styles/folder_frames.css" rel="stylesheet"/>
-
-  <!-- 5. File system interface -->
-  <link href="styles/file_system.css" rel="stylesheet"/>
-
-  <!-- 5.5 Editorial-style About icons -->
-  <link href="styles/about_icons_editorial.css" rel="stylesheet"/>
-
-  <!-- 6. Panels and windows -->
-  <link href="styles/panels_windows.css" rel="stylesheet"/>
-  
-  <!-- 7. View modes and layouts -->
+  <!-- 2. General Components -->
+  <link href="styles/desktop_general.css" rel="stylesheet"/>
   <link href="styles/view_modes.css" rel="stylesheet"/>
-  
-  <!-- 8. Default desktop visual styles (no issue) -->
-  <link href="styles/desktop_default.css" rel="stylesheet"/>
+  <link href="styles/screensaver.css" rel="stylesheet"/>
 
-  <!-- 9. Shared Issue styles -->
-  <link href="styles/shared_issue.css" rel="stylesheet"/>
+  <!-- 3. Panels -->
+  <link href="styles/panels.css" rel="stylesheet"/>
+  <link href="styles/text_panel.css" rel="stylesheet"/>
+  <link href="styles/doc_panel.css" rel="stylesheet"/>
+  <link href="styles/long_form_panel.css" rel="stylesheet"/>
+  <link href="styles/diagrams_lists_panel.css" rel="stylesheet"/>
+  <link href="styles/audio_panel.css" rel="stylesheet"/>
+  <link href="styles/letterprint_panel.css" rel="stylesheet"/>
+  <link href="styles/registration_form_panel.css" rel="stylesheet"/>
 
-  <!-- 9. Individual issue styles -->
+  <!-- 4. Icons -->
+  <link href="styles/icons.css" rel="stylesheet"/>
+
+  <!-- 5. Main Desktop (no issue selected) -->
+  <link href="styles/desktop_main.css" rel="stylesheet"/>
+
+  <!-- 6. Issue Themes (1-10) -->
   <link href="styles/issue_1.css" rel="stylesheet"/>
   <link href="styles/issue_2.css" rel="stylesheet"/>
   <link href="styles/issue_3.css" rel="stylesheet"/>
@@ -52,14 +47,29 @@
   <link href="styles/issue_8.css" rel="stylesheet"/>
   <link href="styles/issue_9.css" rel="stylesheet"/>
   <link href="styles/issue_10.css" rel="stylesheet"/>
-
-  <!-- 11. Screensaver functionality -->
-  <link href="styles/screensaver.css" rel="stylesheet"/>
-
-  <!-- 12. Animations and effects -->
-  <link href="styles/animations.css" rel="stylesheet"/>
  </head>
  <body>
+  <!-- DESKTOP DATA -->
+  <script type="application/json" id="desktopData">
+  {
+    "items": [
+      { "number": 1, "title": "Black Box", "subtitle": "George Lois", "imageUrl": "https://ubu.com/aspen/aspen1/images/index1illo1.gif", "size": 120, "aspectRatio": 1.4 },
+      { "number": 2, "title": "White Box", "subtitle": "Phyllis Johnson", "imageUrl": "https://ubu.com/aspen/aspen2/images/index2illo1.gif", "size": 180, "aspectRatio": 1.0 },
+      { "number": 3, "title": "Pop Art Issue", "subtitle": "Andy Warhol", "imageUrl": "https://ubu.com/aspen/aspen3/images/index3illo1.gif", "size": 210, "aspectRatio": 1.2 },
+      { "number": 4, "title": "McLuhan Issue", "subtitle": "Quentin Fiore", "imageUrl": "https://ubu.com/aspen/aspen4/images/index4illo1.gif", "size": 90, "aspectRatio": 1.15 },
+      { "number": 5, "title": "Minimalism Issue", "subtitle": "Brian O'Doherty", "imageUrl": "https://ubu.com/aspen/aspen5and6/images/index5and6illo1.gif", "size": 110, "aspectRatio": 0.7 },
+      { "number": 6, "title": "Performance Art Issue", "subtitle": "Mario Amaya", "imageUrl": "https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif", "size": 240, "aspectRatio": 0.9 },
+      { "number": 7, "title": "British Issue", "subtitle": "Mario Amaya", "imageUrl": "https://ubu.com/aspen/aspen7/images/index7illo1.gif", "size": 200, "aspectRatio": 0.9 },
+      { "number": 8, "title": "Fluxus Issue", "subtitle": "Dan Graham", "imageUrl": "https://ubu.com/aspen/aspen8/images/index8illo1.gif", "size": 70, "aspectRatio": 1.6 },
+      { "number": 9, "title": "Psychedelic Issue", "subtitle": "Angus MacLise", "imageUrl": "https://ubu.com/aspen/aspen9/images/index9illo1.gif", "size": 220, "aspectRatio": 0.9 },
+      { "number": 10, "title": "Japanese Issue", "subtitle": "Jon Hendricks", "imageUrl": "https://ubu.com/aspen/aspen10/images/box_10.jpg", "size": 120, "aspectRatio": 1.95 },
+      { "number": "doc1", "title": "About ASPEN", "subtitle": "", "imageUrl": "ℹ", "size": 85, "aspectRatio": 1.0 },
+      { "number": "doc2", "title": "About The<br>Phonograph<br>Recordings", "subtitle": "", "imageUrl": "♫", "size": 85, "aspectRatio": 1.0 },
+      { "number": "doc3", "title": "About The <br>Films", "subtitle": "", "imageUrl": "▶", "size": 85, "aspectRatio": 1.0 }
+    ]
+  }
+  </script>
+
   <!-- DESKTOP VIEW -->
   <div class="desktop active">
    <div class="status-bar">
@@ -211,6 +221,10 @@
    <div class="file-preview-content" id="filePreviewContent">
    </div>
   </div>
+  <script>
+   const CURRENT_ISSUE = null;
+   const PAGE_MODE = 'desktop';
+  </script>
   <script src="script.js">
   </script>
  </body>

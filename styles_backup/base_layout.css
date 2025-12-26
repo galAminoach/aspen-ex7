@@ -1,0 +1,969 @@
+/* Base Layout Styles */
+
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+html, body {
+            width: 100%;
+            height: 100%;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;            overflow: hidden;
+        }
+
+.status-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 40;
+            padding: 8px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: #0066FF;
+            background: #e1e1e1;
+            backdrop-filter: blur(12px);
+            border-bottom: 1.5px solid rgba(11, 11, 13, 0.08);
+            font-weight: 500;
+            font-weight: 500;
+        }
+
+.status-bar > div:last-child {
+            font-size: 11.2px;
+            font-weight: 600;
+            letter-spacing: 1.12px;
+        }
+
+.status-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            transition: all 0.4s cubic-bezier(0.73, 1, 0.32, 1);
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+.folder-icon {
+            /* Use CSS variables for frame customization (defined in folder_frames.css) */
+            border-radius: var(--frame-radius, 8px);
+            box-shadow: var(--frame-shadow, 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06), inset 0 -1px 0 rgba(0, 0, 0, 0.04));
+            border: var(--frame-stroke-width, 2px) solid var(--frame-stroke-color, rgba(11, 11, 13, 0.06));
+            background-color: var(--frame-bg, #e1e1e1);
+            clip-path: var(--frame-clip-path, none);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+
+            position: relative;
+            overflow: var(--frame-overflow, hidden); /* Allow overflow for tabs/stamps */
+        }
+
+.folder-label {
+            position: absolute;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            line-height: 1.2;
+            color: var(--theme-primary, #0066FF);
+
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+            white-space: nowrap;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+.folder-item.selected .folder-label {
+            white-space: normal;
+            overflow: visible;
+            color: var(--theme-primary, #e1e1e1);
+            background: rgba(135, 135, 135, 0.15);
+            padding: 0;
+            border-radius: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+.folder-number {
+            /* font-size: 0.65rem; */
+            font-size: 10.4px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            opacity: 0.9;
+            display: block;
+            width: 100%;
+            overflow: visible;
+            text-overflow: clip;
+            white-space: nowrap;
+            line-height: 1.2;
+        }
+
+.folder-title {
+            font-size: 0.8rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            display: block;
+            width: 100%;
+            max-width: none;
+            overflow: visible;
+            text-overflow: clip;
+            line-height: 1.2;
+            margin-bottom: 3px;
+            text-align: center;
+            word-break: keep-all;
+        }
+
+.file-grid-view {
+            position: absolute;
+            inset: 0;
+            overflow: auto;
+            background: #0066FF;
+            animation: slideInFromRight 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 5;
+        }
+
+.file-icon-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+                        border: 2px solid rgba(255, 255, 255, 0.15);
+
+            overflow: hidden;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+            /* box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1); */
+            background-size: cover;
+            background-position: center;
+        }
+
+.file-item.folder .file-icon-wrapper {
+            background: linear-gradient(135deg, var(--theme-hover-glow, rgba(255, 140, 0, 0.12)) 0%, var(--theme-hover-glow, rgba(255, 140, 0, 0.06)) 100%);
+            border: 2px solid var(--theme-hover-glow, rgba(255, 140, 0, 0.25));
+            position: relative;
+            overflow: visible;
+        }
+
+.file-label {
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            max-width: 140px;
+            word-break: break-word;
+            line-height: 1.2;
+            transition: all 0.2s ease;
+        }
+
+.file-breadcrumb {
+            position: fixed;
+            top: 48px;
+            left: 0;
+            right: 0;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            z-index: 10;
+            gap: 12px;
+            font-size: 0.75rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: var(--theme-primary, #0066FF);
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+.folder-subtitle {
+            font-size: 0.5rem;
+            font-family: 'Inter', sans-serif;
+            opacity: 0.8;
+            font-weight: 500;
+            display: block;
+            width: 100%;
+            max-width: none;
+            overflow: visible;
+            text-overflow: clip;
+            white-space: nowrap;
+            line-height: 1.2;
+        }
+
+.files-column {
+            display: none;
+            flex-direction: column;
+            flex: 1;
+            min-width: 280px;
+            height: 100%;
+            overflow-y: auto;
+            padding: 12px;
+            background: transparent;
+            border-left: 2px solid rgba(255, 255, 255, 0.15);
+            border-right: none;
+            animation: none;
+        }
+
+.file-preview-panel {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            /* background: #0033FF; */
+            border: 4px solid var(--theme-primary, #0033FF);
+            border-radius: 0px;
+            padding: 0px;
+            max-width: 1000px;
+            max-height: 800px;
+            width: 900px;
+            height: 700px;
+            overflow: hidden;
+            z-index: 1001;
+            display: none;
+            flex-direction: column;
+        }
+
+.file-preview-content {
+            /* flex: 1;
+            overflow: auto;
+            color: #FF8C00;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            font-family: 'Arial', sans-serif;
+            padding: 20px;
+            background: #0033FF;
+            white-space: normal;
+            word-break: break-word; */
+        }
+
+.file-panel {
+            position: fixed;
+            /* background: #0033FF;
+            border: 4px solid var(--panel-border-color, #FF8C00);
+            border-radius: 0px;
+            box-shadow: 
+                0 0 80px var(--panel-shadow-color, rgba(0, 102, 255, 0.95)),
+                0 0 160px var(--panel-shadow-color, rgba(0, 102, 255, 0.6)),
+                0 40px 120px rgba(0, 0, 0, 0.8); */
+            pointer-events: auto;
+            overflow: hidden;
+            /* animation: panelAppear 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); */
+
+            display: flex;
+            flex-direction: column;
+            /* transition: box-shadow 0.2s ease, filter 0.2s ease; */
+
+            padding: 0px;
+        }
+
+.file-panel.fullscreen .panel-content {
+            /* max-height: none !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            overflow-y: auto;
+            background: transparent; */
+        }
+
+.panel-content {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: stretch;
+            justify-content: flex-start;
+        }
+
+.panel-image-caption {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 0.65rem;
+            font-weight: 400;
+            line-height: 1.3;
+            color: var(--theme-primary, #0033FF);
+
+            text-align: left;
+            padding: 6px 5px 4px 5px;
+            word-wrap: break-word;
+            letter-spacing: 0.02em;
+            font-style: italic;
+        }
+
+.panel-text {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 1.5;
+            color: var(--theme-primary,#0033FF);
+            background:#e1e1e1;          
+            padding: 20px;
+            border-radius: 0px;
+            word-break: break-word;
+            white-space: normal;
+            overflow-y: auto;
+            flex: 1;
+           
+        }
+
+.panel-text h1 {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--theme-primary, #e1e1e1);
+            text-transform: uppercase;
+            letter-spacing: 0.01em;
+            line-height: 1.1;
+            margin: 0 0 20px 0;
+        }
+
+.panel-text h2,
+        .panel-text h3 {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
+            margin: 15px 0 3px 0;
+        }
+
+.panel-text strong {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-weight: 700;
+            font-style: normal;
+        }
+
+.icon-folder-view {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+.icon-folder-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            grid-auto-rows: minmax(120px, auto);
+            gap: 16px;
+            padding: 20px;
+            overflow-y: auto;
+            align-content: start;
+        }
+
+.image-folder-item {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: space-between;
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+.file-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+.pane-window {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transform: scale(0.95) translateY(20px);
+            overflow: hidden;
+            pointer-events: all;
+            opacity: 0;
+        }
+
+.pane-header {
+            padding: 6px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            font-size: 0.7rem;
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+        }
+
+.view-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            position: relative;
+        }
+
+.view-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            color: var(--theme-primary, #0066FF);
+
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 6px;
+            position: relative;
+        }
+
+.pane-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--theme-primary, rgba(255, 255, 255, 0.9));
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            user-select: none;
+            cursor: default;
+        }
+
+.pane-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 40px;
+            position: relative;
+        }
+
+.pane-folders-container.mode-list {
+            display: block;
+            padding: 20px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+.list-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 0;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--theme-primary, #0066FF);
+
+            opacity: 0.8;
+            /* animation: listHeaderGlitch 5s ease-in-out infinite; */
+
+        }
+
+.pane-folders-container.mode-columns {
+            display: flex;
+            gap: 0;
+            align-items: stretch;
+            padding: 0;
+            height: 100%;
+            overflow-x: auto;
+        }
+
+.column-panel {
+            min-width: 420px;
+            /* max-width: 1000px; */
+            border-right: 2px solid rgba(255, 255, 255, 0.15);
+
+            display: flex;
+            flex-direction: column;
+            padding: 12px;
+            overflow-y: auto;
+        }
+
+.gallery-preview {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            background: transparent;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            min-height: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+.gallery-info {
+            width: 280px;
+            background: transparent;
+            border-left: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 24px 20px;
+            display: flex !important;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+.gallery-info-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 4px;
+        }
+
+.gallery-info-value {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.4;
+        }
+
+.gallery-thumbnails {
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+            padding: 16px 20px;
+            background: transparent;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            overflow-x: auto;
+            overflow-y: hidden;
+            height: auto;
+            max-height: 140px;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+.pane-content .folder-icon {
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 1;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+.window-container {
+            width: 90%;
+            max-width: 900px;
+            height: 85vh;
+            border-radius: 12px;
+            box-shadow: 0 50px 50px rgba(0, 0, 0, 1);
+
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+                        animation: windowSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+        }
+
+.window-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+.content-canvas {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+.content-scroll {
+            position: absolute;
+            inset: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            z-index: 1;
+        }
+
+.header-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            font-family: 'Archivo Black', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+            line-height: 1;
+        }
+
+.text-block p {
+            font-size: 1.8rem;
+            line-height: 1.6;
+            font-weight: 400;
+            margin-bottom: 30px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+.text-block h1,
+        .text-block h2,
+        .text-block h3 {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--theme-primary, #0066FF);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin: 40px 0 25px 0;
+            line-height: 1.2;
+            font-style: normal;
+        }
+
+.text-block strong {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-weight: 700;
+            font-style: normal;
+        }
+
+.scroll-indicator {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 8px 16px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border-radius: 20px;
+            z-index: 10;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.1em;
+        }
+
+.screensaver {
+            position: fixed;
+            inset: 0;
+            z-index: 99998;
+            display: none;
+            overflow: hidden;
+            cursor: none;
+        }
+
+.issue-5-hover:hover::before {
+            content: attr(data-width) ' × ' attr(data-height);
+            position: absolute;
+            bottom: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Inter', monospace;
+            font-size: 9px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            color: #000000;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2px 6px;
+            border: 1px solid #000000;
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+.issue-6-hover:hover::before {
+            content: 'RECEIVED';
+            position: absolute;
+            top: 10%;
+            right: 5%;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            font-weight: bold;
+            color: #D93025;
+            border: 3px solid #D93025;
+            padding: 4px 12px;
+            transform: rotate(12deg);
+            opacity: 0.85;
+            letter-spacing: 0.15em;
+            z-index: 10;
+        }
+
+.issue-6-hover:hover::after {
+            content: 'DEC 12';
+            position: absolute;
+            bottom: 15%;
+            left: 8%;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            font-weight: bold;
+            color: #4285F4;
+            border: 2px solid #4285F4;
+            border-radius: 50%;
+            padding: 8px;
+            transform: rotate(-8deg);
+            opacity: 0.8;
+            z-index: 10;
+        }
+
+.issue-10-hover:hover::after {
+            content: '印';
+            position: absolute;
+            bottom: 8%;
+            right: 8%;
+            width: 32px;
+            height: 32px;
+            background: #CC3333;
+            color: white;
+            font-family: serif;
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2px;
+            transform: rotate(5deg);
+            opacity: 0.9;
+            box-shadow: 0 2px 4px rgba(204, 51, 51, 0.3);
+            z-index: 10;
+        }
+
+/* ========================================
+   INLINE ISSUE LINK ICONS
+   Mini folder shapes next to issue links in text
+   ======================================== */
+
+.issue-link {
+            position: relative;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            color: inherit;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+.issue-link:hover {
+            text-decoration-thickness: 2px;
+            opacity: 0.8;
+        }
+
+.issue-link-icon {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            position: relative;
+            top: 2px;
+        }
+
+.issue-link:hover .issue-link-icon {
+            transform: scale(1.15);
+        }
+
+/* Issue 1: Black Box - Bold monochrome */
+.issue-1-icon {
+            background: #000000;
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 0;
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.8);
+            clip-path: polygon(
+                0 3px, 3px 0,
+                calc(100% - 3px) 0, 100% 3px,
+                100% calc(100% - 3px), calc(100% - 3px) 100%,
+                3px 100%, 0 calc(100% - 3px)
+            );
+        }
+
+.issue-link:hover .issue-1-icon {
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.9);
+        }
+
+/* Issue 2: White Box - Soft paper white */
+.issue-2-icon {
+            background: #FAFAF8;
+            border: 0.5px solid rgba(0, 0, 0, 0.15);
+            border-radius: 3px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+/* Issue 3: Pop Art - Vibrant magenta explosion */
+.issue-3-icon {
+            background: radial-gradient(ellipse at center,
+                rgba(255, 255, 255, 0.9) 0%,
+                rgba(255, 255, 255, 0.6) 30%,
+                #FF1493 70%,
+                #DC143C 100%);
+            border: 2px solid #000000;
+            border-radius: 0;
+            box-shadow: 0 2px 0 #DC143C;
+            clip-path: polygon(
+                50% 0%, 56% 8%, 65% 5%, 70% 15%,
+                80% 12%, 88% 22%, 95% 35%, 92% 48%,
+                98% 58%, 92% 68%, 88% 80%, 78% 88%,
+                70% 95%, 60% 92%, 50% 100%, 40% 92%,
+                30% 95%, 22% 88%, 12% 80%, 8% 68%,
+                2% 58%, 8% 48%, 5% 35%, 12% 22%,
+                20% 12%, 30% 15%, 35% 5%, 44% 8%
+            );
+        }
+
+.issue-link:hover .issue-3-icon {
+            box-shadow: 0 3px 0 #DC143C;
+            transform: scale(1.15) rotate(3deg);
+        }
+
+/* Issue 4: McLuhan - Tech green circuit */
+.issue-4-icon {
+            background: #FFFFFF;
+            border: 1px solid rgba(0, 255, 65, 0.6);
+            border-radius: 0;
+            box-shadow: inset 0 0 0 1px rgba(0, 255, 65, 0.3),
+                        0 0 4px rgba(0, 255, 65, 0.4);
+            clip-path: polygon(
+                0 0,
+                calc(100% - 6px) 0,
+                100% 6px,
+                100% calc(100% - 6px),
+                calc(100% - 6px) 100%,
+                6px 100%,
+                0 calc(100% - 6px)
+            );
+        }
+
+.issue-link:hover .issue-4-icon {
+            box-shadow: inset 0 0 0 1px rgba(0, 255, 65, 0.5),
+                        0 0 6px rgba(0, 255, 65, 0.6);
+        }
+
+/* Issue 5: Minimalist - Pure white with hairline */
+.issue-5-icon {
+            background: #FFFFFF;
+            border: 0.5px solid rgba(0, 0, 0, 0.9);
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+/* Issue 6: Performance Art - Kraft envelope */
+.issue-6-icon {
+            background: #F5F2E8;
+            border: 0.5px solid rgba(0, 0, 0, 0.2);
+            border-radius: 0;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+        }
+
+/* Issue 7: British - Warm beige with fold */
+.issue-7-icon {
+            background: #F0EDE5;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            border-radius: 1px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            clip-path: polygon(
+                0 0,
+                calc(100% - 5px) 0,
+                100% 5px,
+                100% 100%,
+                0 100%
+            );
+        }
+
+.issue-7-icon::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 5px;
+            background: linear-gradient(135deg,
+                rgba(0, 0, 0, 0.15) 0%,
+                rgba(0, 0, 0, 0.08) 100%);
+            clip-path: polygon(100% 0, 100% 100%, 0 0);
+        }
+
+/* Issue 8: Fluxus - Manila folder with tab */
+.issue-8-icon {
+            background: #E8D5B7;
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            border-radius: 1px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+.issue-8-icon::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 2px;
+            width: 10px;
+            height: 4px;
+            background: #E8D5B7;
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            border-bottom: none;
+            border-radius: 1px 1px 0 0;
+        }
+
+/* Issue 9: Psychedelic - Vibrant blue blob */
+.issue-9-icon {
+            background: #0066FF;
+            border: 1.5px solid rgba(255, 0, 255, 0.8);
+            border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+            box-shadow: 0 0 6px rgba(255, 0, 255, 0.4),
+                        0 0 12px rgba(0, 255, 255, 0.3),
+                        inset 0 0 6px rgba(255, 0, 255, 0.2);
+        }
+
+.issue-link:hover .issue-9-icon {
+            box-shadow: 0 0 8px rgba(255, 0, 255, 0.6),
+                        0 0 16px rgba(0, 255, 255, 0.4),
+                        inset 0 0 8px rgba(255, 0, 255, 0.3);
+        }
+
+/* Issue 10: Asian - Warm paper beige */
+.issue-10-icon {
+            background: #E8DCC8;
+            border: 0.5px solid rgba(26, 26, 26, 0.15);
+            border-radius: 2px;
+            box-shadow: 0 1px 2px rgba(26, 26, 26, 0.06);
+        }

@@ -1,0 +1,355 @@
+/* ========================================
+   DESKTOP GENERAL - General Desktop Styling
+   Background effects, particles, folder interactions
+   ======================================== */
+
+/* === DESKTOP CONTAINER === */
+.desktop {
+    width: 100%;
+    height: 100%;
+    background: #F2F3F5;
+    position: relative;
+    display: none;
+}
+
+.desktop.active {
+    display: block;
+}
+
+/* === BACKGROUND EFFECTS === */
+.desktop::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            rgba(0, 0, 0, 0.015) 1px,
+            transparent 2px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            rgba(0, 0, 0, 0.015) 1px,
+            transparent 2px
+        );
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 1;
+    mix-blend-mode: multiply;
+}
+
+.desktop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 75% 35%, rgba(255, 250, 205, 0.25) 0%, transparent 35%),
+        radial-gradient(circle at 80% 65%, rgba(255, 228, 196, 0.2) 0%, transparent 30%),
+        radial-gradient(circle at 70% 50%, rgba(200, 255, 200, 0.15) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* === PARTICLES === */
+.desktop-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    animation: particleFloat 15s ease-in-out infinite;
+}
+
+.particle:nth-child(1) {
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, rgba(18, 109, 255, 0.04) 0%, transparent 70%);
+    left: 10%;
+    top: 20%;
+    animation-delay: 0s;
+}
+
+.particle:nth-child(2) {
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, rgba(200, 255, 200, 0.05) 0%, transparent 70%);
+    left: 70%;
+    top: 40%;
+    animation-delay: 2s;
+}
+
+.particle:nth-child(3) {
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle, rgba(255, 250, 205, 0.045) 0%, transparent 70%);
+    left: 40%;
+    top: 70%;
+    animation-delay: 4s;
+}
+
+.particle:nth-child(4) {
+    width: 70px;
+    height: 70px;
+    background: radial-gradient(circle, rgba(18, 109, 255, 0.035) 0%, transparent 70%);
+    left: 85%;
+    top: 15%;
+    animation-delay: 1s;
+}
+
+.particle:nth-child(5) {
+    width: 55px;
+    height: 55px;
+    background: radial-gradient(circle, rgba(255, 228, 196, 0.04) 0%, transparent 70%);
+    left: 25%;
+    top: 85%;
+    animation-delay: 3s;
+}
+
+/* === FOLDER INTERACTIONS === */
+.desktop .folder-item.clickable:hover {
+    transform: translateY(-4px);
+    z-index: 100;
+}
+
+.desktop .folder-item.clickable:hover .folder-icon {
+    box-shadow:
+        0 8px 24px rgba(18, 109, 255, 0.15),
+        0 2px 8px rgba(0, 0, 0, 0.08),
+        0 0 0 2px #126DFF,
+        inset 0 -2px 0 rgba(0, 0, 0, 0.05);
+    filter: brightness(1.02);
+}
+
+.desktop .folder-item .folder-label {
+    color: #0055FF !important;
+}
+
+.desktop .folder-item:hover .folder-label {
+    color: #0055FF !important;
+}
+
+/* === ANIMATIONS === */
+@keyframes particleFloat {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.6;
+    }
+    25% {
+        transform: translate(30px, -40px) scale(1.2);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translate(-20px, -60px) scale(0.9);
+        opacity: 0.5;
+    }
+    75% {
+        transform: translate(40px, -30px) scale(1.1);
+        opacity: 0.7;
+    }
+}
+
+@keyframes desktopGradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes scanlines {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(4px); }
+}
+
+@keyframes vignettePulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.8; }
+}
+
+/* ========================================
+   ISSUE-SPECIFIC HOVER EFFECTS (Desktop Folders)
+   These match the hover effects from each issue_N.css file
+   ======================================== */
+
+/* Issue 1 - Black Box: Sharp and minimal hover */
+.issue-1-hover:hover {
+    animation: issue1HoverSharp 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite !important;
+}
+
+@keyframes issue1HoverSharp {
+    0%, 100% {
+        transform: scale(1) translateY(0);
+    }
+    50% {
+        transform: scale(1) translateY(-2px);
+    }
+}
+
+.issue-1-hover:hover .folder-icon::before {
+    background: linear-gradient(120deg, transparent 0%, transparent 45%, rgba(255,255,255,0.9) 50%, transparent 55%, transparent 100%) !important;
+    animation: glossyGlint 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes glossyGlint {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Issue 2 - White Box: Soft and gentle hover */
+.issue-2-hover:hover {
+    animation: issue2HoverSoft 2.5s ease-in-out infinite !important;
+}
+
+@keyframes issue2HoverSoft {
+    0%, 100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.015) translateY(-1px);
+        opacity: 0.95;
+    }
+}
+
+.issue-2-hover:hover .folder-label {
+    text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.8),
+        0 2px 3px rgba(0, 0, 0, 0.15),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Issue 3 - Pop Art: Halftone effect */
+.issue-3-hover:hover .folder-icon::after {
+    background:
+        repeating-conic-gradient(#000 0% 25%, transparent 0% 50%) 50% / 4px 4px,
+        rgba(0, 0, 0, 0.1) !important;
+    mix-blend-mode: multiply;
+}
+
+/* Issue 4 - Minimalism: Circuit trace effect */
+.issue-4-hover:hover .folder-icon::after {
+    background:
+        linear-gradient(90deg, transparent 48%, #00FF41 49%, #00FF41 51%, transparent 52%),
+        linear-gradient(0deg, transparent 48%, #0047AB 49%, #0047AB 51%, transparent 52%),
+        linear-gradient(45deg, transparent 48%, #FFED00 49%, #FFED00 51%, transparent 52%),
+        rgba(255, 255, 255, 0.05) !important;
+    animation: circuitTrace 1.5s linear infinite;
+}
+
+@keyframes circuitTrace {
+    0% { background-position: 0 0, 0 0, 0 0; }
+    100% { background-position: 20px 0, 0 20px, 20px 20px; }
+}
+
+/* Issue 5 - Film: Cinematic hover */
+.issue-5-hover:hover {
+    animation: issue5HoverCinematic 2s ease-in-out infinite !important;
+}
+
+@keyframes issue5HoverCinematic {
+    0%, 100% {
+        transform: scale(1) translateY(0);
+        filter: brightness(1);
+    }
+    50% {
+        transform: scale(1.02) translateY(-2px);
+        filter: brightness(1.1);
+    }
+}
+
+/* Issue 6 - Performance Art: Expressive hover */
+.issue-6-hover:hover {
+    animation: issue6HoverExpressive 1.5s ease-in-out infinite !important;
+}
+
+@keyframes issue6HoverExpressive {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+    }
+    25% {
+        transform: scale(1.02) rotate(1deg);
+    }
+    75% {
+        transform: scale(1.02) rotate(-1deg);
+    }
+}
+
+/* Issue 7 - British: Elegant fold effect */
+.issue-7-hover:hover .folder-icon::after {
+    box-shadow:
+        inset 0 0 0 1px rgba(0, 0, 0, 0.1),
+        inset 4px 0 8px rgba(0, 0, 0, 0.15),
+        inset -4px 0 8px rgba(0, 0, 0, 0.15) !important;
+    background: linear-gradient(90deg,
+        rgba(0, 0, 0, 0.08) 0%,
+        transparent 2%,
+        transparent 48%,
+        rgba(0, 0, 0, 0.12) 50%,
+        transparent 52%,
+        transparent 98%,
+        rgba(0, 0, 0, 0.08) 100%) !important;
+}
+
+/* Issue 8 - Fluxus: Xerox effect */
+.issue-8-hover:hover .folder-icon {
+    filter: contrast(1.15) brightness(0.98) !important;
+}
+
+.issue-8-hover:hover .folder-icon::after {
+    background:
+        repeating-linear-gradient(45deg, transparent 0, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px),
+        repeating-linear-gradient(-45deg, transparent 0, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px),
+        rgba(232, 213, 183, 0.1) !important;
+    mix-blend-mode: multiply;
+}
+
+/* Issue 9 - Psychedelic: Glitch effect */
+.issue-9-hover:hover {
+    background: rgba(255, 255, 255, 0.08);
+    animation: issue9HoverPsychedelic 0.3s ease-in-out infinite;
+    filter: drop-shadow(3px 0 0 rgba(255, 0, 255, 0.5)) drop-shadow(-3px 0 0 rgba(0, 255, 255, 0.5));
+}
+
+@keyframes issue9HoverPsychedelic {
+    0%, 100% {
+        transform: translate(0, 0);
+        filter: drop-shadow(3px 0 0 rgba(255, 0, 255, 0.5)) drop-shadow(-3px 0 0 rgba(0, 255, 255, 0.5));
+    }
+    20% {
+        transform: translate(-2px, 1px);
+        filter: drop-shadow(5px 0 0 rgba(0, 255, 255, 0.8)) drop-shadow(-5px 0 0 rgba(255, 0, 255, 0.8)) hue-rotate(45deg);
+    }
+    40% {
+        transform: translate(2px, -1px);
+        filter: drop-shadow(-5px 0 0 rgba(0, 255, 0, 0.8)) drop-shadow(5px 0 0 rgba(255, 0, 0, 0.8)) hue-rotate(90deg);
+    }
+    60% {
+        transform: translate(-1px, -2px);
+        filter: drop-shadow(4px 0 0 rgba(0, 255, 0, 0.7)) drop-shadow(-4px 0 0 rgba(255, 0, 255, 0.7)) hue-rotate(135deg);
+    }
+    80% {
+        transform: translate(1px, 2px);
+        filter: drop-shadow(-3px 0 0 rgba(0, 255, 255, 0.6)) drop-shadow(3px 0 0 rgba(255, 128, 0, 0.6)) hue-rotate(180deg);
+    }
+}
+
+/* Issue 10 - Japanese: Zen hover */
+.issue-10-hover:hover .folder-icon {
+    box-shadow:
+        0 0 0 1px rgba(26, 26, 26, 0.15),
+        0 3px 8px rgba(26, 26, 26, 0.2),
+        inset 0 0 20px rgba(26, 26, 26, 0.05) !important;
+}
+
+.issue-10-hover:hover .folder-icon::after {
+    background:
+        radial-gradient(ellipse at 0% 0%, rgba(26, 26, 26, 0.15) 0%, transparent 30%),
+        radial-gradient(ellipse at 100% 0%, rgba(26, 26, 26, 0.15) 0%, transparent 30%),
+        radial-gradient(ellipse at 0% 100%, rgba(26, 26, 26, 0.15) 0%, transparent 30%),
+        radial-gradient(ellipse at 100% 100%, rgba(26, 26, 26, 0.15) 0%, transparent 30%) !important;
+}

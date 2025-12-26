@@ -1,0 +1,611 @@
+/* ========================================
+   LETTER/PRINT PANEL - Compact Layout
+   For letter-style and print-format content
+   Micro-typography focus, refined spacing
+   ======================================== */
+
+/* === LETTERPRINT CONTAINER === */
+.letterprint-panel {
+    /* display: flex; */
+    flex-direction: column;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    /* color: var(--theme-primary, #ffffff); */
+
+    /* overflow-y: auto; */
+    /* background: var(--theme-bg, #f5f1e8); */
+}
+
+/* Panel content styling now in file-panel overrides below */
+
+/* === LETTERHEAD === */
+.letterprint-letterhead {
+    /* text-align: center; */
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    /* border-bottom: 1px solid var(--theme-border, #ff00ea); */
+    /* border-bottom: 1px solid #ff00ea; */
+
+}
+
+.letterhead-logo {
+    font-family: 'Archivo Black', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--theme-primary, #000000);
+    margin: 0 0 6px 0;
+}
+
+.letterhead-tagline {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 0.75rem;
+    /* font-style: italic; */
+    color: var(--theme-secondary, #555555);
+    letter-spacing: 0.04em;
+    margin: 0 0 10px 0;
+
+}
+
+/* === TITLE BLOCK === */
+.letterprint-title-block {
+    text-align: center;
+    margin: 0 0 10px 0;
+
+}
+
+.letterprint-title {
+    font-family: 'Archivo Black', 'Times New Roman', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    margin: 0 0 10px 0;
+    color: var(--theme-primary, #000000);
+
+}
+
+.letterprint-byline {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--theme---theme-primary, #444444);
+    margin: 0;
+}
+
+.letterprint-byline .author {
+    font-weight: 600;
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* === BODY TEXT === */
+.letterprint-body {
+    font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--theme-text, #1a1a1a);
+    text-align: justify;
+    hyphens: auto;
+}
+
+.letterprint-body p {
+    margin-bottom: 1.2em;
+    text-indent: 1.5em;
+}
+
+.letterprint-body p:first-of-type {
+    text-indent: 0;
+}
+
+/* Drop cap - base styling only, colors/sizes in issue CSS */
+
+/* === PAGE NUMBERS/SECTIONS === */
+.letterprint-page-number {
+    text-align: center;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin: 24px 24px;
+    color: var(--theme-secondary, #666666);
+}
+
+.letterprint-page-number::before,
+.letterprint-page-number::after {
+    content: '—';
+    margin: 0 10px;
+    color: var(--theme-border, #cccccc);
+}
+
+/* === SECTION DIVIDER === */
+.letterprint-divider {
+    text-align: center;
+    margin: 24px 0;
+    font-size: 1rem;
+    letter-spacing: 0.4em;
+    color: var(--theme-accent, #999999);
+}
+
+.letterprint-divider.ornament {
+    font-family: serif;
+}
+
+.letterprint-divider.line {
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--theme-border, #333333) 20%,
+        var(--theme-border, #333333) 80%,
+        transparent
+    );
+}
+
+/* === VERSE/POEM BLOCK === */
+.letterprint-verse {
+    margin: 22px 0;
+    padding: 16px 24px;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-style: italic;
+    /* font-size: 0.9rem; */
+    /* line-height: 1.8; */
+    text-align: left;
+    text-indent: 0;
+    /* border-left: 2px solid var(--theme-accent, #cccccc); */
+}
+
+.letterprint-verse p {
+    text-indent: 0 !important;
+    margin-bottom: 0.6em;
+}
+
+.letterprint-verse p:last-child {
+    margin-bottom: 0;
+}
+
+/* === QUOTE BLOCK === */
+.letterprint-quote {
+    margin: 22px 0;
+    padding: 16px 24px;
+    font-family: 'EB Garamond', Georgia, serif;
+    /* font-size: 0.95rem; */
+    font-style: italic;
+    /* line-height: 1.65; */
+    /* color: var(--theme-text, #333333); */
+    position: relative;
+}
+
+.letterprint-quote::before {
+    content: '"';
+    position: absolute;
+    left: -16px;
+    top: -6px;
+    font-size: 2.8rem;
+    font-family: 'Archivo Black', serif;
+    /* color: var(--theme-accent, rgba(0, 0, 0, 0.08)); */
+    line-height: 1;
+}
+
+.letterprint-quote cite {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.7rem;
+    font-style: normal;
+    font-weight: 600;
+    text-align: right;
+    /* color: var(--theme-secondary, #666666); */
+}
+
+/* === IMAGE PLATE === */
+.letterprint-plate {
+    margin: 28px 0;
+    text-align: center;
+}
+
+.letterprint-plate img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--theme-border, #e0e0e0);
+}
+
+.letterprint-plate-caption {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 0.7rem;
+    font-style: italic;
+    color: var(--theme-secondary, #666666);
+    margin-top: 10px;
+    padding: 0 18px;
+    line-height: 1.5;
+}
+
+.letterprint-plate-number {
+    font-weight: 700;
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 3px;
+    font-size: 0.55rem;
+}
+
+/* === FOOTNOTE MARKERS === */
+.letterprint-body sup {
+    font-size: 0.6em;
+    color: var(--theme-primary, #0055FF);
+    cursor: pointer;
+}
+
+.letterprint-body sup:hover {
+    text-decoration: underline;
+}
+
+/* === FOOTNOTES === */
+.letterprint-footnotes {
+    margin-top: 36px;
+    padding-top: 16px;
+    border-top: 1px solid var(--theme-border, #cccccc);
+    font-size: 0.7rem;
+    color: var(--theme-secondary, #555555);
+}
+
+.letterprint-footnotes ol {
+    padding-left: 14px;
+    margin: 0;
+}
+
+.letterprint-footnotes li {
+    margin-bottom: 6px;
+    line-height: 1.45;
+}
+
+/* === COLOPHON/PUBLICATION INFO === */
+.letterprint-colophon {
+    margin-top: 36px;
+    padding: 16px;
+    background: var(--theme-colophon-bg, #f8f6f2);
+    border: 1px solid var(--theme-border, #e0e0e0);
+    font-size: 0.65rem;
+    color: var(--theme-secondary, #666666);
+    text-align: center;
+    line-height: 1.5;
+}
+
+.letterprint-colophon strong {
+    display: block;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+    color: var(--theme-primary, #333333);
+}
+
+/* === SIGNATURE === */
+.letterprint-signature {
+    margin-top: 24px;
+    text-align: right;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--theme-primary, #333333);
+}
+
+/* === DATE LINE === */
+.letterprint-date {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 0.75rem;
+    color: var(--theme-secondary, #666666);
+    margin-bottom: 18px;
+    text-align: right;
+    font-style: italic;
+}
+
+/* === MULTI-SHEET INDICATOR === */
+.letterprint-sheet-indicator {
+    text-align: center;
+    margin: 30px 0;
+    padding: 10px;
+    background: var(--theme-sheet-bg, rgba(0, 0, 0, 0.02));
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--theme-secondary, #888888);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 1024px) {
+    .letterprint-panel .panel-content {
+        padding: 26px 30px;
+    }
+
+    .letterhead-logo {
+        font-size: 1.3rem;
+    }
+
+    .letterprint-title {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .letterprint-panel .panel-content {
+        padding: 20px 18px;
+        margin: 0;
+        box-shadow: none;
+    }
+
+    .letterhead-logo {
+        font-size: 1.1rem;
+    }
+
+    .letterprint-title {
+        font-size: 1rem;
+    }
+
+    .letterprint-body {
+        font-size: 0.85rem;
+        text-align: left;
+    }
+
+    .letterprint-verse {
+        padding: 14px 18px;
+        margin: 18px 0;
+    }
+
+    .letterprint-quote {
+        margin: 20px 10px;
+    }
+
+    .letterprint-quote::before {
+        left: -10px;
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .letterprint-panel .panel-content {
+        padding: 16px 14px;
+    }
+
+    .letterhead-logo {
+        font-size: 1rem;
+    }
+
+    .letterprint-title {
+        font-size: 0.9rem;
+    }
+
+    .letterprint-body {
+        font-size: 0.8rem;
+    }
+
+    .letterprint-body p {
+        text-indent: 1em;
+    }
+}
+
+/* ========================================
+   FILE PANEL OVERRIDE - Frameless
+   The letterprint content IS the panel
+   ======================================== */
+
+/* The file-panel wrapper contains and centers the letterprint */
+.file-panel.letterprint-panel {
+    /* background: transparent !important; */
+    border: none !important;
+    box-shadow: none !important;
+    display: flex;
+    flex-direction: column;
+    /* align-items: center; */
+    /* overflow: visible; */
+}
+
+/* Panel header matches the letterprint width */
+.file-panel.letterprint-panel > .panel-header {
+    background: #FFFFFF;
+    border: 3px solid #000000;
+    border-bottom: none;
+    padding: 8px 12px;
+    cursor: grab;
+    width: 500px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.file-panel.letterprint-panel > .panel-header:active {
+    cursor: grabbing;
+}
+
+/* Controls styling */
+.file-panel.letterprint-panel .panel-controls {
+    gap: 8px;
+}
+
+.file-panel.letterprint-panel .panel-control-btn {
+    width: 14px;
+    height: 14px;
+}
+
+/* The letterprint content connects to header */
+.file-panel.letterprint-panel > .panel-content {
+    border: 3px solid #000000;
+    border-top: none;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    width: 500px;
+    max-width: 100%;
+    max-height: calc(100% - 50px);
+    overflow-y: auto;
+    background: #FFFFFF !important;
+    padding: 32px 36px;
+}
+
+/* Issue 3 specific - Pop Art Printed Paper style */
+body.issue-3-active .file-panel.letterprint-panel > .panel-header,
+.issue-3-view .file-panel.letterprint-panel > .panel-header {
+    border: none;
+    background: #FFFEF5;
+    border-radius: 2px 2px 0 0;
+    box-shadow: none;
+    position: relative;
+}
+
+/* Staple holes on header */
+body.issue-3-active .file-panel.letterprint-panel > .panel-header::before,
+.issue-3-view .file-panel.letterprint-panel > .panel-header::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background: #DC143C;
+    border-radius: 50%;
+    box-shadow:
+        14px 0 0 #0055FF,
+        28px 0 0 #FFED00;
+}
+
+body.issue-3-active .file-panel.letterprint-panel > .panel-content,
+.issue-3-view .file-panel.letterprint-panel > .panel-content {
+    border: none;
+    background:
+        /* Paper grain texture */
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0,0,0,0.01) 2px,
+            rgba(0,0,0,0.01) 4px
+        ),
+        /* Slight cream paper color */
+        linear-gradient(180deg, #FFFEF5 0%, #FFF9E6 100%) !important;
+    position: relative;
+    box-shadow:
+        /* Layered pop art shadow */
+        6px 6px 0 #DC143C,
+        12px 12px 0 #0055FF,
+        18px 18px 0 #000000,
+        /* Soft paper shadow */
+        2px 4px 12px rgba(0,0,0,0.15);
+    border-radius: 0 0 2px 2px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+/* Left margin line - like notebook/letter paper */
+body.issue-3-active .file-panel.letterprint-panel > .panel-content::before,
+.issue-3-view .file-panel.letterprint-panel > .panel-content::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(
+        180deg,
+        #DC143C 0%,
+        #DC143C 70%,
+        transparent 100%
+    );
+    opacity: 0.6;
+}
+
+/* No margin line for header panels */
+body.issue-3-active .file-panel.letterprint-header-panel > .panel-content::before,
+.issue-3-view .file-panel.letterprint-header-panel > .panel-content::before {
+    display: none;
+}
+
+/* Torn paper edge effect on bottom */
+body.issue-3-active .file-panel.letterprint-panel > .panel-content::after,
+.issue-3-view .file-panel.letterprint-panel > .panel-content::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 8px;
+    /* background:
+        linear-gradient(135deg, #FFFEF5 33.33%, transparent 33.33%),
+        linear-gradient(225deg, #FFFEF5 33.33%, transparent 33.33%); */
+    /* background-size: 12px 8px; */
+    background-position: 0 0;
+}
+
+/* ========================================
+   HEADER PANEL - Title/Author Only
+   Compact panel for header content
+   ======================================== */
+
+.file-panel.letterprint-header-panel > .panel-content {
+    padding: 20px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: auto;
+    min-height: auto;
+}
+
+.file-panel.letterprint-header-panel .letterprint-title-block {
+    margin: 0;
+    padding: 0;
+}
+
+.file-panel.letterprint-header-panel .letterprint-title {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+}
+
+.file-panel.letterprint-header-panel .letterprint-byline {
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   MOBILE OVERRIDES - Letterprint Panel
+   Make letterprint panels open at consistent height like image panels
+   ======================================== */
+
+@media (max-width: 768px) {
+    /* Letterprint panels should have consistent height on mobile */
+    .file-panel.letterprint-panel {
+        height: 65vh !important;
+        padding-bottom: 30px;
+        min-height: 65vh !important;
+        max-height: 65vh !important;
+    }
+
+    /* Override fixed width for mobile */
+    .file-panel.letterprint-panel > .panel-header {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .file-panel.letterprint-panel > .panel-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: none !important;
+        flex: 1;
+        overflow-y: auto !important;
+    }
+
+    /* Simplify shadows for mobile */
+    body.issue-3-active .file-panel.letterprint-panel > .panel-content,
+    .issue-3-view .file-panel.letterprint-panel > .panel-content {
+        box-shadow:
+            4px 4px 0 #DC143C,
+            8px 8px 0 #0055FF,
+            12px 12px 0 #000000;
+    }
+}
+
+@media (max-width: 480px) {
+    .file-panel.letterprint-panel {
+        height: 60vh !important;
+        min-height: 60vh !important;
+        max-height: 60vh !important;
+    }
+}

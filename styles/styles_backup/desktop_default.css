@@ -1,0 +1,581 @@
+/* Default Desktop Visual Styles (no issue selected) */
+
+/* Background */
+body:not([class*="issue-"]),
+html:not([class*="issue-"]) {
+    background: #F2F3F5;
+}
+
+/* Status Bar */
+body:not([class*="issue-"]) .status-bar {
+    color: #0066FF;
+    background: #F2F3F5;
+    backdrop-filter: blur(12px);
+    border-bottom: 1.5px solid rgba(11, 11, 13, 0.08);
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+body:not([class*="issue-"]) .status-logo {
+    color: #0066FF;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Folder Icons */
+body:not([class*="issue-"]) .folder-icon {
+    box-shadow: var(--frame-shadow, 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06), inset 0 -1px 0 rgba(0, 0, 0, 0.04));
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    filter: blur(0.3px);
+}
+
+/* Folder Labels */
+body:not([class*="issue-"]) .folder-label {
+    color: var(--theme-primary, #0066FF);
+}
+
+body:not([class*="issue-"]) .folder-item.selected .folder-label {
+    color: var(--theme-primary, rgba(255, 255, 255, 1));
+    background: rgba(135, 135, 135, 0.15);
+}
+
+/* File Grid */
+body:not([class*="issue-"]) .file-grid-view {
+    animation: slideInFromRight 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* File Icon Wrapper */
+body:not([class*="issue-"]) .file-icon-wrapper {
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+body:not([class*="issue-"]) .file-item.folder .file-icon-wrapper {
+    background: linear-gradient(135deg, var(--theme-hover-glow, rgba(255, 140, 0, 0.12)) 0%, var(--theme-hover-glow, rgba(255, 140, 0, 0.06)) 100%);
+    border: 2px solid var(--theme-hover-glow, rgba(255, 140, 0, 0.25));
+}
+
+/* File Label */
+body:not([class*="issue-"]) .file-label {
+    color: var(--theme-primary, #0033FF);
+    text-shadow:
+        2px 2px 4px rgba(0, 0, 0, 0.8),
+        0 0 12px var(--theme-hover-glow, rgba(255, 140, 0, 0.5));
+    transition: all 0.2s ease;
+}
+
+/* File Breadcrumb */
+body:not([class*="issue-"]) .file-breadcrumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    color: var(--theme-primary, #0033FF);
+    backdrop-filter: blur(8px);
+}
+
+/* File Items */
+body:not([class*="issue-"]) .file-item {
+    background: transparent;
+    border: none;
+}
+
+body:not([class*="issue-"]) .image-folder-item {
+    background: transparent;
+}
+
+/* Pane Window */
+body:not([class*="issue-"]) .pane-window {
+    background: transparent;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease, background 0.5s ease;
+}
+
+/* Pane Header */
+body:not([class*="issue-"]) .pane-header {
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+/* View Button */
+body:not([class*="issue-"]) .view-button {
+    background: rgba(0, 0, 0, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: var(--theme-primary, #FFFFFF);
+    transition: all 0.2s ease;
+}
+
+/* View Option */
+body:not([class*="issue-"]) .view-option {
+    color: var(--theme-primary, #FF8C00);
+    transition: all 0.15s ease;
+}
+
+/* Pane Title */
+body:not([class*="issue-"]) .pane-title {
+    color: var(--theme-primary, rgba(255, 255, 255, 0.9));
+    text-shadow: none;
+}
+
+/* List Header */
+body:not([class*="issue-"]) .list-header {
+    border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+    color: var(--theme-primary, rgba(255, 140, 0, 0.8));
+    animation: listHeaderGlitch 5s ease-in-out infinite;
+}
+
+/* Column Panel */
+body:not([class*="issue-"]) .column-panel {
+    border-right: 2px solid rgba(255, 255, 255, 0.15);
+    background: transparent;
+    animation: none;
+}
+
+/* Pane Content Folder Icon */
+body:not([class*="issue-"]) .pane-content .folder-icon {
+    background-color: #ccc;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Window Container */
+body:not([class*="issue-"]) .window-container {
+    background: white;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    animation: windowSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Text Block Headings */
+body:not([class*="issue-"]) .text-block h1,
+body:not([class*="issue-"]) .text-block h2,
+body:not([class*="issue-"]) .text-block h3 {
+    color: var(--theme-primary, #FF8C00);
+}
+
+/* Screensaver */
+body:not([class*="issue-"]) .screensaver {
+    background: #0066FF;
+    transition: filter 0.1s, transform 0.1s;
+}
+
+/* File Preview Panel */
+body:not([class*="issue-"]) .file-preview-panel {
+    background: #ffffff;
+    border: 4px solid #0033FF;
+    border-radius: 0px;
+    backdrop-filter: none;
+    box-shadow:
+        0 0 80px rgba(0, 51, 255, 0.95),
+        0 0 160px rgba(0, 51, 255, 0.6),
+        0 40px 120px rgba(0, 0, 0, 0.8);
+}
+
+/* File Panel */
+body:not([class*="issue-"]) .file-panel {
+    background: #ffffff;
+    border: 4px solid #0033FF;
+    border-radius: 0px;
+    animation: panelAppear 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+body:not([class*="issue-"]) .file-panel:hover {
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.3);
+    filter: brightness(1.05);
+}
+
+body:not([class*="issue-"]) .file-panel.dragging {
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+    transform: scale(1.02);
+}
+
+/* Panel Header */
+body:not([class*="issue-"]) .panel-header {
+    background: #fffffF;
+    border-bottom: 4px solid #0055FF;
+}
+
+/* Panel Control Buttons */
+body:not([class*="issue-"]) .panel-control-btn {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+    transition: all 0.2s ease;
+}
+
+body:not([class*="issue-"]) .panel-control-btn.close {
+    background: #FF0000 !important;
+}
+
+body:not([class*="issue-"]) .panel-control-btn.close:hover {
+    background: #FF3333 !important;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+    transform: scale(1.15);
+}
+
+body:not([class*="issue-"]) .panel-control-btn.minimize {
+    background: #FFDD00 !important;
+}
+
+body:not([class*="issue-"]) .panel-control-btn.minimize:hover {
+    background: #FFFF44 !important;
+    box-shadow: 0 0 20px rgba(255, 221, 0, 0.8);
+    transform: scale(1.15);
+}
+
+body:not([class*="issue-"]) .panel-control-btn.maximize {
+    background: #00DD44 !important;
+}
+
+body:not([class*="issue-"]) .panel-control-btn.maximize:hover {
+    background: #44FF66 !important;
+    box-shadow: 0 0 20px rgba(255, 221, 68, 0.8);
+    transform: scale(1.15);
+}
+
+/* Panel Image */
+body:not([class*="issue-"]) .panel-image {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Panel Image Caption */
+body:not([class*="issue-"]) .panel-image-caption {
+    color: var(--theme-primary, #0033FF);
+    text-shadow: 0 0 6px var(--theme-hover-glow, rgba(255, 140, 0, 0.3));
+}
+
+/* Panel Text */
+body:not([class*="issue-"]) .panel-text {
+    color: #0033FF;
+    background: #ffffff;
+}
+
+body:not([class*="issue-"]) .panel-text h1 {
+    color: #0033FF;
+    text-shadow: none;
+}
+
+body:not([class*="issue-"]) .panel-text h2,
+body:not([class*="issue-"]) .panel-text h3 {
+    color: #0033FF;
+}
+
+/* Panel PDF */
+body:not([class*="issue-"]) .panel-pdf {
+    color: white;
+}
+
+/* Panel Info Label */
+body:not([class*="issue-"]) .panel-info-label {
+    color: #0066FF;
+}
+
+/* Issue Pane */
+body:not([class*="issue-"]) .issue-pane {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+    transition: opacity 0.3s ease, background 0.5s ease;
+}
+
+body:not([class*="issue-"]) .issue-pane::before {
+    background: transparent;
+    backdrop-filter: blur(0px);
+    transition: background 0.5s ease;
+}
+
+/* Pane Control Buttons */
+body:not([class*="issue-"]) .pane-control-btn {
+    transition: all 0.2s ease;
+}
+
+body:not([class*="issue-"]) .pane-control-btn.close {
+    background: #FF0050 !important;
+}
+
+body:not([class*="issue-"]) .pane-control-btn.close:hover {
+    background: #FF0050 !important;
+    filter: brightness(1.3);
+}
+
+body:not([class*="issue-"]) .pane-control-btn.minimize,
+body:not([class*="issue-"]) .pane-control-btn.maximize {
+    display: none;
+}
+
+/* Pane Content Scrollbar */
+body:not([class*="issue-"]) .pane-content::-webkit-scrollbar {
+    width: 10px;
+}
+
+body:not([class*="issue-"]) .pane-content::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+body:not([class*="issue-"]) .pane-content::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+}
+
+body:not([class*="issue-"]) .pane-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Experience View */ 
+body:not([class*="issue-"]) .experience-view {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+}
+
+/* Window Header */
+body:not([class*="issue-"]) .window-header {
+    background: #0066FF;
+    color: white;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Window Buttons */
+body:not([class*="issue-"]) .window-button {
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+}
+
+body:not([class*="issue-"]) .window-button:hover {
+    transform: scale(1.2);
+}
+
+body:not([class*="issue-"]) .window-button.close {
+    background: #FF5F56;
+}
+
+body:not([class*="issue-"]) .window-button.minimize {
+    background: #FFBD2E;
+}
+
+body:not([class*="issue-"]) .window-button.maximize {
+    background: #27C93F;
+}
+
+/* Color Base */
+body:not([class*="issue-"]) .color-base {
+    transition: background-color 0.4s ease;
+}
+
+/* Image Element */
+body:not([class*="issue-"]) .image-element img {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Resize Handle Corner */
+body:not([class*="issue-"]) .resize-handle.corner {
+    background: linear-gradient(135deg, transparent 0%, rgba(0, 102, 255, 0.3) 100%);
+}
+
+body:not([class*="issue-"]) .file-panel:hover .resize-handle.corner {
+    background: linear-gradient(135deg, transparent 0%, rgba(0, 102, 255, 0.6) 100%);
+}
+
+/* Animations */
+@keyframes panelAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInFromRight {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes windowSlideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes listHeaderGlitch {
+    0%, 100% {
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Document Icon Hover Animation */
+body:not([class*="issue-"]) .folder-icon.doc-icon {
+    cursor: pointer;
+}
+
+body:not([class*="issue-"]) .folder-icon.doc-icon:hover {
+    transform: scale(1.08) translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25), 0 0 40px rgba(168, 216, 234, 0.6);
+    background: linear-gradient(135deg, #A8D8EA 0%, #8BC6DB 100%);
+}
+
+body:not([class*="issue-"]) .folder-icon.doc-icon:hover svg {
+    animation: iconPulse 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes iconPulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Audio Bar Animations for file type visualization */
+@keyframes audioPulse0 {
+    0%, 100% { height: 24%; }
+    50% { height: 48%; }
+}
+
+@keyframes audioPulse1 {
+    0%, 100% { height: 48%; }
+    50% { height: 72%; }
+}
+
+@keyframes audioPulse2 {
+    0%, 100% { height: 36%; }
+    50% { height: 60%; }
+}
+
+@keyframes audioPulse3 {
+    0%, 100% { height: 60%; }
+    50% { height: 84%; }
+}
+
+@keyframes audioPulse4 {
+    0%, 100% { height: 42%; }
+    50% { height: 66%; }
+}
+
+@keyframes audioPulse5 {
+    0%, 100% { height: 30%; }
+    50% { height: 54%; }
+}
+
+@keyframes audioPulse6 {
+    0%, 100% { height: 54%; }
+    50% { height: 78%; }
+}
+
+/* ========================================
+   DESKTOP DEFAULT FILE ICON THEMING
+   Neutral, clean, OS-like aesthetic
+   ======================================== */
+
+/* Neutral color palette for file icons */
+body:not([class*="issue-"]) {
+    /* Text files - Subtle gray with minimal accent */
+    --theme-file-text-bg: linear-gradient(135deg, rgba(100, 100, 100, 0.08) 0%, rgba(80, 80, 80, 0.04) 100%);
+    --theme-file-text-border: rgba(100, 100, 100, 0.3);
+    --theme-file-text-line: rgba(80, 80, 80, 0.35);
+    --theme-file-text-highlight: rgba(120, 120, 120, 0.08);
+    --theme-file-text-rotation: 0deg;
+
+    /* Audio files - Cool blue-gray */
+    --theme-file-audio-bg: linear-gradient(135deg, rgba(80, 120, 160, 0.08) 0%, rgba(60, 100, 140, 0.08) 100%);
+    --theme-file-audio-border: rgba(80, 120, 160, 0.3);
+    --theme-file-audio-groove: rgba(80, 120, 160, 0.2);
+    --theme-file-audio-shadow: rgba(80, 120, 160, 0.12);
+    --theme-file-audio-glow: rgba(80, 120, 160, 0.15);
+    --theme-file-audio-center: rgba(40, 40, 40, 0.4);
+
+    /* Video files - Warm gray with red hint */
+    --theme-file-video-bg: linear-gradient(135deg, rgba(140, 100, 100, 0.08) 0%, rgba(120, 80, 80, 0.08) 100%);
+    --theme-file-video-border: rgba(140, 100, 100, 0.3);
+    --theme-file-video-frame: rgba(140, 100, 100, 0.35);
+    --theme-file-video-sprocket: rgba(0, 0, 0, 0.12);
+    --theme-file-video-inner: rgba(140, 100, 100, 0.08);
+    --theme-file-video-glow: rgba(140, 100, 100, 0.15);
+    --theme-file-video-play: rgba(140, 100, 100, 0.5);
+
+    /* Image files - Cyan-gray */
+    --theme-file-image-border: rgba(100, 140, 150, 0.35);
+    --theme-file-image-frame: rgba(100, 140, 150, 0.4);
+    --theme-file-image-highlight: rgba(255, 255, 255, 0.08);
+    --theme-file-image-inner: rgba(255, 255, 255, 0.08);
+    --theme-file-image-glow: rgba(100, 140, 150, 0.08);
+    --theme-file-image-outer-glow: rgba(100, 140, 150, 0.15);
+    --theme-file-image-mark: rgba(100, 140, 150, 0.3);
+    --theme-file-image-rotation: 0deg;
+
+    /* PDF files - Neutral red-gray */
+    --theme-file-pdf-bg: linear-gradient(135deg, rgba(150, 100, 100, 0.08) 0%, rgba(130, 80, 80, 0.08) 100%);
+    --theme-file-pdf-border: rgba(150, 100, 100, 0.3);
+    --theme-file-pdf-paper: rgba(150, 100, 100, 0.35);
+    --theme-file-pdf-highlight: rgba(150, 100, 100, 0.06);
+    --theme-file-pdf-shadow1: rgba(150, 100, 100, 0.12);
+    --theme-file-pdf-shadow2: rgba(150, 100, 100, 0.06);
+    --theme-file-pdf-glow: rgba(150, 100, 100, 0.08);
+    --theme-file-pdf-text: rgba(150, 100, 100, 0.7);
+    --theme-file-pdf-badge-bg: linear-gradient(135deg, rgba(150, 100, 100, 0.2) 0%, rgba(130, 80, 80, 0.12) 100%);
+    --theme-file-pdf-badge-border: rgba(150, 100, 100, 0.3);
+    --theme-file-pdf-rotation: 0deg;
+
+    /* Folder files - Warm orange-gray */
+    --theme-file-folder-bg: linear-gradient(135deg, rgba(180, 140, 100, 0.12) 0%, rgba(160, 120, 80, 0.08) 100%);
+    --theme-file-folder-border: rgba(180, 140, 100, 0.35);
+    --theme-file-folder-gradient1: rgba(180, 140, 100, 0.08);
+    --theme-file-folder-gradient2: rgba(0, 0, 0, 0.04);
+    --theme-file-folder-tab-border: rgba(180, 140, 100, 0.4);
+    --theme-file-folder-tab: rgba(180, 140, 100, 0.15);
+
+    /* Other/Unknown files - Neutral gray */
+    --theme-file-other-bg: linear-gradient(135deg, rgba(120, 120, 120, 0.08) 0%, rgba(100, 100, 100, 0.05) 100%);
+    --theme-file-other-border: rgba(120, 120, 120, 0.3);
+    --theme-file-other-envelope: rgba(120, 120, 120, 0.35);
+    --theme-file-other-highlight: rgba(255, 255, 255, 0.08);
+    --theme-file-other-glow: rgba(120, 120, 120, 0.08);
+    --theme-file-other-fold: rgba(120, 120, 120, 0.2);
+    --theme-file-other-fold-border: rgba(120, 120, 120, 0.2);
+
+    /* Badge styling - muted colors */
+    --theme-badge-border: rgba(100, 100, 100, 0.3);
+    --theme-badge-hover-border: rgba(100, 100, 100, 0.5);
+    --theme-badge-text: linear-gradient(135deg, #999999 0%, #BBBBBB 100%);
+    --theme-badge-audio: linear-gradient(135deg, #8899BB 0%, #99AACC 100%);
+    --theme-badge-video: linear-gradient(135deg, #BB8888 0%, #CC9999 100%);
+    --theme-badge-image: linear-gradient(135deg, #88BBBB 0%, #99CCCC 100%);
+    --theme-badge-pdf: linear-gradient(135deg, #BB8888 0%, #CC9999 100%);
+    --theme-badge-folder: linear-gradient(135deg, #BBAA88 0%, #CCBB99 100%);
+    --theme-badge-other: linear-gradient(135deg, #999999 0%, #AAAAAA 100%);
+
+    /* Icon wrapper hover/selection */
+    --theme-hover-highlight: rgba(255, 255, 255, 0.12);
+    --theme-hover-inner-glow: rgba(100, 100, 100, 0.08);
+    --theme-hover-outer-glow: rgba(100, 100, 100, 0.2);
+    --theme-selected-highlight: rgba(255, 255, 255, 0.15);
+    --theme-selected-inner-glow: rgba(100, 100, 100, 0.12);
+    --theme-selected-outer-glow: rgba(100, 100, 100, 0.35);
+}
+
+/* Minimal interaction effects */
+body:not([class*="issue-"]) .file-icon-wrapper {
+    border-radius: 8px;
+}
+
+body:not([class*="issue-"]) .file-item:hover .file-icon-wrapper {
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 0 20px rgba(100, 100, 100, 0.05);
+}
