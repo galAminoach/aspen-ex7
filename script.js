@@ -2080,7 +2080,7 @@ contents.`
             }
         }
 
-        function openIssuePane(issueNumber) {
+        function openIssuePane(issueNumber, skipHistoryPush = false) {
             currentIssueNumber = issueNumber;
             applyIssueTheme(issueNumber);
             const pane = document.getElementById('issuePane');
@@ -2091,10 +2091,15 @@ contents.`
             if (!issue) return;
 
             paneTitle.textContent = `ISSUE ${issueNumber} — ${issue.title.toUpperCase()}`;
-            
+
+            // Update URL hash for browser navigation (unless triggered by popstate)
+            if (!skipHistoryPush) {
+                history.pushState({ issue: issueNumber }, '', `#issue/${issueNumber}`);
+            }
+
             // Clear previous content
             paneContent.innerHTML = '<div class="pane-folders-container mode-icons" id="paneFoldersContainer"></div>';
-            
+
             // Show pane first
             pane.classList.add('active');
             
@@ -3604,7 +3609,7 @@ contents.`
         window.openIssueFromLink = openIssueFromLink;
 
         // Close issue pane
-        function closeIssuePane() {
+        function closeIssuePane(skipHistoryUpdate = false) {
             const pane = document.getElementById('issuePane');
             const paneContent = document.getElementById('paneContent');
             pane.classList.remove('active');
@@ -3630,6 +3635,11 @@ contents.`
 
             // Clear current issue
             currentIssueNumber = null;
+
+            // Clear URL hash (unless triggered by popstate - browser back button)
+            if (!skipHistoryUpdate && window.location.hash) {
+                history.pushState({ issue: null }, '', window.location.pathname);
+            }
         }
 
         // Restore neutral desktop theme
@@ -7334,6 +7344,46 @@ contents.`
             }, 250); // Debounce resize events
         });
 
+        // ========================================
+        // URL HASH NAVIGATION FOR ISSUES
+        // ========================================
+
+        // Handle browser back/forward navigation
+        window.addEventListener('popstate', function() {
+            const hash = window.location.hash;
+            const issueMatch = hash.match(/^#issue\/(\d+)$/);
+
+            if (issueMatch) {
+                // URL has an issue hash - open that issue
+                const issueNumber = parseInt(issueMatch[1], 10);
+                if (issueNumber >= 1 && issueNumber <= 10) {
+                    openIssuePane(issueNumber, true); // true = skip history push
+                }
+            } else {
+                // No issue hash - close the pane if open
+                const pane = document.getElementById('issuePane');
+                if (pane && pane.classList.contains('active')) {
+                    closeIssuePane(true); // true = skip history update
+                }
+            }
+        });
+
+        // Handle initial page load with hash
+        function handleInitialHash() {
+            const hash = window.location.hash;
+            const issueMatch = hash.match(/^#issue\/(\d+)$/);
+
+            if (issueMatch) {
+                const issueNumber = parseInt(issueMatch[1], 10);
+                if (issueNumber >= 1 && issueNumber <= 10) {
+                    // Delay slightly to ensure desktop is initialized first
+                    setTimeout(() => {
+                        openIssuePane(issueNumber, true); // true = skip history push
+                    }, 100);
+                }
+            }
+        }
+
         // Initialize based on page mode
         // PAGE_MODE and CURRENT_ISSUE are defined in each HTML file before script.js
         if (typeof PAGE_MODE !== 'undefined' && PAGE_MODE === 'issue' && typeof CURRENT_ISSUE !== 'undefined') {
@@ -7342,4 +7392,6 @@ contents.`
         } else {
             // Desktop page - initialize the main desktop
             initDesktop();
+            // Check for initial hash after desktop is initialized
+            handleInitialHash();
         }
