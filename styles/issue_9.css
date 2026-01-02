@@ -1,193 +1,127 @@
-/* Issue 9 - Psychedelic: SOLID BLUE background with glitch effects */
+/* ========================================
+   ISSUE 9 - PSYCHEDELIC
+   Solid blue background with glitch effects
+   Liquid blob / lava lamp organic shape with intense glow
+   ======================================== */
 
-/* Background Color */
+/* === BACKGROUND & BASE === */
 body.issue-9-active,
 .issue-pane.issue-9-active,
 html.issue-9-active {
     background: #0066FF !important;
 }
 
-/* Universal border definition for Issue 9 */
+body.issue-9-active .status-bar {
+    background: #0066FF !important;
+}
+
+/* === BORDERS === */
 body.issue-9-active .border,
 body.issue-9-active .status-bar,
 body.issue-9-active .list-header {
     border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
 }
 
-body.issue-9-active .status-bar {
-    background: #0066FF !important;
-}
-
-/* Text shadow for folder labels and title in Issue 9 */
+/* === TEXT COLORS === */
 body.issue-9-active .folder-label,
 body.issue-9-active .pane-title {
     text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9) !important;
 }
 
-/* View Transition Animation */
-@keyframes issue10ViewTransition {
-    0%, 100% { transform: translateX(0); opacity: 1; }
-    50% { transform: translateX(-30px); opacity: 0.6; }
+body.issue-9-active .file-label {
+    color: #FFFFFF;
+    text-shadow:
+        2px 2px 4px rgba(0, 0, 0, 0.9),
+        0 0 12px rgba(255, 0, 255, 0.6),
+        0 0 24px rgba(0, 255, 255, 0.4);
 }
 
-/* Hover Effect - Psychedelic glitch */
-.issue-9-hover:hover {
-    background: rgba(255, 255, 255, 0.08);
-    animation: issue9HoverPsychedelic 0.3s ease-in-out infinite;
-    filter: drop-shadow(3px 0 0 rgba(255, 0, 255, 0.5)) drop-shadow(-3px 0 0 rgba(0, 255, 255, 0.5));
+/* === FOLDER FRAMES - Psychedelic Blob === */
+body.issue-9-active .folder-icon,
+.issue-9-view .folder-icon,
+.desktop .folder-item[data-issue="9"] .folder-icon,
+.screensaver .folder-item[data-issue="9"] .folder-icon {
+    border-radius: 63% 37% 54% 46% / 55% 48% 52% 45% !important;
+    border: 4px solid rgba(255, 0, 255, 0.8) !important;
+    box-shadow: 0 0 30px rgba(255, 0, 255, 0.6),
+                0 0 60px rgba(0, 255, 255, 0.4),
+                0 0 90px rgba(255, 255, 0, 0.3),
+                inset 0 0 30px rgba(255, 0, 255, 0.2) !important;
+    animation: psychedelicGlow 3s ease-in-out infinite;
 }
 
-@keyframes issue9HoverPsychedelic {
+/* @keyframes psychedelicGlow {
     0%, 100% {
-        transform: translate(0, 0);
-        filter: drop-shadow(3px 0 0 rgba(255, 0, 255, 0.5)) drop-shadow(-3px 0 0 rgba(0, 255, 255, 0.5));
+        box-shadow:
+            0 4px 12px rgba(0, 0, 0, 0.3),
+            inset 0 -2px 0 rgba(0, 0, 0, 0.2),
+            0 0 20px var(--theme-hover-glow, rgba(0, 255, 0, 0.3));
     }
-    20% {
-        transform: translate(-2px, 1px);
-        filter: drop-shadow(5px 0 0 rgba(0, 255, 255, 0.8)) drop-shadow(-5px 0 0 rgba(255, 0, 255, 0.8)) hue-rotate(45deg);
+    50% {
+        box-shadow:
+            0 4px 16px rgba(0, 0, 0, 0.4),
+            inset 0 -2px 0 rgba(0, 0, 0, 0.2),
+            0 0 40px var(--theme-hover-glow, rgba(0, 255, 0, 0.6)),
+            0 0 60px var(--theme-accent, rgba(0, 204, 255, 0.4));
     }
-    40% {
-        transform: translate(2px, -1px);
-        filter: drop-shadow(-5px 0 0 rgba(0, 255, 0, 0.8)) drop-shadow(5px 0 0 rgba(255, 0, 0, 0.8)) hue-rotate(90deg);
+} */
+
+@keyframes psychedelicGlow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 0, 255, 0.4),
+                    0 0 40px rgba(0, 255, 255, 0.3),
+                    inset 0 0 20px rgba(255, 255, 0, 0.1);
     }
-    60% {
-        transform: translate(-1px, -2px);
-        filter: drop-shadow(4px 0 0 rgba(0, 255, 0, 0.7)) drop-shadow(-4px 0 0 rgba(255, 0, 255, 0.7)) hue-rotate(135deg);
+    33% {
+        box-shadow: 0 0 25px rgba(0, 255, 255, 0.5),
+                    0 0 45px rgba(255, 255, 0, 0.4),
+                    inset 0 0 25px rgba(255, 0, 255, 0.15);
     }
-    80% {
-        transform: translate(1px, 2px);
-        filter: drop-shadow(-3px 0 0 rgba(0, 255, 255, 0.6)) drop-shadow(3px 0 0 rgba(255, 128, 0, 0.6)) hue-rotate(180deg);
+    66% {
+        box-shadow: 0 0 30px rgba(255, 255, 0, 0.6),
+                    0 0 50px rgba(255, 0, 255, 0.5),
+                    inset 0 0 30px rgba(0, 255, 255, 0.2);
     }
 }
 
-/* Click Flash Animation */
-@keyframes issue9ClickFlash {
-    0%, 100% { filter: hue-rotate(0deg); }
-    50% { filter: hue-rotate(180deg) brightness(1.8); transform: scale(1.12); }
+/* Border warp on hover */
+body.issue-9-active .folder-item:hover .folder-icon,
+.issue-9-view .folder-item:hover .folder-icon,
+.desktop .folder-item[data-issue="9"]:hover .folder-icon,
+.screensaver .folder-item[data-issue="9"] .folder-icon {
+    animation: psychedelicGlow 3s ease-in-out infinite,
+               borderWarp 1.5s ease-in-out infinite;
 }
 
-
-
-/* Screensaver Modes */
-.screensaver-issue-9.mode-invert {
-    filter: invert(1) hue-rotate(180deg);
+@keyframes borderWarp {
+    0%, 100% { border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%; }
+    20% { border-radius: 37% 63% 44% 56% / 49% 60% 40% 51%; }
+    40% { border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%; }
+    60% { border-radius: 42% 58% 27% 73% / 28% 67% 33% 72%; }
+    80% { border-radius: 71% 29% 56% 44% / 45% 69% 31% 55%; }
 }
 
-.screensaver-issue-9.mode-glitch {
-    animation: screenGlitch 0.3s infinite;
+/* Universal psychedelic blob for ALL icons */
+body.issue-9-active .gallery-thumbnail-item,
+body.issue-9-active .gallery-thumbnail-item > div,
+body.issue-9-active .file-icon,
+body.issue-9-active .item-icon,
+.issue-9-view .gallery-thumbnail-item,
+.issue-9-view .gallery-thumbnail-item > div,
+.issue-9-view .file-icon,
+.issue-9-view .item-icon {
+    border-radius: 63% 37% 54% 46% / 55% 48% 52% 45% !important;
+    border: 3px solid rgba(255, 0, 255, 0.8) !important;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.5),
+                0 0 40px rgba(0, 255, 255, 0.3),
+                0 0 60px rgba(255, 255, 0, 0.2),
+                inset 0 0 20px rgba(255, 0, 255, 0.15) !important;
+    animation: psychedelicGlow 3s ease-in-out infinite !important;
+    position: relative !important;
+    overflow: visible !important;
 }
 
-.screensaver-issue-9.mode-zoom {
-    animation: screenZoom 2s ease-in-out infinite;
-}
-
-.screensaver-issue-9.mode-rotate {
-    animation: screenRotate 4s linear infinite;
-}
-
-/* Screensaver Animations */
-@keyframes screenGlitch {
-    0%, 100% { transform: translate(0, 0); }
-    20% { transform: translate(-10px, 5px); }
-    40% { transform: translate(10px, -5px); }
-    60% { transform: translate(-5px, -10px); }
-    80% { transform: translate(5px, 10px); }
-}
-
-@keyframes screenZoom {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.3); }
-}
-
-@keyframes screenRotate {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-
-/* File Panel Visual Effects - Issue 9 has drop shadows! */
-body.issue-9-active .file-panel {
-    background: #0066FF !important;
-    border-radius: 0px;
-    box-shadow:
-        0 8px 24px rgba(0, 0, 0, 0.5),
-        0 4px 12px rgba(0, 0, 0, 0.3);
-    animation: panelAppear 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    transition: box-shadow 0.2s ease, filter 0.2s ease;
-}
-
-body.issue-9-active .file-panel:hover {
-    box-shadow:
-        0 12px 32px rgba(0, 0, 0, 0.6),
-        0 6px 16px rgba(0, 0, 0, 0.4),
-        0 0 100px rgba(255, 0, 255, 0.3),
-        0 0 200px rgba(0, 255, 255, 0.2);
-    filter: brightness(1.05);
-}
-
-body.issue-9-active .file-panel.dragging {
-    box-shadow:
-        0 24px 80px rgba(0, 0, 0, 0.7),
-        0 12px 40px rgba(0, 0, 0, 0.5),
-        0 0 40px rgba(255, 0, 255, 0.5),
-        0 0 60px rgba(0, 255, 255, 0.4),
-        inset 0 0 20px rgba(255, 0, 255, 0.1);
-    transform: scale(1.02);
-}
-
-/* Panel Header */
-body.issue-9-active .panel-header {
-    background: #0066FF !important;
-}
-
-/* Panel Content */
-body.issue-9-active .panel-content {
-    background: #0066FF !important;
-}
-
-/* Panel Text */
-body.issue-9-active .panel-text {
-    background: #0066FF !important;
-}
-
-/* Panel Control Buttons (for draggable file panels) */
-body.issue-9-active .panel-control-btn {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-    transition: all 0.2s ease;
-}
-
-body.issue-9-active .panel-control-btn.minimize {
-    background: #FFDD00;
-}
-
-body.issue-9-active .panel-control-btn.minimize:hover {
-    background: #FFFF44;
-    box-shadow: 0 0 20px rgba(255, 221, 0, 0.8);
-    transform: scale(1.15);
-}
-
-body.issue-9-active .panel-control-btn.maximize {
-    background: #00DD44;
-}
-
-body.issue-9-active .panel-control-btn.maximize:hover {
-    background: #44FF66;
-    box-shadow: 0 0 20px rgba(0, 221, 68, 0.8);
-    transform: scale(1.15);
-}
-
-/* Pane Control Buttons (for fullscreen pane view) */
-body.issue-9-active .pane-control-btn {
-    transition: all 0.2s ease;
-}
-
-
-/* Panel Image */
-body.issue-9-active .panel-image {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-
-/* File Items - Psychedelic style with glowing shadows */
+/* === FILE ITEMS === */
 body.issue-9-active .file-item {
     background: rgba(255, 255, 255, 0.1);
     border: 2px solid rgba(255, 255, 255, 0.3);
@@ -221,14 +155,6 @@ body.issue-9-active .file-item.folder .file-icon-wrapper {
     border: 2px solid rgba(255, 0, 255, 0.3);
 }
 
-body.issue-9-active .file-label {
-    color: #FFFFFF;
-    text-shadow:
-        2px 2px 4px rgba(0, 0, 0, 0.9),
-        0 0 12px rgba(255, 0, 255, 0.6),
-        0 0 24px rgba(0, 255, 255, 0.4);
-}
-
 body.issue-9-active .image-folder-item {
     background: rgba(255, 255, 255, 0.08);
     box-shadow:
@@ -244,12 +170,53 @@ body.issue-9-active .image-folder-item:hover {
         0 0 50px rgba(0, 255, 255, 0.3);
 }
 
-/* Screensaver */
+/* === HOVER ANIMATIONS === */
+.issue-9-hover:hover {
+    background: rgba(255, 255, 255, 0.08);
+    animation: issue9HoverPsychedelic 0.3s ease-in-out infinite;
+    filter: drop-shadow(3px 0 0 rgba(255, 0, 255, 0.5)) drop-shadow(-3px 0 0 rgba(0, 255, 255, 0.5));
+}
+
+@keyframes issue9HoverPsychedelic {
+    0%, 100% {
+        transform: translate(0, 0);
+        filter: drop-shadow(3px 0 0 rgba(255, 0, 255, 0.5)) drop-shadow(-3px 0 0 rgba(0, 255, 255, 0.5));
+    }
+    20% {
+        transform: translate(-2px, 1px);
+        filter: drop-shadow(5px 0 0 rgba(0, 255, 255, 0.8)) drop-shadow(-5px 0 0 rgba(255, 0, 255, 0.8)) hue-rotate(45deg);
+    }
+    40% {
+        transform: translate(2px, -1px);
+        filter: drop-shadow(-5px 0 0 rgba(0, 255, 0, 0.8)) drop-shadow(5px 0 0 rgba(255, 0, 0, 0.8)) hue-rotate(90deg);
+    }
+    60% {
+        transform: translate(-1px, -2px);
+        filter: drop-shadow(4px 0 0 rgba(0, 255, 0, 0.7)) drop-shadow(-4px 0 0 rgba(255, 0, 255, 0.7)) hue-rotate(135deg);
+    }
+    80% {
+        transform: translate(1px, 2px);
+        filter: drop-shadow(-3px 0 0 rgba(0, 255, 255, 0.6)) drop-shadow(3px 0 0 rgba(255, 128, 0, 0.6)) hue-rotate(180deg);
+    }
+}
+
+/* === VIEW TRANSITION === */
+@keyframes issue9ViewTransition {
+    0%, 100% { transform: translateX(0); opacity: 1; }
+    50% { transform: translateX(-30px); opacity: 0.6; }
+}
+
+/* === CLICK FLASH === */
+@keyframes issue9ClickFlash {
+    0%, 100% { filter: hue-rotate(0deg); }
+    50% { filter: hue-rotate(180deg) brightness(1.8); transform: scale(1.12); }
+}
+
+/* === SCREENSAVER === */
 body.issue-9-active .screensaver {
     background: #0066FF;
 }
 
-/* Screensaver Folder Base Styles */
 .screensaver-issue-9 .screensaver-folder {
     position: absolute;
     user-select: none;
@@ -262,15 +229,39 @@ body.issue-9-active .screensaver {
     transition: filter 0.1s;
 }
 
-@keyframes panelAppear {
-    from {
-        opacity: 0;
-        transform: scale(0.8);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
+/* Screensaver Modes */
+.screensaver-issue-9.mode-invert {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+.screensaver-issue-9.mode-glitch {
+    animation: screenGlitch 0.3s infinite;
+}
+
+.screensaver-issue-9.mode-zoom {
+    animation: screenZoom 2s ease-in-out infinite;
+}
+
+.screensaver-issue-9.mode-rotate {
+    animation: screenRotate 4s linear infinite;
+}
+
+@keyframes screenGlitch {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-10px, 5px); }
+    40% { transform: translate(10px, -5px); }
+    60% { transform: translate(-5px, -10px); }
+    80% { transform: translate(5px, 10px); }
+}
+
+@keyframes screenZoom {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+}
+
+@keyframes screenRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
 
 /* Screensaver Folder States */
@@ -369,4 +360,90 @@ body.issue-9-active .screensaver {
 @keyframes tearMove {
     from { top: 0; opacity: 1; }
     to { top: 100%; opacity: 0; }
+}
+
+/* === PANEL STYLING === */
+body.issue-9-active .file-panel {
+    background: #0066FF !important;
+    border-radius: 0px;
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.5),
+        0 4px 12px rgba(0, 0, 0, 0.3);
+    animation: panelAppear 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+body.issue-9-active .file-panel:hover {
+    box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.6),
+        0 6px 16px rgba(0, 0, 0, 0.4),
+        0 0 100px rgba(255, 0, 255, 0.3),
+        0 0 200px rgba(0, 255, 255, 0.2);
+    filter: brightness(1.05);
+}
+
+body.issue-9-active .file-panel.dragging {
+    box-shadow:
+        0 24px 80px rgba(0, 0, 0, 0.7),
+        0 12px 40px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(255, 0, 255, 0.5),
+        0 0 60px rgba(0, 255, 255, 0.4),
+        inset 0 0 20px rgba(255, 0, 255, 0.1);
+    transform: scale(1.02);
+}
+
+body.issue-9-active .panel-header {
+    background: #0066FF !important;
+}
+
+body.issue-9-active .panel-content {
+    background: #0066FF !important;
+}
+
+body.issue-9-active .panel-text {
+    background: #0066FF !important;
+}
+
+body.issue-9-active .panel-control-btn {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease;
+}
+
+body.issue-9-active .panel-control-btn.minimize {
+    background: #FFDD00;
+}
+
+body.issue-9-active .panel-control-btn.minimize:hover {
+    background: #FFFF44;
+    box-shadow: 0 0 20px rgba(255, 221, 0, 0.8);
+    transform: scale(1.15);
+}
+
+body.issue-9-active .panel-control-btn.maximize {
+    background: #00DD44;
+}
+
+body.issue-9-active .panel-control-btn.maximize:hover {
+    background: #44FF66;
+    box-shadow: 0 0 20px rgba(0, 221, 68, 0.8);
+    transform: scale(1.15);
+}
+
+body.issue-9-active .pane-control-btn {
+    transition: all 0.2s ease;
+}
+
+body.issue-9-active .panel-image {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes panelAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }

@@ -521,12 +521,24 @@
     }
 
     .long-form-title {
-        font-size: var(--panel-font-size-md, 14px);
+        font-size: 16px;
+    }
+
+    .long-form-subtitle {
+        font-size: 14px;
     }
 
     .long-form-body {
-        font-size: var(--panel-font-size-sm, 11px);
+        font-size: 14px;
         line-height: 1.65;
+    }
+
+    .long-form-body h2 {
+        font-size: 15px;
+    }
+
+    .long-form-body h3 {
+        font-size: 14px;
     }
 
     .long-form-image.float-left,
@@ -549,14 +561,44 @@
     }
 
     .long-form-title {
-        font-size: var(--panel-font-size-base, 13px);
+        font-size: 15px;
+    }
+
+    .long-form-subtitle {
+        font-size: 13px;
     }
 
     .long-form-body {
-        font-size: var(--panel-font-size-xs, 10px);
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .long-form-body h2 {
+        font-size: 14px;
+    }
+
+    .long-form-body h3 {
+        font-size: 13px;
+    }
+
+    .long-form-author {
+        font-size: 11px;
+    }
+
+    .long-form-caption {
+        font-size: 11px;
     }
 
     .long-form-body .order-form-logo {
         font-size: 20px;
+    }
+
+    .long-form-body input[type="text"],
+    .long-form-body input[type="email"],
+    .long-form-body input[type="tel"],
+    .long-form-body input[type="number"],
+    .long-form-body textarea,
+    .long-form-body select {
+        font-size: 14px;
     }
 }

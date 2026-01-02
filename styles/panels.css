@@ -174,7 +174,7 @@
     --panel-color-border-light: #DFDFDF;
 }
 
-/* === IMAGE PANEL - No Padding === */
+/* === IMAGE PANEL - No Padding, Fill Window === */
 .file-panel .panel-content:has(.panel-image) {
     padding: 0;
     gap: 0;
@@ -495,97 +495,69 @@
    ======================================== */
 
 /* === TABLET (769px - 1024px) === */
-/* Panels stay draggable like desktop, with size constraints for readability */
+/* Horizontal layout - panels side by side as fixed overlay */
 @media (min-width: 769px) and (max-width: 1024px) {
-    /* Container stays default - panels are fixed/draggable */
-
-    /* Panels stay fixed and draggable - constrain sizes for readability */
- /* Container becomes a scrollable flex-wrap grid */
+    /* Container - fixed overlay on tablet */
     .floating-panels-container {
         position: fixed;
         inset: 0;
         display: flex;
+        flex-direction: row;
         flex-wrap: wrap;
+        align-items: flex-start;
         align-content: flex-start;
-        gap: 40px;
-        padding: 20px 20px 40px;
+        gap: 20px;
+        padding: 80px 20px 40px;
+        overflow-x: auto;
         overflow-y: auto;
-        overflow-x: hidden;
         -webkit-overflow-scrolling: touch;
+        z-index: 10000;
         pointer-events: none;
-        box-sizing: border-box;
     }
 
     .floating-panels-container:has(.file-panel) {
         pointer-events: auto;
-    }    
-    .file-panel {
-        /* Keep position: fixed from JS - panels are draggable */
-     position: relative !important;
+    }
+
+    /* Panels flow horizontally */
+    .file-panel:not(.dragging):not(.repositioned) {
+        position: relative !important;
         left: auto !important;
         top: auto !important;
-        right: auto !important;
-        bottom: auto !important;
-        /* Each panel takes roughly half width minus gap */
-        width: calc(50% - 12px) !important;
-        min-width: 340px;
-        max-width: calc(50% - 12px);
+        flex: 0 0 auto;
+        width: auto !important;
+        min-width: 280px;
+        max-width: 45%;
         height: auto !important;
-        max-height: 480px;
-        flex-shrink: 0;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15),
-                    0 2px 6px rgba(0, 0, 0, 0.1);
+        max-height: 80vh;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15),
                     0 2px 6px rgba(0, 0, 0, 0.1);
     }
-        /* Staggered heights - panels start at different vertical positions */
-    
-    .file-panel:nth-child(n) {
-        margin-top: 15px;
-    }
-        .file-panel:nth-child(2n) {
-        margin-top: 40px;
+
+    /* Text panels can have max-height for scrolling long content */
+    .file-panel:has(.panel-text):not(.dragging):not(.repositioned),
+    .file-panel:has(.long-form-panel):not(.dragging):not(.repositioned),
+    .file-panel:has(.form-panel):not(.dragging):not(.repositioned) {
+        max-height: 70vh;
     }
 
-    .file-panel:nth-child(3n) {
-        margin-top: 15px;
-        max-height: 520px;
+    /* When panel is being dragged OR has been repositioned, use fixed positioning */
+    .file-panel.dragging,
+    .file-panel.repositioned {
+        position: fixed !important;
+        display: block;
+        min-width: 280px;
+        max-width: calc(60vw - 40px);
     }
 
-    .file-panel:nth-child(4n) {
-        margin-top: 50px;
-        max-height: 440px;
+    .file-panel.dragging {
+        z-index: 100000 !important;
     }
 
-    .file-panel:nth-child(5n) {
-        margin-top: 8px;
-    }
-
-    /* Slight width variations */
-    .file-panel:nth-child(3n+1) {
-        width: calc(48% - 12px) !important;
-        max-width: calc(48% - 12px);
-    }
-
-    .file-panel:nth-child(4n+2) {
-        width: calc(52% - 12px) !important;
-        max-width: calc(52% - 12px);
-    }
-    /* Text-heavy panels get more width for readability */
-    .file-panel:has(.panel-text),
-    .file-panel:has(.long-form-panel) {
-         width: calc(58% - 12px) !important;
-        /* max-width: calc(58% - 12px); */
-        max-width: calc(65vw - 30px);
-        min-width: 380px;
-    }
-
-    /* Image panels can be smaller */
+    /* Image panels */
     .file-panel:has(.panel-image):not(:has(.panel-text)) {
-                width: calc(42% - 12px) !important;
-
-        max-width: calc(45vw - 30px);
-        min-width: 260px;
+        max-height: 60vh;
+        overflow: hidden;
     }
 
     /* Panel content */
@@ -593,6 +565,13 @@
         overflow-y: auto;
         overflow-x: hidden;
         -webkit-overflow-scrolling: touch;
+    }
+
+    /* Image panel content - no overflow, show full image */
+    .file-panel:has(.panel-image):not(:has(.panel-text)) .panel-content {
+        overflow: visible !important;
+        max-height: none !important;
+        height: auto !important;
     }
 
     /* All children respect boundaries */
@@ -618,12 +597,13 @@
         height: 10px;
     }
 
-    /* Images */
+    /* Images - fill their panels using cover */
     .file-panel .panel-content img,
     .file-panel .panel-image {
-        max-width: 100%;
+        width: 100%;
         height: auto;
-        object-fit: contain;
+        object-fit: cover;
+        display: block;
     }
 
     /* Pane windows */
@@ -651,59 +631,65 @@
    ======================================== */
 
 @media (max-width: 768px) {
-    /* Container - vertical card stack */
+    /* Container - fixed overlay on mobile */
     .floating-panels-container {
         position: fixed;
         inset: 0;
         width: 100%;
         display: flex;
-        flex-direction: column;
-        align-items: center;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        align-content: flex-start;
         justify-content: flex-start;
-        padding: 80px 30px 100px;
-        gap: 40px;
-        overflow-x: hidden;
+        padding: 80px 15px 100px;
+        gap: 15px;
+        overflow-x: auto;
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
         pointer-events: none;
         box-sizing: border-box;
         z-index: 10000;
         overscroll-behavior: contain;
-        /* Subtle paper texture */
-        background:
-            repeating-linear-gradient(
-                90deg,
-                transparent,
-                transparent 1px,
-                rgba(0,0,0,0.008) 1px,
-                rgba(0,0,0,0.008) 2px
-            );
     }
 
     .floating-panels-container:has(.file-panel) {
         pointer-events: auto;
     }
 
-    /* Cards with playful stagger */
+    /* Panels side by side - two per row on mobile */
     .file-panel {
         position: relative !important;
         left: auto !important;
         top: auto !important;
         right: auto !important;
         bottom: auto !important;
-        width: calc(100vw - 60px) !important;
-        min-width: calc(100vw - 60px) !important;
-        max-width: calc(100vw - 60px) !important;
-        min-height: 180px;
+        flex: 0 0 auto;
+        width: calc(50% - 10px) !important;
+        min-width: 140px !important;
+        max-width: calc(50% - 10px) !important;
+        min-height: 150px;
         height: auto !important;
-        max-height: 70vh;
+        max-height: none;
         flex-shrink: 0;
-        /* Punchy shadow for depth */
         box-shadow:
             3px 3px 0 rgba(0, 0, 0, 0.15),
             0 1px 3px rgba(0, 0, 0, 0.1);
         border-width: 2px;
         transition: transform 0.2s ease;
+        overflow: visible;
+    }
+
+    /* Vinyl audio player - position at bottom of screen on mobile */
+    .file-panel.vinyl-audio-player {
+        position: fixed !important;
+        bottom: 10px !important;
+        left: 10px !important;
+        top: auto !important;
+        right: auto !important;
+        width: calc(100% - 20px) !important;
+        max-width: 400px !important;
+        z-index: 9999 !important;
     }
 
 
@@ -799,23 +785,30 @@
         flex: 0 0 auto;
     }
 
-    /* Images */
+    /* Images - fill panels with cover */
     .file-panel .panel-content img,
     .file-panel .panel-image {
-        max-width: 100%;
+        width: 100%;
         height: auto;
-        min-height: 120px;
-        object-fit: contain;
+        object-fit: cover;
     }
 
     .file-panel .panel-content:has(.panel-image) {
         padding: 0;
-        min-height: 120px;
     }
 
     /* Hide resize handles */
     .resize-handle {
         display: none !important;
+    }
+
+    /* Panel typography - larger for mobile readability */
+    .panel-content {
+        --panel-font-size-xs: 11px;
+        --panel-font-size-sm: 12px;
+        --panel-font-size-base: 14px;
+        --panel-font-size-md: 15px;
+        --panel-font-size-lg: 17px;
     }
 }
 
@@ -862,6 +855,12 @@
 
     .panel-content {
         padding: 12px;
+        /* Larger base font sizes for mobile readability */
+        --panel-font-size-xs: 12px;
+        --panel-font-size-sm: 13px;
+        --panel-font-size-base: 15px;
+        --panel-font-size-md: 16px;
+        --panel-font-size-lg: 18px;
     }
 }
 

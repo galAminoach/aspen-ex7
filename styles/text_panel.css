@@ -121,6 +121,47 @@
     .panel-text h3 {
         font-size: 16px;
     }
+
+    .panel-text-heading {
+        font-size: 1.2rem;
+    }
+
+    .byline {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .panel-text {
+        font-size: 15px;
+        padding: 12px;
+        line-height: 1.55;
+    }
+
+    .panel-text h1 {
+        font-size: 1.6rem;
+        margin: 0 0 16px 0;
+    }
+
+    .panel-text h2,
+    .panel-text h3 {
+        font-size: 15px;
+        margin: 12px 0 3px 0;
+    }
+
+    .panel-text-heading {
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+    }
+
+    .byline {
+        font-size: 1rem;
+        margin-top: 30px;
+    }
+
+    .panel-text p {
+        margin-bottom: 10px;
+    }
 }
 
 /* ========================================
