@@ -409,25 +409,6 @@ body.issue-9-active .panel-control-btn {
     transition: all 0.2s ease;
 }
 
-body.issue-9-active .panel-control-btn.minimize {
-    background: #FFDD00;
-}
-
-body.issue-9-active .panel-control-btn.minimize:hover {
-    background: #FFFF44;
-    box-shadow: 0 0 20px rgba(255, 221, 0, 0.8);
-    transform: scale(1.15);
-}
-
-body.issue-9-active .panel-control-btn.maximize {
-    background: #00DD44;
-}
-
-body.issue-9-active .panel-control-btn.maximize:hover {
-    background: #44FF66;
-    box-shadow: 0 0 20px rgba(0, 221, 68, 0.8);
-    transform: scale(1.15);
-}
 
 body.issue-9-active .pane-control-btn {
     transition: all 0.2s ease;

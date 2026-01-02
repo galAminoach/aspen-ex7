@@ -2,7 +2,33 @@
    AUDIO PANEL - Vinyl Record Sleeve Style
    Interactive, playful, experimental audio feel
    Physical record / tape aesthetic
+   Audio panels maintain consistent styling regardless of issue theme
    ======================================== */
+
+/* === AUDIO PANEL FRAME - Override issue themes === */
+.file-panel:has(.audio-panel),
+.file-panel.vinyl-audio-player {
+    --panel-border-color: #1a1a1a !important;
+    border-color: #1a1a1a !important;
+}
+
+.file-panel:has(.audio-panel) .panel-header,
+.file-panel.vinyl-audio-player .panel-header {
+    border-bottom-color: #1a1a1a !important;
+    background: #1a1a1a !important;
+}
+
+.file-panel:has(.audio-panel) .panel-control-btn,
+.file-panel.vinyl-audio-player .panel-control-btn {
+    border-color: #888 !important;
+}
+
+.file-panel:has(.audio-panel) .panel-control-btn::before,
+.file-panel:has(.audio-panel) .panel-control-btn::after,
+.file-panel.vinyl-audio-player .panel-control-btn::before,
+.file-panel.vinyl-audio-player .panel-control-btn::after {
+    background: #888 !important;
+}
 
 /* === AUDIO PANEL CONTAINER === */
 .audio-panel {

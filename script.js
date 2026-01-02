@@ -499,6 +499,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     extension: 'gif',
                     url: 'https://ubu.com/aspen/aspen3/images/bandstand1.gif',
                     // caption: 'The View from the Bandstand - Image 1',
+                    panelType: 'letterprint-image-panel',
                     panelSize: { width: 320, height: 400 }
                 },
                 {
@@ -508,6 +509,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     extension: 'gif',
                     url: 'https://ubu.com/aspen/aspen3/images/bandstand2.gif',
                     // caption: 'The View from the Bandstand - Image 2',
+                    panelType: 'letterprint-image-panel',
                     panelSize: { width: 320, height: 400 }
                 },
                 {
@@ -517,6 +519,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     extension: 'gif',
                     url: 'https://ubu.com/aspen/aspen3/images/bandstand3.gif',
                     // caption: 'The View from the Bandstand - Image 3',
+                    panelType: 'letterprint-image-panel',
                     panelSize: { width: 320, height: 400 }
                 },
                 {
@@ -526,6 +529,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     extension: 'jpg',
                     url: 'https://ubu.com/aspen/aspen3/images/bandstand4.jpg',
                     // caption: 'The View from the Bandstand - Image 4',
+                    panelType: 'letterprint-image-panel',
                     panelSize: { width: 320, height: 400 }
                 }
             ],
@@ -1797,8 +1801,10 @@ contents.`
                         <div class="panel-header">
                             <div class="panel-controls">
                                 <button class="panel-control-btn close" title="Close"></button>
+                                <!-- COMMENTED OUT: Yellow minimize and green maximize buttons (not functional)
                                 <button class="panel-control-btn minimize" title="Minimize"></button>
                                 <button class="panel-control-btn maximize" title="Fullscreen"></button>
+                                -->
                             </div>
                         </div>
                         <div class="panel-content">
@@ -1815,18 +1821,20 @@ contents.`
                     container.appendChild(panel);
 
                     const closeBtn = panel.querySelector('.panel-control-btn.close');
-                    const maxBtn = panel.querySelector('.panel-control-btn.maximize');
-                    
+                    // COMMENTED OUT: Maximize button logic (not functional)
+                    // const maxBtn = panel.querySelector('.panel-control-btn.maximize');
+
                     closeBtn.addEventListener('click', (e) => {
                         e.stopPropagation();
                         closeFilePanel(panel.id);
                     });
-                    
-                    maxBtn.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        togglePanelFullscreen(panel.id);
-                    });
-                    
+
+                    // COMMENTED OUT: Maximize button event listener (not functional)
+                    // maxBtn.addEventListener('click', (e) => {
+                    //     e.stopPropagation();
+                    //     togglePanelFullscreen(panel.id);
+                    // });
+
                     makeElementDraggable(panel);
                 }, index * 100);
             });
@@ -5797,8 +5805,10 @@ contents.`
                 <div class="panel-header">
                     <div class="panel-controls">
                         <button class="panel-control-btn close" title="Close"></button>
+                        <!-- COMMENTED OUT: Yellow minimize and green maximize buttons (not functional)
                         <button class="panel-control-btn minimize" title="Minimize"></button>
                         <button class="panel-control-btn maximize" title="Fullscreen"></button>
+                        -->
                     </div>
                 </div>
                 <div class="panel-content">
@@ -5814,21 +5824,23 @@ contents.`
 
             // Add event listeners for buttons
             const closeBtn = panel.querySelector('.panel-control-btn.close');
-            const maxBtn = panel.querySelector('.panel-control-btn.maximize');
+            // COMMENTED OUT: Maximize button logic (not functional)
+            // const maxBtn = panel.querySelector('.panel-control-btn.maximize');
 
             closeBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 closeFilePanel(panel.id);
             });
-            
-            maxBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                togglePanelFullscreen(panel.id);
-            });
-            
+
+            // COMMENTED OUT: Maximize button event listener (not functional)
+            // maxBtn.addEventListener('click', (e) => {
+            //     e.stopPropagation();
+            //     togglePanelFullscreen(panel.id);
+            // });
+
             // Make draggable
             makeElementDraggable(panel);
-            
+
             // Store the size info on the file object for thumbnail matching
             file.panelSize = randomSize;
         }
@@ -6048,8 +6060,10 @@ contents.`
                 <div class="panel-header">
                     <div class="panel-controls">
                         <button class="panel-control-btn close" title="Close"></button>
+                        <!-- COMMENTED OUT: Yellow minimize and green maximize buttons (not functional)
                         <button class="panel-control-btn minimize" title="Minimize"></button>
                         <button class="panel-control-btn maximize" title="Fullscreen"></button>
+                        -->
                     </div>
                 </div>
                 <div class="panel-content">
@@ -6059,21 +6073,23 @@ contents.`
                 <div class="resize-handle bottom"></div>
                 <div class="resize-handle corner"><svg class="resize-grip-svg" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 1L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 6L6 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 11L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 15L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
             `;
-            
+
             // Add event listeners for buttons
             const closeBtn = panel.querySelector('.panel-control-btn.close');
-            const maxBtn = panel.querySelector('.panel-control-btn.maximize');
-            
+            // COMMENTED OUT: Maximize button logic (not functional)
+            // const maxBtn = panel.querySelector('.panel-control-btn.maximize');
+
             closeBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 closeFilePanel(panel.id);
             });
-            
-            maxBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                togglePanelFullscreen(panel.id);
-            });
-            
+
+            // COMMENTED OUT: Maximize button event listener (not functional)
+            // maxBtn.addEventListener('click', (e) => {
+            //     e.stopPropagation();
+            //     togglePanelFullscreen(panel.id);
+            // });
+
             // Add to container
             container.appendChild(panel);
 
@@ -6260,8 +6276,10 @@ contents.`
                 <div class="panel-header">
                     <div class="panel-controls">
                         <button class="panel-control-btn close" title="Close"></button>
+                        <!-- COMMENTED OUT: Yellow minimize and green maximize buttons (not functional)
                         <button class="panel-control-btn minimize" title="Minimize"></button>
                         <button class="panel-control-btn maximize" title="Fullscreen"></button>
+                        -->
                     </div>
                 </div>
                 <div class="panel-content vinyl-player-content">
@@ -6329,7 +6347,8 @@ contents.`
 
             // Get elements
             const closeBtn = panel.querySelector('.panel-control-btn.close');
-            const maxBtn = panel.querySelector('.panel-control-btn.maximize');
+            // COMMENTED OUT: Maximize button logic (not functional)
+            // const maxBtn = panel.querySelector('.panel-control-btn.maximize');
             const playBtn = panel.querySelector('.vinyl-play');
             const rewindBtn = panel.querySelector('.vinyl-rewind');
             const forwardBtn = panel.querySelector('.vinyl-forward');
@@ -6358,11 +6377,11 @@ contents.`
                 panel.remove();
             });
 
-            // Maximize button
-            maxBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                togglePanelFullscreen(panel.id);
-            });
+            // COMMENTED OUT: Maximize button event listener (not functional)
+            // maxBtn.addEventListener('click', (e) => {
+            //     e.stopPropagation();
+            //     togglePanelFullscreen(panel.id);
+            // });
 
             // Play/Pause button
             playBtn.addEventListener('click', (e) => {
@@ -6521,6 +6540,8 @@ contents.`
             }
         }
 
+        // COMMENTED OUT: togglePanelFullscreen function (green maximize button not functional)
+        /*
         function togglePanelFullscreen(panelId) {
             const panel = document.getElementById(panelId);
             if (!panel) return;
@@ -6559,6 +6580,7 @@ contents.`
                 }
             }
         }
+        */
 
         let draggedElement = null;
         let dragOffsetX = 0;

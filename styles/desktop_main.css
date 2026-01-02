@@ -236,6 +236,7 @@ body:not([class*="issue-"]) .window-button.close {
     background: #FF5F56;
 }
 
+/* COMMENTED OUT: Yellow minimize and green maximize button styles (not functional)
 body:not([class*="issue-"]) .window-button.minimize {
     background: #FFBD2E;
 }
@@ -243,6 +244,7 @@ body:not([class*="issue-"]) .window-button.minimize {
 body:not([class*="issue-"]) .window-button.maximize {
     background: #27C93F;
 }
+*/
 
 /* === COLOR BASE === */
 body:not([class*="issue-"]) .color-base {
@@ -381,35 +383,6 @@ body:not([class*="issue-"]) .panel-control-btn {
     transition: all 0.2s ease;
 }
 
-body:not([class*="issue-"]) .panel-control-btn.close {
-    background: #FF0000 !important;
-}
-
-body:not([class*="issue-"]) .panel-control-btn.close:hover {
-    background: #FF3333 !important;
-    box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
-    transform: scale(1.15);
-}
-
-body:not([class*="issue-"]) .panel-control-btn.minimize {
-    background: #FFDD00 !important;
-}
-
-body:not([class*="issue-"]) .panel-control-btn.minimize:hover {
-    background: #FFFF44 !important;
-    box-shadow: 0 0 20px rgba(255, 221, 0, 0.8);
-    transform: scale(1.15);
-}
-
-body:not([class*="issue-"]) .panel-control-btn.maximize {
-    background: #00DD44 !important;
-}
-
-body:not([class*="issue-"]) .panel-control-btn.maximize:hover {
-    background: #44FF66 !important;
-    box-shadow: 0 0 20px rgba(68, 255, 102, 0.8);
-    transform: scale(1.15);
-}
 
 /* === PANEL IMAGE === */
 body:not([class*="issue-"]) .panel-image {

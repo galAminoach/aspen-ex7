@@ -74,14 +74,13 @@
 
 /* === PANEL HEADER === */
 .panel-header {
-    padding: 12px 14px;
+    padding: 8px 10px;
     display: flex;
     justify-content: flex-start;
     align-items: center;
     cursor: grab;
     user-select: none;
     border-bottom: var(--panel-border-width, 3px) var(--panel-border-style, solid) var(--panel-border-color, #0055FF);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 .panel-header:active {
@@ -96,30 +95,76 @@
 }
 
 .panel-control-btn {
-    width: 18px;
-    height: 18px;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
-    border: none;
+    border: 1.5px solid #343434;
+    background: transparent;
     cursor: pointer;
     flex-shrink: 0;
-    transition: all 0.2s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.panel-control-btn.close {
-    background: #FF5F57;
+/* X icon for close */
+.panel-control-btn.close::before,
+.panel-control-btn.close::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 1.5px;
+    background: #343434;
 }
 
-.panel-control-btn.minimize {
-    background: #FFBD2E;
+.panel-control-btn.close::before {
+    transform: rotate(45deg);
 }
 
-.panel-control-btn.maximize {
-    background: #28CA41;
+.panel-control-btn.close::after {
+    transform: rotate(-45deg);
 }
+
+/* COMMENTED OUT: Yellow minimize and green maximize button styles (not functional)
+/* Minus icon for minimize */
+/*
+.panel-control-btn.minimize::before {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 1.5px;
+    background: #343434;
+}
+*/
+
+/* Plus icon for maximize */
+/*
+.panel-control-btn.maximize::before,
+.panel-control-btn.maximize::after {
+    content: '';
+    position: absolute;
+    background: #343434;
+}
+
+.panel-control-btn.maximize::before {
+    width: 6px;
+    height: 1.5px;
+}
+
+.panel-control-btn.maximize::after {
+    width: 1.5px;
+    height: 6px;
+}
+*/
 
 .panel-control-btn:hover {
-    transform: scale(1.15);
-    filter: brightness(1.2);
+    border-color: #000;
+}
+
+.panel-control-btn:hover::before,
+.panel-control-btn:hover::after {
+    background: #000;
 }
 
 /* === PANEL CONTENT === */
@@ -763,21 +808,9 @@
         filter: brightness(0.9);
     }
 
-    /* Close button - always visible and working */
-    .panel-control-btn.close {
-        background: #FF5F57;
-        box-shadow: inset 0 -1px 1px rgba(0,0,0,0.2);
-    }
-
     /* Minimize - hide on mobile (not useful) */
     .panel-control-btn.minimize {
         display: none;
-    }
-
-    /* Maximize - transforms to "expand" functionality */
-    .panel-control-btn.maximize {
-        background: #28CA41;
-        box-shadow: inset 0 -1px 1px rgba(0,0,0,0.2);
     }
 
     /* Panel content - scrollable */

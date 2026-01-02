@@ -452,27 +452,133 @@ body.issue-3-active .file-panel.letterprint-panel > .panel-header,
     position: relative;
 }
 
-/* Staple holes on header */
+/* Hide the three dots on letterprint panels */
 body.issue-3-active .file-panel.letterprint-panel > .panel-header::before,
 .issue-3-view .file-panel.letterprint-panel > .panel-header::before {
-    content: '';
-    position: absolute;
-    left: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 8px;
-    height: 8px;
-    background: #DC143C;
-    border-radius: 50%;
-    box-shadow:
-        14px 0 0 #0055FF,
-        28px 0 0 #FFED00;
+    display: none;
+}
+
+/* Handwritten X close button for letterprint - with hand-drawn circle */
+body.issue-3-active .file-panel.letterprint-panel .panel-control-btn.close,
+.issue-3-view .file-panel.letterprint-panel .panel-control-btn.close {
+    width: 16px !important;
+    height: 16px !important;
+    background: transparent !important;
+    border: 1.5px solid #343434 !important;
+    box-shadow: none !important;
+    position: relative;
+}
+
+/* Hand-drawn circle variations for text panels */
+body.issue-3-active .file-panel.letterprint-panel:nth-of-type(4n+1) .panel-control-btn.close,
+.issue-3-view .file-panel.letterprint-panel:nth-of-type(4n+1) .panel-control-btn.close {
+    border-radius: 52% 48% 55% 45% / 48% 52% 47% 53% !important;
+    border-width: 1.4px !important;
+}
+
+body.issue-3-active .file-panel.letterprint-panel:nth-of-type(4n+2) .panel-control-btn.close,
+.issue-3-view .file-panel.letterprint-panel:nth-of-type(4n+2) .panel-control-btn.close {
+    border-radius: 47% 53% 50% 50% / 53% 47% 52% 48% !important;
+    border-width: 1.6px !important;
+}
+
+body.issue-3-active .file-panel.letterprint-panel:nth-of-type(4n+3) .panel-control-btn.close,
+.issue-3-view .file-panel.letterprint-panel:nth-of-type(4n+3) .panel-control-btn.close {
+    border-radius: 55% 45% 48% 52% / 45% 55% 50% 50% !important;
+    border-width: 1.3px !important;
+}
+
+body.issue-3-active .file-panel.letterprint-panel:nth-of-type(4n) .panel-control-btn.close,
+.issue-3-view .file-panel.letterprint-panel:nth-of-type(4n) .panel-control-btn.close {
+    border-radius: 48% 52% 53% 47% / 50% 50% 48% 52% !important;
+    border-width: 1.5px !important;
+}
+
+/* Handwritten pen strokes for X - irregular, hand-drawn look */
+body.issue-3-active .file-panel.letterprint-panel .panel-control-btn.close::before,
+body.issue-3-active .file-panel.letterprint-panel .panel-control-btn.close::after,
+.issue-3-view .file-panel.letterprint-panel .panel-control-btn.close::before,
+.issue-3-view .file-panel.letterprint-panel .panel-control-btn.close::after {
+    content: '' !important;
+    display: block !important;
+    position: absolute !important;
+    background: #343434 !important;
+    border-radius: 0 1px 1px 0 !important;
+    top: 50% !important;
+    left: 50% !important;
+}
+
+body.issue-3-active .file-panel.letterprint-panel .panel-control-btn.close::before,
+.issue-3-view .file-panel.letterprint-panel .panel-control-btn.close::before {
+    width: 13px !important;
+    height: 1.8px !important;
+    transform: translate(-50%, -50%) rotate(43deg) !important;
+}
+
+body.issue-3-active .file-panel.letterprint-panel .panel-control-btn.close::after,
+.issue-3-view .file-panel.letterprint-panel .panel-control-btn.close::after {
+    width: 11px !important;
+    height: 1.5px !important;
+    transform: translate(-50%, -50%) rotate(-47deg) !important;
+}
+
+/* Variation 2 - different angle/size */
+body.issue-3-active .file-panel.letterprint-panel:nth-of-type(2n) .panel-control-btn.close::before,
+.issue-3-view .file-panel.letterprint-panel:nth-of-type(2n) .panel-control-btn.close::before {
+    width: 12px !important;
+    height: 2px !important;
+    transform: translate(-50%, -50%) rotate(38deg) !important;
+}
+
+body.issue-3-active .file-panel.letterprint-panel:nth-of-type(2n) .panel-control-btn.close::after,
+.issue-3-view .file-panel.letterprint-panel:nth-of-type(2n) .panel-control-btn.close::after {
+    width: 14px !important;
+    height: 1.3px !important;
+    transform: translate(-50%, -50%) rotate(-42deg) !important;
+}
+
+/* Variation 3 - more slanted */
+body.issue-3-active .file-panel.letterprint-panel:nth-of-type(3n) .panel-control-btn.close::before,
+.issue-3-view .file-panel.letterprint-panel:nth-of-type(3n) .panel-control-btn.close::before {
+    width: 11px !important;
+    height: 1.6px !important;
+    transform: translate(-55%, -45%) rotate(52deg) !important;
+}
+
+body.issue-3-active .file-panel.letterprint-panel:nth-of-type(3n) .panel-control-btn.close::after,
+.issue-3-view .file-panel.letterprint-panel:nth-of-type(3n) .panel-control-btn.close::after {
+    width: 13px !important;
+    height: 1.9px !important;
+    transform: translate(-45%, -55%) rotate(-38deg) !important;
+}
+
+/* Variation 4 - asymmetric */
+body.issue-3-active .file-panel.letterprint-panel:nth-of-type(5n) .panel-control-btn.close::before,
+.issue-3-view .file-panel.letterprint-panel:nth-of-type(5n) .panel-control-btn.close::before {
+    width: 14px !important;
+    height: 1.4px !important;
+    transform: translate(-48%, -52%) rotate(48deg) !important;
+}
+
+body.issue-3-active .file-panel.letterprint-panel:nth-of-type(5n) .panel-control-btn.close::after,
+.issue-3-view .file-panel.letterprint-panel:nth-of-type(5n) .panel-control-btn.close::after {
+    width: 10px !important;
+    height: 2.1px !important;
+    transform: translate(-52%, -48%) rotate(-55deg) !important;
 }
 
 body.issue-3-active .file-panel.letterprint-panel > .panel-content,
 .issue-3-view .file-panel.letterprint-panel > .panel-content {
     border: none;
     background:
+        /* Red margin line */
+        linear-gradient(
+            to right,
+            transparent 28px,
+            rgba(220, 20, 60, 0.6) 28px,
+            rgba(220, 20, 60, 0.6) 30px,
+            transparent 30px
+        ),
         /* Paper grain texture */
         repeating-linear-gradient(
             0deg,
@@ -484,38 +590,13 @@ body.issue-3-active .file-panel.letterprint-panel > .panel-content,
         /* Slight cream paper color */
         linear-gradient(180deg, #FFFEF5 0%, #FFF9E6 100%) !important;
     position: relative;
-    box-shadow:
-        /* Layered pop art shadow */
-        6px 6px 0 #DC143C,
-        12px 12px 0 #0055FF,
-        18px 18px 0 #000000,
-        /* Soft paper shadow */
-        2px 4px 12px rgba(0,0,0,0.15);
+    /* Simple paper shadow - no colored stripes */
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.15);
     border-radius: 0 0 2px 2px;
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-/* Left margin line - like notebook/letter paper */
-body.issue-3-active .file-panel.letterprint-panel > .panel-content::before,
-.issue-3-view .file-panel.letterprint-panel > .panel-content::before {
-    content: '';
-    position: absolute;
-    left: 28px;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: linear-gradient(
-        180deg,
-        #DC143C 0%,
-        #DC143C 70%,
-        transparent 100%
-    );
-    opacity: 0.6;
 }
 
 /* No margin line for header panels */
-body.issue-3-active .file-panel.letterprint-header-panel > .panel-content::before,
-.issue-3-view .file-panel.letterprint-header-panel > .panel-content::before {
+.file-panel.letterprint-header-panel > .panel-content::before {
     display: none;
 }
 
@@ -592,13 +673,10 @@ body.issue-3-active .file-panel.letterprint-panel > .panel-content::after,
         overflow-y: auto !important;
     }
 
-    /* Simplify shadows for mobile */
+    /* Simple shadow for mobile */
     body.issue-3-active .file-panel.letterprint-panel > .panel-content,
     .issue-3-view .file-panel.letterprint-panel > .panel-content {
-        box-shadow:
-            4px 4px 0 #DC143C,
-            8px 8px 0 #0055FF,
-            12px 12px 0 #000000;
+        box-shadow: 2px 4px 12px rgba(0,0,0,0.15);
     }
 }
 
@@ -609,3 +687,446 @@ body.issue-3-active .file-panel.letterprint-panel > .panel-content::after,
         max-height: 60vh !important;
     }
 }
+
+/* ========================================
+   ISSUE 3 - POP ART THEME
+   Bold colors, saturated CMYK, halftone
+   ======================================== */
+
+/* === LETTERPRINT CONTAINER === */
+body.issue-3-active .letterprint-panel,
+.issue-3-view .letterprint-panel {
+    background: transparent;
+}
+
+/* === LETTERHEAD === */
+body.issue-3-active .letterhead-logo,
+.issue-3-view .letterhead-logo {
+    color: #0055FF;
+    text-shadow: 3px 3px 0 #FFED00,
+                 -2px -2px 0 #FF006E;
+    letter-spacing: 0.2em;
+}
+
+body.issue-3-active .letterhead-tagline,
+.issue-3-view .letterhead-tagline {
+    color: #343434;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* === TITLE BLOCK === */
+body.issue-3-active .letterprint-title,
+.issue-3-view .letterprint-title {
+    color: #343434;
+    text-shadow: none;
+}
+
+body.issue-3-active .letterprint-byline,
+.issue-3-view .letterprint-byline {
+    color: #343434;
+    font-weight: 600;
+}
+
+body.issue-3-active .letterprint-byline .author,
+.issue-3-view .letterprint-byline .author {
+    color: #343434;
+}
+
+/* === SUBTITLE === */
+body.issue-3-active .letterprint-subtitle,
+.issue-3-view .letterprint-subtitle {
+    color: #343434;
+    font-weight: 600;
+    font-style: italic;
+}
+
+/* === BODY TEXT === */
+body.issue-3-active .letterprint-body,
+.issue-3-view .letterprint-body {
+    color: #343434;
+}
+
+body.issue-3-active .letterprint-body > p:first-of-type::first-letter,
+.issue-3-view .letterprint-body > p:first-of-type::first-letter {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 4em;
+    float: left;
+    line-height: 0.75;
+    padding-right: 8px;
+    padding-top: 5px;
+    font-weight: 600;
+    color: #343434;
+}
+
+/* Remove drop cap from verse paragraphs */
+body.issue-3-active .letterprint-verse p::first-letter,
+.issue-3-view .letterprint-verse p::first-letter {
+    font-size: inherit;
+    float: none;
+    line-height: inherit;
+    padding: 0;
+    font-weight: inherit;
+    color: inherit;
+}
+
+/* === PAGE NUMBERS === */
+body.issue-3-active .letterprint-page-number,
+.issue-3-view .letterprint-page-number {
+    color: #343434;
+    font-weight: 800;
+}
+
+body.issue-3-active .letterprint-page-number::before,
+body.issue-3-active .letterprint-page-number::after,
+.issue-3-view .letterprint-page-number::before,
+.issue-3-view .letterprint-page-number::after {
+    content: '★';
+    color: #FFED00;
+    text-shadow: 1px 1px 0 #000000;
+}
+
+/* === DIVIDERS === */
+body.issue-3-active .letterprint-divider,
+.issue-3-view .letterprint-divider {
+    color: #343434;
+    font-size: 2rem;
+}
+
+body.issue-3-active .letterprint-divider.line,
+.issue-3-view .letterprint-divider.line {
+    height: 1px;
+    background: #343434;
+}
+
+/* === VERSE/POEM === */
+body.issue-3-active .letterprint-verse,
+.issue-3-view .letterprint-verse {
+    padding: 30px 40px;
+}
+
+/* === QUOTE === */
+body.issue-3-active .letterprint-quote,
+.issue-3-view .letterprint-quote {
+    padding: 30px 40px;
+}
+
+body.issue-3-active .letterprint-quote::before,
+.issue-3-view .letterprint-quote::before {
+    color: #343434;
+    font-size: 5rem;
+    text-shadow: none;
+}
+
+body.issue-3-active .letterprint-quote cite,
+.issue-3-view .letterprint-quote cite {
+    color: #343434;
+    font-weight: 700;
+}
+
+/* === IMAGE PLATES === */
+body.issue-3-active .letterprint-plate img,
+.issue-3-view .letterprint-plate img {
+    border: 1px solid #343434;
+    box-shadow: none;
+    filter: none;
+}
+
+body.issue-3-active .letterprint-plate img:hover,
+.issue-3-view .letterprint-plate img:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+body.issue-3-active .letterprint-plate-caption,
+.issue-3-view .letterprint-plate-caption {
+    color: #343434;
+    font-weight: 600;
+}
+
+body.issue-3-active .letterprint-plate-number,
+.issue-3-view .letterprint-plate-number {
+    color: #343434;
+    background: transparent;
+    padding: 2px 8px;
+    display: inline-block;
+}
+
+/* === FOOTNOTES === */
+body.issue-3-active .letterprint-footnotes,
+.issue-3-view .letterprint-footnotes {
+    border-top: 1px solid #343434;
+    color: #343434;
+}
+
+body.issue-3-active .letterprint-body sup,
+.issue-3-view .letterprint-body sup {
+    color: #343434;
+    font-weight: 700;
+}
+
+/* === COLOPHON === */
+body.issue-3-active .letterprint-colophon,
+.issue-3-view .letterprint-colophon {
+    background: transparent;
+    border: 1px solid #343434;
+    color: #343434;
+}
+
+body.issue-3-active .letterprint-colophon strong,
+.issue-3-view .letterprint-colophon strong {
+    color: #343434;
+}
+
+/* === SIGNATURE === */
+body.issue-3-active .letterprint-signature,
+.issue-3-view .letterprint-signature {
+    color: #343434;
+    text-shadow: none;
+}
+
+/* === DATE === */
+body.issue-3-active .letterprint-date,
+.issue-3-view .letterprint-date {
+    color: #343434;
+}
+
+/* === SHEET INDICATOR === */
+body.issue-3-active .letterprint-sheet-indicator,
+.issue-3-view .letterprint-sheet-indicator {
+    background: transparent;
+    color: #343434;
+    font-weight: 800;
+    border: none;
+}
+
+/* === HOVER EFFECTS === */
+body.issue-3-active .file-panel.letterprint-panel > .panel-content:hover,
+.issue-3-view .file-panel.letterprint-panel > .panel-content:hover {
+    /* Simple shadow on hover - no colored stripes */
+    box-shadow: 3px 6px 16px rgba(0,0,0,0.2);
+}
+
+/* ========================================
+   LETTERPRINT IMAGE PANELS
+   Images opened from letterprint items should
+   have the same paper-style header
+   ======================================== */
+
+/* Image panels that belong to letterprint items */
+body.issue-3-active .file-panel.letterprint-image-panel,
+.issue-3-view .file-panel.letterprint-image-panel {
+    border: none !important;
+    background: transparent !important;
+}
+
+body.issue-3-active .file-panel.letterprint-image-panel > .panel-header,
+.issue-3-view .file-panel.letterprint-image-panel > .panel-header {
+    border: none;
+    background: #FFFEF5;
+    border-radius: 2px 2px 0 0;
+    box-shadow: none;
+    position: relative;
+}
+
+/* Hide the three colored dots on letterprint image panels */
+body.issue-3-active .file-panel.letterprint-image-panel > .panel-header::before,
+.issue-3-view .file-panel.letterprint-image-panel > .panel-header::before {
+    display: none;
+}
+
+/* Handwritten X close button for letterprint image panels - matching text panel style */
+body.issue-3-active .file-panel.letterprint-image-panel .panel-control-btn.close,
+.issue-3-view .file-panel.letterprint-image-panel .panel-control-btn.close {
+    width: 16px !important;
+    height: 16px !important;
+    background: transparent !important;
+    border: 1.5px solid #343434 !important;
+    box-shadow: none !important;
+    position: relative;
+}
+
+/* Hand-drawn circle variations - slightly imperfect shapes */
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n+1) .panel-control-btn.close,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n+1) .panel-control-btn.close {
+    border-radius: 52% 48% 55% 45% / 48% 52% 47% 53% !important;
+    border-width: 1.4px !important;
+}
+
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n+2) .panel-control-btn.close,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n+2) .panel-control-btn.close {
+    border-radius: 47% 53% 50% 50% / 53% 47% 52% 48% !important;
+    border-width: 1.6px !important;
+}
+
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n+3) .panel-control-btn.close,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n+3) .panel-control-btn.close {
+    border-radius: 55% 45% 48% 52% / 45% 55% 50% 50% !important;
+    border-width: 1.3px !important;
+}
+
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n+4) .panel-control-btn.close,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n+4) .panel-control-btn.close {
+    border-radius: 48% 52% 53% 47% / 50% 50% 48% 52% !important;
+    border-width: 1.7px !important;
+}
+
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n+5) .panel-control-btn.close,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n+5) .panel-control-btn.close {
+    border-radius: 50% 50% 47% 53% / 52% 48% 55% 45% !important;
+    border-width: 1.5px !important;
+}
+
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n+6) .panel-control-btn.close,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n+6) .panel-control-btn.close {
+    border-radius: 53% 47% 52% 48% / 47% 53% 45% 55% !important;
+    border-width: 1.4px !important;
+}
+
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n+7) .panel-control-btn.close,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n+7) .panel-control-btn.close {
+    border-radius: 45% 55% 50% 50% / 55% 45% 52% 48% !important;
+    border-width: 1.6px !important;
+}
+
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n) .panel-control-btn.close,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n) .panel-control-btn.close {
+    border-radius: 50% 50% 52% 48% / 48% 52% 50% 50% !important;
+    border-width: 1.5px !important;
+}
+
+/* Base hand-drawn ink strokes - subtle like text panels */
+body.issue-3-active .file-panel.letterprint-image-panel .panel-control-btn.close::before,
+body.issue-3-active .file-panel.letterprint-image-panel .panel-control-btn.close::after,
+.issue-3-view .file-panel.letterprint-image-panel .panel-control-btn.close::before,
+.issue-3-view .file-panel.letterprint-image-panel .panel-control-btn.close::after {
+    content: '' !important;
+    display: block !important;
+    position: absolute !important;
+    background: #343434 !important;
+    border-radius: 0 1px 1px 0 !important;
+    top: 50% !important;
+    left: 50% !important;
+}
+
+/* Variation 1 - Slight wobble */
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n+1) .panel-control-btn.close::before,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n+1) .panel-control-btn.close::before {
+    width: 13px !important;
+    height: 1.7px !important;
+    transform: translate(-52%, -48%) rotate(41deg) skewX(-2deg) !important;
+}
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n+1) .panel-control-btn.close::after,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n+1) .panel-control-btn.close::after {
+    width: 11px !important;
+    height: 1.5px !important;
+    transform: translate(-48%, -52%) rotate(-49deg) skewY(1deg) !important;
+}
+
+/* Variation 2 - Slightly heavier stroke */
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n+2) .panel-control-btn.close::before,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n+2) .panel-control-btn.close::before {
+    width: 12px !important;
+    height: 2px !important;
+    transform: translate(-50%, -50%) rotate(38deg) !important;
+}
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n+2) .panel-control-btn.close::after,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n+2) .panel-control-btn.close::after {
+    width: 14px !important;
+    height: 1.4px !important;
+    transform: translate(-50%, -50%) rotate(-44deg) !important;
+}
+
+/* Variation 3 - More slanted */
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n+3) .panel-control-btn.close::before,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n+3) .panel-control-btn.close::before {
+    width: 11px !important;
+    height: 1.6px !important;
+    transform: translate(-55%, -45%) rotate(52deg) !important;
+}
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n+3) .panel-control-btn.close::after,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n+3) .panel-control-btn.close::after {
+    width: 13px !important;
+    height: 1.8px !important;
+    transform: translate(-45%, -55%) rotate(-36deg) !important;
+}
+
+/* Variation 4 - Asymmetric offset */
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n+4) .panel-control-btn.close::before,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n+4) .panel-control-btn.close::before {
+    width: 14px !important;
+    height: 1.5px !important;
+    transform: translate(-48%, -52%) rotate(46deg) !important;
+}
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n+4) .panel-control-btn.close::after,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n+4) .panel-control-btn.close::after {
+    width: 10px !important;
+    height: 1.9px !important;
+    transform: translate(-52%, -48%) rotate(-53deg) !important;
+}
+
+/* Variation 5 - Gentle skew */
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n+5) .panel-control-btn.close::before,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n+5) .panel-control-btn.close::before {
+    width: 13px !important;
+    height: 1.8px !important;
+    transform: translate(-50%, -50%) rotate(43deg) skewX(3deg) !important;
+}
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n+5) .panel-control-btn.close::after,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n+5) .panel-control-btn.close::after {
+    width: 12px !important;
+    height: 1.6px !important;
+    transform: translate(-50%, -50%) rotate(-47deg) skewY(-2deg) !important;
+}
+
+/* Variation 6 - Uneven lengths */
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n+6) .panel-control-btn.close::before,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n+6) .panel-control-btn.close::before {
+    width: 10px !important;
+    height: 2.1px !important;
+    transform: translate(-54%, -46%) rotate(35deg) !important;
+}
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n+6) .panel-control-btn.close::after,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n+6) .panel-control-btn.close::after {
+    width: 14px !important;
+    height: 1.3px !important;
+    transform: translate(-46%, -54%) rotate(-50deg) !important;
+}
+
+/* Variation 7 - Slightly rotated center */
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n+7) .panel-control-btn.close::before,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n+7) .panel-control-btn.close::before {
+    width: 12px !important;
+    height: 1.7px !important;
+    transform: translate(-47%, -53%) rotate(48deg) !important;
+}
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n+7) .panel-control-btn.close::after,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n+7) .panel-control-btn.close::after {
+    width: 11px !important;
+    height: 1.9px !important;
+    transform: translate(-53%, -47%) rotate(-42deg) !important;
+}
+
+/* Variation 8 - Classic hand-drawn */
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n) .panel-control-btn.close::before,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n) .panel-control-btn.close::before {
+    width: 13px !important;
+    height: 1.8px !important;
+    transform: translate(-50%, -50%) rotate(45deg) !important;
+}
+body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n) .panel-control-btn.close::after,
+.issue-3-view .file-panel.letterprint-image-panel:nth-child(8n) .panel-control-btn.close::after {
+    width: 12px !important;
+    height: 1.6px !important;
+    transform: translate(-50%, -50%) rotate(-45deg) !important;
+}
+
+/* Paper-style content for letterprint image panels - override pop art shadows */
+body.issue-3-active .file-panel.letterprint-image-panel > .panel-content,
+.issue-3-view .file-panel.letterprint-image-panel > .panel-content {
+    border: none;
+    background: #FFFEF5 !important;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.15) !important;
+    border-radius: 0 0 2px 2px;
+}
+
