@@ -969,8 +969,8 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
         let currentItem = null;
         let selectedFolderNumber = null;
 
-        // Generate grid-based positions for mobile - guaranteed no overlaps
-        // About files are placed in center, issue folders around them
+        // Generate positions for small screens (≤768px) - messy but non-overlapping
+        // Uses a grid to prevent overlap, but adds jitter for organic feel
         function generateMobileGridPositions(items) {
             const positions = new Array(items.length).fill(null);
 
@@ -985,7 +985,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                 }
             });
 
-            // Define usable area
+            // Define usable area with generous padding
             const paddingTop = 0.10;
             const paddingBottom = 0.05;
             const paddingLeft = 0.05;
@@ -1001,10 +1001,11 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             const cellWidth = usableWidth / cols;
             const cellHeight = usableHeight / rows;
 
-            // Helper to get cell position with jitter
+            // Helper to get cell position with jitter for messy feel
+            // Jitter is constrained to stay within cell bounds to prevent overlap
             function getCellPosition(row, col) {
-                const jitterX = (Math.random() - 0.5) * cellWidth * 0.35;
-                const jitterY = (Math.random() - 0.5) * cellHeight * 0.2;
+                const jitterX = (Math.random() - 0.5) * cellWidth * 0.4;
+                const jitterY = (Math.random() - 0.5) * cellHeight * 0.3;
                 return {
                     x: paddingLeft + (col + 0.5) * cellWidth + jitterX,
                     y: paddingTop + (row + 0.5) * cellHeight + jitterY
@@ -1063,19 +1064,13 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             return positions;
         }
 
-        // Generate random positions for desktop folders
+        // Generate random positions for folders - same messy layout on all screen sizes
         // Rules:
         // 1. About files (doc1, doc2, doc3) are placed in the center region
-        // 2. Issue folders (1-10) are distributed around them in a grid pattern with jitter
-        // 3. Grid ensures balanced space distribution while jitter adds organic feel
+        // 2. Issue folders (1-10) are distributed around them in zones with random positions
+        // 3. Overlapping is prevented but positions look organic/messy
         function generateRandomFolderPositions(items, containerWidth, containerHeight, scaleFactor) {
             const positions = [];
-            const isMobileView = isMobile();
-
-            // On mobile, use a completely different grid-based approach to guarantee no overlaps
-            if (isMobileView) {
-                return generateMobileGridPositions(items);
-            }
 
             // Padding values - generous margins to prevent folder cutoff
             const paddingTop = 0.22;    // 22% from top (below header + space for large folders)
@@ -1258,10 +1253,10 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             const baseWidth = 1920;
             const currentWidth = window.innerWidth;
             let scaleFactor = currentWidth / baseWidth;
-            
+
             // Apply scaling limits to prevent folders from being too small or too large
             scaleFactor = Math.max(0.4, Math.min(scaleFactor, 1.2));
-            
+
             // Further adjust for very small screens
             if (currentWidth <= 768) {
                 scaleFactor = Math.max(0.5, currentWidth / 1200);
@@ -1814,11 +1809,11 @@ contents.`
                         </div>
                         <div class="resize-handle right"></div>
                         <div class="resize-handle bottom"></div>
-                        <div class="resize-handle corner"></div>
+                        <div class="resize-handle corner"><svg class="resize-grip-svg" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 1L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 6L6 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 11L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 15L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
                     `;
-                    
+
                     container.appendChild(panel);
-                    
+
                     const closeBtn = panel.querySelector('.panel-control-btn.close');
                     const maxBtn = panel.querySelector('.panel-control-btn.maximize');
                     
@@ -5811,16 +5806,16 @@ contents.`
                 </div>
                 <div class="resize-handle right"></div>
                 <div class="resize-handle bottom"></div>
-                <div class="resize-handle corner"></div>
+                <div class="resize-handle corner"><svg class="resize-grip-svg" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 1L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 6L6 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 11L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 15L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
             `;
-            
+
             // Add to container
             container.appendChild(panel);
-            
+
             // Add event listeners for buttons
             const closeBtn = panel.querySelector('.panel-control-btn.close');
             const maxBtn = panel.querySelector('.panel-control-btn.maximize');
-            
+
             closeBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 closeFilePanel(panel.id);
@@ -6062,7 +6057,7 @@ contents.`
                 </div>
                 <div class="resize-handle right"></div>
                 <div class="resize-handle bottom"></div>
-                <div class="resize-handle cornxer"></div>
+                <div class="resize-handle corner"><svg class="resize-grip-svg" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 1L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 6L6 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 11L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 15L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
             `;
             
             // Add event listeners for buttons
@@ -6323,7 +6318,7 @@ contents.`
                 </div>
                 <div class="resize-handle right"></div>
                 <div class="resize-handle bottom"></div>
-                <div class="resize-handle corner"></div>
+                <div class="resize-handle corner"><svg class="resize-grip-svg" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 1L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 6L6 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 11L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 15L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
             `;
 
             // Add to container
@@ -6706,19 +6701,21 @@ contents.`
             resizeHandles.forEach(handle => {
                 handle.addEventListener('mousedown', (e) => {
                     e.preventDefault();
-                    
+                    e.stopPropagation();
+
                     resizeMode = handle.className.split(' ')[1]; // 'right', 'bottom', or 'corner'
                     resizeStartX = e.clientX;
                     resizeStartY = e.clientY;
                     resizeStartWidth = element.offsetWidth;
                     resizeStartHeight = element.offsetHeight;
-                    
-                    element.classList.add('dragging');
-                    
+                    draggedElement = element; // Store reference for resizeElement function
+
+                    element.classList.add('resizing');
+
                     // Bring to top
                     maxZIndex += 10;
                     element.style.zIndex = maxZIndex;
-                    
+
                     document.addEventListener('mousemove', resizeElement);
                     document.addEventListener('mouseup', stopResizing);
                 });
@@ -6757,23 +6754,34 @@ contents.`
 
         function resizeElement(e) {
             if (!resizeMode) return;
-            
+
             const deltaX = e.clientX - resizeStartX;
             const deltaY = e.clientY - resizeStartY;
-            
+
             let newWidth = resizeStartWidth;
             let newHeight = resizeStartHeight;
-            
+
+            // Determine minimum sizes based on panel content type
+            // Text panels need larger minimums for readability
+            const hasTextContent = draggedElement.querySelector('.panel-text, .long-form-panel, .form-panel, .letterprint-panel');
+            const minWidth = hasTextContent ? 280 : 160;
+            const minHeight = hasTextContent ? 200 : 140;
+
+            // Maximum size constraints (viewport boundaries)
+            const maxWidth = window.innerWidth - 40;
+            const maxHeight = window.innerHeight - 80;
+
             if (resizeMode === 'right' || resizeMode === 'corner') {
-                newWidth = Math.max(160, resizeStartWidth + deltaX); // minimum width
+                newWidth = Math.min(maxWidth, Math.max(minWidth, resizeStartWidth + deltaX));
             }
-            
+
             if (resizeMode === 'bottom' || resizeMode === 'corner') {
-                newHeight = Math.max(140, resizeStartHeight + deltaY); // minimum height
+                newHeight = Math.min(maxHeight, Math.max(minHeight, resizeStartHeight + deltaY));
             }
-            
+
             draggedElement.style.width = newWidth + 'px';
-            draggedElement.style.maxHeight = newHeight + 'px';
+            draggedElement.style.height = newHeight + 'px';
+            draggedElement.style.maxHeight = 'none'; // Allow the explicit height to take over
         }
 
         function stopDragging() {
@@ -6800,11 +6808,13 @@ contents.`
 
         function stopResizing() {
             if (draggedElement) {
-                draggedElement.classList.remove('dragging');
+                draggedElement.classList.remove('resizing');
+                // Mark as repositioned so it maintains fixed positioning
+                draggedElement.classList.add('repositioned');
                 draggedElement = null;
             }
             resizeMode = null;
-            
+
             document.removeEventListener('mousemove', resizeElement);
             document.removeEventListener('mouseup', stopResizing);
         }

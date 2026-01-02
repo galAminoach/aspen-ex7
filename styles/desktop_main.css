@@ -255,13 +255,13 @@ body:not([class*="issue-"]) .image-element img {
 }
 
 /* === RESIZE HANDLE === */
-body:not([class*="issue-"]) .resize-handle.corner {
+/* body:not([class*="issue-"]) .resize-handle.corner {
     background: linear-gradient(135deg, transparent 0%, rgba(0, 102, 255, 0.3) 100%);
 }
 
 body:not([class*="issue-"]) .file-panel:hover .resize-handle.corner {
     background: linear-gradient(135deg, transparent 0%, rgba(0, 102, 255, 0.6) 100%);
-}
+} */
 
 /* === DEFAULT FILE ICON THEMING === */
 body:not([class*="issue-"]) {

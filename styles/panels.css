@@ -67,6 +67,11 @@
                 0 8px 20px rgba(0, 0, 0, 0.3);
 }
 
+.file-panel.resizing {
+    z-index: 1000;
+    transition: none; /* Disable transitions during resize for smooth feedback */
+}
+
 /* === PANEL HEADER === */
 .panel-header {
     padding: 12px 14px;
@@ -256,9 +261,24 @@
 .resize-handle.corner {
     bottom: 0;
     right: 0;
-    width: 12px;
-    height: 12px;
-    cursor: se-resize;
+    width: 24px;
+    height: 24px;
+    cursor: nwse-resize;
+    z-index: 10;
+    background: transparent;
+}
+
+/* SVG resize grip - diagonal lines */
+.resize-grip-svg {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 16px;
+    height: 16px;
+    color: #343434;
+    pointer-events: none;
+    background: transparent;
+    fill: none;
 }
 
 /* === ISSUE PANE === */
