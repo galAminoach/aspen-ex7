@@ -11,7 +11,7 @@ html:not([class*="issue-"]) {
 
 /* === STATUS BAR === */
 body:not([class*="issue-"]) .status-bar {
-    color: #0066FF;
+    color: #343434;
     background: #F2F3F5;
     backdrop-filter: blur(12px);
     border-bottom: 1.5px solid rgba(11, 11, 13, 0.08);
@@ -19,7 +19,7 @@ body:not([class*="issue-"]) .status-bar {
 }
 
 body:not([class*="issue-"]) .status-logo {
-    color: #0066FF;
+    color: #343434;
     transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -32,7 +32,7 @@ body:not([class*="issue-"]) .folder-icon {
 
 /* === FOLDER LABELS === */
 body:not([class*="issue-"]) .folder-label {
-    color: var(--theme-primary, #0066FF);
+    color: var(--theme-primary, #343434);
 }
 
 body:not([class*="issue-"]) .folder-item.selected .folder-label {
@@ -217,7 +217,7 @@ body:not([class*="issue-"]) .experience-view {
 
 /* === WINDOW HEADER === */
 body:not([class*="issue-"]) .window-header {
-    background: #0066FF;
+    background: #343434;
     color: white;
     border-bottom: 2px solid rgba(255, 255, 255, 0.2);
 }

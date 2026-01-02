@@ -128,11 +128,11 @@
 }
 
 .desktop .folder-item .folder-label {
-    color: #0055FF !important;
+    color: #343434 !important;
 }
 
 .desktop .folder-item:hover .folder-label {
-    color: #0055FF !important;
+    color: #343434 !important;
 }
 
 /* === ANIMATIONS === */

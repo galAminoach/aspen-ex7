@@ -1038,21 +1038,35 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                 return false;
             }
 
-            // Helper: Check overlap between issue folders (some overlap allowed)
+            // Helper: Check overlap between issue folders
+            // Ensures no folder is completely hidden by others
             function checkIssueOverlap(newPos) {
-                const minDistance = 0.06; // Allow closer overlap between issues
-                const maxFullOverlap = 3;  // Allow up to 3 items to be very close
-                let closeCount = 0;
+                const minVisibleDistance = 0.04; // Absolute minimum - prevents complete overlap
+                const partialOverlapDistance = 0.08; // Distance for partial overlap
+                const maxPartialOverlaps = 2; // Max folders that can partially overlap this one
+
+                let veryCloseCount = 0; // Folders that are too close (would hide this one)
+                let partialOverlapCount = 0;
 
                 for (const placed of placedPositions) {
                     const dx = newPos.x - placed.x;
                     const dy = newPos.y - placed.y;
                     const distance = Math.sqrt(dx * dx + dy * dy);
 
-                    if (distance < minDistance) {
-                        closeCount++;
-                        if (closeCount > maxFullOverlap) {
-                            return false; // Too much overlap
+                    // Prevent complete overlap - folders must be at least minVisibleDistance apart
+                    if (distance < minVisibleDistance) {
+                        veryCloseCount++;
+                        // Never allow more than 1 folder to be extremely close
+                        if (veryCloseCount > 1) {
+                            return false;
+                        }
+                    }
+
+                    // Track partial overlaps
+                    if (distance < partialOverlapDistance) {
+                        partialOverlapCount++;
+                        if (partialOverlapCount > maxPartialOverlaps) {
+                            return false; // Too many overlapping folders
                         }
                     }
                 }
