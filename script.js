@@ -962,6 +962,222 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
         let currentItem = null;
         let selectedFolderNumber = null;
 
+        // Generate random positions for desktop folders
+        // Rules:
+        // 1. About files (doc1, doc2, doc3) are placed in the center region
+        // 2. Issue folders (1-10) are distributed around them, filling the space
+        // 3. Some overlap is intentionally allowed for a cluttered desktop feel
+        function generateRandomFolderPositions(items, containerWidth, containerHeight, scaleFactor) {
+            const positions = [];
+            // Padding values - generous margins to prevent folder cutoff
+            const paddingTop = 0.22;    // 22% from top (below header + space for large folders)
+            const paddingBottom = 0.18; // 18% from bottom (account for folder labels)
+            const paddingLeft = 0.08;   // 8% from left edge
+            const paddingRight = 0.08;  // 8% from right edge
+
+            // Define center region for "about" files (doc1, doc2, doc3)
+            // Centered in the visible area (shifted down due to larger top padding)
+            const centerRegion = {
+                minX: 0.38,
+                maxX: 0.62,
+                minY: 0.45,
+                maxY: 0.65
+            };
+
+            // Define outer region for issue folders (surrounding the center)
+            // All zones respect padding and stay away from center
+            const outerZones = [
+                { minX: paddingLeft, maxX: 0.30, minY: paddingTop, maxY: 0.42 },                // Top-left
+                { minX: 0.35, maxX: 0.65, minY: paddingTop, maxY: 0.38 },                       // Top-center
+                { minX: 0.70, maxX: 1 - paddingRight, minY: paddingTop, maxY: 0.42 },           // Top-right
+                { minX: paddingLeft, maxX: 0.28, minY: 0.42, maxY: 0.68 },                      // Middle-left
+                { minX: 0.72, maxX: 1 - paddingRight, minY: 0.42, maxY: 0.68 },                 // Middle-right
+                { minX: paddingLeft, maxX: 0.30, minY: 0.68, maxY: 1 - paddingBottom },         // Bottom-left
+                { minX: 0.35, maxX: 0.65, minY: 0.72, maxY: 1 - paddingBottom },                // Bottom-center
+                { minX: 0.70, maxX: 1 - paddingRight, minY: 0.68, maxY: 1 - paddingBottom },    // Bottom-right
+                { minX: 0.15, maxX: 0.32, minY: 0.32, maxY: 0.50 },                             // Inner top-left
+                { minX: 0.68, maxX: 0.85, minY: 0.58, maxY: 0.75 }                              // Inner bottom-right
+            ];
+
+            // Shuffle zones for randomness in which issue goes where
+            const shuffledZones = [...outerZones].sort(() => Math.random() - 0.5);
+
+            // Track placed positions for controlled overlap
+            const placedPositions = [];
+
+            // Helper: Generate random position within a region
+            function randomInRegion(region) {
+                return {
+                    x: region.minX + Math.random() * (region.maxX - region.minX),
+                    y: region.minY + Math.random() * (region.maxY - region.minY)
+                };
+            }
+
+            // Helper: Add slight jitter for organic feel
+            function addJitter(pos, amount = 0.05) {
+                return {
+                    x: Math.max(paddingLeft, Math.min(1 - paddingRight, pos.x + (Math.random() - 0.5) * amount)),
+                    y: Math.max(paddingTop, Math.min(1 - paddingBottom, pos.y + (Math.random() - 0.5) * amount))
+                };
+            }
+
+            // Track about file positions separately for radius enforcement
+            const aboutPositions = [];
+            const aboutRadius = 0.25; // Protected radius around about files (25% of screen)
+
+            // Helper: Check if position is too close to about files
+            function isTooCloseToAboutFiles(pos) {
+                for (const aboutPos of aboutPositions) {
+                    const dx = pos.x - aboutPos.x;
+                    const dy = pos.y - aboutPos.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < aboutRadius) {
+                        return true; // Too close to an about file
+                    }
+                }
+                return false;
+            }
+
+            // Helper: Check overlap between issue folders (some overlap allowed)
+            function checkIssueOverlap(newPos) {
+                const minDistance = 0.06; // Allow closer overlap between issues
+                const maxFullOverlap = 3;  // Allow up to 3 items to be very close
+                let closeCount = 0;
+
+                for (const placed of placedPositions) {
+                    const dx = newPos.x - placed.x;
+                    const dy = newPos.y - placed.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < minDistance) {
+                        closeCount++;
+                        if (closeCount > maxFullOverlap) {
+                            return false; // Too much overlap
+                        }
+                    }
+                }
+                return true;
+            }
+
+            // Separate items into about files and issue folders
+            const aboutItems = [];
+            const issueItems = [];
+
+            items.forEach((item, index) => {
+                if (item.number === 'doc1' || item.number === 'doc2' || item.number === 'doc3') {
+                    aboutItems.push({ item, index });
+                } else {
+                    issueItems.push({ item, index });
+                }
+            });
+
+            // Shuffle issue items for random distribution
+            issueItems.sort(() => Math.random() - 0.5);
+
+            // Initialize positions array with nulls
+            for (let i = 0; i < items.length; i++) {
+                positions[i] = null;
+            }
+
+            // Place about files in center region with random positions
+            // but maintain minimum distance between them
+            const aboutMinDistance = 0.10; // Minimum distance between about files (10% of screen)
+            const centerBounds = {
+                minX: 0.38,
+                maxX: 0.62,
+                minY: 0.45,  // Centered in visible area (shifted down for top padding)
+                maxY: 0.65
+            };
+
+            // Helper: Generate random position within center bounds
+            function randomInCenter() {
+                return {
+                    x: centerBounds.minX + Math.random() * (centerBounds.maxX - centerBounds.minX),
+                    y: centerBounds.minY + Math.random() * (centerBounds.maxY - centerBounds.minY)
+                };
+            }
+
+            // Helper: Check if position respects minimum distance from other about files
+            function respectsAboutDistance(pos) {
+                for (const otherPos of aboutPositions) {
+                    const dx = pos.x - otherPos.x;
+                    const dy = pos.y - otherPos.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < aboutMinDistance) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            // Place each about file with random position, respecting minimum distance
+            aboutItems.forEach((aboutItem) => {
+                let pos;
+                let attempts = 0;
+                const maxAttempts = 50;
+
+                // Try to find a valid random position
+                do {
+                    pos = randomInCenter();
+                    attempts++;
+                } while (!respectsAboutDistance(pos) && attempts < maxAttempts);
+
+                // If couldn't find valid position, use fallback with angle-based placement
+                if (!respectsAboutDistance(pos) && aboutPositions.length > 0) {
+                    const angle = (aboutPositions.length * 2.094) + (Math.random() * 0.5); // ~120° apart + randomness
+                    const radius = aboutMinDistance + Math.random() * 0.05;
+                    pos = {
+                        x: 0.5 + Math.cos(angle) * radius,
+                        y: 0.5 + Math.sin(angle) * radius
+                    };
+                    // Clamp to center bounds
+                    pos.x = Math.max(centerBounds.minX, Math.min(centerBounds.maxX, pos.x));
+                    pos.y = Math.max(centerBounds.minY, Math.min(centerBounds.maxY, pos.y));
+                }
+
+                positions[aboutItem.index] = pos;
+                aboutPositions.push(pos); // Track for radius enforcement and distance checks
+            });
+
+            // Place issue folders in outer zones, respecting about file radius
+            issueItems.forEach((issueItem, i) => {
+                const zone = shuffledZones[i % shuffledZones.length];
+                let pos;
+                let attempts = 0;
+                const maxAttempts = 30; // More attempts to find valid position
+
+                // Try to find a position outside the about files' radius
+                do {
+                    pos = randomInRegion(zone);
+                    pos = addJitter(pos, 0.05);
+                    attempts++;
+                } while ((isTooCloseToAboutFiles(pos) || !checkIssueOverlap(pos)) && attempts < maxAttempts);
+
+                // If still too close after max attempts, push it away from center
+                if (isTooCloseToAboutFiles(pos)) {
+                    const centerX = 0.5;
+                    const centerY = 0.5;
+                    const dx = pos.x - centerX;
+                    const dy = pos.y - centerY;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist > 0) {
+                        // Push outward from center
+                        const pushDistance = aboutRadius + 0.05;
+                        pos.x = centerX + (dx / dist) * pushDistance;
+                        pos.y = centerY + (dy / dist) * pushDistance;
+                        // Clamp to bounds
+                        pos.x = Math.max(paddingLeft, Math.min(1 - paddingRight, pos.x));
+                        pos.y = Math.max(paddingTop, Math.min(1 - paddingBottom, pos.y));
+                    }
+                }
+
+                positions[issueItem.index] = pos;
+                placedPositions.push(pos);
+            });
+
+            return positions;
+        }
+
         // Initialize desktop
         function initDesktop() {
             const container = document.getElementById('foldersContainer');
@@ -989,22 +1205,13 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                 scaleFactor = Math.max(0.35, currentWidth / 1400);
             }
             
-            // Define positions for 10 folders + 3 documents - organized grid layout
-            const positions = [
-                { x: 0.15, y: 0.20 },  // Aspen 1 - upper left
-                { x: 0.38, y: 0.14 },  // Aspen 2 - upper center-left
-                { x: 0.62, y: 0.18 },  // Aspen 3 - upper right (large/prominent)
-                { x: 0.48, y: 0.38 },  // Aspen 4 - center
-                { x: 0.20, y: 0.48 },  // Aspen 5+6 - middle left
-                { x: 0.75, y: 0.45 },  // Aspen 6A - middle right
-                { x: 0.40, y: 0.62 },  // Aspen 7 - lower center-left
-                { x: 0.68, y: 0.70 },  // Aspen 8 - lower right
-                { x: 0.18, y: 0.76 },  // Aspen 9 - bottom left (LARGE/prominent)
-                { x: 0.54, y: 0.84 },  // Aspen 10 - bottom center-right
-                { x: 0.86, y: 0.28 },  // About ASPEN - right side
-                { x: 0.86, y: 0.52 },  // Audio Exhibits - right middle
-                { x: 0.86, y: 0.76 }   // Film Exhibits - right bottom
-            ];
+            // Generate random positions for folders on each page load
+            // Rules:
+            // 1. About files (doc1, doc2, doc3) are placed relatively in the center
+            // 2. Issue folders (1-10) surround the about files
+            // 3. Some overlap is allowed to create a "messy desktop" feel
+
+            const positions = generateRandomFolderPositions(items, containerWidth, containerHeight, scaleFactor);
             items.forEach((item, i) => {
                 const folderItem = document.createElement('div');
                 // Add issue-specific hover class for issues 1-10
