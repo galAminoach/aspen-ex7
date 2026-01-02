@@ -124,6 +124,12 @@
 
 .pane-folders-container.mode-icons .folder-item.dragging {
     z-index: 1000;
+    transition: none !important;
+    animation: none !important;
+}
+
+.pane-folders-container.mode-icons .folder-item.dragging .folder-icon {
+    transition: none !important;
 }
 
 /* === LIST MODE === */
@@ -373,9 +379,12 @@
 
 .pane-content .folder-item.dragging {
     z-index: 1000;
+    transition: none !important;
+    animation: none !important;
 }
 
 .pane-content .folder-item.dragging .folder-icon {
+    transition: none !important;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 -2px 0 rgba(0, 0, 0, 0.2) !important;
 }
 
