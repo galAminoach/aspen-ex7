@@ -1,7 +1,7 @@
 /* ========================================
    REGISTRATION FORM PANEL
-   Inherits base panel structure from panels.css
-   For subscription/registration forms
+   Inherits base form styles from forms_panel.css
+   Specific styles for subscription/registration forms
    ======================================== */
 
 /* === REGISTRATION PANEL CONTAINER === */
@@ -54,20 +54,20 @@
     padding: 35px;
 }
 
-/* === FORM SECTION === */
-.form-section {
+/* === FORM SECTION - Override base styles for larger spacing === */
+.registration-panel .form-section {
     margin-bottom: 35px;
     padding-bottom: 30px;
     border-bottom: 1px dashed var(--theme-border, #cccccc);
 }
 
-.form-section:last-of-type {
+.registration-panel .form-section:last-of-type {
     margin-bottom: 0;
     padding-bottom: 0;
     border-bottom: none;
 }
 
-.form-section-title {
+.registration-panel .form-section-title {
     font-size: 1rem;
     font-weight: 800;
     text-transform: uppercase;

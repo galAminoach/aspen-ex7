@@ -191,3 +191,9 @@ body.issue-8-active .folder-item[data-number="14"] .folder-icon {
     50% { transform: rotate(-3deg) scale(0.95); }
     75% { transform: rotate(2deg) scale(1.02); }
 }
+
+/* === ISSUE 8 FILE PANELS - Dashed Border Style === */
+/* body.issue-8-active .file-panel {
+    border: 3px dashed #333;
+    border-radius: 0;
+} */

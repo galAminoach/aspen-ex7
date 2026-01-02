@@ -1,6 +1,7 @@
 /* ========================================
    LONG FORM PANEL - Article & Form Content
-   Uses site's existing typography system
+   Inherits base form styles from forms_panel.css
+   Specific styles for long-form articles and text content
    ======================================== */
 
 /* === LONG FORM CONTAINER === */
@@ -8,12 +9,20 @@
     display: flex;
     flex-direction: column;
     background: var(--panel-color-bg-white, #FFFFFF);
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
 }
 
 .long-form-panel .panel-content {
     max-width: 540px;
     margin: 0 auto;
     padding: var(--panel-spacing-xl, 24px) var(--panel-spacing-lg, 16px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1;
+    min-height: 0;
 }
 
 /* === ARTICLE HEADER === */
@@ -455,11 +464,11 @@
     flex: 2;
 }
 
-.long-form-body .order-form-gift-box {
+/* .long-form-body .order-form-gift-box {
     border: 1px solid var(--panel-color-border, #808080);
     padding: var(--panel-spacing-lg, 16px);
     margin: var(--panel-spacing-lg, 16px) 0;
-}
+} */
 
 .long-form-body .order-form-footer {
     text-align: center;
@@ -487,8 +496,27 @@
 }
 
 /* === RESPONSIVE === */
+
+/* Tablet - remove max-width constraint for better readability */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .long-form-panel .panel-content {
+        max-width: 100%;
+        padding: var(--panel-spacing-lg, 16px) var(--panel-spacing-xl, 24px);
+    }
+
+    .long-form-body {
+        font-size: var(--panel-font-size-base, 13px);
+        line-height: 1.7;
+    }
+
+    .long-form-title {
+        font-size: var(--panel-font-size-lg, 16px);
+    }
+}
+
 @media (max-width: 768px) {
     .long-form-panel .panel-content {
+        max-width: 100%;
         padding: var(--panel-spacing-lg, 16px) var(--panel-spacing-md, 12px);
     }
 
@@ -498,6 +526,7 @@
 
     .long-form-body {
         font-size: var(--panel-font-size-sm, 11px);
+        line-height: 1.65;
     }
 
     .long-form-image.float-left,
@@ -515,6 +544,7 @@
 
 @media (max-width: 480px) {
     .long-form-panel .panel-content {
+        max-width: 100%;
         padding: var(--panel-spacing-md, 12px) var(--panel-spacing-sm, 8px);
     }
 

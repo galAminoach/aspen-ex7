@@ -25,6 +25,18 @@
     flex-direction: column;
     padding: 0px;
     animation: panelFadeIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* Ensure panel respects its container */
+    max-width: calc(100vw - 40px);
+    max-height: calc(100vh - 80px);
+    box-sizing: border-box;
+}
+
+/* === MINIMUM WIDTH FOR READABLE TEXT === */
+/* Text panels need minimum width for readable line lengths (45-75 chars) */
+.file-panel:has(.panel-text),
+.file-panel:has(.long-form-panel),
+.file-panel:has(.form-panel) {
+    min-width: 320px;
 }
 
 @keyframes panelFadeIn {
@@ -63,7 +75,7 @@
     align-items: center;
     cursor: grab;
     user-select: none;
-    border-bottom: 3px solid var(--panel-border-color, #0055FF);
+    border-bottom: var(--panel-border-width, 3px) var(--panel-border-style, solid) var(--panel-border-color, #0055FF);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
@@ -109,12 +121,25 @@
 .panel-content {
     padding: 20px;
     overflow-y: auto;
+    overflow-x: hidden;
     flex: 1;
     display: flex;
     flex-direction: column;
     gap: 6px;
     align-items: stretch;
     justify-content: flex-start;
+    min-height: 0; /* Allow flex shrinking for proper overflow */
+}
+
+/* Ensure nested content containers don't overflow */
+.panel-content > * {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Allow inline styles to be responsive */
+.panel-content [style*="max-width"] {
+    max-width: 100% !important;
 }
 
 /* === PANEL CONTENT TYPOGRAPHY (shared across all panels) === */
@@ -177,14 +202,15 @@
 /* === FULLSCREEN MODE === */
 .file-panel.fullscreen {
     position: fixed !important;
-    inset: 20px !important;
-    width: auto !important;
-    height: auto !important;
-    max-height: none !important;
     left: 20px !important;
     top: 60px !important;
     right: 20px !important;
     bottom: 20px !important;
+    width: calc(100vw - 40px) !important;
+    height: calc(100vh - 80px) !important;
+    max-width: calc(100vw - 40px) !important;
+    max-height: calc(100vh - 80px) !important;
+    min-width: 0 !important;
     z-index: 99999 !important;
 }
 
@@ -200,8 +226,9 @@
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    padding: 40px 20px;
+    padding: 40px 50px;
     overflow-y: auto;
+    /* flex: 1; */
 }
 
 /* === RESIZE HANDLES === */
@@ -426,58 +453,345 @@
 }
 
 /* ========================================
-   MOBILE RESPONSIVE - Panel Sizing
+   PANEL CONTENT RESPONSIVENESS
+   Ensure content is never cut off
+   ======================================== */
+
+/* Override inline max-width styles on panel-content itself */
+.file-panel .panel-content[style*="max-width"] {
+    max-width: 100% !important;
+}
+
+/* Override inline max-width styles on all nested elements */
+.file-panel .panel-content *,
+.file-panel .panel-content > div,
+.file-panel .panel-content > div > * {
+    max-width: 100% !important;
+    box-sizing: border-box;
+}
+
+/* Ensure flex containers with inline styles respect boundaries */
+.file-panel .panel-content [style*="display: flex"],
+.file-panel .panel-content [style*="display:flex"] {
+    flex-wrap: wrap;
+}
+
+/* Responsive text that scales with panel width */
+.file-panel .panel-content [style*="font-size: 2"] {
+    font-size: clamp(1.2rem, 5vw, 2.2rem) !important;
+}
+
+/* Form inputs should fit within panel */
+.file-panel .panel-content input,
+.file-panel .panel-content select,
+.file-panel .panel-content textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   TABLET & MOBILE - CREATIVE MAGAZINE LAYOUT
+   Masonry-inspired staggered cards with personality
+   ======================================== */
+
+/* === TABLET (769px - 1024px) === */
+/* Panels stay draggable like desktop, with size constraints for readability */
+@media (min-width: 769px) and (max-width: 1024px) {
+    /* Container stays default - panels are fixed/draggable */
+
+    /* Panels stay fixed and draggable - constrain sizes for readability */
+ /* Container becomes a scrollable flex-wrap grid */
+    .floating-panels-container {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-content: flex-start;
+        gap: 40px;
+        padding: 20px 20px 40px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        pointer-events: none;
+        box-sizing: border-box;
+    }
+
+    .floating-panels-container:has(.file-panel) {
+        pointer-events: auto;
+    }    
+    .file-panel {
+        /* Keep position: fixed from JS - panels are draggable */
+     position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        /* Each panel takes roughly half width minus gap */
+        width: calc(50% - 12px) !important;
+        min-width: 340px;
+        max-width: calc(50% - 12px);
+        height: auto !important;
+        max-height: 480px;
+        flex-shrink: 0;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15),
+                    0 2px 6px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15),
+                    0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+        /* Staggered heights - panels start at different vertical positions */
+    
+    .file-panel:nth-child(n) {
+        margin-top: 15px;
+    }
+        .file-panel:nth-child(2n) {
+        margin-top: 40px;
+    }
+
+    .file-panel:nth-child(3n) {
+        margin-top: 15px;
+        max-height: 520px;
+    }
+
+    .file-panel:nth-child(4n) {
+        margin-top: 50px;
+        max-height: 440px;
+    }
+
+    .file-panel:nth-child(5n) {
+        margin-top: 8px;
+    }
+
+    /* Slight width variations */
+    .file-panel:nth-child(3n+1) {
+        width: calc(48% - 12px) !important;
+        max-width: calc(48% - 12px);
+    }
+
+    .file-panel:nth-child(4n+2) {
+        width: calc(52% - 12px) !important;
+        max-width: calc(52% - 12px);
+    }
+    /* Text-heavy panels get more width for readability */
+    .file-panel:has(.panel-text),
+    .file-panel:has(.long-form-panel) {
+         width: calc(58% - 12px) !important;
+        /* max-width: calc(58% - 12px); */
+        max-width: calc(65vw - 30px);
+        min-width: 380px;
+    }
+
+    /* Image panels can be smaller */
+    .file-panel:has(.panel-image):not(:has(.panel-text)) {
+                width: calc(42% - 12px) !important;
+
+        max-width: calc(45vw - 30px);
+        min-width: 260px;
+    }
+
+    /* Panel content */
+    .file-panel .panel-content {
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* All children respect boundaries */
+    .file-panel .panel-content > *,
+    .file-panel .panel-content .form-panel,
+    .file-panel .panel-content .form-body {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Smaller resize handles for tablet */
+    .resize-handle.right {
+        width: 6px;
+    }
+
+    .resize-handle.bottom {
+        height: 6px;
+    }
+
+    .resize-handle.corner {
+        width: 10px;
+        height: 10px;
+    }
+
+    /* Images */
+    .file-panel .panel-content img,
+    .file-panel .panel-image {
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    /* Pane windows */
+    .pane-window.size-small,
+    .pane-window.size-medium,
+    .pane-window.size-large {
+        width: 95vw;
+        min-width: 0;
+        max-width: 95vw;
+    }
+
+    .content-section {
+        padding: 0 40px 50px;
+        max-width: 100%;
+    }
+
+    .header-section {
+        padding: 30px 30px 24px;
+    }
+}
+
+/* ========================================
+   MOBILE - Magazine Card Stack
+   Touch-friendly cards with character
    ======================================== */
 
 @media (max-width: 768px) {
-    /* Floating panels container - scrollable vertical layout */
+    /* Container - vertical card stack */
     .floating-panels-container {
         position: fixed;
-        /* top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0; */
+        inset: 0;
         width: 100%;
-        /* height: 80%; */
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: 16px 16px;
+        justify-content: flex-start;
+        padding: 80px 30px 100px;
+        gap: 40px;
         overflow-x: hidden;
-        overflow-y: scroll !important;
+        overflow-y: auto;
         -webkit-overflow-scrolling: touch;
         pointer-events: none;
         box-sizing: border-box;
         z-index: 10000;
         overscroll-behavior: contain;
+        /* Subtle paper texture */
+        background:
+            repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 1px,
+                rgba(0,0,0,0.008) 1px,
+                rgba(0,0,0,0.008) 2px
+            );
     }
 
-    /* Enable pointer events only when there are panels */
     .floating-panels-container:has(.file-panel) {
         pointer-events: auto;
     }
 
-    /* Each panel takes most of screen width */
+    /* Cards with playful stagger */
     .file-panel {
         position: relative !important;
         left: auto !important;
         top: auto !important;
         right: auto !important;
         bottom: auto !important;
-        transform: none !important;
+        width: calc(100vw - 60px) !important;
+        min-width: calc(100vw - 60px) !important;
+        max-width: calc(100vw - 60px) !important;
+        min-height: 180px;
+        height: auto !important;
+        max-height: 70vh;
+        flex-shrink: 0;
+        /* Punchy shadow for depth */
+        box-shadow:
+            3px 3px 0 rgba(0, 0, 0, 0.15),
+            0 1px 3px rgba(0, 0, 0, 0.1);
+        border-width: 2px;
+        transition: transform 0.2s ease;
     }
 
-    /* Panel content scrolls within the panel */
+
+    /* Active state on touch */
+    .file-panel:active {
+        transform: scale(0.99);
+    }
+
+    /* Header - compact with working buttons */
+    .panel-header {
+        padding: 10px 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border-bottom-width: 2px;
+        /* Slight gradient for depth */
+        background: linear-gradient(
+            180deg,
+            rgba(255,255,255,0.1) 0%,
+            transparent 100%
+        );
+    }
+
+    /* Control buttons - FUNCTIONAL on mobile */
+    .panel-controls {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .panel-control-btn {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        /* Make touch target larger */
+        position: relative;
+        cursor: pointer;
+        transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    /* Larger touch area without changing visual size */
+    .panel-control-btn::before {
+        content: '';
+        position: absolute;
+        inset: -8px;
+        background: transparent;
+    }
+
+    .panel-control-btn:active {
+        transform: scale(0.85);
+        filter: brightness(0.9);
+    }
+
+    /* Close button - always visible and working */
+    .panel-control-btn.close {
+        background: #FF5F57;
+        box-shadow: inset 0 -1px 1px rgba(0,0,0,0.2);
+    }
+
+    /* Minimize - hide on mobile (not useful) */
+    .panel-control-btn.minimize {
+        display: none;
+    }
+
+    /* Maximize - transforms to "expand" functionality */
+    .panel-control-btn.maximize {
+        background: #28CA41;
+        box-shadow: inset 0 -1px 1px rgba(0,0,0,0.2);
+    }
+
+    /* Panel content - scrollable */
     .file-panel .panel-content {
         max-height: none;
-        overflow-y: scroll !important;
+        overflow-y: auto;
         overflow-x: hidden;
         -webkit-overflow-scrolling: touch;
         overscroll-behavior: contain;
-        touch-action: auto;
+        touch-action: pan-y;
+        padding: 14px;
     }
 
-    /* Ensure panel-text allows scrolling through it */
+    /* Text panels need breathing room */
+    .file-panel:has(.long-form-panel) .panel-content,
+    .file-panel:has(.panel-text) .panel-content,
+    .file-panel:has(.form-panel) .panel-content {
+        padding: 16px 18px;
+    }
+
     .file-panel .panel-content .panel-text {
         overflow: visible;
         height: auto;
@@ -485,45 +799,65 @@
         flex: 0 0 auto;
     }
 
-    /* Images in panels should fit */
+    /* Images */
     .file-panel .panel-content img,
     .file-panel .panel-image {
         max-width: 100%;
         height: auto;
+        min-height: 120px;
+        object-fit: contain;
     }
 
-    /* Disable resize handles on mobile */
+    .file-panel .panel-content:has(.panel-image) {
+        padding: 0;
+        min-height: 120px;
+    }
+
+    /* Hide resize handles */
     .resize-handle {
         display: none !important;
     }
 }
 
+/* === SMALL MOBILE (480px and below) === */
 @media (max-width: 480px) {
     .floating-panels-container {
-        padding: 70px 8px 90px;
+        padding: 60px 6px 90px;
+        gap: 14px;
     }
 
     .file-panel {
-        width: 94vw !important;
-        min-width: 94vw !important;
-        max-width: 94vw !important;
-        min-height: 180px;
-        max-height: none !important;
-        /* margin-bottom: 50px; */
-        position: relative !important;
-        left: auto !important;
-        right: auto !important;
-        margin-left: auto;
-        margin-right: auto;
+        width: calc(100vw - 12px) !important;
+        min-width: calc(100vw - 12px) !important;
+        max-width: calc(100vw - 12px) !important;
+        min-height: 160px;
+        border-width: 2px;
+        box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.12);
     }
 
-    .file-panel .panel-content {
-        max-height: none;
-        touch-action: auto;
+    /* Less rotation on small screens */
+    .file-panel:nth-child(3n+1),
+    .file-panel:nth-child(3n+2),
+    .file-panel:nth-child(3n) {
+        transform: none !important;
     }
 
     .panel-header {
-        padding: 10px 12px;
+        padding: 8px 10px;
+    }
+
+    .panel-control-btn {
+        width: 14px;
+        height: 14px;
+    }
+
+    .file-panel .panel-content {
+        padding: 12px;
+    }
+
+    .file-panel:has(.long-form-panel) .panel-content,
+    .file-panel:has(.panel-text) .panel-content {
+        padding: 14px 12px;
     }
 
     .panel-content {

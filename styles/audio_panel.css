@@ -1,7 +1,7 @@
 /* ========================================
-   AUDIO PANEL - Compact Audio Player Layout
-   For audio content, playlists, tracks
-   Micro-typography focus, refined spacing
+   AUDIO PANEL - Vinyl Record Sleeve Style
+   Interactive, playful, experimental audio feel
+   Physical record / tape aesthetic
    ======================================== */
 
 /* === AUDIO PANEL CONTAINER === */
@@ -11,82 +11,120 @@
     width: 100%;
     height: 100%;
     overflow-y: auto;
-    background: var(--theme-bg, #1a1a1a);
-    color: var(--theme-text, #FFFFFF);
+    background: #1a1a1a;
+    color: #FFFEF5;
 }
 
 .audio-panel .panel-content {
-    max-width: 520px;
-    margin: 0 auto;
-    padding: 24px 28px;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
 }
 
-/* === AUDIO HEADER === */
-.audio-header {
-    text-align: center;
-    margin-bottom: 20px;
+/* === AUDIO HEADER STRIP - Vinyl Label Style === */
+.audio-header-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 16px;
+    /* background: #E53935; */
+    background:transparent;
+
+    color: white;
+    font-family: 'Courier New', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
 }
 
-.audio-album-art {
-    width: 120px;
-    height: 120px;
-    margin: 0 auto 16px;
-    border: 2px solid var(--theme-primary, #0055FF);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+.audio-header-strip .audio-code {
+    opacity: 0.85;
+}
+
+/* === VINYL RECORD DECORATION === */
+.audio-vinyl-deco {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
     overflow: hidden;
 }
 
-.audio-album-art img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.audio-vinyl-deco::before {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at center, #E53935 0%, #E53935 8%, transparent 8%),
+        radial-gradient(circle at center, transparent 15%, #333 16%, #333 17%, transparent 17%),
+        radial-gradient(circle at center, transparent 30%, #444 31%, #444 32%, transparent 32%),
+        radial-gradient(circle at center, transparent 45%, #333 46%, #333 47%, transparent 47%),
+        radial-gradient(circle at center, transparent 60%, #444 61%, #444 62%, transparent 62%),
+        radial-gradient(circle at center, transparent 75%, #555 76%, #555 78%, transparent 78%),
+        linear-gradient(180deg, #222 0%, #111 100%);
+    animation: spin 8s linear infinite;
+    animation-play-state: paused;
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
 }
 
-.audio-title {
-    font-family: 'Archivo Black', 'Inter', sans-serif;
-    font-size: 1.1rem;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin: 0 0 6px 0;
-    color: var(--theme-primary, #FFFFFF);
+.audio-panel:hover .audio-vinyl-deco::before {
+    animation-play-state: running;
 }
 
-.audio-artist {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: var(--theme-secondary, rgba(255, 255, 255, 0.7));
-    margin: 0 0 8px 0;
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
 }
 
-.audio-meta {
-    font-size: 0.65rem;
-    color: var(--theme-muted, rgba(255, 255, 255, 0.45));
-    letter-spacing: 0.02em;
+/* === AUDIO BODY === */
+.audio-body {
+    padding: 24px;
+    background: #FFFEF5;
+    color: #1a1a1a;
+    flex: 1;
 }
 
 /* === ARTIST SECTION === */
 .audio-artist-section {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin-bottom: 16px;
+    gap: 20px;
 }
 
-/* === ARTIST HEADER (image + info) === */
+/* === ARTIST HEADER === */
 .artist-header {
     display: flex;
-    gap: 12px;
+    gap: 16px;
     align-items: flex-start;
-    margin-bottom: 8px;
+    padding-bottom: 16px;
+    border-bottom: 3px solid #1a1a1a;
 }
 
-.artist-header .audio-album-art {
-    width: 64px;
-    height: 64px;
+.audio-album-art {
+    width: 90px;
+    height: 90px;
     flex-shrink: 0;
-    margin: 0;
+    border: 3px solid #1a1a1a;
+    background: #f0f0f0;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.audio-album-art:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 rgba(0,0,0,0.25);
+}
+
+.audio-album-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .artist-info {
@@ -96,62 +134,84 @@
     gap: 4px;
 }
 
-/* === FORM-STYLE FIELD ROWS === */
+/* === ARTIST NAME === */
 .artist-name {
-    font-family: 'Archivo Black', 'Inter', sans-serif;
-    font-size: 1.2rem;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 1.5rem;
     font-weight: 900;
     margin: 0;
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
+    line-height: 1.1;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
 }
 
 .artist-name::before {
-    content: 'Artist:';
-    font-family: 'Inter', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 500;
-    flex-shrink: 0;
-    width: 45px;
-    color: var(--theme-secondary, rgba(255, 255, 255, 0.6));
+    display: none;
 }
 
+/* === ALBUM TITLE === */
 .album-title {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 600;
-    margin: 0;
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    font-style: italic;
+    margin: 6px 0 0 0;
+    color: #1a1a1a;
 }
 
 .album-title::before {
-    content: 'Title:';
-    font-size: 0.75rem;
-    font-weight: 500;
-    flex-shrink: 0;
-    width: 45px;
-    color: var(--theme-secondary, rgba(255, 255, 255, 0.6));
+    display: none;
 }
 
+.album-title strong {
+    font-style: normal;
+    font-weight: 600;
+}
+
+/* === ALBUM CREDITS === */
 .album-credits {
-    font-size: 0.75rem;
-    font-style: italic;
-    color: var(--theme-secondary, rgba(255, 255, 255, 0.6));
-    margin: 4px 0 0 0;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #666;
+    margin: 8px 0 0 0;
+    font-style: normal;
+    text-transform: uppercase;
 }
 
-.album-note {
-    font-size: 0.8rem;
-    margin-top: 8px;
-    color: var(--theme-secondary, rgba(255, 255, 255, 0.7));
+.album-credits a {
+    color: #E53935;
+    text-decoration: none;
+    border-bottom: 1px solid #E53935;
+    transition: all 0.15s ease;
 }
 
-.album-note a {
-    color: var(--theme-primary, #0055FF);
-    text-decoration: underline;
+.album-credits a:hover {
+    background: #E53935;
+    color: white;
+}
+
+/* === TRACK LIST HEADER === */
+.track-list-header {
+    font-family: 'Courier New', monospace;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.track-list-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #ccc;
 }
 
 /* === TRACK LIST === */
@@ -160,147 +220,203 @@
     padding: 0;
     margin: 0;
     display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    justify-content: flex-start;
+    flex-direction: column;
+    gap: 0;
+    counter-reset: track-counter;
 }
 
-/* === TRACK ITEM - File Icon Style === */
+/* === TRACK ITEM === */
 .track-item {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    width: 100px;
-    padding: 10px 8px 16px;
-    margin: 0;
+    gap: 12px;
+    padding: 14px 12px;
     background: transparent;
-    border: none;
+    border: 2px solid transparent;
+    border-bottom: 1px dashed #ccc;
+    transition: all 0.2s ease;
     cursor: pointer;
-    transition: background 0.15s ease;
-    border-radius: 4px;
-    pointer-events: auto;
-    user-select: none;
-    -webkit-user-select: none;
+    counter-increment: track-counter;
+    position: relative;
+}
+
+.track-item:last-child {
+    border-bottom: none;
 }
 
 .track-item:hover {
-    background: rgba(0, 0, 0, 0.08);
+    background: var(--theme-selected-glow);
+    /* border-color: #1a1a1a; */
+    /* transform: translateX(4px); */
 }
 
 .track-item:active {
-    background: rgba(0, 0, 0, 0.12);
+    transform: translateX(2px);
+    background: #eee;
 }
 
-.track-item.selected {
-    background: rgba(201, 166, 107, 0.2);
-    outline: 2px solid #C9A66B;
+/* Track number circle */
+/* .track-item::before {
+    content: counter(track-counter);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: #1a1a1a;
+    color: #FFFEF5;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 12px;
+    font-weight: 900;
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+} */
+
+.track-item:hover::before {
+    background: #E53935;
+    transform: scale(1.1);
 }
 
-.track-item.dragging {
-    opacity: 0.5;
-}
-
-/* === TRACK NUMBER - Hidden === */
-.track-number {
-    display: none;
-}
-
-/* === TRACK INFO - File Icon Container === */
+/* === TRACK INFO === */
 .track-info {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    width: 100%;
-    background: transparent;
-    padding: 0;
-    border: none;
-    pointer-events: none;
+    gap: 3px;
+    flex: 1;
+    min-width: 0;
 }
 
-/* Vinyl icon wrapper */
 .track-info::before {
-    content: '';
-    display: block;
-    width: 64px;
-    height: 64px;
-    background: #1a1a1a;
-    border-radius: 4px;
-    margin-bottom: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-    pointer-events: none;
-    background-image:
-        radial-gradient(circle at center, #C9A66B 0%, #C9A66B 12%, transparent 12%),
-        radial-gradient(circle at center, transparent 25%, #333 26%, #333 28%, transparent 29%),
-        radial-gradient(circle at center, transparent 42%, #333 43%, #333 45%, transparent 46%),
-        radial-gradient(circle at center, transparent 60%, #333 61%, #333 63%, transparent 64%),
-        radial-gradient(circle at center, #1a1a1a 0%, #1a1a1a 100%);
-}
-
-/* Track title displayed as label below icon */
-.track-title {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.7rem;
-    font-weight: 500;
-    color: #1a1a1a;
-    margin: 0;
-    text-align: center;
-    line-height: 1.3;
-    max-width: 100%;
-    overflow: hidden;
-    display: -webkit-box;
-    line-clamp: 2;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    word-break: break-word;
-    pointer-events: none;
-}
-
-/* === TRACK SUBTITLE - Hidden (duration shown in player) === */
-.track-subtitle {
     display: none;
 }
 
+/* === TRACK TITLE === */
+.track-title {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin: 0;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track-title strong {
+    font-weight: 600;
+}
+
+/* === TRACK SUBTITLE (Duration) === */
+.track-subtitle {
+    display: block;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    color: #888;
+    letter-spacing: 0.05em;
+}
+
+/* === TRACK PLAY ICON === */
+.track-play-icon {
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    color: #1a1a1a;
+    opacity: 0.4;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.track-item:hover .track-play-icon {
+    opacity: 1;
+    color: #E53935;
+    transform: scale(1.2);
+}
+
+/* === TRACK META === */
 .track-meta {
     display: none;
 }
 
-/* === TRACK DURATION === */
-.track-duration {
+/* === TRACK NUMBER - Hidden (using CSS counter) === */
+.track-number {
     display: none;
 }
 
-/* === TRACK FORMAT INFO === */
-.track-format {
-    display: none;
+/* === WAVEFORM DECORATION === */
+.audio-waveform {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    height: 40px;
+    padding: 16px 0;
+    background: #1a1a1a;
 }
 
-/* === TRACK LINK - Hidden (opens on dblclick) === */
-.track-link {
-    display: none;
+.audio-waveform span {
+    width: 4px;
+    background: #E53935;
+    animation: wave 1s ease-in-out infinite;
+}
+
+.audio-waveform span:nth-child(1) { height: 60%; animation-delay: 0s; }
+.audio-waveform span:nth-child(2) { height: 80%; animation-delay: 0.1s; }
+.audio-waveform span:nth-child(3) { height: 40%; animation-delay: 0.2s; }
+.audio-waveform span:nth-child(4) { height: 100%; animation-delay: 0.3s; }
+.audio-waveform span:nth-child(5) { height: 50%; animation-delay: 0.4s; }
+.audio-waveform span:nth-child(6) { height: 70%; animation-delay: 0.5s; }
+.audio-waveform span:nth-child(7) { height: 30%; animation-delay: 0.6s; }
+.audio-waveform span:nth-child(8) { height: 90%; animation-delay: 0.7s; }
+.audio-waveform span:nth-child(9) { height: 45%; animation-delay: 0.8s; }
+.audio-waveform span:nth-child(10) { height: 65%; animation-delay: 0.9s; }
+
+@keyframes wave {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.5); }
+}
+
+/* === FOOTER INFO === */
+.audio-footer {
+    padding: 12px 16px;
+    background: #1a1a1a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Courier New', monospace;
+    font-size: 9px;
+    color: #666;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.audio-footer a {
+    color: #E53935;
+    text-decoration: none;
 }
 
 /* ========================================
-   AUDIO PLAYER PANEL - Simple Play/Stop
-   Opens when double-clicking track items
+   AUDIO PLAYER PANEL - Minimal Player
    ======================================== */
 
 .audio-player-panel {
-    background: #FFFFFF;
-    border: 3px solid #1a1a1a;
+    background: #1a1a1a;
+    border: 3px solid #E53935;
 }
 
 .audio-player-panel .panel-header {
-    background: #FFFFFF;
-    border-bottom: 2px solid #1a1a1a;
+    background: #E53935;
+    border-bottom: none;
     padding: 8px 12px;
 }
 
 .audio-player-content {
-    padding: 20px;
+    padding: 24px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    background: #FFFFFF;
+    gap: 20px;
+    background: #1a1a1a;
+    color: #FFFEF5;
 }
 
 .audio-player-info {
@@ -309,32 +425,34 @@
 
 .audio-player-title {
     font-family: 'EB Garamond', Georgia, serif;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     font-weight: 600;
     font-style: italic;
-    color: #1a1a1a;
-    margin-bottom: 4px;
+    color: #FFFEF5;
+    margin-bottom: 6px;
     line-height: 1.3;
 }
 
 .audio-player-duration {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.75rem;
-    color: #666666;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    color: #888;
+    letter-spacing: 0.1em;
 }
 
 .audio-player-controls {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     justify-content: center;
 }
 
 .audio-btn {
-    width: 40px;
-    height: 40px;
-    border: 2px solid #1a1a1a;
-    background: #FFFFFF;
+    width: 44px;
+    height: 44px;
+    border: 2px solid #FFFEF5;
+    background: transparent;
+    color: #FFFEF5;
     font-size: 1rem;
     cursor: pointer;
     display: flex;
@@ -345,160 +463,55 @@
 }
 
 .audio-btn:hover {
-    background: #1a1a1a;
-    color: #FFFFFF;
+    background: #FFFEF5;
+    color: #1a1a1a;
 }
 
 .audio-btn.play-btn {
-    width: 48px;
-    height: 48px;
-    font-size: 1.2rem;
-    background: #C9A66B;
-    border-color: #1a1a1a;
-    color: #FFFFFF;
+    width: 56px;
+    height: 56px;
+    font-size: 1.4rem;
+    background: #E53935;
+    border-color: #E53935;
+    color: white;
+    border-radius: 50%;
 }
 
 .audio-btn.play-btn:hover {
-    background: #1a1a1a;
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(229, 57, 53, 0.5);
 }
 
 .audio-progress-container {
     flex: 1;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
+    max-width: 200px;
 }
 
 .audio-progress-bar {
     flex: 1;
-    height: 8px;
-    background: #e0e0e0;
-    border: 1px solid #1a1a1a;
+    height: 4px;
+    background: #333;
     cursor: pointer;
     position: relative;
+    overflow: hidden;
 }
 
 .audio-progress-fill {
     height: 100%;
-    background: #C9A66B;
+    background: #E53935;
     width: 0%;
     transition: width 0.1s linear;
 }
 
 .audio-time {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.7rem;
-    color: #1a1a1a;
-    min-width: 35px;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    color: #666;
+    min-width: 40px;
     text-align: right;
-}
-
-/* === AUDIO PLAYER === */
-.audio-player {
-    margin-top: 20px;
-    padding: 16px;
-    background: var(--theme-player-bg, rgba(255, 255, 255, 0.06));
-    border: 1px solid var(--theme-border, rgba(255, 255, 255, 0.1));
-    border-radius: 6px;
-}
-
-.player-now-playing {
-    text-align: center;
-    margin-bottom: 12px;
-}
-
-.player-track-title {
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin: 0 0 3px 0;
-}
-
-.player-track-artist {
-    font-size: 0.7rem;
-    color: var(--theme-muted, rgba(255, 255, 255, 0.55));
-    margin: 0;
-}
-
-/* === PROGRESS BAR === */
-.player-progress {
-    margin: 12px 0;
-}
-
-.progress-bar {
-    width: 100%;
-    height: 4px;
-    background: var(--theme-progress-bg, rgba(255, 255, 255, 0.15));
-    border-radius: 2px;
-    overflow: hidden;
-    cursor: pointer;
-}
-
-.progress-fill {
-    width: 35%;
-    height: 100%;
-    background: var(--theme-primary, #0055FF);
-    border-radius: 2px;
-    transition: width 0.1s linear;
-}
-
-.progress-times {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 5px;
-    font-size: 0.6rem;
-    color: var(--theme-muted, rgba(255, 255, 255, 0.45));
-}
-
-/* === PLAYER CONTROLS === */
-.player-controls {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-}
-
-.player-btn {
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--theme-btn-bg, rgba(255, 255, 255, 0.08));
-    border: 1.5px solid var(--theme-border, rgba(255, 255, 255, 0.15));
-    border-radius: 50%;
-    color: var(--theme-text, #FFFFFF);
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.player-btn:hover {
-    background: var(--theme-primary, #0055FF);
-    border-color: var(--theme-primary, #0055FF);
-    transform: scale(1.08);
-}
-
-.player-btn.play {
-    width: 42px;
-    height: 42px;
-    background: var(--theme-primary, #0055FF);
-    border-color: var(--theme-primary, #0055FF);
-}
-
-.player-btn.play:hover {
-    background: var(--theme-primary-hover, #0044CC);
-    transform: scale(1.12);
-    box-shadow: 0 0 20px rgba(0, 85, 255, 0.4);
-}
-
-.player-btn svg {
-    width: 14px;
-    height: 14px;
-    fill: currentColor;
-}
-
-.player-btn.play svg {
-    width: 18px;
-    height: 18px;
 }
 
 /* === VOLUME CONTROL === */
@@ -511,221 +524,648 @@
 }
 
 .volume-icon {
-    color: var(--theme-muted, rgba(255, 255, 255, 0.55));
-}
-
-.volume-icon svg {
-    width: 14px;
-    height: 14px;
+    color: #666;
 }
 
 .volume-slider {
     width: 80px;
     height: 3px;
-    background: var(--theme-progress-bg, rgba(255, 255, 255, 0.15));
-    border-radius: 1.5px;
+    background: #333;
     appearance: none;
     cursor: pointer;
 }
 
 .volume-slider::-webkit-slider-thumb {
     appearance: none;
-    width: 10px;
-    height: 10px;
-    background: var(--theme-primary, #0055FF);
-    border-radius: 50%;
+    width: 12px;
+    height: 12px;
+    background: #E53935;
     cursor: pointer;
-}
-
-/* === ALBUM SECTIONS === */
-.album-section {
-    margin-top: 28px;
-}
-
-.album-section-title {
-    font-family: 'Archivo Black', 'Inter', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin: 0 0 12px 0;
-    padding-bottom: 6px;
-    border-bottom: 1.5px solid var(--theme-primary, #0055FF);
-    color: var(--theme-primary, #FFFFFF);
+    border-radius: 50%;
 }
 
 /* === SOURCE INFO === */
 .audio-source-info {
-    margin-top: 24px;
+    margin-top: 20px;
     padding: 12px;
-    background: var(--theme-info-bg, rgba(255, 255, 255, 0.02));
-    border: 1px solid var(--theme-border, rgba(255, 255, 255, 0.08));
-    border-radius: 3px;
-    font-size: 0.6rem;
-    color: var(--theme-muted, rgba(255, 255, 255, 0.4));
+    background: rgba(255,255,255,0.03);
+    border: 1px dashed #333;
+    font-family: 'Courier New', monospace;
+    font-size: 9px;
+    color: #666;
     text-align: center;
     line-height: 1.5;
+    letter-spacing: 0.05em;
 }
 
 /* === RESPONSIVE === */
-@media (max-width: 768px) {
-    .audio-panel .panel-content {
-        padding: 18px 16px;
+
+/* Tablet - fits masonry layout */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .audio-body {
+        padding: 16px 14px;
+    }
+
+    .audio-vinyl-deco {
+        padding: 18px 14px;
+    }
+
+    .audio-vinyl-deco::before {
+        width: 130px;
+        height: 130px;
     }
 
     .audio-album-art {
-        width: 100px;
-        height: 100px;
+        width: 65px;
+        height: 65px;
     }
 
-    .audio-title {
-        font-size: 1rem;
+    .artist-name {
+        font-size: 1.1rem;
+    }
+
+    .album-title {
+        font-size: 0.95rem;
     }
 
     .track-item {
-        padding: 8px 10px;
-    }
-
-    .track-format {
-        display: none;
-    }
-
-    .player-controls {
+        padding: 10px 8px;
         gap: 10px;
     }
 
-    .player-btn {
-        width: 28px;
-        height: 28px;
+    .track-title {
+        font-size: 13px;
     }
 
-    .player-btn.play {
-        width: 38px;
-        height: 38px;
+    .track-subtitle {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 768px) {
+    .audio-body {
+        padding: 18px 16px;
     }
 
-    .artist-header .audio-album-art {
-        width: 48px;
-        height: 48px;
+    .audio-vinyl-deco::before {
+        width: 140px;
+        height: 140px;
+    }
+
+    .audio-album-art {
+        width: 68px;
+        height: 68px;
+    }
+
+    .artist-name {
+        font-size: 1.15rem;
+    }
+
+    .track-item {
+        padding: 12px 10px;
+    }
+
+    .track-item::before {
+        width: 24px;
+        height: 24px;
+        font-size: 10px;
+    }
+
+    .track-link {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
     }
 }
 
 @media (max-width: 480px) {
-    .audio-panel .panel-content {
-        padding: 14px 12px;
+    .audio-body {
+        padding: 16px 14px;
+    }
+
+    .audio-vinyl-deco {
+        padding: 20px 16px;
+    }
+
+    .audio-vinyl-deco::before {
+        width: 120px;
+        height: 120px;
+    }
+
+    .artist-header {
+        gap: 12px;
     }
 
     .audio-album-art {
-        width: 80px;
-        height: 80px;
+        width: 60px;
+        height: 60px;
     }
 
-    .audio-title {
-        font-size: 0.9rem;
+    .artist-name {
+        font-size: 1.1rem;
     }
 
-    .track-item {
-        padding: 7px 8px;
-        gap: 8px;
-    }
-
-    .track-number {
-        width: 20px;
-        height: 20px;
-        font-size: 0.55rem;
+    .album-title {
+        font-size: 1rem;
     }
 
     .track-title {
-        font-size: 0.75rem;
+        font-size: 14px;
     }
 
-    .track-subtitle {
-        font-size: 0.55rem;
+    .track-item {
+        gap: 10px;
+        padding: 10px 8px;
     }
 }
 
 /* ========================================
-   PANEL FRAME - Issue Theme Overrides
-   Makes .file-panel frame respond to issue context
+   PANEL FRAME - Audio Style
    ======================================== */
 
-/* === BASE PANEL IN AUDIO CONTEXT === */
-.file-panel.audio-panel {
-    border-radius: 0;
-    border: 3px solid #333333;
-}
-
-/* === ISSUE 3 PANEL FRAME (Pop Art) === */
-body.issue-3-active .file-panel.audio-panel,
-.issue-3-view .file-panel.audio-panel {
-    border-radius: 0;
-    border: 4px solid #000000;
-    box-shadow: 6px 6px 0 #DC143C,
-                10px 10px 0 #000000;
-}
-
-/* === ISSUE 2 PANEL FRAME (White Box) === */
-body.issue-2-active .file-panel.audio-panel,
-.issue-2-view .file-panel.audio-panel {
-    border-radius: 10px;
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06),
-                0 4px 16px rgba(0, 0, 0, 0.04),
-                inset 0 1px 0 rgba(255, 255, 255, 0.8);
-}
-
-/* === ISSUE 1 PANEL FRAME (Minimal) === */
-body.issue-1-active .file-panel.audio-panel,
-.issue-1-view .file-panel.audio-panel {
-    border-radius: 0;
-    border: 2px solid #000000;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-}
-
-/* === ISSUE 4 PANEL FRAME === */
-body.issue-4-active .file-panel.audio-panel,
-.issue-4-view .file-panel.audio-panel {
-    border-radius: 2px;
-    border: 2px solid #333;
-    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
-}
-
-/* === ISSUE 5 PANEL FRAME === */
-body.issue-5-active .file-panel.audio-panel,
-.issue-5-view .file-panel.audio-panel {
-    border-radius: 6px;
-    border: 2px solid rgba(100, 100, 100, 0.4);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
-}
-
-/* === ISSUE 6 PANEL FRAME === */
-body.issue-6-active .file-panel.audio-panel,
-.issue-6-view .file-panel.audio-panel {
-    border-radius: 0;
-    border: 3px solid #1a1a1a;
-    box-shadow: 4px 4px 0 #333333;
-}
-
-/* === ISSUE 8 PANEL FRAME === */
+.file-panel.audio-panel,
+body.issue-7-active .file-panel.audio-panel,
 body.issue-8-active .file-panel.audio-panel,
-.issue-8-view .file-panel.audio-panel {
-    border-radius: 8px;
-    border: 2px solid rgba(80, 80, 80, 0.5);
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+body.issue-9-active .file-panel.audio-panel {
+    border-radius: 0 !important;
+    border: 3px solid #1a1a1a !important;
+    border-style: solid !important;
+    background: #1a1a1a !important;
+    box-shadow: 8px 8px 0 rgba(0,0,0,0.3) !important;
 }
 
-/* === ISSUE 9 PANEL FRAME === */
-body.issue-9-active .file-panel.audio-panel,
-.issue-9-view .file-panel.audio-panel {
+.file-panel.audio-panel .panel-header,
+body.issue-7-active .file-panel.audio-panel .panel-header {
+    background: #1a1a1a !important;
+    border-bottom: none !important;
+    border-style: solid !important;
+}
+
+.file-panel.audio-panel .panel-content {
+    background: transparent;
+    padding: 0;
+}
+
+/* ========================================
+   VINYL PLAYER PANEL - Full Audio Player
+   Spinning vinyl disc with tonearm aesthetic
+   ======================================== */
+
+.vinyl-player-content {
+    padding: 0 !important;
+    background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-height: 200px;
+}
+
+/* === VINYL DISC CONTAINER === */
+.vinyl-disc-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px 14px 12px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%);
+    overflow: hidden;
+}
+
+/* === VINYL DISC === */
+.vinyl-disc {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at center, transparent 0%, transparent 12%, #333 12.5%, #333 13%, transparent 13%),
+        radial-gradient(circle at center, transparent 20%, #2a2a2a 20.5%, #2a2a2a 21%, transparent 21%),
+        radial-gradient(circle at center, transparent 30%, #333 30.5%, #333 31%, transparent 31%),
+        radial-gradient(circle at center, transparent 40%, #2a2a2a 40.5%, #2a2a2a 41%, transparent 41%),
+        radial-gradient(circle at center, transparent 50%, #333 50.5%, #333 51%, transparent 51%),
+        radial-gradient(circle at center, transparent 60%, #2a2a2a 60.5%, #2a2a2a 61%, transparent 61%),
+        radial-gradient(circle at center, transparent 70%, #333 70.5%, #333 71%, transparent 71%),
+        radial-gradient(circle at center, transparent 80%, #2a2a2a 80.5%, #2a2a2a 81%, transparent 81%),
+        linear-gradient(180deg, #222 0%, #111 100%);
+    box-shadow:
+        0 0 0 3px #444,
+        0 0 30px rgba(0,0,0,0.6),
+        inset 0 0 20px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease;
+}
+
+.vinyl-disc.spinning {
+    animation: vinylSpin 2s linear infinite;
+}
+
+@keyframes vinylSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* === VINYL LABEL (Center) === */
+.vinyl-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #E53935 0%, #C62828 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        0 0 0 1px #b71c1c,
+        inset 0 1px 4px rgba(255,255,255,0.2);
+    z-index: 2;
+}
+
+.vinyl-label::after {
+    content: '';
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #1a1a1a;
+    border-radius: 50%;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.vinyl-label-text {
+    position: absolute;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 5px;
+    font-weight: 900;
+    color: #FFFEF5;
+    letter-spacing: 0.05em;
+    top: 5px;
+    text-transform: uppercase;
+}
+
+/* === VINYL GROOVES (Decorative) === */
+.vinyl-grooves {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+        repeating-radial-gradient(
+            circle at center,
+            transparent 0px,
+            transparent 2px,
+            rgba(255,255,255,0.03) 2px,
+            rgba(255,255,255,0.03) 3px
+        );
+    pointer-events: none;
+}
+
+/* === TONEARM === */
+.tonearm-container {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    width: 50px;
+    height: 60px;
+    pointer-events: none;
+}
+
+.tonearm {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 35px;
+    height: 4px;
+    background: linear-gradient(90deg, #666 0%, #888 50%, #666 100%);
+    border-radius: 2px;
+    transform-origin: right center;
+    transform: rotate(25deg);
+    transition: transform 0.5s ease;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+.tonearm::before {
+    content: '';
+    position: absolute;
+    right: -5px;
+    top: -5px;
+    width: 14px;
+    height: 14px;
+    background: radial-gradient(circle at center, #777 0%, #555 100%);
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+
+.tonearm::after {
+    content: '';
+    position: absolute;
+    left: -3px;
+    top: -1px;
+    width: 8px;
+    height: 6px;
+    background: #444;
+    border-radius: 1px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.tonearm.playing {
+    transform: rotate(5deg);
+}
+
+/* === TRACK INFO === */
+.vinyl-track-info {
+    padding: 8px 12px 6px;
+    text-align: center;
+    background: #1a1a1a;
+    border-top: 1px solid #333;
+}
+
+.vinyl-track-title {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-style: italic;
+    color: #FFFEF5;
+    margin: 0 0 2px 0;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.vinyl-track-duration {
+    font-family: 'Courier New', monospace;
+    font-size: 9px;
+    color: #666;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* === PROGRESS BAR === */
+.vinyl-progress-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: #0d0d0d;
+}
+
+.vinyl-time-current,
+.vinyl-time-total {
+    font-family: 'Courier New', monospace;
+    font-size: 9px;
+    color: #888;
+    min-width: 28px;
+}
+
+.vinyl-time-current {
+    text-align: right;
+}
+
+.vinyl-time-total {
+    text-align: left;
+}
+
+.vinyl-progress-track {
+    flex: 1;
+    height: 4px;
+    background: #333;
+    position: relative;
+    cursor: pointer;
+    border-radius: 2px;
+    overflow: visible;
+}
+
+.vinyl-progress-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #E53935 0%, #FF5252 100%);
+    width: 0%;
+    border-radius: 2px 0 0 2px;
+    transition: width 0.1s linear;
+}
+
+.vinyl-progress-handle {
+    position: absolute;
+    top: 50%;
+    left: 0%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    background: #FFFEF5;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    cursor: grab;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    z-index: 2;
+}
+
+.vinyl-progress-handle:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+.vinyl-progress-handle:active {
+    cursor: grabbing;
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* === TRANSPORT CONTROLS === */
+.vinyl-transport {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: #1a1a1a;
+}
+
+.vinyl-btn {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #555;
+    background: #2a2a2a;
+    color: #FFFEF5;
+    font-size: 0.7rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
     border-radius: 0;
-    border: 3px solid #222222;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
 }
 
-/* === ISSUE 10 PANEL FRAME === */
-body.issue-10-active .file-panel.audio-panel,
-.issue-10-view .file-panel.audio-panel {
-    border-radius: 4px;
-    border: 2px solid rgba(60, 60, 60, 0.6);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+.vinyl-btn .btn-icon {
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    letter-spacing: -2px;
+    font-size: 0.6rem;
+}
+
+.vinyl-btn:hover {
+    border-color: #E53935;
+    background: #333;
+    color: #FFFEF5;
+    transform: scale(1.05);
+}
+
+.vinyl-btn:active {
+    transform: scale(0.95);
+    background: #1a1a1a;
+}
+
+.vinyl-btn.vinyl-play {
+    width: 40px;
+    height: 40px;
+    background: #E53935;
+    border: 2px solid #E53935;
+    color: white;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(229, 57, 53, 0.4);
+}
+
+.vinyl-btn.vinyl-play .btn-icon {
+    font-size: 1rem;
+    letter-spacing: 0;
+    margin-left: 2px;
+}
+
+.vinyl-btn.vinyl-play:hover {
+    background: #FF5252;
+    border-color: #FF5252;
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(229, 57, 53, 0.5);
+}
+
+.vinyl-btn.vinyl-play:active {
+    transform: scale(1.05);
+    background: #C62828;
+}
+
+/* === VOLUME CONTROL === */
+.vinyl-volume-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px 12px 10px;
+    background: #0d0d0d;
+    border-top: 1px solid #222;
+}
+
+.vinyl-volume-icon {
+    font-family: 'Courier New', monospace;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #666;
+    text-transform: uppercase;
+}
+
+.vinyl-volume-slider {
+    width: 70px;
+    height: 3px;
+    background: #333;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+.vinyl-volume-slider::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 10px;
+    height: 10px;
+    background: #E53935;
+    cursor: pointer;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    transition: transform 0.1s ease;
+}
+
+.vinyl-volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.vinyl-volume-slider::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    background: #E53935;
+    cursor: pointer;
+    border-radius: 50%;
+    border: none;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+/* === VINYL PLAYER PANEL FRAME === */
+.file-panel.vinyl-audio-player {
+    border: 2px solid #E53935 !important;
+    background: #1a1a1a !important;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.3), 0 2px 8px rgba(229, 57, 53, 0.15) !important;
+}
+
+.file-panel.vinyl-audio-player .panel-header {
+    background: linear-gradient(90deg, #E53935 0%, #C62828 100%) !important;
+    border-bottom: none !important;
+    padding: 6px 10px !important;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 480px) {
+    .vinyl-disc-container {
+        padding: 20px 16px 16px;
+    }
+
+    .vinyl-disc {
+        width: 120px;
+        height: 120px;
+    }
+
+    .vinyl-label {
+        width: 40px;
+        height: 40px;
+    }
+
+    .vinyl-label-text {
+        font-size: 6px;
+        top: 6px;
+    }
+
+    .tonearm-container {
+        right: 15px;
+        width: 60px;
+        height: 80px;
+    }
+
+    .tonearm {
+        width: 45px;
+        height: 5px;
+    }
+
+    .vinyl-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 0.9rem;
+    }
+
+    .vinyl-btn.vinyl-play {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+
+    .vinyl-transport {
+        gap: 12px;
+        padding: 12px 16px;
+    }
+
+    .vinyl-progress-container {
+        padding: 10px 16px;
+    }
+
+    .vinyl-volume-container {
+        padding: 10px 16px 14px;
+    }
 }

@@ -3,6 +3,11 @@
             return window.innerWidth <= 768;
         };
 
+        // Tablet detection (769px - 1024px)
+        const isTablet = () => {
+            return window.innerWidth >= 769 && window.innerWidth <= 1024;
+        };
+
         // Check if device has touch capability
         const hasTouchCapability = () => {
             return ('ontouchstart' in window) ||
@@ -87,6 +92,56 @@
                 exitGlobalDragMode();
             }
         });
+
+        // ========================================
+        // POSITION SAVING/LOADING (localStorage)
+        // ========================================
+        const POSITIONS_STORAGE_KEY = 'aspen_positions';
+
+        function getSavedPositions() {
+            try {
+                const saved = localStorage.getItem(POSITIONS_STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    // Validate structure
+                    if (parsed && typeof parsed === 'object') {
+                        return {
+                            folders: parsed.folders || {},
+                            panels: parsed.panels || {}
+                        };
+                    }
+                }
+                return { folders: {}, panels: {} };
+            } catch (e) {
+                // Clear corrupted data
+                localStorage.removeItem(POSITIONS_STORAGE_KEY);
+                return { folders: {}, panels: {} };
+            }
+        }
+
+        function savePosition(type, id, left, top) {
+            try {
+                const positions = getSavedPositions();
+                if (type === 'folder') {
+                    positions.folders[id] = { left, top };
+                } else if (type === 'panel') {
+                    positions.panels[id] = { left, top };
+                }
+                localStorage.setItem(POSITIONS_STORAGE_KEY, JSON.stringify(positions));
+            } catch (e) {
+                console.warn('Could not save position:', e);
+            }
+        }
+
+        function getSavedPosition(type, id) {
+            const positions = getSavedPositions();
+            if (type === 'folder') {
+                return positions.folders[id] || null;
+            } else if (type === 'panel') {
+                return positions.panels[id] || null;
+            }
+            return null;
+        }
 
         // Items database
         const issueContents = {
@@ -261,7 +316,7 @@
                     type: 'text',
                     extension: 'txt',
                     panelType: 'letterprint-panel',
-                    panelSize: { width: 480, height: 600 },
+                    panelSize: { width: 530, height: 650 },
                     content: `<div class="letterprint-panel">
                         <div class="panel-content">
                             <header class="letterprint-letterhead">
@@ -308,7 +363,7 @@
                     type: 'text',
                     extension: 'txt',
                     panelType: 'letterprint-panel',
-                    panelSize: { width: 480, height: 600 },
+                    panelSize: { width: 530, height: 650 },
                     content: `<div class="letterprint-panel">
                         <div class="panel-content">
                             <div class="letterhead-tagline">Sheet 2 of 4</div>
@@ -357,7 +412,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     type: 'text',
                     extension: 'txt',
                     panelType: 'letterprint-panel',
-                    panelSize: { width: 480, height: 600 },
+                    panelSize: { width: 530, height: 650 },
                     content: `<div class="letterprint-panel">
                         <div class="panel-content">
                             <div class="letterhead-tagline">Sheet 3 of 4</div>
@@ -467,6 +522,139 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     panelSize: { width: 320, height: 400 }
                 }
             ],
+            '7-3': [
+                {
+                    id: 'order-form',
+                    name: 'ASPEN Order Form',
+                    type: 'text',
+                    extension: 'txt',
+                    panelType: 'long-form-panel',
+                    panelSize: { width: 460, height: 740 },
+                    panelStyle: { border: '3px dashed #1a1a1a' },
+                    content: `<div class="form-panel">
+<div class="form-body">
+
+<!-- HEADER STRIP -->
+<div class="form-header-strip" style="background: #E53935;">
+<span>ASPEN MAGAZINE</span>
+<span class="form-code">FORM 7-A · 1970</span>
+</div>
+
+<!-- TITLE BLOCK -->
+<div class="form-title-block" style="border-bottom: 3px double #E53935;">
+<div class="form-logo-stack">ASPEN<br>SPEN<br>PEN<br>EN<br>N</div>
+<div class="form-title">SUBSCRIPTION ORDER</div>
+</div>
+
+<!-- SUBSCRIBER ID -->
+<div class="form-row">
+<div class="form-field flex-3">
+<div class="form-field-label">NAME</div>
+<input type="text" class="form-fill-input">
+</div>
+<div class="form-field flex-1">
+<div class="form-field-label">DATE</div>
+<input type="text" class="form-fill-input">
+</div>
+</div>
+
+<div class="form-field">
+<div class="form-field-label">ADDRESS</div>
+<input type="text" class="form-fill-input">
+</div>
+
+<div class="form-row">
+<div class="form-field flex-2">
+<div class="form-field-label">CITY</div>
+<input type="text" class="form-fill-input">
+</div>
+<div class="form-field flex-1">
+<div class="form-field-label">STATE</div>
+<input type="text" class="form-fill-input">
+</div>
+<div class="form-field flex-1">
+<div class="form-field-label">ZIP</div>
+<input type="text" class="form-fill-input">
+</div>
+</div>
+
+<!-- SUBSCRIBER TYPE -->
+<div class="form-intro-box form-border-red form-bg-red">
+<div class="form-intro-label form-text-red">I AM A:</div>
+<div class="form-checkbox-grid form-accent-red">
+<label><input type="checkbox"> New Subscriber</label>
+<label><input type="checkbox"> Returning Reader</label>
+<label><input type="checkbox"> Artist</label>
+<label><input type="checkbox"> Collector</label>
+<label><input type="checkbox"> Curious Person</label>
+<label><input type="checkbox"> Time Traveler</label>
+</div>
+</div>
+
+<!-- RATES TABLE -->
+<div class="form-section">
+<div class="form-section-title">SUBSCRIPTION RATES:</div>
+<table class="form-rates-table">
+<tr>
+<td><input type="radio" name="sub">1 Year (4 Issues)</td>
+<td>$12.95</td>
+</tr>
+<tr>
+<td><input type="radio" name="sub">2 Years (8 Issues)</td>
+<td>$23.95</td>
+</tr>
+<tr>
+<td style="font-size: 11px; color: #666;">Canadian & Foreign Orders</td>
+<td style="font-size: 11px; color: #666;">Add $2.00</td>
+</tr>
+</table>
+</div>
+
+<!-- WARNING LABEL -->
+<div class="form-warning-box">
+<div class="form-warning-title">⚠ CONTENT WARNING</div>
+<p>This magazine contains experimental art, avant-garde music, conceptual ideas, and materials that may permanently alter your perception of reality. No refunds for expanded consciousness.</p>
+</div>
+
+<!-- SEND CARD -->
+<div class="form-field-label" style="margin-top: 10px;">SEND CARD:</div>
+<div class="form-checkbox-grid" style="margin-top: 6px;">
+<label><input type="checkbox"> Birthday</label>
+<label><input type="checkbox"> Holiday</label>
+<label><input type="checkbox"> No Occasion</label>
+<label><input type="checkbox"> Apology</label>
+</div>
+
+<!-- PAYMENT -->
+<div class="form-row" style="align-items: flex-end; margin-top: 16px;">
+<div class="form-field flex-2">
+<div class="form-field-label">AMOUNT ENCLOSED: $</div>
+<input type="text" class="form-fill-input">
+</div>
+<p style="font-family: 'EB Garamond', serif; font-size: 11px; font-style: italic; color: #666; margin: 0 0 8px 0;">(payable in advance)</p>
+</div>
+
+<!-- GIFT SECTION -->
+<div class="form-gift-box">
+<div class="form-gift-label">☐ THIS IS A GIFT FOR:</div>
+<div class="form-field">
+<div class="form-field-label">RECIPIENT NAME</div>
+<input type="text" class="form-fill-input">
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="form-footer">
+<div class="form-mail-label">MAIL TO:</div>
+<div class="form-address">ASPEN Magazine · 333 Sixth Avenue · New York, N.Y. 10014</div>
+<div class="form-tagline">Single copies & back issues: $4 each · Issues 2 & 3 still available</div>
+</div>
+
+</div>
+</div>`,
+                    size: 'medium'
+                }
+            ],
             '7-10': [
                 {
                     id: 'audio-tavener',
@@ -474,8 +662,56 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     type: 'text',
                     extension: 'txt',
                     panelType: 'audio-panel',
-                    panelSize: { width: 520, height: 580 },
-                    content: `<div class="audio-panel"><div class="panel-content"><section class="audio-artist-section"><div class="artist-header"><img src="https://ubu.com/aspen/aspen7/images/aspen7-10-1.gif" alt="Vinyl Record" class="audio-album-art"><div class="artist-info"><h2 class="artist-name">John Tavener</h2><p class="album-title"><strong>Three Songs for Surrealists</strong></p><p class="album-credits">Lyrics by Edward Lucie-Smith</p><p class="album-credits">For <a href="#" class="lyrics-link">lyrics</a>, read item 9</p></div></div><div class="track-list"><div class="track-item"><div class="track-info"><span class="track-title"><strong>For Rene Magritte</strong></span><span class="track-subtitle">2 mins. 9 secs.</span></div><a href="https://ubu.com/media/sound/aspen/Aspen_7_Tavener_For-Rene-Magritte.mp3" class="track-link" target="_blank">▶ mp3</a><span class="track-meta">636 KB file, bitrate 40 Kbits/sec</span></div><div class="track-item"><div class="track-info"><span class="track-title"><strong>For Max Ernst</strong></span><span class="track-subtitle">3 mins. 27 secs.</span></div><a href="https://ubu.com/media/sound/aspen/Aspen_7_Tavener_For-Max-Ernst.mp3" class="track-link" target="_blank">▶ mp3</a><span class="track-meta">1.0 MB file, bitrate 40 Kbits/sec</span></div><div class="track-item"><div class="track-info"><span class="track-title"><strong>For Salvador Dali</strong></span><span class="track-subtitle">3 mins. 8 secs.</span></div><a href="https://ubu.com/media/sound/aspen/Aspen_7_Tavener_For-Salvador-Dali.mp3" class="track-link" target="_blank">▶ mp3</a><span class="track-meta">924 KB file, bitrate 40 Kbits/sec</span></div></div></section></div></div>`,
+                    panelSize: { width: 500, height: 650 },
+                    content: `<div class="audio-panel">
+<div class="audio-header-strip">
+<span>♫ AUDIO RECORDING</span>
+<span class="audio-code">SIDE A · 33⅓ RPM</span>
+</div>
+<div class="audio-body">
+<section class="audio-artist-section">
+<div class="artist-header">
+<div class="album-art-container">
+<img src="https://ubu.com/aspen/aspen7/images/audio7Aa.gif" alt="Vinyl Record" class="audio-album-art">
+<div class="audio-vinyl-deco"></div>
+</div>
+<div class="artist-info">
+<h2 class="artist-name">John Tavener</h2>
+<p class="album-title"><strong>Three Songs for Surrealists</strong></p>
+<p class="album-credits">Lyrics by Edward Lucie-Smith</p>
+<p class="album-credits">For <a href="#" class="lyrics-link">lyrics</a>, read item 9</p>
+</div>
+</div>
+<div class="track-list">
+<div class="track-item" data-audio-url="https://ubu.com/media/sound/aspen/mp3/tavener1.mp3" data-track-title="For Rene Magritte" data-track-duration="2:09">
+<div class="track-info">
+<span class="track-title"><strong>For Rene Magritte</strong></span>
+<span class="track-subtitle">2:09</span>
+</div>
+<span class="track-play-icon">▶</span>
+</div>
+<div class="track-item" data-audio-url="https://ubu.com/media/sound/aspen/mp3/tavener2.mp3" data-track-title="For Max Ernst" data-track-duration="3:27">
+<div class="track-info">
+<span class="track-title"><strong>For Max Ernst</strong></span>
+<span class="track-subtitle">3:27</span>
+</div>
+<span class="track-play-icon">▶</span>
+</div>
+<div class="track-item" data-audio-url="https://ubu.com/media/sound/aspen/mp3/tavener3.mp3" data-track-title="For Salvador Dali" data-track-duration="3:08">
+<div class="track-info">
+<span class="track-title"><strong>For Salvador Dali</strong></span>
+<span class="track-subtitle">3:08</span>
+</div>
+<span class="track-play-icon">▶</span>
+</div>
+</div>
+</section>
+</div>
+<div class="audio-waveform">
+<span></span><span></span><span></span><span></span><span></span>
+<span></span><span></span><span></span><span></span><span></span>
+</div>
+</div>`,
                     size: 'medium'
                 },
                 {
@@ -484,21 +720,240 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     type: 'text',
                     extension: 'txt',
                     panelType: 'audio-panel',
-                    panelSize: { width: 520, height: 540 },
-                    content: `
-                    <div class="audio-panel">
-                        <div class="panel-content">
-                            <section class="audio-artist-section">
-                                <div class="artist-header">
-                                    <img src="https://ubu.com/aspen/aspen7/images/audio7Aa.gif" alt="Vinyl Record" class="audio-album-art">
-                                    <div class="artist-info">
-                                        <h2 class="artist-name">Christopher Logue</h2>
-                                        <p class="album-title">reads <strong>New Numbers</strong></p>
-                                    </div>
-                                </div>
-                                <div class="track-list">
-                                    <div class="track-item">
-                                        <div class="track-info"><span class="track-title"><strong>"This is the final statement..."</strong></span><span class="track-subtitle">2 mins. 39 secs.</span></div><a href="https://ubu.com/media/sound/aspen/Aspen_7_Logue_This-Is-The-Final-Statement.mp3" class="track-link" target="_blank">▶ mp3</a><span class="track-meta">784 KB file, bitrate 40 Kbits/sec</span></div><div class="track-item"><div class="track-info"><span class="track-title"><strong>"A policeman is walking..."</strong></span><span class="track-subtitle">1 min. 7 secs.</span></div><a href="https://ubu.com/media/sound/aspen/Aspen_7_Logue_A-Policeman-Is-Walking.mp3" class="track-link" target="_blank">▶ mp3</a><span class="track-meta">336 KB file, bitrate 40 Kbits/sec</span></div><div class="track-item"><div class="track-info"><span class="track-title"><strong>"He was a youth from the suburbs..."</strong></span><span class="track-subtitle">4 mins. 56 secs.</span></div><a href="https://ubu.com/media/sound/aspen/Aspen_7_Logue_He-Was-A-Youth-From-The-Suburbs.mp3" class="track-link" target="_blank">▶ mp3</a><span class="track-meta">1.4 MB file, bitrate 40 Kbits/sec</span></div></div></section></div></div>`,
+                    panelSize: { width: 500, height: 600 },
+                    content: `<div class="audio-panel">
+<div class="audio-header-strip">
+<span>♫ AUDIO RECORDING</span>
+<span class="audio-code">SIDE B · 33⅓ RPM</span>
+</div>
+<div class="audio-body">
+<section class="audio-artist-section">
+<div class="artist-header">
+<div class="album-art-container">
+<img src="https://ubu.com/aspen/aspen7/images/audio7Aa.gif" alt="Album Art" class="audio-album-art">
+<div class="audio-vinyl-deco"></div>
+</div>
+<div class="artist-info">
+<h2 class="artist-name">Christopher Logue</h2>
+<p class="album-title">reads <strong>New Numbers</strong></p>
+</div>
+</div>
+<div class="track-list">
+<div class="track-item" data-audio-url="https://ubu.com/media/sound/aspen/mp3/logue1.mp3" data-track-title="This is the final statement..." data-track-duration="2:39">
+<div class="track-info">
+<span class="track-title">"This is the final statement..."</span>
+<span class="track-subtitle">2:39</span>
+</div>
+<span class="track-play-icon">▶</span>
+</div>
+<div class="track-item" data-audio-url="https://ubu.com/media/sound/aspen/mp3/logue2.mp3" data-track-title="A policeman is walking..." data-track-duration="1:07">
+<div class="track-info">
+<span class="track-title">"A policeman is walking..."</span>
+<span class="track-subtitle">1:07</span>
+</div>
+<span class="track-play-icon">▶</span>
+</div>
+<div class="track-item" data-audio-url="https://ubu.com/media/sound/aspen/mp3/logue3.mp3" data-track-title="He was a youth from the suburbs..." data-track-duration="4:56">
+<div class="track-info">
+<span class="track-title">"He was a youth from the suburbs..."</span>
+<span class="track-subtitle">4:56</span>
+</div>
+<span class="track-play-icon">▶</span>
+</div>
+</div>
+</section>
+</div>
+<div class="audio-waveform">
+<span></span><span></span><span></span><span></span><span></span>
+<span></span><span></span><span></span><span></span><span></span>
+</div>
+</div>`,
+                    size: 'medium'
+                }
+            ],
+            '8-14': [
+                {
+                    id: 'educational-kits-form',
+                    name: 'Educational Kits Form',
+                    type: 'text',
+                    extension: 'txt',
+                    panelType: 'long-form-panel',
+                    panelSize: { width: 700, height: 900 },
+                    panelStyle: { border: '3px dashed #1a1a1a' },
+                    content: `<div class="form-panel">
+<div class="form-body">
+
+<!-- HEADER STRIP -->
+<div class="form-header-strip">
+<span>Subscription form</span>
+<span class="form-code">FORM 8-A · 1971</span>
+</div>
+
+<!-- TITLE BLOCK -->
+<div class="form-title-block">
+<div class="form-logo-stack">ASPEN<br>SPEN<br>PEN<br>EN<br>N</div>
+<div class="form-title">EDUCATIONAL KITS INQUIRY</div>
+</div>
+
+<!-- INTRO TEXT -->
+<div class="form-warning-box">
+<div class="form-warning-title">⚡ WOULD LIKE TO KNOW:</div>
+<p>Aspen is developing multi-media kits for schools and colleges. If this is something you or an associate are interested in, please let us know.</p>
+</div>
+
+<!-- CHECKBOX OPTIONS -->
+<div class="form-checkbox-option">
+<label>
+<input type="checkbox">
+<span>Yes, I am very intrigued by the educational possibilities of multi-media text kits, especially for courses in <input type="text" class="form-fill-input medium"> for <input type="text" class="form-fill-input medium">. Please keep me informed of developments.</span>
+</label>
+</div>
+
+<div class="form-checkbox-option">
+<label>
+<input type="checkbox">
+<span>Yes, I have some definite ideas for multi-media text kits for courses in <input type="text" class="form-fill-input medium"> for <input type="text" class="form-fill-input medium"> and would like to discuss them with you. Maybe we can do something together.</span>
+</label>
+</div>
+
+<!-- FORM FIELDS -->
+<div class="form-field">
+<div class="form-field-label">NAME</div>
+<input type="text" class="form-fill-input">
+</div>
+
+<div class="form-field">
+<div class="form-field-label">POSITION</div>
+<input type="text" class="form-fill-input">
+</div>
+
+<div class="form-field">
+<div class="form-field-label">SCHOOL OR COMPANY</div>
+<input type="text" class="form-fill-input">
+</div>
+
+<div class="form-field">
+<div class="form-field-label">ADDRESS</div>
+<input type="text" class="form-fill-input">
+</div>
+
+<div class="form-row">
+<div class="form-field flex-2">
+<div class="form-field-label">CITY</div>
+<input type="text" class="form-fill-input">
+</div>
+<div class="form-field flex-1">
+<div class="form-field-label">STATE</div>
+<input type="text" class="form-fill-input">
+</div>
+<div class="form-field flex-1">
+<div class="form-field-label">ZIP</div>
+<input type="text" class="form-fill-input">
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="form-footer">
+<div class="form-mail-label">✂ MAIL TO:</div>
+<div class="form-address">ASPEN Magazine · 333 Sixth Avenue · New York, N.Y. 10014</div>
+<div class="form-tagline">The Multi-Media Magazine · Aspen Records · Aspen Film Library</div>
+</div>
+
+</div>
+</div>`,
+                    size: 'medium'
+                },
+                {
+                    id: 'special-order-form',
+                    name: 'Special Order Form',
+                    type: 'text',
+                    extension: 'txt',
+                    panelType: 'long-form-panel',
+                    panelSize: { width: 700, height: 900 },
+                    panelStyle: { border: '3px dashed #1a1a1a' },
+                    content: `<div class="form-panel">
+<div class="form-body">
+
+<!-- HEADER STRIP -->
+<div class="form-header-strip">
+<span>ASPEN MAGAZINE</span>
+<span class="form-code">FORM 8-B · 1971</span>
+</div>
+
+<!-- TITLE BLOCK -->
+<div class="form-title-block">
+<div class="form-logo-stack">ASPEN<br>SPEN<br>PEN<br>EN<br>N</div>
+<div class="form-title">SPECIAL ORDER FORM</div>
+</div>
+
+
+
+<!-- SUBSCRIPTION OPTIONS -->
+<div class="form-section">
+<div class="form-section-title">Yes, send an ASPEN subscription at the special money-saving rate:</div>
+
+<div class="form-checkbox-option">
+<label>
+<input type="checkbox">
+<span><strong>1 year</strong> (reg $16.00 at single-copy rates) for only <strong class="form-text-red">$12.95</strong> — you save $2.95</span>
+</label>
+</div>
+
+<div class="form-checkbox-option">
+<label>
+<input type="checkbox">
+<span><strong>2 years</strong> (reg $32.00 at single-copy rates) for only <strong class="form-text-red">$23.90</strong> — you save $8.10</span>
+</label>
+</div>
+</div>
+
+<!-- SUBSCRIBER ID -->
+<div class="form-field">
+<div class="form-field-label">YOUR NAME</div>
+<input type="text" class="form-fill-input">
+</div>
+
+<div class="form-field">
+<div class="form-field-label">ADDRESS</div>
+<input type="text" class="form-fill-input">
+</div>
+
+<div class="form-row">
+<div class="form-field flex-2">
+<div class="form-field-label">CITY</div>
+<input type="text" class="form-fill-input">
+</div>
+<div class="form-field flex-1">
+<div class="form-field-label">STATE</div>
+<input type="text" class="form-fill-input">
+</div>
+<div class="form-field flex-1">
+<div class="form-field-label">ZIP</div>
+<input type="text" class="form-fill-input">
+</div>
+</div>
+
+<!-- SUBSCRIPTION TYPE -->
+<div class="form-checkbox-grid" style="margin-bottom: 20px;">
+<label><input type="checkbox"> NEW SUBSCRIPTION</label>
+<label><input type="checkbox"> RENEWAL</label>
+</div>
+
+<!-- GIFT SECTION -->
+<div class="form-gift-box">
+<div class="form-gift-label">★ ASPEN MAKES A WONDERFUL GIFT!</div>
+<p>— and you can save even more! Once you subscribe you are entitled to give ASPEN gift subscriptions at only $10.95. Enclose name(s) and address(es) of recipients on back of this form with remittance for each. We will send a handsome gift card in your name to announce your thoughtful gift.</p>
+<p>I wish to send <input type="text" class="form-fill-input small"> gift subscriptions.</p>
+</div>
+
+<!-- FOOTER -->
+<div class="form-footer">
+<div class="form-mail-label">✂ MAIL THIS SPECIAL FORM WITH REMITTANCE TO:</div>
+<div class="form-address">ASPEN, 333 Sixth Avenue, New York, N.Y. 10014</div>
+</div>
+
+</div>
+</div>`,
                     size: 'medium'
                 }
             ]
@@ -534,7 +989,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                 scaleFactor = Math.max(0.35, currentWidth / 1400);
             }
             
-            // Define positions for 10 folders + 3 documents - closer together for more crowding
+            // Define positions for 10 folders + 3 documents - organized grid layout
             const positions = [
                 { x: 0.15, y: 0.20 },  // Aspen 1 - upper left
                 { x: 0.38, y: 0.14 },  // Aspen 2 - upper center-left
@@ -550,7 +1005,6 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                 { x: 0.86, y: 0.52 },  // Audio Exhibits - right middle
                 { x: 0.86, y: 0.76 }   // Film Exhibits - right bottom
             ];
-
             items.forEach((item, i) => {
                 const folderItem = document.createElement('div');
                 // Add issue-specific hover class for issues 1-10
@@ -569,15 +1023,33 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                 const iconWidth = size;
                 const iconHeight = size * aspectRatio;
 
+                
+                
+
                 const pos = positions[i];
                 const left = pos.x * containerWidth - iconWidth / 2;
                 const top = pos.y * containerHeight - iconHeight / 2;
 
-                folderItem.style.cssText = `
-                    left: ${left}px;
-                    top: ${top}px;
-                    --item-index: ${i};
-                `;
+
+                // let left = pos.x * containerWidth - iconWidth / 2;
+                // let top = pos.y * containerHeight - iconHeight / 2;
+
+                // // Check for saved position (use 'desktop' for main page folders)
+                // const folderId = `folder-desktop-${item.number}`;
+                // const savedPos = getSavedPosition('folder', folderId);
+                // if (savedPos && savedPos.left && savedPos.top) {
+                //     folderItem.style.cssText = `
+                //         left: ${savedPos.left};
+                //         top: ${savedPos.top};
+                //         --item-index: ${i};
+                //     `;
+                // } else {
+                    folderItem.style.cssText = `
+                        left: ${left}px;
+                        top: ${top}px;
+                        --item-index: ${i};
+                    `;
+                // }
 
                 const folderIcon = document.createElement('div');
                 folderIcon.className = 'folder-icon';
@@ -710,6 +1182,9 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     if (isBeingDragged) {
                         isBeingDragged = false;
                         folderItem.classList.remove('dragging');
+                        // Save folder position after drag (use 'desktop' for main page folders)
+                        const folderId = `folder-desktop-${item.number}`;
+                        savePosition('folder', folderId, folderItem.style.left, folderItem.style.top);
                         return;
                     }
 
@@ -1025,11 +1500,17 @@ contents.`
                     if (!isMobile()) {
                         panel.style.width = size.w + 'px';
                         panel.style.maxHeight = size.h + 'px';
-                        // Center on screen
-                        const centerX = (window.innerWidth - size.w) / 2;
-                        const centerY = (window.innerHeight - size.h) / 2;
-                        panel.style.left = centerX + 'px';
-                        panel.style.top = centerY + 'px';
+                        // Check for saved position, otherwise center on screen
+                        const savedPos = getSavedPosition('panel', panel.id);
+                        if (savedPos) {
+                            panel.style.left = savedPos.left;
+                            panel.style.top = savedPos.top;
+                        } else {
+                            const centerX = (window.innerWidth - size.w) / 2;
+                            const centerY = (window.innerHeight - size.h) / 2;
+                            panel.style.left = centerX + 'px';
+                            panel.style.top = centerY + 'px';
+                        }
                         panel.style.overflow = 'auto';
                     }
                     panel.style.zIndex = 10000 + index;
@@ -1542,6 +2023,15 @@ contents.`
                             folderIcon.innerHTML = '<div style="color: white; font-size: 24px; font-weight: bold;">?</div>';
                         };
                         img.src = item.imageUrl;
+                    }
+
+                    // Check if this item has forms - if so, make border dashed
+                    const itemKey = `${issueNumber}-${item.number}`;
+                    if (itemFiles[itemKey]) {
+                        // Item has files/forms - apply dashed border
+                        folderIcon.style.borderStyle = 'dashed';
+                        folderIcon.style.borderWidth = '3px';
+                        folderItem.classList.add('has-form');
                     }
 
                     const folderLabel = document.createElement('div');
@@ -2995,6 +3485,29 @@ contents.`
                 paneWindow.addEventListener('click', (e) => {
                     e.stopPropagation();
                 });
+            }
+        });
+
+        // Track item click handler - opens vinyl audio player panel
+        document.addEventListener('click', (e) => {
+            const trackItem = e.target.closest('.track-item[data-audio-url]');
+            if (trackItem) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const audioUrl = trackItem.dataset.audioUrl;
+                const trackTitle = trackItem.dataset.trackTitle;
+                const trackDuration = trackItem.dataset.trackDuration;
+
+                // Get position for the new panel near the clicked item
+                const rect = trackItem.getBoundingClientRect();
+                const x = rect.right + 20;
+                const y = rect.top - 50;
+
+                // Call the vinyl audio player function
+                if (typeof openAudioPlayerPanelAtPosition === 'function') {
+                    openAudioPlayerPanelAtPosition(trackTitle, trackDuration, audioUrl, x, y);
+                }
             }
         });
 
@@ -4771,16 +5284,25 @@ contents.`
             // Add panelType class if specified (e.g., long-form-panel, audio-panel, letterprint-panel)
             const panelTypeClass = file.panelType ? ` ${file.panelType}` : '';
             panel.className = `file-panel${panelTypeClass}`;
-            panel.id = `panel-${panelCounter++}`;
-            // On mobile, don't set any sizing - CSS handles full width and auto height
-            if (!isMobile()) {
-                panel.style.left = position.x + 'px';
-                panel.style.top = position.y + 'px';
+            // Use consistent ID based on issue, item, and file index for position saving
+            const fileIndex = position.z % 1000; // Use z-index as proxy for file order
+            panel.id = `panel-issue${currentIssueNumber}-item${itemNumber}-${fileIndex}`;
+            // On mobile/tablet, don't set any sizing - CSS handles full width and auto height
+            if (!isMobile() && !isTablet()) {
+                // Check for saved position, otherwise use calculated position
+                const savedPos = getSavedPosition('panel', panel.id);
+                if (savedPos && savedPos.left && savedPos.top) {
+                    panel.style.left = savedPos.left;
+                    panel.style.top = savedPos.top;
+                } else {
+                    panel.style.left = position.x + 'px';
+                    panel.style.top = position.y + 'px';
+                }
                 panel.style.width = responsiveSize.width + 'px';
                 panel.style.maxHeight = responsiveSize.height + 'px';
             }
             panel.style.zIndex = zIndex;
-            
+
             // Set custom color properties
             panel.style.setProperty('--panel-border-color', colors.border);
             panel.style.setProperty('--panel-glow-color-1', colors.glow1);
@@ -4791,6 +5313,16 @@ contents.`
             // Apply custom panel styles if provided
             if (file.panelStyle) {
                 Object.assign(panel.style, file.panelStyle);
+                // If custom border is set, update the header border variables to match
+                if (file.panelStyle.border) {
+                    // Parse border string (e.g., "3px dashed #1a1a1a")
+                    const borderParts = file.panelStyle.border.split(' ');
+                    if (borderParts.length >= 3) {
+                        panel.style.setProperty('--panel-border-width', borderParts[0]);
+                        panel.style.setProperty('--panel-border-style', borderParts[1]);
+                        panel.style.setProperty('--panel-border-color', borderParts[2]);
+                    }
+                }
             }
             
             // File type determination and content generation
@@ -4832,18 +5364,18 @@ contents.`
                             imgWidth = imgHeight * imgAspectRatio;
                         }
 
-                        // Add space for caption, padding, and header
-                        const totalPanelWidth = imgWidth + 40; // increased padding
-                        const totalPanelHeight = imgHeight + 120; // more space for caption + padding + header
+                        // Add space for header (image will fill the rest with object-fit: cover)
+                        const totalPanelWidth = imgWidth + 6; // minimal padding since image fills
+                        const totalPanelHeight = imgHeight + 50; // space for header only
 
-                        // On mobile, don't set sizing - CSS handles full width and auto height
-                        if (!isMobile()) {
+                        // On mobile/tablet, don't set sizing - CSS handles full width and auto height
+                        if (!isMobile() && !isTablet()) {
                             panel.style.width = totalPanelWidth + 'px';
-                            panel.style.maxHeight = totalPanelHeight + 'px';
+                            panel.style.height = totalPanelHeight + 'px'; // use height instead of maxHeight so image fills
                         }
                     };
                     img.src = file.url;
-                    
+
                     contentHTML = `
                         <img src="${file.url}" class="panel-image" alt="${file.name}">
                         ${file.caption ? `<div class="panel-image-caption">${file.caption}</div>` : ''}
@@ -5016,16 +5548,24 @@ contents.`
             // Add panelType class if specified (e.g., long-form-panel, audio-panel, letterprint-panel)
             const panelTypeClass = file.panelType ? ` ${file.panelType}` : '';
             panel.className = `file-panel${panelTypeClass}`;
-            panel.id = `panel-${panelCounter++}`;
+            // Use consistent ID based on issue, item, and file index for position saving
+            panel.id = `panel-issue${currentIssueNumber}-item${itemNumber}-file${fileIndex}`;
             panel.style.zIndex = zIndex;
             // Use file's panelSize if specified, otherwise use random size
             const baseSize = file.panelSize || randomSize;
             // Apply responsive scaling
             const finalSize = getResponsiveSize(baseSize.width, baseSize.height);
-            // On mobile, don't set any sizing - CSS handles full width and auto height
-            if (!isMobile()) {
-                panel.style.left = x + 'px';
-                panel.style.top = y + 'px';
+            // On mobile/tablet, don't set any sizing - CSS handles full width and auto height
+            if (!isMobile() && !isTablet()) {
+                // Check for saved position, otherwise use calculated position
+                const savedPos = getSavedPosition('panel', panel.id);
+                if (savedPos && savedPos.left && savedPos.top) {
+                    panel.style.left = savedPos.left;
+                    panel.style.top = savedPos.top;
+                } else {
+                    panel.style.left = x + 'px';
+                    panel.style.top = y + 'px';
+                }
                 panel.style.width = finalSize.width + 'px';
                 panel.style.maxHeight = finalSize.height + 'px';
             }
@@ -5071,19 +5611,19 @@ contents.`
                             imgWidth = imgHeight * imgAspectRatio;
                         }
 
-                        // Add space for caption and padding
+                        // Add space for header (image fills the rest with object-fit: cover)
                         const minSize = getResponsiveSize(200, 180);
-                        const panelWidth = Math.max(minSize.width, imgWidth + 30);
-                        const panelHeight = Math.max(minSize.height, imgHeight + 70); // extra for caption
+                        const panelWidth = Math.max(minSize.width, imgWidth + 6);
+                        const panelHeight = Math.max(minSize.height, imgHeight + 50); // space for header
 
-                        // On mobile, don't set sizing - CSS handles full width and auto height
-                        if (!isMobile()) {
+                        // On mobile/tablet, don't set sizing - CSS handles full width and auto height
+                        if (!isMobile() && !isTablet()) {
                             panel.style.width = panelWidth + 'px';
-                            panel.style.maxHeight = panelHeight + 'px';
+                            panel.style.height = panelHeight + 'px'; // use height instead of maxHeight so image fills
                         }
                     };
                     img.src = file.url;
-                    
+
                     contentHTML = `
                         <img src="${file.url}" class="panel-image" alt="${file.name}">
                         ${file.caption ? `<div class="panel-image-caption">${file.caption}</div>` : ''}
@@ -5199,7 +5739,7 @@ contents.`
                     });
                 }
             });
-        }
+                }
 
         // Make track items draggable - creates floating player when dropped outside panel
         function makeTrackItemDraggable(trackItem, title, duration, audioUrl) {
@@ -5298,17 +5838,25 @@ contents.`
             maxZIndex += 10;
             const zIndex = maxZIndex;
 
-            // Create panel
+            // Create panel with consistent ID based on title
             const panel = document.createElement('div');
-            panel.className = 'file-panel audio-player-panel';
-            panel.id = `panel-${panelCounter++}`;
+            panel.className = 'file-panel audio-player-panel vinyl-audio-player';
+            const sanitizedTitle = title.replace(/[^a-zA-Z0-9]/g, '').substring(0, 30).toLowerCase();
+            panel.id = `panel-audio-${sanitizedTitle}`;
             panel.style.zIndex = zIndex;
             // On mobile, don't set any sizing - CSS handles full width and auto height
             if (!isMobile()) {
-                panel.style.left = x + 'px';
-                panel.style.top = y + 'px';
-                panel.style.width = '320px';
-                panel.style.maxHeight = '200px';
+                // Check for saved position, otherwise use provided position
+                const savedPos = getSavedPosition('panel', panel.id);
+                if (savedPos) {
+                    panel.style.left = savedPos.left;
+                    panel.style.top = savedPos.top;
+                } else {
+                    panel.style.left = x + 'px';
+                    panel.style.top = y + 'px';
+                }
+                panel.style.width = '380px';
+                panel.style.maxHeight = '500px';
             }
 
             // Generate unique audio ID
@@ -5322,22 +5870,57 @@ contents.`
                         <button class="panel-control-btn maximize" title="Fullscreen"></button>
                     </div>
                 </div>
-                <div class="panel-content audio-player-content">
-                    <div class="audio-player-info">
-                        <div class="audio-player-title">${title}</div>
-                        <div class="audio-player-duration">${duration}</div>
-                    </div>
-                    <audio id="${audioId}" src="${audioUrl}" preload="metadata"></audio>
-                    <div class="audio-player-controls">
-                        <button class="audio-btn play-btn" data-audio="${audioId}">▶</button>
-                        <button class="audio-btn stop-btn" data-audio="${audioId}">■</button>
-                        <div class="audio-progress-container">
-                            <div class="audio-progress-bar" data-audio="${audioId}">
-                                <div class="audio-progress-fill"></div>
+                <div class="panel-content vinyl-player-content">
+                    <!-- VINYL DISC -->
+                    <div class="vinyl-disc-container">
+                        <div class="vinyl-disc">
+                            <div class="vinyl-label">
+                                <span class="vinyl-label-text">ASPEN</span>
                             </div>
-                            <span class="audio-time">0:00</span>
+                            <div class="vinyl-grooves"></div>
+                        </div>
+                        <div class="tonearm-container">
+                            <div class="tonearm"></div>
                         </div>
                     </div>
+
+                    <!-- TRACK INFO -->
+                    <div class="vinyl-track-info">
+                        <div class="vinyl-track-title">${title}</div>
+                        <div class="vinyl-track-duration">${duration}</div>
+                    </div>
+
+                    <!-- PROGRESS BAR -->
+                    <div class="vinyl-progress-container">
+                        <span class="vinyl-time-current">0:00</span>
+                        <div class="vinyl-progress-track">
+                            <div class="vinyl-progress-fill"></div>
+                            <div class="vinyl-progress-handle"></div>
+                        </div>
+                        <span class="vinyl-time-total">${duration}</span>
+                    </div>
+
+                    <!-- TRANSPORT CONTROLS -->
+                    <div class="vinyl-transport">
+                        <button class="vinyl-btn vinyl-rewind" title="Rewind 10s">
+                            <span class="btn-icon">◀◀</span>
+                        </button>
+                        <button class="vinyl-btn vinyl-play" title="Play/Pause">
+                            <span class="btn-icon play-icon">▶</span>
+                        </button>
+                        <button class="vinyl-btn vinyl-forward" title="Forward 10s">
+                            <span class="btn-icon">▶▶</span>
+                        </button>
+                    </div>
+
+                    <!-- VOLUME -->
+                    <div class="vinyl-volume-container">
+                        <span class="vinyl-volume-icon">VOL</span>
+                        <input type="range" class="vinyl-volume-slider" min="0" max="100" value="80">
+                    </div>
+
+                    <!-- HIDDEN AUDIO -->
+                    <audio id="${audioId}" src="${audioUrl}" preload="metadata"></audio>
                 </div>
                 <div class="resize-handle right"></div>
                 <div class="resize-handle bottom"></div>
@@ -5353,11 +5936,26 @@ contents.`
             // Get elements
             const closeBtn = panel.querySelector('.panel-control-btn.close');
             const maxBtn = panel.querySelector('.panel-control-btn.maximize');
-            const playBtn = panel.querySelector('.play-btn');
-            const stopBtn = panel.querySelector('.stop-btn');
+            const playBtn = panel.querySelector('.vinyl-play');
+            const rewindBtn = panel.querySelector('.vinyl-rewind');
+            const forwardBtn = panel.querySelector('.vinyl-forward');
             const audioEl = panel.querySelector(`#${audioId}`);
-            const progressFill = panel.querySelector('.audio-progress-fill');
-            const timeDisplay = panel.querySelector('.audio-time');
+            const progressFill = panel.querySelector('.vinyl-progress-fill');
+            const progressHandle = panel.querySelector('.vinyl-progress-handle');
+            const progressTrack = panel.querySelector('.vinyl-progress-track');
+            const timeCurrent = panel.querySelector('.vinyl-time-current');
+            const timeTotal = panel.querySelector('.vinyl-time-total');
+            const volumeSlider = panel.querySelector('.vinyl-volume-slider');
+            const vinylDisc = panel.querySelector('.vinyl-disc');
+            const tonearm = panel.querySelector('.tonearm');
+
+            // Format time helper
+            function formatTime(seconds) {
+                if (isNaN(seconds)) return '0:00';
+                const mins = Math.floor(seconds / 60);
+                const secs = Math.floor(seconds % 60);
+                return `${mins}:${secs.toString().padStart(2, '0')}`;
+            }
 
             // Close button
             closeBtn.addEventListener('click', (e) => {
@@ -5372,43 +5970,110 @@ contents.`
                 togglePanelFullscreen(panel.id);
             });
 
-            // Play button
+            // Play/Pause button
             playBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
+                const playIcon = playBtn.querySelector('.btn-icon');
                 if (audioEl.paused) {
-                    audioEl.play();
-                    playBtn.textContent = '❚❚';
+                    audioEl.play().then(() => {
+                        if (playIcon) playIcon.textContent = '❚❚';
+                        playBtn.classList.add('playing');
+                        vinylDisc.classList.add('spinning');
+                        tonearm.classList.add('playing');
+                    }).catch(err => console.log('Play error:', err));
                 } else {
                     audioEl.pause();
-                    playBtn.textContent = '▶';
+                    if (playIcon) playIcon.textContent = '▶';
+                    playBtn.classList.remove('playing');
+                    vinylDisc.classList.remove('spinning');
+                    tonearm.classList.remove('playing');
                 }
             });
 
-            // Stop button
-            stopBtn.addEventListener('click', (e) => {
+            // Rewind 10 seconds
+            rewindBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                audioEl.pause();
-                audioEl.currentTime = 0;
-                playBtn.textContent = '▶';
-                progressFill.style.width = '0%';
-                timeDisplay.textContent = '0:00';
+                audioEl.currentTime = Math.max(0, audioEl.currentTime - 10);
             });
 
-            // Update progress
-            audioEl.addEventListener('timeupdate', () => {
+            // Forward 10 seconds
+            forwardBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                audioEl.currentTime = Math.min(audioEl.duration || 0, audioEl.currentTime + 10);
+            });
+
+            // Volume control
+            volumeSlider.addEventListener('input', (e) => {
+                audioEl.volume = e.target.value / 100;
+            });
+            audioEl.volume = 0.8;
+
+            // Progress bar click to seek
+            progressTrack.addEventListener('click', (e) => {
+                const rect = progressTrack.getBoundingClientRect();
+                const percent = (e.clientX - rect.left) / rect.width;
                 if (audioEl.duration) {
+                    audioEl.currentTime = percent * audioEl.duration;
+                }
+            });
+
+            // Progress bar drag
+            let isDragging = false;
+            progressHandle.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                isDragging = true;
+                progressHandle.style.cursor = 'grabbing';
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                const rect = progressTrack.getBoundingClientRect();
+                let percent = (e.clientX - rect.left) / rect.width;
+                percent = Math.max(0, Math.min(1, percent));
+                progressFill.style.width = (percent * 100) + '%';
+                progressHandle.style.left = (percent * 100) + '%';
+                if (audioEl.duration) {
+                    timeCurrent.textContent = formatTime(percent * audioEl.duration);
+                }
+            });
+
+            document.addEventListener('mouseup', (e) => {
+                if (!isDragging) return;
+                isDragging = false;
+                progressHandle.style.cursor = 'grab';
+                const rect = progressTrack.getBoundingClientRect();
+                let percent = (e.clientX - rect.left) / rect.width;
+                percent = Math.max(0, Math.min(1, percent));
+                if (audioEl.duration) {
+                    audioEl.currentTime = percent * audioEl.duration;
+                }
+            });
+
+            // Update progress on timeupdate
+            audioEl.addEventListener('timeupdate', () => {
+                if (audioEl.duration && !isDragging) {
                     const percent = (audioEl.currentTime / audioEl.duration) * 100;
                     progressFill.style.width = percent + '%';
-                    const mins = Math.floor(audioEl.currentTime / 60);
-                    const secs = Math.floor(audioEl.currentTime % 60);
-                    timeDisplay.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+                    progressHandle.style.left = percent + '%';
+                    timeCurrent.textContent = formatTime(audioEl.currentTime);
                 }
+            });
+
+            // Update total time when metadata loads
+            audioEl.addEventListener('loadedmetadata', () => {
+                timeTotal.textContent = formatTime(audioEl.duration);
             });
 
             // Reset on end
             audioEl.addEventListener('ended', () => {
-                playBtn.textContent = '▶';
+                const playIcon = playBtn.querySelector('.btn-icon');
+                if (playIcon) playIcon.textContent = '▶';
+                playBtn.classList.remove('playing');
+                vinylDisc.classList.remove('spinning');
+                tonearm.classList.remove('playing');
                 progressFill.style.width = '0%';
+                progressHandle.style.left = '0%';
+                timeCurrent.textContent = '0:00';
             });
         }
 
@@ -5465,19 +6130,33 @@ contents.`
         function togglePanelFullscreen(panelId) {
             const panel = document.getElementById(panelId);
             if (!panel) return;
-            
+
             panel.classList.toggle('fullscreen');
-            
+
             // Store original position/size if entering fullscreen
             if (panel.classList.contains('fullscreen')) {
-                if (!panel.dataset.origLeft) {
-                    panel.dataset.origLeft = panel.style.left;
-                    panel.dataset.origTop = panel.style.top;
-                    panel.dataset.origWidth = panel.style.width;
-                    panel.dataset.origHeight = panel.style.maxHeight;
-                }
+                // Save original inline styles
+                panel.dataset.origLeft = panel.style.left;
+                panel.dataset.origTop = panel.style.top;
+                panel.dataset.origWidth = panel.style.width;
+                panel.dataset.origHeight = panel.style.height;
+                panel.dataset.origMaxHeight = panel.style.maxHeight;
+
+                // Clear inline styles so CSS can take over
+                // panel.style.left = '';
+                // panel.style.top = '';
+                // panel.style.width = '';
+                // panel.style.height = '';
+                // panel.style.maxHeight = '';
             } else {
                 // Restore original position/size when exiting fullscreen
+                // if (panel.dataset.origLeft !== undefined) {
+                //     panel.style.left = panel.dataset.origLeft;
+                //     panel.style.top = panel.dataset.origTop;
+                //     panel.style.width = panel.dataset.origWidth;
+                //     panel.style.height = panel.dataset.origHeight;
+                //     panel.style.maxHeight = panel.dataset.origMaxHeight;
+                // }
                 if (panel.dataset.origLeft) {
                     panel.style.left = panel.dataset.origLeft;
                     panel.style.top = panel.dataset.origTop;
@@ -5496,75 +6175,126 @@ contents.`
         let resizeStartWidth = 0;
         let resizeStartHeight = 0;
 
+        // Check if tablet view and container requires scrolling (many panels)
+        // Now always returns false - we use long-press to enter drag mode instead of disabling drag
+        function isTabletWithScrolling() {
+            return false;
+        }
+
         function makeElementDraggable(element) {
             const header = element.querySelector('.panel-header');
 
-            // Touch drag for mobile - uses global drag mode
-                let panelLongPressTimer = null;
-                let isPanelBeingDragged = false;
-                let panelTouchStartX, panelTouchStartY, panelTouchStartLeft, panelTouchStartTop;
+            // Touch drag for mobile/tablet - uses global drag mode
+            // Long-press anywhere on panel to enter drag mode
+            let panelLongPressTimer = null;
+            let isPanelBeingDragged = false;
+            let panelTouchStartX, panelTouchStartY, panelTouchStartLeft, panelTouchStartTop;
 
-                header.addEventListener('touchstart', (e) => {
-                    const touch = e.touches[0];
-                    panelTouchStartX = touch.clientX;
-                    panelTouchStartY = touch.clientY;
-                    panelTouchStartLeft = element.offsetLeft;
-                    panelTouchStartTop = element.offsetTop;
+            function handlePanelTouchStart(e) {
+                // On tablet with scrolling content, disable dragging - let user scroll instead
+                if (isTabletWithScrolling()) return;
 
-                    // If already in drag mode, can drag immediately
-                    if (isGlobalDragMode) {
+                const touch = e.touches[0];
+                panelTouchStartX = touch.clientX;
+                panelTouchStartY = touch.clientY;
+
+                // Get actual screen position using getBoundingClientRect (works for both relative and fixed)
+                const rect = element.getBoundingClientRect();
+                panelTouchStartLeft = rect.left;
+                panelTouchStartTop = rect.top;
+
+                // If already in drag mode, can drag immediately
+                if (isGlobalDragMode) {
+                    isPanelBeingDragged = true;
+                    // Set fixed position based on current screen position BEFORE adding dragging class
+                    element.style.left = rect.left + 'px';
+                    element.style.top = rect.top + 'px';
+                    element.style.width = rect.width + 'px';
+                    element.classList.add('dragging');
+                    maxZIndex += 10;
+                    element.style.zIndex = maxZIndex;
+                } else {
+                    // Start long press timer to enter global drag mode
+                    panelLongPressTimer = setTimeout(() => {
+                        enterGlobalDragMode();
                         isPanelBeingDragged = true;
+                        // Set fixed position based on current screen position BEFORE adding dragging class
+                        const currentRect = element.getBoundingClientRect();
+                        element.style.left = currentRect.left + 'px';
+                        element.style.top = currentRect.top + 'px';
+                        element.style.width = currentRect.width + 'px';
                         element.classList.add('dragging');
                         maxZIndex += 10;
                         element.style.zIndex = maxZIndex;
-                    } else {
-                        // Start long press timer to enter global drag mode
-                        panelLongPressTimer = setTimeout(() => {
-                            enterGlobalDragMode();
-                        }, GLOBAL_LONG_PRESS_DURATION);
-                    }
-                }, { passive: true });
+                    }, GLOBAL_LONG_PRESS_DURATION);
+                }
+            }
 
-                header.addEventListener('touchmove', (e) => {
-                    const touch = e.touches[0];
-                    const dx = touch.clientX - panelTouchStartX;
-                    const dy = touch.clientY - panelTouchStartY;
+            function handlePanelTouchMove(e) {
+                const touch = e.touches[0];
+                const dx = touch.clientX - panelTouchStartX;
+                const dy = touch.clientY - panelTouchStartY;
 
-                    if (!isGlobalDragMode && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
-                        clearTimeout(panelLongPressTimer);
-                    }
-
-                    if (isGlobalDragMode && isPanelBeingDragged) {
-                        e.preventDefault();
-                        element.style.left = (panelTouchStartLeft + dx) + 'px';
-                        element.style.top = (panelTouchStartTop + dy) + 'px';
-                    }
-                }, { passive: false });
-
-                header.addEventListener('touchend', () => {
+                if (!isGlobalDragMode && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
                     clearTimeout(panelLongPressTimer);
-                    if (isPanelBeingDragged) {
-                        isPanelBeingDragged = false;
-                        element.classList.remove('dragging');
-                    }
-                });
+                }
 
-                header.addEventListener('touchcancel', () => {
-                    clearTimeout(panelLongPressTimer);
+                if (isGlobalDragMode && isPanelBeingDragged) {
+                    e.preventDefault();
+                    element.style.left = (panelTouchStartLeft + dx) + 'px';
+                    element.style.top = (panelTouchStartTop + dy) + 'px';
+                }
+            }
+
+            function handlePanelTouchEnd() {
+                clearTimeout(panelLongPressTimer);
+                if (isPanelBeingDragged) {
                     isPanelBeingDragged = false;
                     element.classList.remove('dragging');
-                });
+                    // Mark as repositioned so it stays in fixed position (for tablet grid layout)
+                    element.classList.add('repositioned');
+                    // Save panel position after drag
+                    const panelId = element.id;
+                    if (panelId) {
+                        savePosition('panel', panelId, element.style.left, element.style.top);
+                    }
+                }
+            }
+
+            function handlePanelTouchCancel() {
+                clearTimeout(panelLongPressTimer);
+                isPanelBeingDragged = false;
+                element.classList.remove('dragging');
+            }
+
+            // Add touch listeners to both header AND entire panel for long-press drag
+            header.addEventListener('touchstart', handlePanelTouchStart, { passive: true });
+            header.addEventListener('touchmove', handlePanelTouchMove, { passive: false });
+            header.addEventListener('touchend', handlePanelTouchEnd);
+            header.addEventListener('touchcancel', handlePanelTouchCancel);
+
+            // Also add to entire panel for long-press anywhere
+            element.addEventListener('touchstart', handlePanelTouchStart, { passive: true });
+            element.addEventListener('touchmove', handlePanelTouchMove, { passive: false });
+            element.addEventListener('touchend', handlePanelTouchEnd);
+            element.addEventListener('touchcancel', handlePanelTouchCancel);
 
             // Dragging from header (mouse for desktop)
             header.addEventListener('mousedown', (e) => {
-                draggedElement = element;
-                dragOffsetX = e.clientX - element.offsetLeft;
-                dragOffsetY = e.clientY - element.offsetTop;
+                // On tablet with scrolling content, disable dragging - let user scroll instead
+                if (isTabletWithScrolling()) return;
 
-                element.classList.add('dragging');
+                // Get actual screen position using getBoundingClientRect (works for both relative and fixed)
+                const rect = element.getBoundingClientRect();
+
+                draggedElement = element;
+                dragOffsetX = e.clientX - rect.left;
+                dragOffsetY = e.clientY - rect.top;
+                hasDraggedPanel = false;
+
                 element.style.cursor = 'grabbing';
 
-                // Bring panel to top when dragging starts
+                // Bring panel to top when clicking
                 maxZIndex += 10;
                 element.style.zIndex = maxZIndex;
 
@@ -5596,12 +6326,32 @@ contents.`
             });
         }
 
+        let hasDraggedPanel = false;
+
         function dragElement(e) {
             if (!draggedElement) return;
-            
+
+            // Check if we've moved enough to count as dragging (5px threshold)
+            if (!hasDraggedPanel) {
+                const rect = draggedElement.getBoundingClientRect();
+                const movedX = Math.abs(e.clientX - (rect.left + dragOffsetX));
+                const movedY = Math.abs(e.clientY - (rect.top + dragOffsetY));
+
+                if (movedX > 5 || movedY > 5) {
+                    hasDraggedPanel = true;
+                    // Now set fixed position and dragging class
+                    draggedElement.style.left = rect.left + 'px';
+                    draggedElement.style.top = rect.top + 'px';
+                    draggedElement.style.width = rect.width + 'px';
+                    draggedElement.classList.add('dragging');
+                } else {
+                    return; // Haven't moved enough yet
+                }
+            }
+
             const x = e.clientX - dragOffsetX;
             const y = e.clientY - dragOffsetY;
-            
+
             draggedElement.style.left = x + 'px';
             draggedElement.style.top = y + 'px';
         }
@@ -5631,9 +6381,20 @@ contents.`
             if (draggedElement) {
                 draggedElement.classList.remove('dragging');
                 draggedElement.style.cursor = 'grab';
+
+                // Only mark as repositioned and save position if actual dragging happened
+                if (hasDraggedPanel) {
+                    draggedElement.classList.add('repositioned');
+                    const panelId = draggedElement.id;
+                    if (panelId) {
+                        savePosition('panel', panelId, draggedElement.style.left, draggedElement.style.top);
+                    }
+                }
+
                 draggedElement = null;
             }
-            
+
+            hasDraggedPanel = false;
             document.removeEventListener('mousemove', dragElement);
             document.removeEventListener('mouseup', stopDragging);
         }
@@ -6290,6 +7051,15 @@ contents.`
                             background-position: center;
                             background-color: #666;
                         `;
+                    }
+
+                    // Check if this item has forms - if so, make border dashed
+                    const itemKey = `${issueNumber}-${item.number}`;
+                    if (itemFiles[itemKey]) {
+                        // Item has files/forms - apply dashed border
+                        folderIcon.style.borderStyle = 'dashed';
+                        folderIcon.style.borderWidth = '3px';
+                        folderItem.classList.add('has-form');
                     }
 
                     const folderLabel = document.createElement('div');
