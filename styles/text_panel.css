@@ -9,7 +9,7 @@
     font-size: 18px;
     font-weight: 500;
     line-height: 1.5;
-    color: var(--theme-primary, #0033FF);
+    color: var(--theme-primary, #343434);
     background: #e1e1e1;
 
     padding: 20px;

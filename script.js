@@ -146,147 +146,154 @@
         // Items database
         const issueContents = {
             1: [
-                { number: 1, title: 'The Container', subtitle: 'George Lois, Tom Courtos, Ralph Tuzzo', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo1.gif', size: 140, aspectRatio: 1.1 },
-                { number: 2, title: 'Jazz: A Cool Duel', subtitle: 'Various Contributors', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo2.gif', size: 100, aspectRatio: 0.9 },
-                { number: 3, title: 'Jazz Recording', subtitle: 'Bill Evans Trio & Others', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo3.gif', size: 120, aspectRatio: 1.0 },
-                { number: 4, title: 'Cross-Country Skiing', subtitle: 'Denis Higgins & John Henry Auran', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo1.gif', size: 90, aspectRatio: 1.2 },
-                { number: 5, title: 'Stillwater Ranch', subtitle: 'Peggy Clifford', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo2.gif', size: 130, aspectRatio: 0.85 },
-                { number: 6, title: 'The White-Tailed<br>Ptarmigan', subtitle: 'Timothy Thomas & Tony Gauba', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo3.gif', size: 110, aspectRatio: 1.15 },
-                { number: 7, title: 'Design Conference<br>Excerpts', subtitle: 'Various Speakers', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo1.gif', size: 150, aspectRatio: 0.95 },
-                { number: 8, title: 'Publisher Letter', subtitle: 'Phyllis Johnson', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo2.gif', size: 85, aspectRatio: 1.3 },
-                { number: 9, title: 'Advertisement<br>Portfolio', subtitle: 'Various Advertisers', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo3.gif', size: 95, aspectRatio: 1.0 }
+                // GROUNDBREAKERS - Clean iPhone-like grid: uniform sizes, neat arrangement
+                { number: 1, title: 'The Container', subtitle: 'George Lois, Tom Courtos, Ralph Tuzzo', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo1.gif', size: 100, aspectRatio: 1.0 },
+                { number: 2, title: 'Jazz: A Cool Duel', subtitle: 'Various Contributors', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo2.gif', size: 100, aspectRatio: 1.0 },
+                { number: 3, title: 'Jazz Recording', subtitle: 'Bill Evans Trio & Others', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo3.gif', size: 100, aspectRatio: 1.0 },
+                { number: 4, title: 'Cross-Country Skiing', subtitle: 'Denis Higgins & John Henry Auran', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo1.gif', size: 100, aspectRatio: 1.0 },
+                { number: 5, title: 'Stillwater Ranch', subtitle: 'Peggy Clifford', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo2.gif', size: 100, aspectRatio: 1.0 },
+                { number: 6, title: 'The White-Tailed<br>Ptarmigan', subtitle: 'Timothy Thomas & Tony Gauba', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo3.gif', size: 100, aspectRatio: 1.0 },
+                { number: 7, title: 'Design Conference<br>Excerpts', subtitle: 'Various Speakers', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo1.gif', size: 100, aspectRatio: 1.0 },
+                { number: 8, title: 'Publisher Letter', subtitle: 'Phyllis Johnson', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo2.gif', size: 100, aspectRatio: 1.0 },
+                { number: 9, title: 'Advertisement<br>Portfolio', subtitle: 'Various Advertisers', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo3.gif', size: 100, aspectRatio: 1.0 }
             ],
             2: [
-                { number: 1, title: 'The White Box', subtitle: 'Frank Kirk & Tony Angotti', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 130, aspectRatio: 0.9 },
-                { number: 2, title: 'Scriabin: Again<br>and Again', subtitle: 'Faubion Bowers', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo2.gif', size: 140, aspectRatio: 1.1 },
-                { number: 3, title: 'Works by Alexander<br>Scriabin', subtitle: 'Daniel Kunin', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 100, aspectRatio: 1.0 },
-                { number: 4, title: 'Ski Racing:<br>Edging the Possible', subtitle: 'Martin Luray', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo2.gif', size: 120, aspectRatio: 0.85 },
-                { number: 5, title: 'The Robert Murrays', subtitle: 'Peggy Clifford', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 110, aspectRatio: 1.2 },
-                { number: 6, title: 'Farewell to<br>a Canyon', subtitle: 'Anonymous', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo2.gif', size: 95, aspectRatio: 1.15 },
-                { number: 7, title: 'The Young Outs vs.<br>The Establishment', subtitle: 'Various Speakers', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 150, aspectRatio: 0.9 }
+                // WHITE BOX - Minimalist, clean: small uniform sizes, gallery-like
+                { number: 1, title: 'The White Box', subtitle: 'Frank Kirk & Tony Angotti', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 75, aspectRatio: 0.9 },
+                { number: 2, title: 'Scriabin: Again<br>and Again', subtitle: 'Faubion Bowers', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo2.gif', size: 75, aspectRatio: 1.0 },
+                { number: 3, title: 'Works by Alexander<br>Scriabin', subtitle: 'Daniel Kunin', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 75, aspectRatio: 1.0 },
+                { number: 4, title: 'Ski Racing:<br>Edging the Possible', subtitle: 'Martin Luray', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo2.gif', size: 75, aspectRatio: 0.9 },
+                { number: 5, title: 'The Robert Murrays', subtitle: 'Peggy Clifford', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 75, aspectRatio: 1.0 },
+                { number: 6, title: 'Farewell to<br>a Canyon', subtitle: 'Anonymous', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo2.gif', size: 75, aspectRatio: 1.0 },
+                { number: 7, title: 'The Young Outs vs.<br>The Establishment', subtitle: 'Various Speakers', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 75, aspectRatio: 0.9 }
             ],
             3: [
-                { number: 1, title: 'Detergent Box<br>Container', subtitle: 'Andy Warhol & David Dalton', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 160, aspectRatio: 1.25 },
-                { number: 2, title: 'Music, Man,<br>That\'s Where It\'s At', subtitle: 'Various Contributors', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo2.gif', size: 120, aspectRatio: 0.95 },
-                { number: 3, title: 'The View from<br>the Bandstand', subtitle: 'Lou Reed', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo3.gif', size: 140, aspectRatio: 1.1 },
-                { number: 4, title: 'The View from<br>the Critic\'s Desk', subtitle: 'Robert Shelton', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo4.gif', size: 110, aspectRatio: 1.0 },
-                { number: 5, title: 'The View from<br>the Dance Floor', subtitle: 'Bob Chamberlain', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo5.gif', size: 100, aspectRatio: 1.2 },
-                { number: 6, title: 'Peter Walker &<br>John Cale Recording', subtitle: 'Peter Walker & John Cale', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 130, aspectRatio: 0.9 },
-                { number: 7, title: 'Homeward Bound:<br>The Rand House', subtitle: 'Bob Chamberlain', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo2.gif', size: 90, aspectRatio: 1.15 },
-                { number: 8, title: 'Art Reproductions', subtitle: 'Various Artists', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo3.gif', size: 170, aspectRatio: 1.0 },
-                { number: 9, title: 'Underground Film<br>Flip Book', subtitle: 'Jack Smith & Andy Warhol', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo4.gif', size: 95, aspectRatio: 1.3 },
-                { number: 10, title: 'Ten Trip<br>Ticket Book', subtitle: 'Various Speakers', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo5.gif', size: 125, aspectRatio: 0.85 },
-                { number: 11, title: 'The Plastic Exploding<br>Inevitable', subtitle: 'Warhol Factory', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 150, aspectRatio: 1.1 },
-                { number: 12, title: 'Advertisements', subtitle: 'Various Advertisers', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo2.gif', size: 80, aspectRatio: 1.0 },
-                { number: 'doc1', title: 'Issue 3<br>Text File', subtitle: '', imageUrl: 'ℹ', size: 85, aspectRatio: 1.0 },
-                { number: 'doc2', title: 'Issue 3<br>Recording File', subtitle: '', imageUrl: '♫', size: 85, aspectRatio: 1.0 },
-                { number: 'doc3', title: 'Issue 3<br>Video File', subtitle: '', imageUrl: '▶', size: 85, aspectRatio: 1.0 }
+                // POP ART - Bold, high contrast: mix of very large and small sizes for visual impact
+                { number: 1, title: 'Detergent Box<br>Container', subtitle: 'Andy Warhol & David Dalton', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 200, aspectRatio: 1.25 },
+                { number: 2, title: 'Music, Man,<br>That\'s Where It\'s At', subtitle: 'Various Contributors', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo2.gif', size: 80, aspectRatio: 0.95 },
+                { number: 3, title: 'The View from<br>the Bandstand', subtitle: 'Lou Reed', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo3.gif', size: 170, aspectRatio: 1.1 },
+                { number: 4, title: 'The View from<br>the Critic\'s Desk', subtitle: 'Robert Shelton', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo4.gif', size: 75, aspectRatio: 1.0 },
+                { number: 5, title: 'The View from<br>the Dance Floor', subtitle: 'Bob Chamberlain', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo5.gif', size: 180, aspectRatio: 1.2 },
+                { number: 6, title: 'Peter Walker &<br>John Cale Recording', subtitle: 'Peter Walker & John Cale', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 85, aspectRatio: 0.9 },
+                { number: 7, title: 'Homeward Bound:<br>The Rand House', subtitle: 'Bob Chamberlain', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo2.gif', size: 160, aspectRatio: 1.15 },
+                { number: 8, title: 'Art Reproductions', subtitle: 'Various Artists', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo3.gif', size: 190, aspectRatio: 1.0 },
+                { number: 9, title: 'Underground Film<br>Flip Book', subtitle: 'Jack Smith & Andy Warhol', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo4.gif', size: 70, aspectRatio: 1.3 },
+                { number: 10, title: 'Ten Trip<br>Ticket Book', subtitle: 'Various Speakers', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo5.gif', size: 175, aspectRatio: 0.85 },
+                { number: 11, title: 'The Plastic Exploding<br>Inevitable', subtitle: 'Warhol Factory', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 195, aspectRatio: 1.1 },
+                { number: 12, title: 'Advertisements', subtitle: 'Various Advertisers', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo2.gif', size: 65, aspectRatio: 1.0 },
             ],
             4: [
-                { number: 1, title: 'Box Container', subtitle: 'Quentin Fiore', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 140, aspectRatio: 0.8 },
-                { number: 2, title: 'The Medium Is<br>the Massage', subtitle: 'Marshall McLuhan & Quentin Fiore', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo2.gif', size: 170, aspectRatio: 1.2 },
-                { number: 3, title: 'The TV Generation', subtitle: 'Various Contributors', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo3.gif', size: 120, aspectRatio: 0.95 },
-                { number: 4, title: 'Diary', subtitle: 'John Cage', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 110, aspectRatio: 1.1 },
-                { number: 5, title: 'The Electronics<br>of Music', subtitle: 'Faubion Bowers & Daniel Kunin', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo2.gif', size: 100, aspectRatio: 0.9 },
-                { number: 6, title: 'A Recorded Sampler<br>of Electronic Music', subtitle: 'Mario Davidovsky & Gordon Mumma', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo3.gif', size: 130, aspectRatio: 1.0 },
-                { number: 7, title: 'The Braille Trail', subtitle: 'Bob Lewis & Alfred Etter', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 85, aspectRatio: 1.15 },
-                { number: 8, title: 'Psycles', subtitle: 'Danny Lyon', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo2.gif', size: 150, aspectRatio: 0.85 },
-                { number: 9, title: 'Advertisements<br>Folder', subtitle: 'Various Advertisers', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo3.gif', size: 95, aspectRatio: 1.25 }
+                // MCLUHAN - Media/technology focus: medium-large with emphasis on key media works
+                { number: 1, title: 'Box Container', subtitle: 'Quentin Fiore', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 120, aspectRatio: 0.8 },
+                { number: 2, title: 'The Medium Is<br>the Massage', subtitle: 'Marshall McLuhan & Quentin Fiore', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo2.gif', size: 180, aspectRatio: 1.2 },
+                { number: 3, title: 'The TV Generation', subtitle: 'Various Contributors', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo3.gif', size: 140, aspectRatio: 0.95 },
+                { number: 4, title: 'Diary', subtitle: 'John Cage', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 100, aspectRatio: 1.1 },
+                { number: 5, title: 'The Electronics<br>of Music', subtitle: 'Faubion Bowers & Daniel Kunin', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo2.gif', size: 130, aspectRatio: 0.9 },
+                { number: 6, title: 'A Recorded Sampler<br>of Electronic Music', subtitle: 'Mario Davidovsky & Gordon Mumma', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo3.gif', size: 150, aspectRatio: 1.0 },
+                { number: 7, title: 'The Braille Trail', subtitle: 'Bob Lewis & Alfred Etter', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 90, aspectRatio: 1.15 },
+                { number: 8, title: 'Psycles', subtitle: 'Danny Lyon', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo2.gif', size: 160, aspectRatio: 0.85 },
+                { number: 9, title: 'Advertisements<br>Folder', subtitle: 'Various Advertisers', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo3.gif', size: 85, aspectRatio: 1.25 }
             ],
             5: [
-                { number: 1, title: 'White Two-Piece Box', subtitle: 'Brian O\'Doherty, David Dalton, Lynn Letterman', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo1.gif', size: 140, aspectRatio: 1.15 },
-                { number: 2, title: 'Contents', subtitle: 'Brian O\'Doherty', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo2.gif', size: 90, aspectRatio: 1.0 },
-                { number: 3, title: 'Three Essays', subtitle: 'Barthes, Kubler, Sontag', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo3.gif', size: 170, aspectRatio: 0.95 },
-                { number: 4, title: 'Beckett/Gabo &<br>Pevsner Recording', subtitle: 'Samuel Beckett, Naum Gabo, Antoine Pevsner', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo4.gif', size: 120, aspectRatio: 1.1 },
-                { number: 5, title: 'Burroughs/Robbe-<br>Grillet Recording', subtitle: 'William S. Burroughs, Alain Robbe-Grillet', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo5.gif', size: 130, aspectRatio: 0.9 },
-                { number: 6, title: 'Feldman/Cage<br>Recording', subtitle: 'Morton Feldman, John Cage', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo6.gif', size: 110, aspectRatio: 1.2 },
-                { number: 7, title: 'Maze Model Parts', subtitle: 'Tony Smith', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo7.jpg', size: 160, aspectRatio: 1.0 },
-                { number: 8, title: 'Merce Cunningham<br>Recording', subtitle: 'Merce Cunningham', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo8.gif', size: 100, aspectRatio: 0.85 },
-                { number: 9, title: 'Duchamp and<br>Huelsenbeck Recording', subtitle: 'Marcel Duchamp, Richard Huelsenbeck', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo9.gif', size: 140, aspectRatio: 1.15 },
-                { number: 10, title: 'The Russian Desert', subtitle: 'Douglas MacAgy', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo1.gif', size: 95, aspectRatio: 0.95 },
-                { number: 11, title: 'Visual/Conceptual<br>Works', subtitle: 'Various Artists', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo2.gif', size: 180, aspectRatio: 1.1 },
-                { number: 12, title: 'Musical Scores', subtitle: 'Morton Feldman, John Cage', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo3.gif', size: 85, aspectRatio: 1.3 },
-                { number: 13, title: 'Drawings', subtitle: 'Tony Smith', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo4.gif', size: 105, aspectRatio: 0.9 },
-                { number: 14, title: 'Translation', subtitle: 'Richard Howard', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo5.gif', size: 90, aspectRatio: 1.0 },
-                { number: 15, title: 'Film Reel', subtitle: 'Richter, Moholy-Nagy, Morris, VanDerBeek, Rauschenberg', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo6.gif', size: 150, aspectRatio: 1.2 },
-                { number: 16, title: 'Advertisements<br>Folder', subtitle: 'Various', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo7.jpg', size: 80, aspectRatio: 0.85 }
+                // MINIMALISM - Small uniform sizes, maximum white space, clean gallery aesthetic
+                { number: 1, title: 'White Two-Piece Box', subtitle: 'Brian O\'Doherty, David Dalton, Lynn Letterman', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo1.gif', size: 65, aspectRatio: 1.15 },
+                { number: 2, title: 'Contents', subtitle: 'Brian O\'Doherty', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo2.gif', size: 60, aspectRatio: 1.0 },
+                { number: 3, title: 'Three Essays', subtitle: 'Barthes, Kubler, Sontag', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo3.gif', size: 70, aspectRatio: 0.95 },
+                { number: 4, title: 'Beckett/Gabo &<br>Pevsner Recording', subtitle: 'Samuel Beckett, Naum Gabo, Antoine Pevsner', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo4.gif', size: 65, aspectRatio: 1.1 },
+                { number: 5, title: 'Burroughs/Robbe-<br>Grillet Recording', subtitle: 'William S. Burroughs, Alain Robbe-Grillet', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo5.gif', size: 60, aspectRatio: 0.9 },
+                { number: 6, title: 'Feldman/Cage<br>Recording', subtitle: 'Morton Feldman, John Cage', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo6.gif', size: 65, aspectRatio: 1.2 },
+                { number: 7, title: 'Maze Model Parts', subtitle: 'Tony Smith', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo7.jpg', size: 70, aspectRatio: 1.0 },
+                { number: 8, title: 'Merce Cunningham<br>Recording', subtitle: 'Merce Cunningham', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo8.gif', size: 60, aspectRatio: 0.85 },
+                { number: 9, title: 'Duchamp and<br>Huelsenbeck Recording', subtitle: 'Marcel Duchamp, Richard Huelsenbeck', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo9.gif', size: 65, aspectRatio: 1.15 },
+                { number: 10, title: 'The Russian Desert', subtitle: 'Douglas MacAgy', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo1.gif', size: 60, aspectRatio: 0.95 },
+                { number: 11, title: 'Visual/Conceptual<br>Works', subtitle: 'Various Artists', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo2.gif', size: 70, aspectRatio: 1.1 },
+                { number: 12, title: 'Musical Scores', subtitle: 'Morton Feldman, John Cage', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo3.gif', size: 55, aspectRatio: 1.3 },
+                { number: 13, title: 'Drawings', subtitle: 'Tony Smith', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo4.gif', size: 65, aspectRatio: 0.9 },
+                { number: 14, title: 'Translation', subtitle: 'Richard Howard', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo5.gif', size: 55, aspectRatio: 1.0 },
+                { number: 15, title: 'Film Reel', subtitle: 'Richter, Moholy-Nagy, Morris, VanDerBeek, Rauschenberg', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo6.gif', size: 70, aspectRatio: 1.2 },
+                { number: 16, title: 'Advertisements<br>Folder', subtitle: 'Various', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo7.jpg', size: 55, aspectRatio: 0.85 }
             ],
             6: [
-                { number: 1, title: 'Envelope', subtitle: 'Ralph Ortiz', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 120, aspectRatio: 0.75 },
-                { number: 2, title: 'Peace Object', subtitle: 'Lil Picard', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 90, aspectRatio: 1.0 },
-                { number: 3, title: 'Sky/Change', subtitle: 'Geoffrey Hendricks', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 110, aspectRatio: 1.2 },
-                { number: 4, title: 'No', subtitle: 'Kate Millett', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 85, aspectRatio: 0.9 },
-                { number: 5, title: 'Push and Pull:<br>A Furniture Comedy', subtitle: 'Allan Kaprow', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 140, aspectRatio: 1.1 },
-                { number: 6, title: 'Program Notes<br>for "Soft Transformations"', subtitle: 'Nam June Paik, Charlotte Moorman, Takahiko Iimura, Jud Yalkut', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 160, aspectRatio: 0.85 },
-                { number: 7, title: 'The Diagram of<br>Projection', subtitle: 'Takahiko Iimura', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 95, aspectRatio: 1.0 },
-                { number: 8, title: 'Summer in<br>Easthampton Letter', subtitle: 'Ken Jacobs', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 105, aspectRatio: 1.15 },
-                { number: 9, title: 'Viking Dada', subtitle: 'Al Hansen', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 130, aspectRatio: 0.95 },
-                { number: 10, title: 'Divisions and Rubble', subtitle: 'Carolee Schneemann', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 100, aspectRatio: 1.2 },
-                { number: 11, title: 'Heavy Yoga', subtitle: 'Steve Rose', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 115, aspectRatio: 0.85 },
-                { number: 12, title: 'Destruction Theater<br>Manifesto', subtitle: 'Ralph Ortiz', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 145, aspectRatio: 1.0 },
-                { number: 13, title: 'Labyrinths and<br>Psychological Stress', subtitle: 'Jean Toche', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 125, aspectRatio: 1.1 },
-                { number: 14, title: 'Deteriorations', subtitle: 'Bici Hendricks', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 90, aspectRatio: 0.9 },
-                { number: 15, title: 'Some Notes', subtitle: 'Jon Hendricks', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 110, aspectRatio: 1.25 }
+                // PERFORMANCE ART - Energetic, dynamic: varied sizes reflecting performance energy
+                { number: 1, title: 'Envelope', subtitle: 'Ralph Ortiz', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 130, aspectRatio: 0.75 },
+                { number: 2, title: 'Peace Object', subtitle: 'Lil Picard', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 85, aspectRatio: 1.0 },
+                { number: 3, title: 'Sky/Change', subtitle: 'Geoffrey Hendricks', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 145, aspectRatio: 1.2 },
+                { number: 4, title: 'No', subtitle: 'Kate Millett', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 75, aspectRatio: 0.9 },
+                { number: 5, title: 'Push and Pull:<br>A Furniture Comedy', subtitle: 'Allan Kaprow', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 165, aspectRatio: 1.1 },
+                { number: 6, title: 'Program Notes<br>for "Soft Transformations"', subtitle: 'Nam June Paik, Charlotte Moorman, Takahiko Iimura, Jud Yalkut', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 155, aspectRatio: 0.85 },
+                { number: 7, title: 'The Diagram of<br>Projection', subtitle: 'Takahiko Iimura', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 90, aspectRatio: 1.0 },
+                { number: 8, title: 'Summer in<br>Easthampton Letter', subtitle: 'Ken Jacobs', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 100, aspectRatio: 1.15 },
+                { number: 9, title: 'Viking Dada', subtitle: 'Al Hansen', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 140, aspectRatio: 0.95 },
+                { number: 10, title: 'Divisions and Rubble', subtitle: 'Carolee Schneemann', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 120, aspectRatio: 1.2 },
+                { number: 11, title: 'Heavy Yoga', subtitle: 'Steve Rose', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 95, aspectRatio: 0.85 },
+                { number: 12, title: 'Destruction Theater<br>Manifesto', subtitle: 'Ralph Ortiz', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 170, aspectRatio: 1.0 },
+                { number: 13, title: 'Labyrinths and<br>Psychological Stress', subtitle: 'Jean Toche', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 110, aspectRatio: 1.1 },
+                { number: 14, title: 'Deteriorations', subtitle: 'Bici Hendricks', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 80, aspectRatio: 0.9 },
+                { number: 15, title: 'Some Notes', subtitle: 'Jon Hendricks', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 105, aspectRatio: 1.25 }
             ],
             7: [
-                { number: 1, title: 'Box', subtitle: 'Richard Smith & John Kosh', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif', size: 130, aspectRatio: 1.3 },
+                // BRITISH - Elegant, refined: medium sizes with subtle variation, sophisticated
+                { number: 1, title: 'Box', subtitle: 'Richard Smith & John Kosh', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif', size: 110, aspectRatio: 1.3 },
                 { number: 2, title: 'British Knickers', subtitle: 'Ossie Clark', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo2.gif', size: 100, aspectRatio: 0.95 },
-                { number: 3, title: 'Order Form', subtitle: 'Various', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo3.gif', size: 80, aspectRatio: 1.0 },
-                { number: 4, title: 'The Gay Atomic<br>Coloring Book', subtitle: 'Eduardo Paolozzi', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo4.gif', size: 160, aspectRatio: 1.2 },
-                { number: 5, title: 'Five Essays and<br>One Fiction', subtitle: 'Various Contributors', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif', size: 140, aspectRatio: 0.9 },
-                { number: 6, title: 'Souvenirs 1', subtitle: 'Peter Blake', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo2.gif', size: 110, aspectRatio: 1.1 },
+                { number: 3, title: 'Order Form', subtitle: 'Various', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo3.gif', size: 85, aspectRatio: 1.0 },
+                { number: 4, title: 'The Gay Atomic<br>Coloring Book', subtitle: 'Eduardo Paolozzi', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo4.gif', size: 130, aspectRatio: 1.2 },
+                { number: 5, title: 'Five Essays and<br>One Fiction', subtitle: 'Various Contributors', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif', size: 115, aspectRatio: 0.9 },
+                { number: 6, title: 'Souvenirs 1', subtitle: 'Peter Blake', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo2.gif', size: 105, aspectRatio: 1.1 },
                 { number: 7, title: 'Souvenirs 2', subtitle: 'Peter Blake', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo3.gif', size: 95, aspectRatio: 1.15 },
-                { number: 8, title: 'The Lennon<br>Diary 1969', subtitle: 'John Lennon', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo4.gif', size: 170, aspectRatio: 1.0 },
+                { number: 8, title: 'The Lennon<br>Diary 1969', subtitle: 'John Lennon', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo4.gif', size: 140, aspectRatio: 1.0 },
                 { number: 9, title: 'Lyrics Folder', subtitle: 'Various', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif', size: 90, aspectRatio: 0.85 },
-                { number: 10, title: 'Phonograph<br>Recording 1', subtitle: 'John Tavener & Christopher Logue', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo2.gif', size: 120, aspectRatio: 1.25 },
-                { number: 11, title: 'Phonograph<br>Recording 2', subtitle: 'Yoko Ono & John Lennon', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo3.gif', size: 150, aspectRatio: 0.95 },
-                { number: 12, title: 'Europa & Her Bull', subtitle: 'John Furnival', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo4.gif', size: 105, aspectRatio: 1.3 },
+                { number: 10, title: 'Phonograph<br>Recording 1', subtitle: 'John Tavener & Christopher Logue', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo2.gif', size: 110, aspectRatio: 1.25 },
+                { number: 11, title: 'Phonograph<br>Recording 2', subtitle: 'Yoko Ono & John Lennon', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo3.gif', size: 125, aspectRatio: 0.95 },
+                { number: 12, title: 'Europa & Her Bull', subtitle: 'John Furnival', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo4.gif', size: 100, aspectRatio: 1.3 },
                 { number: 13, title: 'Wave/rock', subtitle: 'Ian Hamilton Finlay', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif', size: 85, aspectRatio: 1.1 },
-                { number: 14, title: 'Notes on<br>Rumpelstiltskin', subtitle: 'David Hockney', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo2.gif', size: 135, aspectRatio: 0.9 }
+                { number: 14, title: 'Notes on<br>Rumpelstiltskin', subtitle: 'David Hockney', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo2.gif', size: 120, aspectRatio: 0.9 }
             ],
             8: [
-                { number: 1, title: 'Folder', subtitle: 'Jo Baer', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 120, aspectRatio: 0.85 },
-                { number: 2, title: 'In Place of a Lecture', subtitle: 'Eleanor Antin & David Antin', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 140, aspectRatio: 1.0 },
-                { number: 3, title: 'Hot/Cold Book', subtitle: 'Terry Atkinson & Michael Baldwin', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 100, aspectRatio: 1.2 },
-                { number: 4, title: 'Musical Score', subtitle: 'Philip Glass', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 110, aspectRatio: 0.9 },
-                { number: 5, title: 'Phonograph<br>Recording', subtitle: 'Jackson MacLow & La Monte Young', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 130, aspectRatio: 1.1 },
-                { number: 6, title: 'Sculptures/Audio', subtitle: 'Richard Serra & Steve Reich', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 150, aspectRatio: 0.95 },
-                { number: 7, title: 'Notes', subtitle: 'La Monte Young', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 85, aspectRatio: 1.15 },
-                { number: 8, title: 'Three Distributions', subtitle: 'Yvonne Rainer', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 95, aspectRatio: 1.0 },
-                { number: 9, title: 'Art & Vision', subtitle: 'Jo Baer', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 125, aspectRatio: 1.25 },
-                { number: 10, title: 'Poetry Instructions', subtitle: 'Jackson MacLow', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 105, aspectRatio: 0.85 },
-                { number: 11, title: 'Environmental Works', subtitle: 'Dennis Oppenheim & Robert Morris', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 160, aspectRatio: 1.1 },
-                { number: 12, title: 'Narrative Text', subtitle: 'Robert Smithson', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 135, aspectRatio: 0.9 },
-                { number: 13, title: 'Photography', subtitle: 'Edward Ruscha', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 145, aspectRatio: 1.2 },
-                { number: 14, title: 'Subscription Form', subtitle: 'Mail Order', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 90, aspectRatio: 1.0 }
+                // CONCEPTUAL ART - Small, document-like: intellectual, text-based aesthetic
+                { number: 1, title: 'Folder', subtitle: 'Jo Baer', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 80, aspectRatio: 0.85 },
+                { number: 2, title: 'In Place of a Lecture', subtitle: 'Eleanor Antin & David Antin', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 85, aspectRatio: 1.0 },
+                { number: 3, title: 'Hot/Cold Book', subtitle: 'Terry Atkinson & Michael Baldwin', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 75, aspectRatio: 1.2 },
+                { number: 4, title: 'Musical Score', subtitle: 'Philip Glass', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 80, aspectRatio: 0.9 },
+                { number: 5, title: 'Phonograph<br>Recording', subtitle: 'Jackson MacLow & La Monte Young', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 90, aspectRatio: 1.1 },
+                { number: 6, title: 'Sculptures/Audio', subtitle: 'Richard Serra & Steve Reich', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 85, aspectRatio: 0.95 },
+                { number: 7, title: 'Notes', subtitle: 'La Monte Young', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 70, aspectRatio: 1.15 },
+                { number: 8, title: 'Three Distributions', subtitle: 'Yvonne Rainer', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 75, aspectRatio: 1.0 },
+                { number: 9, title: 'Art & Vision', subtitle: 'Jo Baer', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 80, aspectRatio: 1.25 },
+                { number: 10, title: 'Poetry Instructions', subtitle: 'Jackson MacLow', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 70, aspectRatio: 0.85 },
+                { number: 11, title: 'Environmental Works', subtitle: 'Dennis Oppenheim & Robert Morris', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 95, aspectRatio: 1.1 },
+                { number: 12, title: 'Narrative Text', subtitle: 'Robert Smithson', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 85, aspectRatio: 0.9 },
+                { number: 13, title: 'Photography', subtitle: 'Edward Ruscha', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 90, aspectRatio: 1.2 },
+                { number: 14, title: 'Subscription Form', subtitle: 'Mail Order', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 65, aspectRatio: 1.0 }
             ],
             9: [
-                { number: 1, title: 'Dream of<br>Goeralegan', subtitle: 'Don Snyder', imageUrl: 'https://ubu.com/aspen/aspen9/images/goeleregan02.gif', size: 200, aspectRatio: 1.25 },
-                { number: 2, title: 'From The Invasion of<br>Thunderbolt Pagoda', subtitle: 'Ira Cohen & Bill Devore', imageUrl: 'https://ubu.com/aspen/aspen9/images/invasionTitle.gif', size: 90, aspectRatio: 1.4 },
-                { number: 3, title: 'Musical Scores<br>and Glyphs', subtitle: 'Aymon de Sales', imageUrl: 'https://ubu.com/aspen/aspen9/images/musical_small.gif', size: 180, aspectRatio: 0.75 },
-                { number: 4, title: 'Triptych', subtitle: 'Dale Wilbourn', imageUrl: 'https://ubu.com/aspen/aspen9/images/triptych1.jpg', size: 125, aspectRatio: 1.35 },
-                { number: 5, title: 'Lumagraphs', subtitle: 'Don Snyder', imageUrl: 'https://ubu.com/aspen/aspen9/images/luma01.jpg', size: 85, aspectRatio: 0.85 },
-                { number: 6, title: 'Benno<br>Friedman\'s Westerns', subtitle: 'Benno Friedman', imageUrl: 'https://ubu.com/aspen/aspen9/images/benno_01.jpg', size: 70, aspectRatio: 1.15 },
+                // PSYCHEDELIC - Organic, flowing: varied sizes with natural, dreamy variation
+                { number: 1, title: 'Dream of<br>Goeralegan', subtitle: 'Don Snyder', imageUrl: 'https://ubu.com/aspen/aspen9/images/goeleregan02.gif', size: 165, aspectRatio: 1.25 },
+                { number: 2, title: 'From The Invasion of<br>Thunderbolt Pagoda', subtitle: 'Ira Cohen & Bill Devore', imageUrl: 'https://ubu.com/aspen/aspen9/images/invasionTitle.gif', size: 100, aspectRatio: 1.4 },
+                { number: 3, title: 'Musical Scores<br>and Glyphs', subtitle: 'Aymon de Sales', imageUrl: 'https://ubu.com/aspen/aspen9/images/musical_small.gif', size: 145, aspectRatio: 0.75 },
+                { number: 4, title: 'Triptych', subtitle: 'Dale Wilbourn', imageUrl: 'https://ubu.com/aspen/aspen9/images/triptych1.jpg', size: 120, aspectRatio: 1.35 },
+                { number: 5, title: 'Lumagraphs', subtitle: 'Don Snyder', imageUrl: 'https://ubu.com/aspen/aspen9/images/luma01.jpg', size: 90, aspectRatio: 0.85 },
+                { number: 6, title: 'Benno<br>Friedman\'s Westerns', subtitle: 'Benno Friedman', imageUrl: 'https://ubu.com/aspen/aspen9/images/benno_01.jpg', size: 110, aspectRatio: 1.15 },
                 { number: 7, title: 'Letter to<br>Diane and Shelley', subtitle: 'Vali Myers', imageUrl: 'https://ubu.com/aspen/aspen9/images/vali1.jpg', size: 155, aspectRatio: 0.7 },
-                { number: 8, title: 'Poetry Sheet', subtitle: 'Gerard Malanga', imageUrl: 'https://ubu.com/aspen/aspen9/images/poetryMalanga_02.jpg', size: 80, aspectRatio: 1.3 },
-                { number: 9, title: 'The Soul of the Word', subtitle: 'Marian Zazeela', imageUrl: 'https://ubu.com/aspen/aspen9/images/soul1.gif', size: 145, aspectRatio: 0.8 },
-                { number: 10, title: 'Dream Music', subtitle: 'Terry Riley', imageUrl: 'https://ubu.com/aspen/aspen9/images/riley.gif', size: 100, aspectRatio: 1.2 },
-                { number: 11, title: 'Audio: Joyous Lake', subtitle: 'Christopher Tree', imageUrl: 'https://ubu.com/aspen/aspen9/images/audio9a.gif', size: 170, aspectRatio: 0.9 },
-                { number: 12, title: 'Sentimental<br>Metaphrastic', subtitle: 'Lionel Ziprin', imageUrl: 'https://ubu.com/aspen/aspen9/images/sentimental1.jpg', size: 105, aspectRatio: 1.1 }
+                { number: 8, title: 'Poetry Sheet', subtitle: 'Gerard Malanga', imageUrl: 'https://ubu.com/aspen/aspen9/images/poetryMalanga_02.jpg', size: 85, aspectRatio: 1.3 },
+                { number: 9, title: 'The Soul of the Word', subtitle: 'Marian Zazeela', imageUrl: 'https://ubu.com/aspen/aspen9/images/soul1.gif', size: 135, aspectRatio: 0.8 },
+                { number: 10, title: 'Dream Music', subtitle: 'Terry Riley', imageUrl: 'https://ubu.com/aspen/aspen9/images/riley.gif', size: 105, aspectRatio: 1.2 },
+                { number: 11, title: 'Audio: Joyous Lake', subtitle: 'Christopher Tree', imageUrl: 'https://ubu.com/aspen/aspen9/images/audio9a.gif', size: 150, aspectRatio: 0.9 },
+                { number: 12, title: 'Sentimental<br>Metaphrastic', subtitle: 'Lionel Ziprin', imageUrl: 'https://ubu.com/aspen/aspen9/images/sentimental1.jpg', size: 95, aspectRatio: 1.1 }
             ],
             10: [
-                { number: 1, title: 'Clearing Autumn Skies', subtitle: 'Kuo Hsi & Allen Atwell', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 140, aspectRatio: 0.95 },
-                { number: 2, title: 'Thou Art That', subtitle: 'Michael Thomas & Kenneth Metzner', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 110, aspectRatio: 1.1 },
-                { number: 3, title: 'The Yama Tanka', subtitle: 'Allen Atwell', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 100, aspectRatio: 0.9 },
-                { number: 4, title: 'Indian Miniature<br>Paintings', subtitle: 'Allen Atwell', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 130, aspectRatio: 1.2 },
-                { number: 5, title: 'First Time Round', subtitle: 'Gary Snyder', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 150, aspectRatio: 0.85 },
-                { number: 6, title: 'Monkeys', subtitle: 'Hasegawa Tokaku', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 120, aspectRatio: 1.0 },
-                { number: 7, title: 'Waves', subtitle: 'Ogata Korin', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 95, aspectRatio: 1.15 },
-                { number: 8, title: 'The Idea In the<br>Brush', subtitle: 'Ching Ying', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 105, aspectRatio: 1.25 },
-                { number: 9, title: 'A Mountain Village<br>in Clearing Mist', subtitle: 'Ying Yu-Chien & Osvald Siren', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 135, aspectRatio: 0.9 },
-                { number: 10, title: 'Tagasode<br>(Whose Sleeves?)', subtitle: 'Anonymous', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 115, aspectRatio: 1.1 },
-                { number: 11, title: 'Noh and<br>Kyogen Plays', subtitle: 'Anonymous', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 125, aspectRatio: 0.95 },
-                { number: 12, title: 'Treatise on<br>Understanding', subtitle: 'Tung Ch\'i-ch\'ang', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 145, aspectRatio: 1.0 }
+                // JAPANESE - Small, harmonious: zen-like consistency, tranquil uniform sizes
+                { number: 1, title: 'Clearing Autumn Skies', subtitle: 'Kuo Hsi & Allen Atwell', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 90, aspectRatio: 0.95 },
+                { number: 2, title: 'Thou Art That', subtitle: 'Michael Thomas & Kenneth Metzner', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 85, aspectRatio: 1.1 },
+                { number: 3, title: 'The Yama Tanka', subtitle: 'Allen Atwell', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 80, aspectRatio: 0.9 },
+                { number: 4, title: 'Indian Miniature<br>Paintings', subtitle: 'Allen Atwell', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 95, aspectRatio: 1.2 },
+                { number: 5, title: 'First Time Round', subtitle: 'Gary Snyder', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 85, aspectRatio: 0.85 },
+                { number: 6, title: 'Monkeys', subtitle: 'Hasegawa Tokaku', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 90, aspectRatio: 1.0 },
+                { number: 7, title: 'Waves', subtitle: 'Ogata Korin', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 80, aspectRatio: 1.15 },
+                { number: 8, title: 'The Idea In the<br>Brush', subtitle: 'Ching Ying', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 85, aspectRatio: 1.25 },
+                { number: 9, title: 'A Mountain Village<br>in Clearing Mist', subtitle: 'Ying Yu-Chien & Osvald Siren', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 95, aspectRatio: 0.9 },
+                { number: 10, title: 'Tagasode<br>(Whose Sleeves?)', subtitle: 'Anonymous', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 80, aspectRatio: 1.1 },
+                { number: 11, title: 'Noh and<br>Kyogen Plays', subtitle: 'Anonymous', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 90, aspectRatio: 0.95 },
+                { number: 12, title: 'Treatise on<br>Understanding', subtitle: 'Tung Ch\'i-ch\'ang', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 85, aspectRatio: 1.0 }
             ]
         };
 
@@ -962,116 +969,146 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
         let currentItem = null;
         let selectedFolderNumber = null;
 
+        // Generate grid-based positions for mobile - guaranteed no overlaps
+        // About files are placed in center, issue folders around them
+        function generateMobileGridPositions(items) {
+            const positions = new Array(items.length).fill(null);
+
+            // Separate about files and issue folders
+            const aboutItems = [];
+            const issueItems = [];
+            items.forEach((item, index) => {
+                if (item.number === 'doc1' || item.number === 'doc2' || item.number === 'doc3') {
+                    aboutItems.push({ item, index });
+                } else {
+                    issueItems.push({ item, index });
+                }
+            });
+
+            // Define usable area
+            const paddingTop = 0.10;
+            const paddingBottom = 0.05;
+            const paddingLeft = 0.05;
+            const paddingRight = 0.05;
+
+            // Create a 3x5 grid (15 cells for 13 items)
+            const cols = 3;
+            const rows = 5;
+
+            const usableWidth = 1 - paddingLeft - paddingRight;
+            const usableHeight = 1 - paddingTop - paddingBottom;
+
+            const cellWidth = usableWidth / cols;
+            const cellHeight = usableHeight / rows;
+
+            // Helper to get cell position with jitter
+            function getCellPosition(row, col) {
+                const jitterX = (Math.random() - 0.5) * cellWidth * 0.35;
+                const jitterY = (Math.random() - 0.5) * cellHeight * 0.2;
+                return {
+                    x: paddingLeft + (col + 0.5) * cellWidth + jitterX,
+                    y: paddingTop + (row + 0.5) * cellHeight + jitterY
+                };
+            }
+
+            // Place about files in horizontal center row (row 2) - spread across all 3 columns
+            // doc1 (About ASPEN) should always be leftmost so it's read first
+            const centerCells = [
+                { row: 2, col: 0 },  // Center-left (reserved for doc1)
+                { row: 2, col: 1 },  // Center-middle
+                { row: 2, col: 2 }   // Center-right
+            ];
+
+            // Sort aboutItems to ensure doc1 is first
+            aboutItems.sort((a, b) => {
+                if (a.item.number === 'doc1') return -1;
+                if (b.item.number === 'doc1') return 1;
+                return Math.random() - 0.5; // Random order for doc2 and doc3
+            });
+
+            // Shuffle only the middle and right cells for doc2/doc3
+            const remainingCells = [centerCells[1], centerCells[2]];
+            remainingCells.sort(() => Math.random() - 0.5);
+
+            // Place about files in center cells (doc1 gets leftmost, others get shuffled middle/right)
+            aboutItems.forEach((aboutItem, i) => {
+                let cell;
+                if (i === 0) {
+                    cell = centerCells[0]; // doc1 always gets leftmost
+                } else {
+                    cell = remainingCells[i - 1]; // doc2/doc3 get random middle/right
+                }
+                positions[aboutItem.index] = getCellPosition(cell.row, cell.col);
+            });
+
+            // Define outer cells for issue folders (all rows except center row 2)
+            const outerCells = [
+                { row: 0, col: 0 }, { row: 0, col: 1 }, { row: 0, col: 2 },  // Top row
+                { row: 1, col: 0 }, { row: 1, col: 1 }, { row: 1, col: 2 },  // Second row
+                { row: 3, col: 0 }, { row: 3, col: 1 }, { row: 3, col: 2 },  // Fourth row
+                { row: 4, col: 0 }, { row: 4, col: 1 }, { row: 4, col: 2 }   // Bottom row
+            ];
+
+            // Shuffle outer cells for randomness
+            outerCells.sort(() => Math.random() - 0.5);
+
+            // Place issue folders in outer cells
+            issueItems.forEach((issueItem, i) => {
+                if (i < outerCells.length) {
+                    const cell = outerCells[i];
+                    positions[issueItem.index] = getCellPosition(cell.row, cell.col);
+                }
+            });
+
+            return positions;
+        }
+
         // Generate random positions for desktop folders
         // Rules:
         // 1. About files (doc1, doc2, doc3) are placed in the center region
-        // 2. Issue folders (1-10) are distributed around them, filling the space
-        // 3. Some overlap is intentionally allowed for a cluttered desktop feel
+        // 2. Issue folders (1-10) are distributed around them in a grid pattern with jitter
+        // 3. Grid ensures balanced space distribution while jitter adds organic feel
         function generateRandomFolderPositions(items, containerWidth, containerHeight, scaleFactor) {
             const positions = [];
+            const isMobileView = isMobile();
+
+            // On mobile, use a completely different grid-based approach to guarantee no overlaps
+            if (isMobileView) {
+                return generateMobileGridPositions(items);
+            }
+
             // Padding values - generous margins to prevent folder cutoff
             const paddingTop = 0.22;    // 22% from top (below header + space for large folders)
             const paddingBottom = 0.18; // 18% from bottom (account for folder labels)
             const paddingLeft = 0.08;   // 8% from left edge
             const paddingRight = 0.08;  // 8% from right edge
 
-            // Define center region for "about" files (doc1, doc2, doc3)
-            // Centered in the visible area (shifted down due to larger top padding)
-            const centerRegion = {
-                minX: 0.38,
-                maxX: 0.62,
-                minY: 0.45,
-                maxY: 0.65
-            };
-
-            // Define outer region for issue folders (surrounding the center)
-            // All zones respect padding and stay away from center
-            const outerZones = [
-                { minX: paddingLeft, maxX: 0.30, minY: paddingTop, maxY: 0.42 },                // Top-left
-                { minX: 0.35, maxX: 0.65, minY: paddingTop, maxY: 0.38 },                       // Top-center
-                { minX: 0.70, maxX: 1 - paddingRight, minY: paddingTop, maxY: 0.42 },           // Top-right
-                { minX: paddingLeft, maxX: 0.28, minY: 0.42, maxY: 0.68 },                      // Middle-left
-                { minX: 0.72, maxX: 1 - paddingRight, minY: 0.42, maxY: 0.68 },                 // Middle-right
-                { minX: paddingLeft, maxX: 0.30, minY: 0.68, maxY: 1 - paddingBottom },         // Bottom-left
-                { minX: 0.35, maxX: 0.65, minY: 0.72, maxY: 1 - paddingBottom },                // Bottom-center
-                { minX: 0.70, maxX: 1 - paddingRight, minY: 0.68, maxY: 1 - paddingBottom },    // Bottom-right
-                { minX: 0.15, maxX: 0.32, minY: 0.32, maxY: 0.50 },                             // Inner top-left
-                { minX: 0.68, maxX: 0.85, minY: 0.58, maxY: 0.75 }                              // Inner bottom-right
+            // Define zones for issue folders - distributed around the about files
+            // Zones overlap slightly to allow folders to cluster naturally
+            // About files are at x: 0.32-0.68, y: 0.44-0.60 - zones keep large distance from them
+            const issueZones = [
+                // Top row - 3 overlapping zones (stay well above about files)
+                { minX: paddingLeft, maxX: 0.35, minY: paddingTop, maxY: 0.32 },        // Top-left
+                { minX: 0.25, maxX: 0.75, minY: paddingTop, maxY: 0.28 },               // Top-center
+                { minX: 0.65, maxX: 1 - paddingRight, minY: paddingTop, maxY: 0.32 },   // Top-right
+                // Middle row - 2 side zones (keep far from center horizontally)
+                { minX: paddingLeft, maxX: 0.18, minY: 0.28, maxY: 0.76 },              // Middle-left
+                { minX: 0.82, maxX: 1 - paddingRight, minY: 0.28, maxY: 0.76 },         // Middle-right
+                // Bottom row - 3 overlapping zones (stay well below about files)
+                { minX: paddingLeft, maxX: 0.35, minY: 0.74, maxY: 1 - paddingBottom }, // Bottom-left
+                { minX: 0.25, maxX: 0.75, minY: 0.78, maxY: 1 - paddingBottom },        // Bottom-center
+                { minX: 0.65, maxX: 1 - paddingRight, minY: 0.74, maxY: 1 - paddingBottom }, // Bottom-right
+                // Corner zones (diagonal from about files)
+                { minX: 0.12, maxX: 0.26, minY: 0.26, maxY: 0.38 },                     // Upper-inner-left
+                { minX: 0.74, maxX: 0.88, minY: 0.66, maxY: 0.78 }                      // Lower-inner-right
             ];
 
-            // Shuffle zones for randomness in which issue goes where
-            const shuffledZones = [...outerZones].sort(() => Math.random() - 0.5);
+            // Shuffle zones for randomness
+            const shuffledZones = [...issueZones].sort(() => Math.random() - 0.5);
 
-            // Track placed positions for controlled overlap
-            const placedPositions = [];
-
-            // Helper: Generate random position within a region
-            function randomInRegion(region) {
-                return {
-                    x: region.minX + Math.random() * (region.maxX - region.minX),
-                    y: region.minY + Math.random() * (region.maxY - region.minY)
-                };
-            }
-
-            // Helper: Add slight jitter for organic feel
-            function addJitter(pos, amount = 0.05) {
-                return {
-                    x: Math.max(paddingLeft, Math.min(1 - paddingRight, pos.x + (Math.random() - 0.5) * amount)),
-                    y: Math.max(paddingTop, Math.min(1 - paddingBottom, pos.y + (Math.random() - 0.5) * amount))
-                };
-            }
-
-            // Track about file positions separately for radius enforcement
-            const aboutPositions = [];
-            const aboutRadius = 0.25; // Protected radius around about files (25% of screen)
-
-            // Helper: Check if position is too close to about files
-            function isTooCloseToAboutFiles(pos) {
-                for (const aboutPos of aboutPositions) {
-                    const dx = pos.x - aboutPos.x;
-                    const dy = pos.y - aboutPos.y;
-                    const distance = Math.sqrt(dx * dx + dy * dy);
-                    if (distance < aboutRadius) {
-                        return true; // Too close to an about file
-                    }
-                }
-                return false;
-            }
-
-            // Helper: Check overlap between issue folders
-            // Ensures no folder is completely hidden by others
-            function checkIssueOverlap(newPos) {
-                const minVisibleDistance = 0.04; // Absolute minimum - prevents complete overlap
-                const partialOverlapDistance = 0.08; // Distance for partial overlap
-                const maxPartialOverlaps = 2; // Max folders that can partially overlap this one
-
-                let veryCloseCount = 0; // Folders that are too close (would hide this one)
-                let partialOverlapCount = 0;
-
-                for (const placed of placedPositions) {
-                    const dx = newPos.x - placed.x;
-                    const dy = newPos.y - placed.y;
-                    const distance = Math.sqrt(dx * dx + dy * dy);
-
-                    // Prevent complete overlap - folders must be at least minVisibleDistance apart
-                    if (distance < minVisibleDistance) {
-                        veryCloseCount++;
-                        // Never allow more than 1 folder to be extremely close
-                        if (veryCloseCount > 1) {
-                            return false;
-                        }
-                    }
-
-                    // Track partial overlaps
-                    if (distance < partialOverlapDistance) {
-                        partialOverlapCount++;
-                        if (partialOverlapCount > maxPartialOverlaps) {
-                            return false; // Too many overlapping folders
-                        }
-                    }
-                }
-                return true;
-            }
+            // Track all placed positions with their sizes
+            const placedFolders = []; // { pos: {x, y}, size: number }
+            const minFolderDistance = 0.03; // Base minimum distance
 
             // Separate items into about files and issue folders
             const aboutItems = [];
@@ -1085,108 +1122,122 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                 }
             });
 
-            // Shuffle issue items for random distribution
-            issueItems.sort(() => Math.random() - 0.5);
-
             // Initialize positions array with nulls
             for (let i = 0; i < items.length; i++) {
                 positions[i] = null;
             }
 
-            // Place about files in center region with random positions
-            // but maintain minimum distance between them
-            const aboutMinDistance = 0.10; // Minimum distance between about files (10% of screen)
-            const centerBounds = {
-                minX: 0.38,
-                maxX: 0.62,
-                minY: 0.45,  // Centered in visible area (shifted down for top padding)
-                maxY: 0.65
-            };
-
-            // Helper: Generate random position within center bounds
-            function randomInCenter() {
+            // Helper: Generate random position within a zone
+            function randomInZone(zone) {
                 return {
-                    x: centerBounds.minX + Math.random() * (centerBounds.maxX - centerBounds.minX),
-                    y: centerBounds.minY + Math.random() * (centerBounds.maxY - centerBounds.minY)
+                    x: zone.minX + Math.random() * (zone.maxX - zone.minX),
+                    y: zone.minY + Math.random() * (zone.maxY - zone.minY)
                 };
             }
 
-            // Helper: Check if position respects minimum distance from other about files
-            function respectsAboutDistance(pos) {
-                for (const otherPos of aboutPositions) {
-                    const dx = pos.x - otherPos.x;
-                    const dy = pos.y - otherPos.y;
+            // Helper: Check if a large folder would hide a small folder
+            // Returns true if placement is problematic
+            function wouldHideSmallFolder(pos, newSize) {
+                for (const placed of placedFolders) {
+                    const dx = pos.x - placed.pos.x;
+                    const dy = pos.y - placed.pos.y;
                     const distance = Math.sqrt(dx * dx + dy * dy);
-                    if (distance < aboutMinDistance) {
-                        return false;
+
+                    // Calculate size difference - if one is much larger than other
+                    const sizeDiff = Math.abs(newSize - placed.size);
+                    const largerSize = Math.max(newSize, placed.size);
+                    const smallerSize = Math.min(newSize, placed.size);
+
+                    // If there's a significant size difference (ratio > 1.4)
+                    // require more distance to prevent hiding
+                    if (largerSize / smallerSize > 1.4) {
+                        // Require distance proportional to size difference
+                        const requiredDistance = 0.06 + (sizeDiff / 1500);
+                        if (distance < requiredDistance) {
+                            return true;
+                        }
+                    } else {
+                        // Similar sizes can overlap more
+                        if (distance < minFolderDistance) {
+                            return true;
+                        }
                     }
                 }
-                return true;
+                return false;
             }
 
-            // Place each about file with random position, respecting minimum distance
+            // Place about files in center region with random positions
+            // Centered roughly in x: 0.30-0.70, y: 0.42-0.62
+            const aboutPositionsTemp = [];
+            const aboutBounds = {
+                minX: 0.32,
+                maxX: 0.68,
+                minY: 0.44,
+                maxY: 0.60
+            };
+            const aboutMinDistance = 0.12; // Minimum distance between about files
+
+            // Helper to check distance from other about files
+            function isTooCloseToAbout(pos, placedAbout) {
+                for (const other of placedAbout) {
+                    const dx = pos.x - other.x;
+                    const dy = pos.y - other.y;
+                    if (Math.sqrt(dx * dx + dy * dy) < aboutMinDistance) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            // Generate random positions for about files
+            const aboutPlacedPositions = [];
+            const aboutSize = 85; // About files have size 85
             aboutItems.forEach((aboutItem) => {
                 let pos;
                 let attempts = 0;
-                const maxAttempts = 50;
-
-                // Try to find a valid random position
                 do {
-                    pos = randomInCenter();
-                    attempts++;
-                } while (!respectsAboutDistance(pos) && attempts < maxAttempts);
-
-                // If couldn't find valid position, use fallback with angle-based placement
-                if (!respectsAboutDistance(pos) && aboutPositions.length > 0) {
-                    const angle = (aboutPositions.length * 2.094) + (Math.random() * 0.5); // ~120° apart + randomness
-                    const radius = aboutMinDistance + Math.random() * 0.05;
                     pos = {
-                        x: 0.5 + Math.cos(angle) * radius,
-                        y: 0.5 + Math.sin(angle) * radius
+                        x: aboutBounds.minX + Math.random() * (aboutBounds.maxX - aboutBounds.minX),
+                        y: aboutBounds.minY + Math.random() * (aboutBounds.maxY - aboutBounds.minY)
                     };
-                    // Clamp to center bounds
-                    pos.x = Math.max(centerBounds.minX, Math.min(centerBounds.maxX, pos.x));
-                    pos.y = Math.max(centerBounds.minY, Math.min(centerBounds.maxY, pos.y));
-                }
+                    attempts++;
+                } while (isTooCloseToAbout(pos, aboutPlacedPositions) && attempts < 50);
 
-                positions[aboutItem.index] = pos;
-                aboutPositions.push(pos); // Track for radius enforcement and distance checks
+                aboutPositionsTemp.push({ aboutItem, pos });
+                aboutPlacedPositions.push(pos);
+                placedFolders.push({ pos, size: aboutSize });
             });
 
-            // Place issue folders in outer zones, respecting about file radius
+            // Sort by x position and ensure doc1 gets leftmost
+            aboutPositionsTemp.sort((a, b) => a.pos.x - b.pos.x);
+            const doc1Entry = aboutPositionsTemp.find(e => e.aboutItem.item.number === 'doc1');
+
+            if (doc1Entry && doc1Entry !== aboutPositionsTemp[0]) {
+                const leftmostPos = aboutPositionsTemp[0].pos;
+                const doc1Pos = doc1Entry.pos;
+                aboutPositionsTemp[0].pos = doc1Pos;
+                doc1Entry.pos = leftmostPos;
+            }
+
+            aboutPositionsTemp.forEach(({ aboutItem, pos }) => {
+                positions[aboutItem.index] = pos;
+            });
+
+            // Place issue folders in zones - one folder per zone with random position within
+            // Check for size differences to prevent large folders hiding small ones
             issueItems.forEach((issueItem, i) => {
                 const zone = shuffledZones[i % shuffledZones.length];
+                const folderSize = issueItem.item.size;
                 let pos;
                 let attempts = 0;
-                const maxAttempts = 30; // More attempts to find valid position
 
-                // Try to find a position outside the about files' radius
                 do {
-                    pos = randomInRegion(zone);
-                    pos = addJitter(pos, 0.05);
+                    pos = randomInZone(zone);
                     attempts++;
-                } while ((isTooCloseToAboutFiles(pos) || !checkIssueOverlap(pos)) && attempts < maxAttempts);
-
-                // If still too close after max attempts, push it away from center
-                if (isTooCloseToAboutFiles(pos)) {
-                    const centerX = 0.5;
-                    const centerY = 0.5;
-                    const dx = pos.x - centerX;
-                    const dy = pos.y - centerY;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist > 0) {
-                        // Push outward from center
-                        const pushDistance = aboutRadius + 0.05;
-                        pos.x = centerX + (dx / dist) * pushDistance;
-                        pos.y = centerY + (dy / dist) * pushDistance;
-                        // Clamp to bounds
-                        pos.x = Math.max(paddingLeft, Math.min(1 - paddingRight, pos.x));
-                        pos.y = Math.max(paddingTop, Math.min(1 - paddingBottom, pos.y));
-                    }
-                }
+                } while (wouldHideSmallFolder(pos, folderSize) && attempts < 50);
 
                 positions[issueItem.index] = pos;
-                placedPositions.push(pos);
+                placedFolders.push({ pos, size: folderSize });
             });
 
             return positions;
@@ -2094,6 +2145,9 @@ contents.`
             }
         }
 
+        // Track desktop panels that should be preserved when navigating to issues
+        let desktopPanelsHidden = false;
+
         function openIssuePane(issueNumber, skipHistoryPush = false) {
             currentIssueNumber = issueNumber;
             applyIssueTheme(issueNumber);
@@ -2103,6 +2157,28 @@ contents.`
 
             const issue = items.find(i => i.number === issueNumber);
             if (!issue) return;
+
+            // Hide any desktop panels (doc1, doc2, doc3 panels) but don't remove them
+            // These will be shown again when returning to the desktop
+            const desktopPanels = document.querySelectorAll('.file-panel[id^="panel-doc"]');
+            desktopPanels.forEach(panel => {
+                panel.dataset.hiddenForIssue = 'true';
+                panel.style.display = 'none';
+            });
+            if (desktopPanels.length > 0) {
+                desktopPanelsHidden = true;
+            }
+
+            // Hide panels from other issues, show panels from this issue
+            const allIssuePanels = document.querySelectorAll('.file-panel[id^="panel-issue"]');
+            allIssuePanels.forEach(panel => {
+                // Check if this panel belongs to the current issue
+                if (panel.id.includes(`panel-issue${issueNumber}-`)) {
+                    panel.style.display = ''; // Show panels for this issue
+                } else {
+                    panel.style.display = 'none'; // Hide panels from other issues
+                }
+            });
 
             paneTitle.textContent = `ISSUE ${issueNumber} — ${issue.title.toUpperCase()}`;
 
@@ -2138,61 +2214,135 @@ contents.`
                     scaleFactor = Math.max(0.35, currentWidth / 1400);
                 }
                 
-                // Generate positions for content folders - MESSY BUT ORGANIZED LAYOUT
-                // Similar to desktop: grid-based with controlled randomness
-                const numItems = content.length;
+                // Generate positions for content folders
+                // Use percentage-based padding like the main desktop
+                const paddingLeft = containerWidth * 0.08;
+                const paddingRight = containerWidth * 0.08;
+                const paddingTop = containerHeight * 0.08;
+                const paddingBottom = containerHeight * 0.15; // More bottom padding for labels
+                const usableWidth = containerWidth - paddingLeft - paddingRight;
+                const usableHeight = containerHeight - paddingTop - paddingBottom;
 
-                // Create a flexible grid based on number of items
-                const cols = Math.ceil(Math.sqrt(numItems * 1.5));
-                const rows = Math.ceil(numItems / cols);
-                const cellWidth = containerWidth / cols;
-                const cellHeight = containerHeight / rows;
+                // Issue-specific layout RULES
+                // type: 'grid' = fixed neat grid, 'random' = random with spacing rules
+                // minDistanceFactor: how close items can be (lower = can overlap more)
+                const layoutRules = {
+                    1: { type: 'grid' },  // Groundbreakers - neat iPhone-like grid
+                    2: { type: 'random', minDistanceFactor: 1.2 },  // White Box - gallery spacing
+                    3: { type: 'random', minDistanceFactor: 0.3 },  // Pop Art - tight, overlaps OK
+                    4: { type: 'random', minDistanceFactor: 0.9 },  // McLuhan - moderate spacing
+                    5: { type: 'random', minDistanceFactor: 1.5 },  // Minimalism - max space between
+                    6: { type: 'random', minDistanceFactor: 0.5 },  // Performance - can be closer
+                    7: { type: 'random', minDistanceFactor: 1.0 },  // British - refined spacing
+                    8: { type: 'random', minDistanceFactor: 1.3 },  // Conceptual - document spacing
+                    9: { type: 'random', minDistanceFactor: 0.4 },  // Psychedelic - organic, overlap
+                    10: { type: 'random', minDistanceFactor: 1.1 }  // Japanese - harmonious spacing
+                };
 
-                // Shuffle items for variety
-                const shuffledIndices = Array.from({length: numItems}, (_, i) => i);
-                for (let i = shuffledIndices.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [shuffledIndices[i], shuffledIndices[j]] = [shuffledIndices[j], shuffledIndices[i]];
+                const rules = layoutRules[issueNumber] || { type: 'random', minDistanceFactor: 0.8 };
+
+                // Generate positions based on layout type
+                function generatePositions(items, rules) {
+                    const positions = [];
+                    const numItems = items.length;
+
+                    if (rules.type === 'grid') {
+                        // Fixed neat grid (like iPhone)
+                        const cols = Math.ceil(Math.sqrt(numItems * 1.2));
+                        const rows = Math.ceil(numItems / cols);
+                        const cellW = usableWidth / cols;
+                        const cellH = usableHeight / rows;
+
+                        for (let i = 0; i < numItems; i++) {
+                            const col = i % cols;
+                            const row = Math.floor(i / cols);
+                            positions.push({
+                                x: paddingLeft + (col + 0.5) * cellW,
+                                y: paddingTop + (row + 0.5) * cellH
+                            });
+                        }
+                    } else {
+                        // Random positions with spacing rules
+                        const placedItems = [];
+                        const maxAttempts = 80;
+
+                        for (let i = 0; i < numItems; i++) {
+                            const item = items[i];
+                            const itemSize = (item.size || 100) * scaleFactor;
+
+                            let bestPos = null;
+                            let bestScore = -Infinity;
+
+                            for (let attempt = 0; attempt < maxAttempts; attempt++) {
+                                const x = paddingLeft + Math.random() * usableWidth;
+                                const y = paddingTop + Math.random() * usableHeight;
+
+                                let minDist = Infinity;
+                                let tooClose = false;
+
+                                for (const placed of placedItems) {
+                                    const dx = x - placed.x;
+                                    const dy = y - placed.y;
+                                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                                    const avgSize = (itemSize + placed.size) / 2;
+                                    const requiredDist = avgSize * rules.minDistanceFactor;
+
+                                    if (dist < requiredDist * 0.5) {
+                                        tooClose = true;
+                                        break;
+                                    }
+                                    minDist = Math.min(minDist, dist);
+                                }
+
+                                if (tooClose) continue;
+
+                                const score = minDist + Math.random() * 50;
+                                if (score > bestScore) {
+                                    bestScore = score;
+                                    bestPos = { x, y };
+                                }
+                            }
+
+                            if (!bestPos) {
+                                bestPos = {
+                                    x: paddingLeft + Math.random() * usableWidth,
+                                    y: paddingTop + Math.random() * usableHeight
+                                };
+                            }
+
+                            positions.push(bestPos);
+                            placedItems.push({ x: bestPos.x, y: bestPos.y, size: itemSize });
+                        }
+                    }
+
+                    return positions;
                 }
+
+                const positions = generatePositions(content, rules);
 
                 content.forEach((item, i) => {
                     const folderItem = document.createElement('div');
                     folderItem.className = `folder-item clickable issue-${issueNumber}-hover`;
                     folderItem.dataset.number = item.number;
-                    folderItem.dataset.issue = issueNumber;  // Add data-issue for consistent styling
+                    folderItem.dataset.issue = issueNumber;
                     folderItem.dataset.index = i;
-                    folderItem.dataset.imageUrl = item.imageUrl;  // Store URL in data attribute
+                    folderItem.dataset.imageUrl = item.imageUrl;
 
-                    // Apply responsive scaling to folder size (same as desktop)
+                    // Apply responsive scaling to folder size
                     const baseSize = item.size || 100;
                     const size = baseSize * scaleFactor;
                     const aspectRatio = item.aspectRatio || 1;
                     const iconWidth = size;
                     const iconHeight = size * aspectRatio;
 
-                    // Semi-random positioning within grid cells
-                    const gridIndex = shuffledIndices[i];
-                    const gridCol = gridIndex % cols;
-                    const gridRow = Math.floor(gridIndex / cols);
+                    // Get position from layout
+                    let left = positions[i].x - iconWidth / 2;
+                    let top = positions[i].y - iconHeight / 2;
 
-                    // Center position of this grid cell
-                    const cellCenterX = (gridCol + 0.5) * cellWidth;
-                    const cellCenterY = (gridRow + 0.5) * cellHeight;
-
-                    // Add randomness within the cell with varying scatter
-                    // Some items scatter more than others for organic feel
-                    const scatterFactor = 0.4 + Math.random() * 0.4; // Range: 0.4 to 0.8
-                    const randomOffsetX = (Math.random() - 0.5) * cellWidth * scatterFactor;
-                    const randomOffsetY = (Math.random() - 0.5) * cellHeight * scatterFactor;
-
-                    // Calculate final position, centered on the icon
-                    let left = cellCenterX + randomOffsetX - iconWidth / 2;
-                    let top = cellCenterY + randomOffsetY - iconHeight / 2;
-
-                    // Keep within bounds with padding
-                    const padding = 20;
-                    left = Math.max(padding, Math.min(containerWidth - iconWidth - padding, left));
-                    top = Math.max(padding, Math.min(containerHeight - iconHeight - padding, top));
+                    // Keep within bounds (respect padding on all sides)
+                    left = Math.max(paddingLeft, Math.min(containerWidth - iconWidth - paddingRight, left));
+                    top = Math.max(paddingTop, Math.min(containerHeight - iconHeight - paddingBottom, top));
 
                     folderItem.style.cssText = `
                         left: ${left}px;
@@ -3646,6 +3796,24 @@ contents.`
             if (paneContent) {
                 paneContent.scrollTop = 0;
             }
+
+            // Restore any desktop panels that were hidden when opening the issue
+            if (desktopPanelsHidden) {
+                const hiddenPanels = document.querySelectorAll('.file-panel[data-hidden-for-issue="true"]');
+                hiddenPanels.forEach(panel => {
+                    panel.style.display = '';
+                    delete panel.dataset.hiddenForIssue;
+                });
+                desktopPanelsHidden = false;
+            }
+
+            // Hide all issue panels (panels opened while viewing an issue)
+            // These have IDs like "panel-issue5-item2-file0"
+            // They will be shown again if user returns to the same issue
+            const issuePanels = document.querySelectorAll('.file-panel[id^="panel-issue"]');
+            issuePanels.forEach(panel => {
+                panel.style.display = 'none';
+            });
 
             // Clear current issue
             currentIssueNumber = null;
@@ -7192,18 +7360,37 @@ contents.`
                     scaleFactor = Math.max(0.35, currentWidth / 1400);
                 }
 
-                // Generate positions for content folders
+                // Generate positions for content folders - ISSUE-SPECIFIC LAYOUTS
                 const numItems = content.length;
-                const cols = Math.ceil(Math.sqrt(numItems * 1.5));
+
+                // ISSUE-SPECIFIC LAYOUT CONFIGURATIONS (same as displayIssueContents)
+                const issueLayouts = {
+                    1: { gridDensity: 1.3, scatterMin: 0.35, scatterMax: 0.55, shuffle: true, padding: 25 },
+                    2: { gridDensity: 1.1, scatterMin: 0.15, scatterMax: 0.25, shuffle: false, padding: 40 },
+                    3: { gridDensity: 1.6, scatterMin: 0.5, scatterMax: 0.8, shuffle: true, padding: 15 },
+                    4: { gridDensity: 1.4, scatterMin: 0.3, scatterMax: 0.6, shuffle: true, padding: 30, offsetPattern: true },
+                    5: { gridDensity: 2.0, scatterMin: 0.05, scatterMax: 0.1, shuffle: false, padding: 20 },
+                    6: { gridDensity: 1.3, scatterMin: 0.4, scatterMax: 0.7, shuffle: true, padding: 25 },
+                    7: { gridDensity: 1.4, scatterMin: 0.2, scatterMax: 0.35, shuffle: true, padding: 30 },
+                    8: { gridDensity: 1.5, scatterMin: 0.45, scatterMax: 0.75, shuffle: true, padding: 20 },
+                    9: { gridDensity: 1.2, scatterMin: 0.5, scatterMax: 0.85, shuffle: true, padding: 15 },
+                    10: { gridDensity: 1.2, scatterMin: 0.1, scatterMax: 0.25, shuffle: false, padding: 35 }
+                };
+
+                const layout = issueLayouts[issueNumber] || { gridDensity: 1.5, scatterMin: 0.4, scatterMax: 0.8, shuffle: true, padding: 20 };
+
+                const cols = Math.ceil(Math.sqrt(numItems * layout.gridDensity));
                 const rows = Math.ceil(numItems / cols);
                 const cellWidth = containerWidth / cols;
                 const cellHeight = containerHeight / rows;
 
-                // Shuffle items for variety
+                // Shuffle items for variety (if issue layout allows)
                 const shuffledIndices = Array.from({length: numItems}, (_, i) => i);
-                for (let i = shuffledIndices.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [shuffledIndices[i], shuffledIndices[j]] = [shuffledIndices[j], shuffledIndices[i]];
+                if (layout.shuffle) {
+                    for (let i = shuffledIndices.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [shuffledIndices[i], shuffledIndices[j]] = [shuffledIndices[j], shuffledIndices[i]];
+                    }
                 }
 
                 content.forEach((item, i) => {
@@ -7227,14 +7414,21 @@ contents.`
                     const cellCenterX = (gridCol + 0.5) * cellWidth;
                     const cellCenterY = (gridRow + 0.5) * cellHeight;
 
-                    const scatterFactor = 0.4 + Math.random() * 0.4;
-                    const randomOffsetX = (Math.random() - 0.5) * cellWidth * scatterFactor;
-                    const randomOffsetY = (Math.random() - 0.5) * cellHeight * scatterFactor;
+                    // Issue-specific scatter
+                    const scatterFactor = layout.scatterMin + Math.random() * (layout.scatterMax - layout.scatterMin);
+                    let randomOffsetX = (Math.random() - 0.5) * cellWidth * scatterFactor;
+                    let randomOffsetY = (Math.random() - 0.5) * cellHeight * scatterFactor;
+
+                    // Special offset pattern for McLuhan
+                    if (layout.offsetPattern && i % 2 === 1) {
+                        randomOffsetX += cellWidth * 0.1;
+                        randomOffsetY -= cellHeight * 0.1;
+                    }
 
                     let left = cellCenterX + randomOffsetX - iconWidth / 2;
                     let top = cellCenterY + randomOffsetY - iconHeight / 2;
 
-                    const padding = 20;
+                    const padding = layout.padding;
                     left = Math.max(padding, Math.min(containerWidth - iconWidth - padding, left));
                     top = Math.max(padding, Math.min(containerHeight - iconHeight - padding, top));
 
