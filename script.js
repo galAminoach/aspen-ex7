@@ -542,14 +542,9 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     panelType: 'long-form-panel',
                     panelSize: { width: 460, height: 740 },
                     panelStyle: { border: '3px dashed #1a1a1a' },
+                    panelTitle: { left: 'Subscription Order', right: 'FORM 7-A · 1970' },
                     content: `<div class="form-panel">
 <div class="form-body">
-
-<!-- HEADER STRIP -->
-<div class="form-header-strip" style="background: #E53935;">
-<span>ASPEN MAGAZINE</span>
-<span class="form-code">FORM 7-A · 1970</span>
-</div>
 
 <!-- TITLE BLOCK -->
 <div class="form-title-block" style="border-bottom: 3px double #E53935;">
@@ -673,12 +668,9 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     type: 'text',
                     extension: 'txt',
                     panelType: 'audio-panel',
-                    panelSize: { width: 500, height: 650 },
+                    panelSize: { width: 400, height: 520 },
+                    panelTitle: { left: '♫ Audio Tavener', right: 'SIDE A' },
                     content: `<div class="audio-panel">
-<div class="audio-header-strip">
-<span>♫ AUDIO RECORDING</span>
-<span class="audio-code">SIDE A · 33⅓ RPM</span>
-</div>
 <div class="audio-body">
 <section class="audio-artist-section">
 <div class="artist-header">
@@ -689,8 +681,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
 <div class="artist-info">
 <h2 class="artist-name">John Tavener</h2>
 <p class="album-title"><strong>Three Songs for Surrealists</strong></p>
-<p class="album-credits">Lyrics by Edward Lucie-Smith</p>
-<p class="album-credits">For <a href="#" class="lyrics-link">lyrics</a>, read item 9</p>
+<p class="album-credits">Lyrics by Edward Lucie-Smith<br>For <a href="#" class="lyrics-link" onclick="navigateToItem(9); return false;">lyrics</a>, read item 9</p>
 </div>
 </div>
 <div class="track-list">
@@ -731,12 +722,9 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     type: 'text',
                     extension: 'txt',
                     panelType: 'audio-panel',
-                    panelSize: { width: 500, height: 600 },
+                    panelSize: { width: 400, height: 400 },
+                    panelTitle: { left: '♫ Audio Logue', right: 'SIDE B' },
                     content: `<div class="audio-panel">
-<div class="audio-header-strip">
-<span>♫ AUDIO RECORDING</span>
-<span class="audio-code">SIDE B · 33⅓ RPM</span>
-</div>
 <div class="audio-body">
 <section class="audio-artist-section">
 <div class="artist-header">
@@ -791,14 +779,9 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     panelType: 'long-form-panel',
                     panelSize: { width: 700, height: 900 },
                     panelStyle: { border: '3px dashed #1a1a1a' },
+                    panelTitle: { left: 'Subscription form', right: 'FORM 8-A · 1971' },
                     content: `<div class="form-panel">
 <div class="form-body">
-
-<!-- HEADER STRIP -->
-<div class="form-header-strip">
-<span>Subscription form</span>
-<span class="form-code">FORM 8-A · 1971</span>
-</div>
 
 <!-- TITLE BLOCK -->
 <div class="form-title-block">
@@ -882,14 +865,9 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     panelType: 'long-form-panel',
                     panelSize: { width: 700, height: 900 },
                     panelStyle: { border: '3px dashed #1a1a1a' },
+                    panelTitle: { left: 'Special Order Form', right: 'FORM 8-B · 1971' },
                     content: `<div class="form-panel">
 <div class="form-body">
-
-<!-- HEADER STRIP -->
-<div class="form-header-strip">
-<span>ASPEN MAGAZINE</span>
-<span class="form-code">FORM 8-B · 1971</span>
-</div>
 
 <!-- TITLE BLOCK -->
 <div class="form-title-block">
@@ -1325,33 +1303,20 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                 const folderIcon = document.createElement('div');
                 folderIcon.className = 'folder-icon';
 
-                // For document files, show as light blue icon with symbol
+                // For document files - all are text files, use text/info icon
                 if (item.number === 'doc1' || item.number === 'doc2' || item.number === 'doc3') {
-                    // Add data attribute for editorial icon styling
-                    if (item.imageUrl === 'ℹ') {
-                        folderItem.dataset.iconType = 'info';
-                    } else if (item.imageUrl === '♫') {
-                        folderItem.dataset.iconType = 'audio';
-                    } else if (item.imageUrl === '▶') {
-                        folderItem.dataset.iconType = 'video';
-                    }
+                    // All about files are text files - use info/text icon
+                    folderItem.dataset.iconType = 'info';
 
                     folderIcon.style.cssText = `
                         width: ${iconWidth}px;
                         height: ${iconHeight}px;
-                        // background: none;
-                        border:  #000000ff;
-                        border-radius: 8px;
+                        background: transparent;
+                        border: none;
                         display: flex;
                         align-items: center;
                         justify-content: center;
-                        box-sizing: border-box;
-                        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), 0 0 20px rgba(168, 216, 234, 0.4);
-                        font-size: ${iconWidth * 0.5}px;
-                        color: #0055FF;
                     `;
-
-                    folderIcon.textContent = item.imageUrl;
                 } else {
                     folderIcon.style.cssText = `
                         width: ${iconWidth}px;
@@ -1420,10 +1385,16 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     if (isGlobalDragMode) {
                         isBeingDragged = true;
                         folderItem.classList.add('dragging');
+                        // Bring folder to top when starting drag
+                        maxZIndex += 10;
+                        folderItem.style.zIndex = maxZIndex;
                     } else {
                         // Start long press timer to enter global drag mode
                         longPressTimer = setTimeout(() => {
                             enterGlobalDragMode();
+                            // Bring folder to top when entering drag mode
+                            maxZIndex += 10;
+                            folderItem.style.zIndex = maxZIndex;
                         }, GLOBAL_LONG_PRESS_DURATION);
                     }
                 }, { passive: true });
@@ -1524,6 +1495,11 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     startY = e.clientY;
                     startLeft = folderItem.offsetLeft;
                     startTop = folderItem.offsetTop;
+
+                    // Bring folder to top immediately on click
+                    maxZIndex += 10;
+                    folderItem.style.zIndex = maxZIndex;
+
                     e.preventDefault();
                 });
 
@@ -1736,8 +1712,15 @@ contents.`
         }
         
         function createFloatingPanelForDocument(doc, docId) {
+            // Check if panel for this doc is already open
+            const existingPanel = document.querySelector(`[id^="panel-${docId}-"]`);
+            if (existingPanel) {
+                console.log(`Panel for ${docId} already open`);
+                return;
+            }
+
             const container = document.getElementById('floatingPanelsContainer');
-            
+
             // Define the files to open based on docId
             const filesMap = {
                 'doc1': [
@@ -2357,33 +2340,70 @@ contents.`
                     const folderIcon = document.createElement('div');
                     folderIcon.className = 'folder-icon';
 
-                    // For document files, show as mint icon with symbol
-                    if (item.number === 'doc1' || item.number === 'doc2' || item.number === 'doc3') {
-                        // Add data attribute for editorial icon styling
-                        if (item.imageUrl === 'ℹ') {
-                            folderItem.dataset.iconType = 'info';
-                        } else if (item.imageUrl === '♫') {
-                            folderItem.dataset.iconType = 'audio';
-                        } else if (item.imageUrl === '▶') {
-                            folderItem.dataset.iconType = 'video';
+                    // Check if this item has files and determine content type
+                    const itemKey = `${issueNumber}-${item.number}`;
+                    const files = itemFiles[itemKey];
+                    let itemContentType = null;
+
+                    // Detect content type from files
+                    if (files && files.length > 0) {
+                        const firstFile = files[0];
+                        if (firstFile.panelType) {
+                            if (firstFile.panelType.includes('audio')) itemContentType = 'audio';
+                            else if (firstFile.panelType.includes('video')) itemContentType = 'video';
+                            else if (firstFile.panelType.includes('long-form')) itemContentType = 'form';
+                            else if (firstFile.panelType.includes('letterprint')) itemContentType = 'letterprint';
+                            else if (firstFile.panelType.includes('image')) itemContentType = 'image';
                         }
+                        if (!itemContentType && firstFile.type) {
+                            if (firstFile.type === 'audio') itemContentType = 'audio';
+                            else if (firstFile.type === 'video') itemContentType = 'video';
+                            else if (firstFile.type === 'text') itemContentType = 'text';
+                            else if (firstFile.type === 'image') itemContentType = 'image';
+                        }
+                    }
+
+                    // For document files - all are text files, use text/info icon
+                    if (item.number === 'doc1' || item.number === 'doc2' || item.number === 'doc3') {
+                        // All about files are text files - use info/text icon
+                        folderItem.dataset.iconType = 'info';
 
                         folderIcon.style.cssText = `
                             width: ${iconWidth}px;
                             height: ${iconHeight}px;
-                            background: #00FFAA;
+                            background: transparent;
                             border: none;
-                            border-radius: 8px;
                             display: flex;
                             align-items: center;
                             justify-content: center;
-                            box-sizing: border-box;
-                            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 255, 170, 0.4);
-                            font-size: ${iconWidth * 0.5}px;
-                            color: #0055FF;
+                        `;
+                    } else if (itemContentType) {
+                        // Show file-type icon instead of cover image for items with specific content types
+                        folderItem.dataset.contentType = itemContentType;
+                        folderItem.classList.add(`content-type-${itemContentType}`);
+
+                        // Create file-icon-wrapper for CSS-based icons
+                        const iconWrapper = document.createElement('div');
+                        iconWrapper.className = 'file-icon-wrapper';
+                        iconWrapper.style.cssText = `
+                            width: ${iconWidth}px;
+                            height: ${iconHeight}px;
                         `;
 
-                        folderIcon.textContent = item.imageUrl;
+                        folderIcon.style.cssText = `
+                            width: ${iconWidth}px;
+                            height: ${iconHeight}px;
+                            background: transparent;
+                            border: none;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                        `;
+
+                        folderIcon.appendChild(iconWrapper);
+
+                        // Add file-item class to folder-item for CSS styling
+                        folderItem.classList.add('file-item', itemContentType);
                     } else {
                         folderIcon.style.cssText = `
                             width: ${iconWidth}px;
@@ -2405,8 +2425,7 @@ contents.`
                     }
 
                     // Check if this item has forms - if so, make border dashed
-                    const itemKey = `${issueNumber}-${item.number}`;
-                    if (itemFiles[itemKey]) {
+                    if (files && !itemContentType) {
                         // Item has files/forms - apply dashed border
                         folderIcon.style.borderStyle = 'dashed';
                         folderIcon.style.borderWidth = '3px';
@@ -2530,6 +2549,10 @@ contents.`
                         startLeft = folderItem.offsetLeft;
                         startTop = folderItem.offsetTop;
                         isDragging = true;
+
+                        // Bring folder to top immediately on click
+                        maxZIndex += 10;
+                        folderItem.style.zIndex = maxZIndex;
                     });
 
                     document.addEventListener('mousemove', (e) => {
@@ -2880,10 +2903,16 @@ contents.`
                     if (isGlobalDragMode) {
                         itemIsBeingDragged = true;
                         item.classList.add('dragging');
+                        // Bring item to top when starting drag
+                        maxZIndex += 10;
+                        item.style.zIndex = maxZIndex;
                     } else {
                         // Start long press timer to enter global drag mode
                         itemLongPressTimer = setTimeout(() => {
                             enterGlobalDragMode();
+                            // Bring item to top when entering drag mode
+                            maxZIndex += 10;
+                            item.style.zIndex = maxZIndex;
                         }, GLOBAL_LONG_PRESS_DURATION);
                     }
                 }, { passive: true });
@@ -3010,6 +3039,10 @@ contents.`
                     startLeft = item.offsetLeft;
                     startTop = item.offsetTop;
                     isDragging = true;
+
+                    // Bring item to top immediately on click
+                    maxZIndex += 10;
+                    item.style.zIndex = maxZIndex;
                 });
 
                 document.addEventListener('mousemove', (e) => {
@@ -4886,21 +4919,34 @@ contents.`
         let currentViewTypeInFolder = 'columns'; // 'columns', 'icons'
 
         // Helper function to determine file type class
+        // Checks both 'type' property and 'panelType' to correctly identify content
         function getFileTypeClass(file) {
-            if (file.type === 'image') return 'file-image';
-            if (file.type === 'text') return 'file-text';
-            if (file.type === 'audio') return 'file-audio';
-            if (file.type === 'video') return 'file-video';
-            if (file.type === 'pdf') return 'file-pdf';
-            return 'file-text'; // default
+            // First check explicit type
+            if (file.type === 'image') return 'image';
+            if (file.type === 'audio') return 'audio';
+            if (file.type === 'video') return 'video';
+            if (file.type === 'form') return 'text';
+
+            // Then check panelType for content that uses text type but is actually audio/video
+            // if (file.panelType) {
+            //     if (file.panelType.includes('audio')) return 'audio';
+            //     if (file.panelType.includes('video')) return 'video';
+            //     if (file.panelType.includes('image')) return 'image';
+            //     if (file.panelType.includes('form')) return 'text';
+            // }
+
+            // Default to text
+            if (file.type === 'text') return 'text';
+            return 'text';
         }
 
         // Helper function to create a file element
         function createFileElement(file, itemNumber) {
             const fileEl = document.createElement('div');
-            fileEl.className = `file-item ${getFileTypeClass(file)}`;
+            const fileType = getFileTypeClass(file);
+            fileEl.className = `file-item ${fileType}`;
             fileEl.setAttribute('data-file-id', file.id);
-            
+
             // Set sizing based on file size property
             const sizeMap = {
                 small: 100,
@@ -4908,21 +4954,25 @@ contents.`
                 large: 160
             };
             const fileSize = sizeMap[file.size] || 100;
-            
+
             fileEl.style.cssText = `
                 width: ${fileSize}px;
                 height: ${fileSize}px;
             `;
-            
-            // Set background for image files using CSS variable
-            if (file.type === 'image') {
-                fileEl.style.setProperty('--file-bg', `url('${file.url}')`);
-                fileEl.style.setProperty('--file-preview', `url('${file.url}')`);
-                fileEl.style.backgroundImage = `url('${file.url}')`;
-                fileEl.style.backgroundSize = 'cover';
-                fileEl.style.backgroundPosition = 'center';
+
+            // Create icon wrapper for CSS-based icons
+            const iconWrapper = document.createElement('div');
+            iconWrapper.className = 'file-icon-wrapper';
+
+            // Set background for image files
+            if (fileType === 'image' && file.url) {
+                iconWrapper.style.backgroundImage = `url('${file.url}')`;
+                iconWrapper.style.backgroundSize = 'cover';
+                iconWrapper.style.backgroundPosition = 'center';
             }
-            
+
+            fileEl.appendChild(iconWrapper);
+
             // Create label
             const label = document.createElement('div');
             label.className = 'file-label';
@@ -5529,6 +5579,13 @@ contents.`
                 return;
             }
 
+            // Check if panels for this item are already open
+            const existingPanel = document.querySelector(`[id^="panel-issue${currentIssueNumber}-item${itemNumber}-"]`);
+            if (existingPanel) {
+                console.log(`Panels for item ${itemNumber} already open`);
+                return;
+            }
+
             // Get viewport dimensions for positioning
             const viewportWidth = window.innerWidth;
             const viewportHeight = window.innerHeight;
@@ -5800,6 +5857,17 @@ contents.`
                 contentHTML = `<div class="panel-video">▶</div>`;
             }
             
+            // Build panel title HTML if provided
+            let panelTitleHTML = '';
+            if (file.panelTitle) {
+                panelTitleHTML = `
+                    <div class="panel-title">
+                        <span class="panel-title-left">${file.panelTitle.left || ''}</span>
+                        <span class="panel-title-right">${file.panelTitle.right || ''}</span>
+                    </div>
+                `;
+            }
+
             // Build panel HTML
             panel.innerHTML = `
                 <div class="panel-header">
@@ -5810,6 +5878,7 @@ contents.`
                         <button class="panel-control-btn maximize" title="Fullscreen"></button>
                         -->
                     </div>
+                    ${panelTitleHTML}
                 </div>
                 <div class="panel-content">
                     ${contentHTML}
@@ -6245,13 +6314,20 @@ contents.`
             const container = document.getElementById('floatingPanelsContainer');
             if (!container) return;
 
+            // Check if audio panel for this title is already open
+            const sanitizedTitle = title.replace(/[^a-zA-Z0-9]/g, '').substring(0, 30).toLowerCase();
+            const existingPanel = document.getElementById(`panel-audio-${sanitizedTitle}`);
+            if (existingPanel) {
+                console.log(`Audio panel for ${title} already open`);
+                return;
+            }
+
             maxZIndex += 10;
             const zIndex = maxZIndex;
 
             // Create panel with consistent ID based on title
             const panel = document.createElement('div');
             panel.className = 'file-panel audio-player-panel vinyl-audio-player';
-            const sanitizedTitle = title.replace(/[^a-zA-Z0-9]/g, '').substring(0, 30).toLowerCase();
             panel.id = `panel-audio-${sanitizedTitle}`;
             panel.style.zIndex = zIndex;
             // On mobile, don't set any sizing - CSS handles full width and auto height
@@ -6265,78 +6341,65 @@ contents.`
                     panel.style.left = x + 'px';
                     panel.style.top = y + 'px';
                 }
-                panel.style.width = '380px';
-                panel.style.maxHeight = '500px';
+                panel.style.width = '300px';
+                panel.style.maxHeight = '85px';
             }
 
             // Generate unique audio ID
             const audioId = `audio-${Date.now()}`;
 
+            // Generate waveform bars - fewer, smaller bars for subtle look
+            const waveformBars = Array.from({length: 35}, (_, i) => {
+                const baseHeight = 4 + Math.random() * 16;
+                const delay = (i * 0.015).toFixed(3);
+                return `<div class="waveform-bar" style="height: ${baseHeight}px; animation-delay: ${delay}s"></div>`;
+            }).join('');
+
             panel.innerHTML = `
                 <div class="panel-header">
                     <div class="panel-controls">
                         <button class="panel-control-btn close" title="Close"></button>
-                        <!-- COMMENTED OUT: Yellow minimize and green maximize buttons (not functional)
+                           <!-- COMMENTED OUT: Yellow minimize and green maximize buttons (not functional)
                         <button class="panel-control-btn minimize" title="Minimize"></button>
                         <button class="panel-control-btn maximize" title="Fullscreen"></button>
                         -->
                     </div>
+                    <div class="panel-title">
+                        <span class="panel-title-left">${title}</span>
+                    </div>
                 </div>
-                <div class="panel-content vinyl-player-content">
-                    <!-- VINYL DISC -->
-                    <div class="vinyl-disc-container">
-                        <div class="vinyl-disc">
-                            <div class="vinyl-label">
-                                <span class="vinyl-label-text">ASPEN</span>
+                <div class="panel-content audio-player-content">
+                    <div class="audio-grid-overlay"></div>
+
+                    <!-- Vinyl disc in corner -->
+                    <div class="audio-vinyl-container">
+                        <div class="audio-vinyl-disc">
+                            <div class="audio-vinyl-label">ASPEN</div>
+                        </div>
+                    </div>
+
+                    <!-- Controls area -->
+                    <div class="audio-main-area">
+                        <!-- Transport + Waveform row -->
+                        <div class="audio-transport-row">
+                            <button class="audio-btn audio-rewind" title="Rewind">⏮</button>
+                            <button class="audio-btn audio-play" title="Play/Pause">▶</button>
+                            <button class="audio-btn audio-forward" title="Forward">⏭</button>
+                            <div class="audio-waveform">${waveformBars}</div>
+                        </div>
+
+                        <!-- Time + Volume row -->
+                        <div class="audio-info-row">
+                            <span class="audio-time-display">0:00 / ${duration}</span>
+                            <div class="audio-volume-group">
+                                <span class="audio-vol-label">VOL</span>
+                                <input type="range" class="audio-volume-slider" min="0" max="100" value="80">
                             </div>
-                            <div class="vinyl-grooves"></div>
-                        </div>
-                        <div class="tonearm-container">
-                            <div class="tonearm"></div>
                         </div>
                     </div>
 
-                    <!-- TRACK INFO -->
-                    <div class="vinyl-track-info">
-                        <div class="vinyl-track-title">${title}</div>
-                        <div class="vinyl-track-duration">${duration}</div>
-                    </div>
-
-                    <!-- PROGRESS BAR -->
-                    <div class="vinyl-progress-container">
-                        <span class="vinyl-time-current">0:00</span>
-                        <div class="vinyl-progress-track">
-                            <div class="vinyl-progress-fill"></div>
-                            <div class="vinyl-progress-handle"></div>
-                        </div>
-                        <span class="vinyl-time-total">${duration}</span>
-                    </div>
-
-                    <!-- TRANSPORT CONTROLS -->
-                    <div class="vinyl-transport">
-                        <button class="vinyl-btn vinyl-rewind" title="Rewind 10s">
-                            <span class="btn-icon">◀◀</span>
-                        </button>
-                        <button class="vinyl-btn vinyl-play" title="Play/Pause">
-                            <span class="btn-icon play-icon">▶</span>
-                        </button>
-                        <button class="vinyl-btn vinyl-forward" title="Forward 10s">
-                            <span class="btn-icon">▶▶</span>
-                        </button>
-                    </div>
-
-                    <!-- VOLUME -->
-                    <div class="vinyl-volume-container">
-                        <span class="vinyl-volume-icon">VOL</span>
-                        <input type="range" class="vinyl-volume-slider" min="0" max="100" value="80">
-                    </div>
-
-                    <!-- HIDDEN AUDIO -->
                     <audio id="${audioId}" src="${audioUrl}" preload="metadata"></audio>
                 </div>
-                <div class="resize-handle right"></div>
-                <div class="resize-handle bottom"></div>
-                <div class="resize-handle corner"><svg class="resize-grip-svg" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 1L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 6L6 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 11L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 15L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
             `;
 
             // Add to container
@@ -6347,20 +6410,15 @@ contents.`
 
             // Get elements
             const closeBtn = panel.querySelector('.panel-control-btn.close');
-            // COMMENTED OUT: Maximize button logic (not functional)
-            // const maxBtn = panel.querySelector('.panel-control-btn.maximize');
-            const playBtn = panel.querySelector('.vinyl-play');
-            const rewindBtn = panel.querySelector('.vinyl-rewind');
-            const forwardBtn = panel.querySelector('.vinyl-forward');
+            const playBtn = panel.querySelector('.audio-play');
+            const rewindBtn = panel.querySelector('.audio-rewind');
+            const forwardBtn = panel.querySelector('.audio-forward');
             const audioEl = panel.querySelector(`#${audioId}`);
-            const progressFill = panel.querySelector('.vinyl-progress-fill');
-            const progressHandle = panel.querySelector('.vinyl-progress-handle');
-            const progressTrack = panel.querySelector('.vinyl-progress-track');
-            const timeCurrent = panel.querySelector('.vinyl-time-current');
-            const timeTotal = panel.querySelector('.vinyl-time-total');
-            const volumeSlider = panel.querySelector('.vinyl-volume-slider');
-            const vinylDisc = panel.querySelector('.vinyl-disc');
-            const tonearm = panel.querySelector('.tonearm');
+            const vinylDisc = panel.querySelector('.audio-vinyl-disc');
+            const waveformArea = panel.querySelector('.audio-waveform');
+            const waveformBarsEl = panel.querySelectorAll('.waveform-bar');
+            const timeDisplay = panel.querySelector('.audio-time-display');
+            const volumeSlider = panel.querySelector('.audio-volume-slider');
 
             // Format time helper
             function formatTime(seconds) {
@@ -6382,111 +6440,94 @@ contents.`
             //     e.stopPropagation();
             //     togglePanelFullscreen(panel.id);
             // });
-
             // Play/Pause button
             playBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                const playIcon = playBtn.querySelector('.btn-icon');
                 if (audioEl.paused) {
                     audioEl.play().then(() => {
-                        if (playIcon) playIcon.textContent = '❚❚';
+                        playBtn.textContent = '❚❚';
                         playBtn.classList.add('playing');
-                        vinylDisc.classList.add('spinning');
-                        tonearm.classList.add('playing');
+                        waveformArea.classList.add('playing');
+                        if (vinylDisc) vinylDisc.classList.add('spinning');
                     }).catch(err => console.log('Play error:', err));
                 } else {
                     audioEl.pause();
-                    if (playIcon) playIcon.textContent = '▶';
+                    playBtn.textContent = '▶';
                     playBtn.classList.remove('playing');
-                    vinylDisc.classList.remove('spinning');
-                    tonearm.classList.remove('playing');
+                    waveformArea.classList.remove('playing');
+                    if (vinylDisc) vinylDisc.classList.remove('spinning');
                 }
             });
 
-            // Rewind 10 seconds
+            // Rewind
             rewindBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 audioEl.currentTime = Math.max(0, audioEl.currentTime - 10);
             });
 
-            // Forward 10 seconds
+            // Forward
             forwardBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 audioEl.currentTime = Math.min(audioEl.duration || 0, audioEl.currentTime + 10);
             });
 
-            // Volume control
+            // Set default volume
+            audioEl.volume = 0.8;
+
+            // Volume slider
             volumeSlider.addEventListener('input', (e) => {
                 audioEl.volume = e.target.value / 100;
             });
-            audioEl.volume = 0.8;
 
-            // Progress bar click to seek
-            progressTrack.addEventListener('click', (e) => {
-                const rect = progressTrack.getBoundingClientRect();
+            // Waveform click to seek
+            waveformArea.addEventListener('click', (e) => {
+                const rect = waveformArea.getBoundingClientRect();
                 const percent = (e.clientX - rect.left) / rect.width;
                 if (audioEl.duration) {
                     audioEl.currentTime = percent * audioEl.duration;
                 }
             });
 
-            // Progress bar drag
-            let isDragging = false;
-            progressHandle.addEventListener('mousedown', (e) => {
-                e.preventDefault();
-                isDragging = true;
-                progressHandle.style.cursor = 'grabbing';
-            });
-
-            document.addEventListener('mousemove', (e) => {
-                if (!isDragging) return;
-                const rect = progressTrack.getBoundingClientRect();
-                let percent = (e.clientX - rect.left) / rect.width;
-                percent = Math.max(0, Math.min(1, percent));
-                progressFill.style.width = (percent * 100) + '%';
-                progressHandle.style.left = (percent * 100) + '%';
-                if (audioEl.duration) {
-                    timeCurrent.textContent = formatTime(percent * audioEl.duration);
-                }
-            });
-
-            document.addEventListener('mouseup', (e) => {
-                if (!isDragging) return;
-                isDragging = false;
-                progressHandle.style.cursor = 'grab';
-                const rect = progressTrack.getBoundingClientRect();
-                let percent = (e.clientX - rect.left) / rect.width;
-                percent = Math.max(0, Math.min(1, percent));
-                if (audioEl.duration) {
-                    audioEl.currentTime = percent * audioEl.duration;
-                }
-            });
-
-            // Update progress on timeupdate
+            // Update waveform progress on timeupdate
             audioEl.addEventListener('timeupdate', () => {
-                if (audioEl.duration && !isDragging) {
-                    const percent = (audioEl.currentTime / audioEl.duration) * 100;
-                    progressFill.style.width = percent + '%';
-                    progressHandle.style.left = percent + '%';
-                    timeCurrent.textContent = formatTime(audioEl.currentTime);
+                if (audioEl.duration) {
+                    const percent = audioEl.currentTime / audioEl.duration;
+                    const totalBars = waveformBarsEl.length;
+                    const playedBars = Math.floor(percent * totalBars);
+
+                    // Update bar colors
+                    waveformBarsEl.forEach((bar, index) => {
+                        if (index < playedBars) {
+                            bar.classList.add('played');
+                        } else {
+                            bar.classList.remove('played');
+                        }
+                    });
+
+                    // Update time display
+                    if (timeDisplay) {
+                        timeDisplay.textContent = `${formatTime(audioEl.currentTime)} / ${formatTime(audioEl.duration)}`;
+                    }
                 }
             });
 
             // Update total time when metadata loads
             audioEl.addEventListener('loadedmetadata', () => {
-                timeTotal.textContent = formatTime(audioEl.duration);
+                if (timeDisplay) {
+                    timeDisplay.textContent = `0:00 / ${formatTime(audioEl.duration)}`;
+                }
             });
 
             // Reset on end
             audioEl.addEventListener('ended', () => {
-                const playIcon = playBtn.querySelector('.btn-icon');
-                if (playIcon) playIcon.textContent = '▶';
+                playBtn.textContent = '▶';
                 playBtn.classList.remove('playing');
-                vinylDisc.classList.remove('spinning');
-                tonearm.classList.remove('playing');
-                progressFill.style.width = '0%';
-                progressHandle.style.left = '0%';
-                timeCurrent.textContent = '0:00';
+                waveformArea.classList.remove('playing');
+                if (vinylDisc) vinylDisc.classList.remove('spinning');
+                waveformBarsEl.forEach(bar => bar.classList.remove('played'));
+                if (timeDisplay) {
+                    timeDisplay.textContent = `0:00 / ${formatTime(audioEl.duration)}`;
+                }
             });
         }
 
@@ -7474,31 +7515,70 @@ contents.`
                     const folderIcon = document.createElement('div');
                     folderIcon.className = 'folder-icon';
 
-                    if (item.number === 'doc1' || item.number === 'doc2' || item.number === 'doc3') {
-                        if (item.imageUrl === 'ℹ') {
-                            folderItem.dataset.iconType = 'info';
-                        } else if (item.imageUrl === '♫') {
-                            folderItem.dataset.iconType = 'audio';
-                        } else if (item.imageUrl === '▶') {
-                            folderItem.dataset.iconType = 'video';
+                    // Check if this item has files and determine content type
+                    const itemKey = `${issueNumber}-${item.number}`;
+                    const files = itemFiles[itemKey];
+                    let itemContentType = null;
+
+                    // Detect content type from files
+                    if (files && files.length > 0) {
+                        const firstFile = files[0];
+                        if (firstFile.panelType) {
+                            if (firstFile.panelType.includes('audio')) itemContentType = 'audio';
+                            else if (firstFile.panelType.includes('video')) itemContentType = 'video';
+                            else if (firstFile.panelType.includes('long-form')) itemContentType = 'form';
+                            else if (firstFile.panelType.includes('letterprint')) itemContentType = 'letterprint';
+                            else if (firstFile.panelType.includes('image')) itemContentType = 'image';
                         }
+                        if (!itemContentType && firstFile.type) {
+                            if (firstFile.type === 'audio') itemContentType = 'audio';
+                            else if (firstFile.type === 'video') itemContentType = 'video';
+                            else if (firstFile.type === 'text') itemContentType = 'text';
+                            else if (firstFile.type === 'image') itemContentType = 'image';
+                        }
+                    }
+
+                    // For document files - all are text files, use text/info icon
+                    if (item.number === 'doc1' || item.number === 'doc2' || item.number === 'doc3') {
+                        // All about files are text files - use info/text icon
+                        folderItem.dataset.iconType = 'info';
 
                         folderIcon.style.cssText = `
                             width: ${iconWidth}px;
                             height: ${iconHeight}px;
-                            background: #00FFAA;
+                            background: transparent;
                             border: none;
-                            border-radius: 8px;
                             display: flex;
                             align-items: center;
                             justify-content: center;
-                            box-sizing: border-box;
-                            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 255, 170, 0.4);
-                            font-size: ${iconWidth * 0.5}px;
-                            color: #0055FF;
+                        `;
+                    } else if (itemContentType) {
+                        // Show file-type icon instead of cover image for items with specific content types
+                        folderItem.dataset.contentType = itemContentType;
+                        folderItem.classList.add(`content-type-${itemContentType}`);
+
+                        // Create file-icon-wrapper for CSS-based icons
+                        const iconWrapper = document.createElement('div');
+                        iconWrapper.className = 'file-icon-wrapper';
+                        iconWrapper.style.cssText = `
+                            width: ${iconWidth}px;
+                            height: ${iconHeight}px;
                         `;
 
-                        folderIcon.textContent = item.imageUrl;
+                        folderIcon.style.cssText = `
+                            width: ${iconWidth}px;
+                            height: ${iconHeight}px;
+                            background: transparent;
+                            border: none;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                        `;
+
+                        folderIcon.appendChild(iconWrapper);
+
+                        // Add file-item class to folder-item for CSS styling
+                        folderItem.classList.add('file-item', itemContentType);
                     } else {
                         folderIcon.style.cssText = `
                             width: ${iconWidth}px;
@@ -7511,8 +7591,7 @@ contents.`
                     }
 
                     // Check if this item has forms - if so, make border dashed
-                    const itemKey = `${issueNumber}-${item.number}`;
-                    if (itemFiles[itemKey]) {
+                    if (files && !itemContentType) {
                         // Item has files/forms - apply dashed border
                         folderIcon.style.borderStyle = 'dashed';
                         folderIcon.style.borderWidth = '3px';

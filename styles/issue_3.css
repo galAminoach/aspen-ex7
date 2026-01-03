@@ -46,8 +46,9 @@ body.issue-3-active .view-icon-btn.active {
 }
 
 /* === FOLDER FRAMES - Comic Explosion Burst === */
-body.issue-3-active .folder-icon,
-.issue-3-view .folder-icon,
+/* Exclude file-item icons which have their own SVG styling */
+body.issue-3-active .folder-item:not(.file-item) .folder-icon,
+.issue-3-view .folder-item:not(.file-item) .folder-icon,
 .desktop .folder-item[data-issue="3"] .folder-icon,
 .screensaver .folder-item[data-issue="3"] .folder-icon {
     border-radius: 0 !important;
@@ -68,8 +69,8 @@ body.issue-3-active .folder-icon,
 }
 
 /* Red-to-white gradient overlay */
-body.issue-3-active .folder-icon::before,
-.issue-3-view .folder-icon::before,
+body.issue-3-active .folder-item:not(.file-item) .folder-icon::before,
+.issue-3-view .folder-item:not(.file-item) .folder-icon::before,
 .desktop .folder-item[data-issue="3"] .folder-icon::before,
 .screensaver .folder-item[data-issue="3"] .folder-icon::before {
     content: '';
@@ -86,8 +87,8 @@ body.issue-3-active .folder-icon::before,
 }
 
 /* Variation 1: Star Burst "POW!" */
-body.issue-3-active .folder-item:nth-child(5n+1) .folder-icon,
-.issue-3-view .folder-item:nth-child(5n+1) .folder-icon,
+body.issue-3-active .folder-item:not(.file-item):nth-child(5n+1) .folder-icon,
+.issue-3-view .folder-item:not(.file-item):nth-child(5n+1) .folder-icon,
 .desktop .folder-item[data-issue="3"]:nth-child(5n+1) .folder-icon,
 .screensaver .folder-item[data-issue="3"]:nth-child(5n+1) .folder-icon {
     clip-path: polygon(
@@ -99,8 +100,8 @@ body.issue-3-active .folder-item:nth-child(5n+1) .folder-icon,
 }
 
 /* Variation 2: Jagged Explosion "BOOM!" */
-body.issue-3-active .folder-item:nth-child(5n+2) .folder-icon,
-.issue-3-view .folder-item:nth-child(5n+2) .folder-icon,
+body.issue-3-active .folder-item:not(.file-item):nth-child(5n+2) .folder-icon,
+.issue-3-view .folder-item:not(.file-item):nth-child(5n+2) .folder-icon,
 .desktop .folder-item[data-issue="3"]:nth-child(5n+2) .folder-icon,
 .screensaver .folder-item[data-issue="3"]:nth-child(5n+2) .folder-icon {
     clip-path: polygon(
@@ -113,8 +114,8 @@ body.issue-3-active .folder-item:nth-child(5n+2) .folder-icon,
 }
 
 /* Variation 3: Spiky Burst "ZAP!" */
-body.issue-3-active .folder-item:nth-child(5n+3) .folder-icon,
-.issue-3-view .folder-item:nth-child(5n+3) .folder-icon,
+body.issue-3-active .folder-item:not(.file-item):nth-child(5n+3) .folder-icon,
+.issue-3-view .folder-item:not(.file-item):nth-child(5n+3) .folder-icon,
 .desktop .folder-item[data-issue="3"]:nth-child(5n+3) .folder-icon,
 .screensaver .folder-item[data-issue="3"]:nth-child(5n+3) .folder-icon {
     clip-path: polygon(
@@ -128,8 +129,8 @@ body.issue-3-active .folder-item:nth-child(5n+3) .folder-icon,
 }
 
 /* Variation 4: Speech Bubble "BAM!" */
-body.issue-3-active .folder-item:nth-child(5n+4) .folder-icon,
-.issue-3-view .folder-item:nth-child(5n+4) .folder-icon,
+body.issue-3-active .folder-item:not(.file-item):nth-child(5n+4) .folder-icon,
+.issue-3-view .folder-item:not(.file-item):nth-child(5n+4) .folder-icon,
 .desktop .folder-item[data-issue="3"]:nth-child(5n+4) .folder-icon,
 .screensaver .folder-item[data-issue="3"]:nth-child(5n+4) .folder-icon {
     clip-path: polygon(
@@ -143,8 +144,8 @@ body.issue-3-active .folder-item:nth-child(5n+4) .folder-icon,
 }
 
 /* Press/pop hover effect */
-body.issue-3-active .folder-item:hover .folder-icon,
-.issue-3-view .folder-item:hover .folder-icon,
+body.issue-3-active .folder-item:not(.file-item):hover .folder-icon,
+.issue-3-view .folder-item:not(.file-item):hover .folder-icon,
 .desktop .folder-item[data-issue="3"]:hover .folder-icon,
 .screensaver .folder-item[data-issue="3"] .folder-icon {
     transform: scale(1.08) rotate(5deg) !important;
@@ -154,8 +155,8 @@ body.issue-3-active .folder-item:hover .folder-icon,
 }
 
 /* Halftone dots overlay - hidden by default */
-body.issue-3-active .folder-icon::after,
-.issue-3-view .folder-icon::after,
+body.issue-3-active .folder-item:not(.file-item) .folder-icon::after,
+.issue-3-view .folder-item:not(.file-item) .folder-icon::after,
 .desktop .folder-item[data-issue="3"] .folder-icon::after,
 .screensaver .folder-item[data-issue="3"] .folder-icon::after {
     content: '';
@@ -175,8 +176,8 @@ body.issue-3-active .folder-icon::after,
 }
 
 /* Grid pattern on hover */
-body.issue-3-active .folder-item:hover .folder-icon::after,
-.issue-3-view .folder-item:hover .folder-icon::after,
+body.issue-3-active .folder-item:not(.file-item):hover .folder-icon::after,
+.issue-3-view .folder-item:not(.file-item):hover .folder-icon::after,
 .desktop .folder-item[data-issue="3"]:hover .folder-icon::after,
 .screensaver .folder-item[data-issue="3"] .folder-icon::after {
     background:
