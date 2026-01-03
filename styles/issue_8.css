@@ -134,11 +134,7 @@ body.issue-8-active .gallery-thumbnail-item > div,
     box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.1);
 } */
 
-/* === ITEM 14 SPECIAL - Subscription Form dashed border === */
-body.issue-8-active .folder-item[data-number="14"] .folder-icon {
-    border: 3px dashed #333 !important;
-    border-radius: 0 !important;
-}
+/* Item 14 now uses the form file-type icon, no extra border needed */
 
 /* === HOVER ANIMATIONS === */
 .issue-8-hover:hover {
