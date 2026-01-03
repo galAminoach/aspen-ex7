@@ -464,7 +464,7 @@ body.issue-3-active .file-panel.letterprint-panel .panel-control-btn.close,
     width: 16px !important;
     height: 16px !important;
     background: transparent !important;
-    border: 1.5px solid #343434 !important;
+    border: 1.5px solid #222222 !important;
     box-shadow: none !important;
     position: relative;
 }
@@ -502,7 +502,7 @@ body.issue-3-active .file-panel.letterprint-panel .panel-control-btn.close::afte
     content: '' !important;
     display: block !important;
     position: absolute !important;
-    background: #343434 !important;
+    background: #222222 !important;
     border-radius: 0 1px 1px 0 !important;
     top: 50% !important;
     left: 50% !important;
@@ -589,7 +589,7 @@ body.issue-3-active .file-panel.letterprint-panel > .panel-content,
         ),
         /* Slight cream paper color */
         linear-gradient(180deg, #FFFEF5 0%, #FFF9E6 100%) !important;
-    position: relative;
+    /* position: relative removed - was causing resize handle to jump */
     /* Simple paper shadow - no colored stripes */
     box-shadow: 2px 4px 12px rgba(0,0,0,0.15);
     border-radius: 0 0 2px 2px;
@@ -710,7 +710,7 @@ body.issue-3-active .letterhead-logo,
 
 body.issue-3-active .letterhead-tagline,
 .issue-3-view .letterhead-tagline {
-    color: #343434;
+    color: #222222;
     font-weight: 600;
     text-transform: uppercase;
 }
@@ -718,25 +718,25 @@ body.issue-3-active .letterhead-tagline,
 /* === TITLE BLOCK === */
 body.issue-3-active .letterprint-title,
 .issue-3-view .letterprint-title {
-    color: #343434;
+    color: #222222;
     text-shadow: none;
 }
 
 body.issue-3-active .letterprint-byline,
 .issue-3-view .letterprint-byline {
-    color: #343434;
+    color: #222222;
     font-weight: 600;
 }
 
 body.issue-3-active .letterprint-byline .author,
 .issue-3-view .letterprint-byline .author {
-    color: #343434;
+    color: #222222;
 }
 
 /* === SUBTITLE === */
 body.issue-3-active .letterprint-subtitle,
 .issue-3-view .letterprint-subtitle {
-    color: #343434;
+    color: #222222;
     font-weight: 600;
     font-style: italic;
 }
@@ -744,7 +744,7 @@ body.issue-3-active .letterprint-subtitle,
 /* === BODY TEXT === */
 body.issue-3-active .letterprint-body,
 .issue-3-view .letterprint-body {
-    color: #343434;
+    color: #222222;
 }
 
 body.issue-3-active .letterprint-body > p:first-of-type::first-letter,
@@ -756,7 +756,7 @@ body.issue-3-active .letterprint-body > p:first-of-type::first-letter,
     padding-right: 8px;
     padding-top: 5px;
     font-weight: 600;
-    color: #343434;
+    color: #222222;
 }
 
 /* Remove drop cap from verse paragraphs */
@@ -773,7 +773,7 @@ body.issue-3-active .letterprint-verse p::first-letter,
 /* === PAGE NUMBERS === */
 body.issue-3-active .letterprint-page-number,
 .issue-3-view .letterprint-page-number {
-    color: #343434;
+    color: #222222;
     font-weight: 800;
 }
 
@@ -789,14 +789,14 @@ body.issue-3-active .letterprint-page-number::after,
 /* === DIVIDERS === */
 body.issue-3-active .letterprint-divider,
 .issue-3-view .letterprint-divider {
-    color: #343434;
+    color: #222222;
     font-size: 2rem;
 }
 
 body.issue-3-active .letterprint-divider.line,
 .issue-3-view .letterprint-divider.line {
     height: 1px;
-    background: #343434;
+    background: #222222;
 }
 
 /* === VERSE/POEM === */
@@ -813,21 +813,21 @@ body.issue-3-active .letterprint-quote,
 
 body.issue-3-active .letterprint-quote::before,
 .issue-3-view .letterprint-quote::before {
-    color: #343434;
+    color: #222222;
     font-size: 5rem;
     text-shadow: none;
 }
 
 body.issue-3-active .letterprint-quote cite,
 .issue-3-view .letterprint-quote cite {
-    color: #343434;
+    color: #222222;
     font-weight: 700;
 }
 
 /* === IMAGE PLATES === */
 body.issue-3-active .letterprint-plate img,
 .issue-3-view .letterprint-plate img {
-    border: 1px solid #343434;
+    border: 1px solid #222222;
     box-shadow: none;
     filter: none;
 }
@@ -840,13 +840,13 @@ body.issue-3-active .letterprint-plate img:hover,
 
 body.issue-3-active .letterprint-plate-caption,
 .issue-3-view .letterprint-plate-caption {
-    color: #343434;
+    color: #222222;
     font-weight: 600;
 }
 
 body.issue-3-active .letterprint-plate-number,
 .issue-3-view .letterprint-plate-number {
-    color: #343434;
+    color: #222222;
     background: transparent;
     padding: 2px 8px;
     display: inline-block;
@@ -855,13 +855,13 @@ body.issue-3-active .letterprint-plate-number,
 /* === FOOTNOTES === */
 body.issue-3-active .letterprint-footnotes,
 .issue-3-view .letterprint-footnotes {
-    border-top: 1px solid #343434;
-    color: #343434;
+    border-top: 1px solid #222222;
+    color: #222222;
 }
 
 body.issue-3-active .letterprint-body sup,
 .issue-3-view .letterprint-body sup {
-    color: #343434;
+    color: #222222;
     font-weight: 700;
 }
 
@@ -869,33 +869,33 @@ body.issue-3-active .letterprint-body sup,
 body.issue-3-active .letterprint-colophon,
 .issue-3-view .letterprint-colophon {
     background: transparent;
-    border: 1px solid #343434;
-    color: #343434;
+    border: 1px solid #222222;
+    color: #222222;
 }
 
 body.issue-3-active .letterprint-colophon strong,
 .issue-3-view .letterprint-colophon strong {
-    color: #343434;
+    color: #222222;
 }
 
 /* === SIGNATURE === */
 body.issue-3-active .letterprint-signature,
 .issue-3-view .letterprint-signature {
-    color: #343434;
+    color: #222222;
     text-shadow: none;
 }
 
 /* === DATE === */
 body.issue-3-active .letterprint-date,
 .issue-3-view .letterprint-date {
-    color: #343434;
+    color: #222222;
 }
 
 /* === SHEET INDICATOR === */
 body.issue-3-active .letterprint-sheet-indicator,
 .issue-3-view .letterprint-sheet-indicator {
     background: transparent;
-    color: #343434;
+    color: #222222;
     font-weight: 800;
     border: none;
 }
@@ -905,6 +905,14 @@ body.issue-3-active .file-panel.letterprint-panel > .panel-content:hover,
 .issue-3-view .file-panel.letterprint-panel > .panel-content:hover {
     /* Simple shadow on hover - no colored stripes */
     box-shadow: 3px 6px 16px rgba(0,0,0,0.2);
+}
+
+/* === RESIZE HANDLE FIX === */
+/* The ::after pseudo-element for torn paper edge - disabled since position: relative
+   was removed from panel-content to fix resize handle jumping issue */
+body.issue-3-active .file-panel.letterprint-panel > .panel-content::after,
+.issue-3-view .file-panel.letterprint-panel > .panel-content::after {
+    display: none;
 }
 
 /* ========================================
@@ -941,7 +949,7 @@ body.issue-3-active .file-panel.letterprint-image-panel .panel-control-btn.close
     width: 16px !important;
     height: 16px !important;
     background: transparent !important;
-    border: 1.5px solid #343434 !important;
+    border: 1.5px solid #222222 !important;
     box-shadow: none !important;
     position: relative;
 }
@@ -1003,7 +1011,7 @@ body.issue-3-active .file-panel.letterprint-image-panel .panel-control-btn.close
     content: '' !important;
     display: block !important;
     position: absolute !important;
-    background: #343434 !important;
+    background: #222222 !important;
     border-radius: 0 1px 1px 0 !important;
     top: 50% !important;
     left: 50% !important;

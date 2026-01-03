@@ -1,33 +1,79 @@
 /* ========================================
-   AUDIO PANEL - Vinyl Record Sleeve Style
-   Interactive, playful, experimental audio feel
-   Physical record / tape aesthetic
-   Audio panels maintain consistent styling regardless of issue theme
+   AUDIO PANEL - Minimal Dark Player Style
+   Compact, clean, focused on content
+   Inspired by modern audio interfaces
    ======================================== */
 
 /* === AUDIO PANEL FRAME - Override issue themes === */
 .file-panel:has(.audio-panel),
 .file-panel.vinyl-audio-player {
-    --panel-border-color: #1a1a1a !important;
-    border-color: #1a1a1a !important;
+    --panel-border-color: #2a2a2a !important;
+    border-color: #2a2a2a !important;
+    border-radius: 8px !important;
+    overflow: hidden;
 }
 
 .file-panel:has(.audio-panel) .panel-header,
 .file-panel.vinyl-audio-player .panel-header {
-    border-bottom-color: #1a1a1a !important;
+    border-bottom-color: transparent !important;
     background: #1a1a1a !important;
+    padding: 6px 10px;
 }
 
 .file-panel:has(.audio-panel) .panel-control-btn,
 .file-panel.vinyl-audio-player .panel-control-btn {
-    border-color: #888 !important;
+    border-color: #555 !important;
 }
 
 .file-panel:has(.audio-panel) .panel-control-btn::before,
 .file-panel:has(.audio-panel) .panel-control-btn::after,
 .file-panel.vinyl-audio-player .panel-control-btn::before,
 .file-panel.vinyl-audio-player .panel-control-btn::after {
-    background: #888 !important;
+    background: #555 !important;
+}
+
+.file-panel:has(.audio-panel) .panel-control-btn:hover,
+.file-panel.vinyl-audio-player .panel-control-btn:hover {
+    border-color: #E53935 !important;
+}
+
+.file-panel:has(.audio-panel) .panel-control-btn:hover::before,
+.file-panel:has(.audio-panel) .panel-control-btn:hover::after,
+.file-panel.vinyl-audio-player .panel-control-btn:hover::before,
+.file-panel.vinyl-audio-player .panel-control-btn:hover::after {
+    background: #E53935 !important;
+}
+
+/* Resize handle icon - white for dark audio panels */
+.file-panel:has(.audio-panel) .resize-grip-svg,
+.file-panel.vinyl-audio-player .resize-grip-svg {
+    color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.file-panel:has(.audio-panel):hover .resize-grip-svg,
+.file-panel.vinyl-audio-player:hover .resize-grip-svg {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Panel title in audio panel header */
+.file-panel:has(.audio-panel) .panel-title {
+    flex: 1;
+    margin-left: 8px;
+}
+
+.file-panel:has(.audio-panel) .panel-title-left,
+.file-panel:has(.audio-panel) .panel-title-right {
+    color: #888 !important;
+    font-family: 'Courier New', monospace;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 1;
+}
+
+.file-panel:has(.audio-panel) .panel-title-right {
+    opacity: 0.6;
 }
 
 /* === AUDIO PANEL CONTAINER === */
@@ -48,73 +94,47 @@
     padding: 0;
 }
 
-/* === AUDIO HEADER STRIP - Vinyl Label Style === */
+/* === AUDIO HEADER STRIP - Hidden in minimal design === */
 .audio-header-strip {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 16px;
-    background: #000000;
-    background:transparent;
-
-    color: white;
-    font-family: 'Courier New', monospace;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
+    display: none;
 }
 
-.audio-header-strip .audio-code {
-    opacity: 0.85;
-}
-
-/* === ALBUM ART CONTAINER WITH VINYL OVERLAY === */
+/* === ALBUM ART CONTAINER - Centered vinyl disc === */
 .album-art-container {
     position: relative;
-    width: 90px;
-    height: 90px;
+    width: 70px;
+    height: 70px;
     flex-shrink: 0;
+    margin: 0 auto;
 }
 
 .album-art-container .audio-album-art {
-    width: 100%;
-    height: 100%;
-    border: 3px solid #1a1a1a;
-    background: #f0f0f0;
-    box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
-    object-fit: cover;
+    display: none;
 }
 
-/* === VINYL RECORD DECORATION - Overlaid on album art === */
+/* === VINYL RECORD DECORATION - Centered disc === */
 .audio-vinyl-deco {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    position: relative;
+    width: 70px;
+    height: 70px;
     border-radius: 50%;
     pointer-events: none;
-    z-index: 10;
     background:
         /* Red center label */
-        radial-gradient(circle at center, #E53935 0%, #E53935 14%, transparent 14%),
-        /* Grooves - alternating light and dark for visibility */
-        radial-gradient(circle at center, transparent 18%, #555 19%, #555 21%, transparent 21%),
-        radial-gradient(circle at center, transparent 26%, #333 27%, #333 29%, transparent 29%),
-        radial-gradient(circle at center, transparent 36%, #555 37%, #555 39%, transparent 39%),
-        radial-gradient(circle at center, transparent 46%, #333 47%, #333 49%, transparent 49%),
-        radial-gradient(circle at center, transparent 56%, #555 57%, #555 59%, transparent 59%),
-        radial-gradient(circle at center, transparent 66%, #333 67%, #333 69%, transparent 69%),
-        radial-gradient(circle at center, transparent 76%, #555 77%, #555 79%, transparent 79%),
-        radial-gradient(circle at center, transparent 86%, #333 87%, #333 89%, transparent 89%),
-        /* Base black vinyl */
-        radial-gradient(circle at center, #1a1a1a 0%, #111 100%);
-    animation: spin 2s linear infinite;
-    box-shadow: 0 0 20px rgba(0,0,0,0.8), inset 0 0 30px rgba(0,0,0,0.5);
+        radial-gradient(circle at center, #E53935 0%, #E53935 18%, transparent 18%),
+        /* Grooves - subtle */
+        radial-gradient(circle at center, transparent 24%, #333 24.5%, #333 25.5%, transparent 26%),
+        radial-gradient(circle at center, transparent 35%, #2a2a2a 35.5%, #2a2a2a 36.5%, transparent 37%),
+        radial-gradient(circle at center, transparent 48%, #333 48.5%, #333 49.5%, transparent 50%),
+        radial-gradient(circle at center, transparent 62%, #2a2a2a 62.5%, #2a2a2a 63.5%, transparent 64%),
+        radial-gradient(circle at center, transparent 78%, #333 78.5%, #333 79.5%, transparent 80%),
+        /* Base vinyl */
+        radial-gradient(circle at center, #252525 0%, #1a1a1a 100%);
+    animation: spin 2.5s linear infinite;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.4);
 }
 
-/* Shiny highlight that moves with spin */
+/* Shiny highlight */
 .audio-vinyl-deco::after {
     content: '';
     position: absolute;
@@ -125,11 +145,10 @@
     border-radius: 50%;
     background: linear-gradient(
         135deg,
-        rgba(255,255,255,0.15) 0%,
-        rgba(255,255,255,0.05) 30%,
-        transparent 50%,
-        rgba(0,0,0,0.1) 70%,
-        rgba(0,0,0,0.2) 100%
+        rgba(255,255,255,0.08) 0%,
+        transparent 40%,
+        transparent 60%,
+        rgba(0,0,0,0.15) 100%
     );
     pointer-events: none;
 }
@@ -139,11 +158,11 @@
     to { transform: rotate(360deg); }
 }
 
-/* === AUDIO BODY === */
+/* === AUDIO BODY - Dark minimal === */
 .audio-body {
-    padding: 24px;
-    background: #FFFEF5;
-    color: #1a1a1a;
+    padding: 16px 16px 12px;
+    background: #1a1a1a;
+    color: #FFFEF5;
     flex: 1;
 }
 
@@ -151,37 +170,38 @@
 .audio-artist-section {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 12px;
 }
 
-/* === ARTIST HEADER === */
+/* === ARTIST HEADER - Centered layout === */
 .artist-header {
     display: flex;
-    gap: 16px;
-    align-items: flex-start;
-    padding-bottom: 16px;
-    border-bottom: 3px solid #1a1a1a;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #333;
+    text-align: center;
 }
-
-/* .audio-album-art styles moved to .album-art-container above */
 
 .artist-info {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    align-items: center;
+    gap: 2px;
 }
 
 /* === ARTIST NAME === */
 .artist-name {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 1.5rem;
-    font-weight: 900;
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
     margin: 0;
-    line-height: 1.1;
-    color: #1a1a1a;
+    line-height: 1.2;
+    color: #FFFEF5;
     text-transform: uppercase;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.02em;
 }
 
 .artist-name::before {
@@ -191,11 +211,11 @@
 /* === ALBUM TITLE === */
 .album-title {
     font-family: 'EB Garamond', Georgia, serif;
-    font-size: 1.1rem;
+    font-size: 0.9rem;
     font-weight: 400;
     font-style: italic;
-    margin: 6px 0 0 0;
-    color: #1a1a1a;
+    margin: 2px 0 0 0;
+    color: #888;
 }
 
 .album-title::before {
@@ -204,52 +224,18 @@
 
 .album-title strong {
     font-style: normal;
-    font-weight: 600;
+    font-weight: 500;
+    color: #aaa;
 }
 
-/* === ALBUM CREDITS === */
+/* === ALBUM CREDITS - Hidden in minimal design === */
 .album-credits {
-    font-family: 'Courier New', monospace;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    color: #666;
-    margin: 8px 0 0 0;
-    font-style: normal;
-    text-transform: uppercase;
+    display: none;
 }
 
-.album-credits a {
-    color: #E53935;
-    text-decoration: none;
-    border-bottom: 1px solid #E53935;
-    transition: all 0.15s ease;
-}
-
-.album-credits a:hover {
-    background: #E53935;
-    color: white;
-}
-
-/* === TRACK LIST HEADER === */
+/* === TRACK LIST HEADER - Hidden === */
 .track-list-header {
-    font-family: 'Courier New', monospace;
-    font-size: 9px;
-    font-weight: 900;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: #999;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.track-list-header::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: #ccc;
+    display: none;
 }
 
 /* === TRACK LIST === */
@@ -260,21 +246,19 @@
     display: flex;
     flex-direction: column;
     gap: 0;
-    counter-reset: track-counter;
 }
 
-/* === TRACK ITEM === */
+/* === TRACK ITEM - Minimal rows === */
 .track-item {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 14px 12px;
+    gap: 10px;
+    padding: 8px 4px;
     background: transparent;
-    border: 2px solid transparent;
-    border-bottom: 1px dashed #ccc;
-    transition: all 0.2s ease;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background 0.12s ease;
     cursor: pointer;
-    counter-increment: track-counter;
     position: relative;
 }
 
@@ -283,44 +267,22 @@
 }
 
 .track-item:hover {
-    background: var(--theme-selected-glow);
-    /* border-color: #1a1a1a; */
-    /* transform: translateX(4px); */
+    background: rgba(255, 255, 255, 0.04);
 }
 
 .track-item:active {
-    transform: translateX(2px);
-    background: #eee;
+    background: rgba(255, 255, 255, 0.06);
 }
 
-/* Track number circle */
-/* .track-item::before {
-    content: counter(track-counter);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    background: #1a1a1a;
-    color: #FFFEF5;
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 12px;
-    font-weight: 900;
-    border-radius: 50%;
-    flex-shrink: 0;
-    transition: all 0.2s ease;
-} */
-
 .track-item:hover::before {
-    background: #E53935;
-    transform: scale(1.1);
+    display: none;
 }
 
 /* === TRACK INFO === */
 .track-info {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 1px;
     flex: 1;
     min-width: 0;
 }
@@ -332,9 +294,10 @@
 /* === TRACK TITLE === */
 .track-title {
     font-family: 'EB Garamond', Georgia, serif;
-    font-size: 15px;
+    font-size: 13px;
     font-weight: 500;
-    color: #1a1a1a;
+    font-style: italic;
+    color: #FFFEF5;
     margin: 0;
     line-height: 1.3;
     white-space: nowrap;
@@ -343,32 +306,34 @@
 }
 
 .track-title strong {
-    font-weight: 600;
+    font-weight: 500;
+}
+
+.track-item:hover .track-title {
+    color: #fff;
 }
 
 /* === TRACK SUBTITLE (Duration) === */
 .track-subtitle {
     display: block;
     font-family: 'Courier New', monospace;
-    font-size: 10px;
-    color: #888;
+    font-size: 9px;
+    color: #666;
     letter-spacing: 0.05em;
+    margin-top: 0;
 }
 
 /* === TRACK PLAY ICON === */
 .track-play-icon {
     font-family: 'Courier New', monospace;
-    font-size: 16px;
-    color: #1a1a1a;
-    opacity: 0.4;
+    font-size: 12px;
+    color: #555;
     flex-shrink: 0;
-    transition: all 0.2s ease;
+    transition: color 0.12s ease;
 }
 
 .track-item:hover .track-play-icon {
-    opacity: 1;
     color: #E53935;
-    transform: scale(1.2);
 }
 
 /* === TRACK META === */
@@ -376,61 +341,24 @@
     display: none;
 }
 
-/* === TRACK NUMBER - Hidden (using CSS counter) === */
+/* === TRACK NUMBER - Hidden === */
 .track-number {
     display: none;
 }
 
-/* === WAVEFORM DECORATION === */
+/* === WAVEFORM - Hidden in minimal design === */
 .audio-waveform {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 3px;
-    height: 40px;
-    padding: 16px 0;
-    background: #1a1a1a;
+    display: none;
 }
-
-.audio-waveform span {
-    width: 4px;
-    background: #E53935;
-    animation: wave 1s ease-in-out infinite;
-}
-
-.audio-waveform span:nth-child(1) { height: 60%; animation-delay: 0s; }
-.audio-waveform span:nth-child(2) { height: 80%; animation-delay: 0.1s; }
-.audio-waveform span:nth-child(3) { height: 40%; animation-delay: 0.2s; }
-.audio-waveform span:nth-child(4) { height: 100%; animation-delay: 0.3s; }
-.audio-waveform span:nth-child(5) { height: 50%; animation-delay: 0.4s; }
-.audio-waveform span:nth-child(6) { height: 70%; animation-delay: 0.5s; }
-.audio-waveform span:nth-child(7) { height: 30%; animation-delay: 0.6s; }
-.audio-waveform span:nth-child(8) { height: 90%; animation-delay: 0.7s; }
-.audio-waveform span:nth-child(9) { height: 45%; animation-delay: 0.8s; }
-.audio-waveform span:nth-child(10) { height: 65%; animation-delay: 0.9s; }
 
 @keyframes wave {
     0%, 100% { transform: scaleY(1); }
     50% { transform: scaleY(0.5); }
 }
 
-/* === FOOTER INFO === */
+/* === FOOTER INFO - Hidden in minimal design === */
 .audio-footer {
-    padding: 12px 16px;
-    background: #1a1a1a;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: 'Courier New', monospace;
-    font-size: 9px;
-    color: #666;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-}
-
-.audio-footer a {
-    color: #E53935;
-    text-decoration: none;
+    display: none;
 }
 
 /* ========================================
@@ -718,18 +646,18 @@
 }
 
 /* ========================================
-   PANEL FRAME - Audio Style
+   PANEL FRAME - Audio Style (Minimal Dark)
    ======================================== */
 
 .file-panel.audio-panel,
 body.issue-7-active .file-panel.audio-panel,
 body.issue-8-active .file-panel.audio-panel,
 body.issue-9-active .file-panel.audio-panel {
-    border-radius: 0 !important;
-    border: 3px solid #1a1a1a !important;
+    border-radius: 10px !important;
+    border: 1px solid #333 !important;
     border-style: solid !important;
-    background: transparent !important;
-    box-shadow: 8px 8px 0 rgba(0,0,0,0.3) !important;
+    background: #1a1a1a !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4) !important;
 }
 
 .file-panel.audio-panel .panel-header,
@@ -740,60 +668,52 @@ body.issue-7-active .file-panel.audio-panel .panel-header {
 }
 
 .file-panel.audio-panel .panel-content {
-    background: transparent;
+    background: #1a1a1a;
     padding: 0;
 }
 
 /* ========================================
-   VINYL PLAYER PANEL - Full Audio Player
-   Spinning vinyl disc with tonearm aesthetic
+   VINYL PLAYER PANEL - Reference Layout
+   Vinyl in corner, controls above
    ======================================== */
 
 .vinyl-player-content {
-    padding: 0 !important;
-    background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%);
+    padding: 16px 20px !important;
+    background: #1a1a1a;
     display: flex;
     flex-direction: column;
-    gap: 0;
-    min-height: 200px;
-}
-
-/* === VINYL DISC CONTAINER === */
-.vinyl-disc-container {
+    gap: 12px;
+    min-height: auto;
     position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 16px 14px 12px;
-    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%);
     overflow: hidden;
 }
 
-/* === VINYL DISC === */
+/* === VINYL DISC - Bottom left corner === */
+.vinyl-disc-container {
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
+    z-index: 1;
+}
+
 .vinyl-disc {
-    position: relative;
-    width: 90px;
-    height: 90px;
+    width: 100px;
+    height: 100px;
     border-radius: 50%;
     background:
-        radial-gradient(circle at center, transparent 0%, transparent 12%, #333 12.5%, #333 13%, transparent 13%),
-        radial-gradient(circle at center, transparent 20%, #2a2a2a 20.5%, #2a2a2a 21%, transparent 21%),
-        radial-gradient(circle at center, transparent 30%, #333 30.5%, #333 31%, transparent 31%),
-        radial-gradient(circle at center, transparent 40%, #2a2a2a 40.5%, #2a2a2a 41%, transparent 41%),
-        radial-gradient(circle at center, transparent 50%, #333 50.5%, #333 51%, transparent 51%),
+        radial-gradient(circle at center, transparent 0%, transparent 18%, #333 18.5%, #333 19%, transparent 19%),
+        radial-gradient(circle at center, transparent 30%, #2a2a2a 30.5%, #2a2a2a 31%, transparent 31%),
+        radial-gradient(circle at center, transparent 45%, #333 45.5%, #333 46%, transparent 46%),
         radial-gradient(circle at center, transparent 60%, #2a2a2a 60.5%, #2a2a2a 61%, transparent 61%),
-        radial-gradient(circle at center, transparent 70%, #333 70.5%, #333 71%, transparent 71%),
-        radial-gradient(circle at center, transparent 80%, #2a2a2a 80.5%, #2a2a2a 81%, transparent 81%),
-        linear-gradient(180deg, #222 0%, #111 100%);
-    box-shadow:
-        0 0 0 3px #444,
-        0 0 30px rgba(0,0,0,0.6),
-        inset 0 0 20px rgba(0,0,0,0.5);
-    transition: transform 0.3s ease;
+        radial-gradient(circle at center, transparent 75%, #333 75.5%, #333 76%, transparent 76%),
+        radial-gradient(circle at center, transparent 90%, #2a2a2a 90.5%, #2a2a2a 91%, transparent 91%),
+        linear-gradient(180deg, #252525 0%, #1a1a1a 100%);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    position: relative;
 }
 
 .vinyl-disc.spinning {
-    animation: vinylSpin 2s linear infinite;
+    animation: vinylSpin 1.8s linear infinite;
 }
 
 @keyframes vinylSpin {
@@ -801,314 +721,194 @@ body.issue-7-active .file-panel.audio-panel .panel-header {
     to { transform: rotate(360deg); }
 }
 
-/* === VINYL LABEL (Center) === */
 .vinyl-label {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     background: linear-gradient(135deg, #E53935 0%, #C62828 100%);
+    box-shadow: 0 0 0 1px #b71c1c;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow:
-        0 0 0 1px #b71c1c,
-        inset 0 1px 4px rgba(255,255,255,0.2);
-    z-index: 2;
 }
 
 .vinyl-label::after {
     content: '';
     position: absolute;
-    width: 5px;
-    height: 5px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 4px;
+    height: 4px;
     background: #1a1a1a;
     border-radius: 50%;
-    box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
 }
 
 .vinyl-label-text {
-    position: absolute;
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 5px;
-    font-weight: 900;
-    color: #FFFEF5;
-    letter-spacing: 0.05em;
-    top: 5px;
+    font-family: 'Inter', sans-serif;
+    font-size: 6px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.5px;
     text-transform: uppercase;
+    z-index: 1;
 }
 
-/* === VINYL GROOVES (Decorative) === */
-.vinyl-grooves {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background:
-        repeating-radial-gradient(
-            circle at center,
-            transparent 0px,
-            transparent 2px,
-            rgba(255,255,255,0.03) 2px,
-            rgba(255,255,255,0.03) 3px
-        );
-    pointer-events: none;
-}
-
-/* === TONEARM === */
-.tonearm-container {
-    position: absolute;
-    top: 8px;
-    right: 12px;
-    width: 50px;
-    height: 60px;
-    pointer-events: none;
-}
-
-.tonearm {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 35px;
-    height: 4px;
-    background: linear-gradient(90deg, #666 0%, #888 50%, #666 100%);
-    border-radius: 2px;
-    transform-origin: right center;
-    transform: rotate(25deg);
-    transition: transform 0.5s ease;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
-}
-
-.tonearm::before {
-    content: '';
-    position: absolute;
-    right: -5px;
-    top: -5px;
-    width: 14px;
-    height: 14px;
-    background: radial-gradient(circle at center, #777 0%, #555 100%);
-    border-radius: 50%;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.4);
-}
-
-.tonearm::after {
-    content: '';
-    position: absolute;
-    left: -3px;
-    top: -1px;
-    width: 8px;
-    height: 6px;
-    background: #444;
-    border-radius: 1px;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.3);
-}
-
-.tonearm.playing {
-    transform: rotate(5deg);
-}
-
-/* === TRACK INFO === */
-.vinyl-track-info {
-    padding: 8px 12px 6px;
-    text-align: center;
-    background: #1a1a1a;
-    border-top: 1px solid #333;
-}
-
-.vinyl-track-title {
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 0.85rem;
-    font-weight: 600;
-    font-style: italic;
-    color: #FFFEF5;
-    margin: 0 0 2px 0;
-    line-height: 1.3;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.vinyl-track-duration {
-    font-family: 'Courier New', monospace;
-    font-size: 9px;
-    color: #666;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-}
-
-/* === PROGRESS BAR === */
-.vinyl-progress-container {
+/* === RIGHT SECTION (all controls) === */
+.vinyl-right-section {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     gap: 8px;
-    padding: 6px 12px;
-    background: #0d0d0d;
-}
-
-.vinyl-time-current,
-.vinyl-time-total {
-    font-family: 'Courier New', monospace;
-    font-size: 9px;
-    color: #888;
-    min-width: 28px;
-}
-
-.vinyl-time-current {
-    text-align: right;
-}
-
-.vinyl-time-total {
-    text-align: left;
-}
-
-.vinyl-progress-track {
-    flex: 1;
-    height: 4px;
-    background: #333;
+    margin-left: 50px; /* Space for vinyl */
     position: relative;
-    cursor: pointer;
-    border-radius: 2px;
-    overflow: visible;
-}
-
-.vinyl-progress-fill {
-    position: absolute;
-    left: 0;
-    top: 0;
-    height: 100%;
-    background: linear-gradient(90deg, #E53935 0%, #FF5252 100%);
-    width: 0%;
-    border-radius: 2px 0 0 2px;
-    transition: width 0.1s linear;
-}
-
-.vinyl-progress-handle {
-    position: absolute;
-    top: 50%;
-    left: 0%;
-    transform: translate(-50%, -50%);
-    width: 10px;
-    height: 10px;
-    background: #FFFEF5;
-    border-radius: 50%;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.4);
-    cursor: grab;
-    transition: transform 0.1s ease, box-shadow 0.1s ease;
     z-index: 2;
 }
 
-.vinyl-progress-handle:hover {
-    transform: translate(-50%, -50%) scale(1.2);
-    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
-}
-
-.vinyl-progress-handle:active {
-    cursor: grabbing;
-    transform: translate(-50%, -50%) scale(1.1);
-}
-
-/* === TRANSPORT CONTROLS === */
-.vinyl-transport {
+/* === TRANSPORT ROW: Skip + Play + Skip === */
+.vinyl-transport-row {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 8px 12px;
-    background: #1a1a1a;
+    gap: 4px;
 }
 
-.vinyl-btn {
-    width: 32px;
-    height: 32px;
-    border: 1px solid #555;
-    background: #2a2a2a;
-    color: #FFFEF5;
-    font-size: 0.7rem;
+/* Skip buttons - square with border */
+.vinyl-btn.vinyl-rewind,
+.vinyl-btn.vinyl-forward {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #444;
+    background: transparent;
+    color: #888;
+    font-size: 10px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     transition: all 0.15s ease;
-    border-radius: 0;
+    padding: 0;
+    border-radius: 2px;
 }
 
-.vinyl-btn .btn-icon {
-    font-family: 'Courier New', monospace;
-    font-weight: 700;
-    letter-spacing: -2px;
-    font-size: 0.6rem;
+.vinyl-btn.vinyl-rewind:hover,
+.vinyl-btn.vinyl-forward:hover {
+    color: #fff;
+    border-color: #666;
 }
 
-.vinyl-btn:hover {
-    border-color: #E53935;
-    background: #333;
-    color: #FFFEF5;
-    transform: scale(1.05);
-}
-
-.vinyl-btn:active {
-    transform: scale(0.95);
-    background: #1a1a1a;
-}
-
+/* Play button - square with border */
 .vinyl-btn.vinyl-play {
-    width: 40px;
-    height: 40px;
-    background: #E53935;
-    border: 2px solid #E53935;
-    color: white;
-    border-radius: 50%;
-    box-shadow: 0 2px 8px rgba(229, 57, 53, 0.4);
-}
-
-.vinyl-btn.vinyl-play .btn-icon {
-    font-size: 1rem;
-    letter-spacing: 0;
-    margin-left: 2px;
-}
-
-.vinyl-btn.vinyl-play:hover {
-    background: #FF5252;
-    border-color: #FF5252;
-    transform: scale(1.1);
-    box-shadow: 0 4px 12px rgba(229, 57, 53, 0.5);
-}
-
-.vinyl-btn.vinyl-play:active {
-    transform: scale(1.05);
-    background: #C62828;
-}
-
-/* === VOLUME CONTROL === */
-.vinyl-volume-container {
+    width: 28px;
+    height: 28px;
+    background: transparent;
+    border: 1px solid #444;
+    color: #888;
+    border-radius: 2px;
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 6px 12px 10px;
-    background: #0d0d0d;
-    border-top: 1px solid #222;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
 }
 
-.vinyl-volume-icon {
+.vinyl-btn.vinyl-play .btn-icon {
+    font-size: 10px;
+    margin-left: 1px;
+}
+
+.vinyl-btn.vinyl-play:hover {
+    color: #fff;
+    border-color: #666;
+}
+
+.vinyl-btn.vinyl-play:active {
+    transform: scale(0.95);
+}
+
+/* Waveform next to controls */
+.vinyl-transport-row .vinyl-waveform-container {
+    flex: 1;
+    position: relative;
+    min-width: 0;
+    margin-left: 8px;
+}
+
+.vinyl-waveform-container::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: #2a2a2a;
+    z-index: 0;
+}
+
+.vinyl-waveform {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 28px;
+    gap: 2px;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+}
+
+.waveform-bar {
+    flex: 1;
+    background: #444;
+    min-width: 2px;
+    transition: background 0.1s ease;
+}
+
+.waveform-bar.played {
+    background: #E53935;
+}
+
+/* === BOTTOM ROW: Time === */
+.vinyl-bottom-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: 90px; /* Align with waveform */
+}
+
+.vinyl-time-display {
     font-family: 'Courier New', monospace;
-    font-size: 8px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
+    font-size: 11px;
     color: #666;
+    letter-spacing: 0.05em;
+}
+
+/* === VOLUME ROW === */
+.vinyl-volume-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.vinyl-volume-label {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: #666;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
 }
 
 .vinyl-volume-slider {
-    width: 70px;
-    height: 3px;
+    width: 80px;
+    height: 2px;
     background: #333;
     appearance: none;
     -webkit-appearance: none;
     cursor: pointer;
-    border-radius: 2px;
+    border-radius: 1px;
 }
 
 .vinyl-volume-slider::-webkit-slider-thumb {
@@ -1119,12 +919,12 @@ body.issue-7-active .file-panel.audio-panel .panel-header {
     background: #E53935;
     cursor: pointer;
     border-radius: 50%;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
     transition: transform 0.1s ease;
 }
 
 .vinyl-volume-slider::-webkit-slider-thumb:hover {
-    transform: scale(1.2);
+    transform: scale(1.15);
 }
 
 .vinyl-volume-slider::-moz-range-thumb {
@@ -1134,22 +934,64 @@ body.issue-7-active .file-panel.audio-panel .panel-header {
     cursor: pointer;
     border-radius: 50%;
     border: none;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
+
 
 /* === VINYL PLAYER PANEL FRAME === */
 .file-panel.vinyl-audio-player {
-    border: 2px solid #E53935 !important;
+    border: 1px solid #333 !important;
+    border-radius: 12px !important;
     background: #1a1a1a !important;
-    box-shadow: 4px 4px 0 rgba(0,0,0,0.3), 0 2px 8px rgba(229, 57, 53, 0.15) !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6) !important;
     z-index: 99999 !important;
     position: fixed !important;
+    overflow: hidden;
 }
 
 .file-panel.vinyl-audio-player .panel-header {
-    background: linear-gradient(90deg, #E53935 0%, #C62828 100%) !important;
+    background: #1a1a1a !important;
     border-bottom: none !important;
-    padding: 6px 10px !important;
+    padding: 8px 12px !important;
+}
+
+/* Panel title in vinyl audio player header */
+.file-panel.vinyl-audio-player .panel-title {
+    flex: 1;
+    margin-left: 8px;
+}
+
+.file-panel.vinyl-audio-player .panel-title-left,
+.file-panel.vinyl-audio-player .panel-title-right {
+    color: #666 !important;
+    font-family: 'Courier New', monospace;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 1;
+}
+
+.file-panel.vinyl-audio-player .panel-title-right {
+    opacity: 0.6;
+}
+
+.file-panel.vinyl-audio-player .panel-control-btn {
+    border-color: #444 !important;
+}
+
+.file-panel.vinyl-audio-player .panel-control-btn::before,
+.file-panel.vinyl-audio-player .panel-control-btn::after {
+    background: #444 !important;
+}
+
+.file-panel.vinyl-audio-player .panel-control-btn:hover {
+    border-color: #E53935 !important;
+}
+
+.file-panel.vinyl-audio-player .panel-control-btn:hover::before,
+.file-panel.vinyl-audio-player .panel-control-btn:hover::after {
+    background: #E53935 !important;
 }
 
 /* === RESPONSIVE === */

@@ -6,20 +6,20 @@
 
 /* === TEXT PANEL FRAME - Override issue themes === */
 .file-panel:has(.panel-text) {
-    --panel-border-color: #343434 !important;
-    --theme-primary: #343434 !important;
-    border-color: #343434 !important;
+    --panel-border-color: #222222 !important;
+    --theme-primary: #222222 !important;
+    border-color: #222222 !important;
 }
 
 .file-panel:has(.panel-text) .panel-header {
-    border-bottom-color: #343434 !important;
+    border-bottom-color: #222222 !important;
 }
 
 /* === CHUNKY CONTROL BUTTONS FOR TEXT PANELS === */
 .file-panel:has(.panel-text) .panel-control-btn {
     width: 22px !important;
     height: 22px !important;
-    border: 2.5px solid #343434 !important;
+    border: 2.5px solid #222222 !important;
 }
 
 /* Larger X icon for close */
@@ -27,7 +27,7 @@
 .file-panel:has(.panel-text) .panel-control-btn.close::after {
     width: 10px !important;
     height: 2.5px !important;
-    background: #343434 !important;
+    background: #222222 !important;
 }
 
 /* COMMENTED OUT: Yellow minimize and green maximize button styles (not functional)
@@ -36,7 +36,7 @@
 .file-panel:has(.panel-text) .panel-control-btn.minimize::before {
     width: 10px !important;
     height: 2.5px !important;
-    background: #343434 !important;
+    background: #222222 !important;
 }
 */
 
@@ -45,13 +45,13 @@
 .file-panel:has(.panel-text) .panel-control-btn.maximize::before {
     width: 10px !important;
     height: 2.5px !important;
-    background: #343434 !important;
+    background: #222222 !important;
 }
 
 .file-panel:has(.panel-text) .panel-control-btn.maximize::after {
     width: 2.5px !important;
     height: 10px !important;
-    background: #343434 !important;
+    background: #222222 !important;
 }
 */
 
@@ -61,7 +61,7 @@
     font-size: 18px;
     font-weight: 500;
     line-height: 1.5;
-    color: #343434 !important;
+    color: #222222 !important;
     background: #e1e1e1;
 
     padding: 20px;
@@ -76,7 +76,7 @@
 
 .panel-text h1 {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    color: #343434 !important;
+    color: #222222 !important;
     font-size: 2.2rem;
     font-weight: 900;
     text-transform: uppercase;
@@ -92,7 +92,7 @@
     letter-spacing: 0.05em;
     line-height: 1.2;
     margin: 15px 0 3px 0;
-    color: #343434 !important;
+    color: #222222 !important;
 }
 
 .panel-text strong {
@@ -107,7 +107,7 @@
     text-transform: uppercase;
     display: block;
     margin-bottom: 15px;
-    color: #343434 !important;
+    color: #222222 !important;
 }
 
 /* === BYLINE === */
