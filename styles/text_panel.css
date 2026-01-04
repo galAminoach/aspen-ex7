@@ -9,18 +9,47 @@
     --panel-border-color: #222222 !important;
     --theme-primary: #222222 !important;
     border-color: #222222 !important;
+    /* border: 2px solid #222222 !important;
+    background: #ffffff !important; */
 }
 
 .file-panel:has(.panel-text) .panel-header {
     border-bottom-color: #222222 !important;
 }
 
+    /* background: #ffffff !important;
+    border-radius: 0 !important; */
+
+/* Hide issue 3 colored dots on text panels */
+/* .file-panel:has(.panel-text) > .panel-header::before {
+    display: none !important;
+} */
+
+/* Override issue 3 panel content styling for text panels */
+/* .file-panel:has(.panel-text) > .panel-content {
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+} */
+
 /* === CHUNKY CONTROL BUTTONS FOR TEXT PANELS === */
-.file-panel:has(.panel-text) .panel-control-btn {
+.file-panel:has(.panel-text) .panel-control-btn { 
     width: 22px !important;
     height: 22px !important;
-    border: 2.5px solid #222222 !important;
 }
+/* border: 2.5px solid #222222 !important; */
+
+    /* background: transparent !important;
+    border-radius: 50% !important;
+} */ 
+
+/* Override issue 3 red close button for text panels */
+/* .file-panel:has(.panel-text) .panel-control-btn.close,
+body.issue-3-active .file-panel:has(.panel-text) .panel-control-btn.close {
+    background: transparent !important;
+    border: 2.5px solid #222222 !important;
+} */
 
 /* Larger X icon for close */
 .file-panel:has(.panel-text) .panel-control-btn.close::before,
@@ -62,7 +91,7 @@
     font-weight: 500;
     line-height: 1.5;
     color: #222222 !important;
-    background: #e1e1e1;
+    /* background: #e1e1e1; */
 
     padding: 20px;
       /* word-break: break-word; */

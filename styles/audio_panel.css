@@ -547,18 +547,46 @@
         padding: 16px 14px;
     }
 
+    /* Ensure artist header stays column layout with centered items */
+    .artist-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        text-align: center;
+    }
+
+    /* Keep vinyl disc centered like desktop */
+    .album-art-container {
+        position: relative;
+        width: 70px;
+        height: 70px;
+        flex-shrink: 0;
+        margin: 0 auto;
+    }
+
+    /* Hide album art image on tablet - same as desktop */
+    .album-art-container .audio-album-art {
+        display: none !important;
+    }
+
+    /* Show and center the vinyl disc decoration */
     .audio-vinyl-deco {
-        padding: 18px 14px;
+        display: block !important;
+        position: relative;
+        width: 70px;
+        height: 70px;
+        margin: 0 auto;
+        border-radius: 50%;
     }
 
-    .audio-vinyl-deco::before {
-        width: 130px;
-        height: 130px;
-    }
-
-    .audio-album-art {
-        width: 65px;
-        height: 65px;
+    /* Artist info centered below disc */
+    .artist-info {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: 100%;
     }
 
     .artist-name {
@@ -580,6 +608,18 @@
 
     .track-subtitle {
         font-size: 11px;
+    }
+
+    /* Vinyl audio player - fixed position at bottom right on tablet */
+    .file-panel.vinyl-audio-player {
+        position: fixed !important;
+        bottom: 20px !important;
+        right: 20px !important;
+        left: auto !important;
+        top: auto !important;
+        width: auto !important;
+        max-width: 320px !important;
+        z-index: 99999 !important;
     }
 }
 

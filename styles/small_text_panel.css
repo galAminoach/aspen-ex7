@@ -1,0 +1,26 @@
+/* ========================================
+   SMALL TEXT PANEL - Compact Text Content
+   Inherits from text_panel.css
+   Only overrides sizing for short descriptions
+   ======================================== */
+
+/* === SMALL TEXT PANEL CONTENT === */
+.panel-text.small {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.panel-text.small p {
+    margin-bottom: 0;
+}
+
+/* === COMPACT PANEL SIZE === */
+.file-panel:has(.panel-text.small) {
+    min-width: 280px;
+    max-width: 420px;
+}
+
+.file-panel:has(.panel-text.small) > .panel-content {
+    min-height: auto;
+}

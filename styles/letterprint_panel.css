@@ -949,7 +949,7 @@ body.issue-3-active .file-panel.letterprint-image-panel .panel-control-btn.close
     width: 16px !important;
     height: 16px !important;
     background: transparent !important;
-    border: 1.5px solid #222222 !important;
+    border: 1px solid #222222 !important;
     box-shadow: none !important;
     position: relative;
 }

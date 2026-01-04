@@ -147,153 +147,153 @@
         const issueContents = {
             1: [
                 // GROUNDBREAKERS - Clean iPhone-like grid: uniform sizes, neat arrangement
-                { number: 1, title: 'The Container', subtitle: 'George Lois, Tom Courtos, Ralph Tuzzo', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo1.gif', size: 100, aspectRatio: 1.0 },
-                { number: 2, title: 'Jazz: A Cool Duel', subtitle: 'Various Contributors', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo2.gif', size: 100, aspectRatio: 1.0 },
-                { number: 3, title: 'Jazz Recording', subtitle: 'Bill Evans Trio & Others', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo3.gif', size: 100, aspectRatio: 1.0 },
-                { number: 4, title: 'Cross-Country Skiing', subtitle: 'Denis Higgins & John Henry Auran', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo1.gif', size: 100, aspectRatio: 1.0 },
-                { number: 5, title: 'Stillwater Ranch', subtitle: 'Peggy Clifford', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo2.gif', size: 100, aspectRatio: 1.0 },
-                { number: 6, title: 'The White-Tailed<br>Ptarmigan', subtitle: 'Timothy Thomas & Tony Gauba', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo3.gif', size: 100, aspectRatio: 1.0 },
-                { number: 7, title: 'Design Conference<br>Excerpts', subtitle: 'Various Speakers', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo1.gif', size: 100, aspectRatio: 1.0 },
-                { number: 8, title: 'Publisher Letter', subtitle: 'Phyllis Johnson', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo2.gif', size: 100, aspectRatio: 1.0 },
-                { number: 9, title: 'Advertisement<br>Portfolio', subtitle: 'Various Advertisers', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo3.gif', size: 100, aspectRatio: 1.0 }
+                { number: 1, title: 'Box', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo1.gif', size: 100, aspectRatio: 1.0 },
+                { number: 2, title: 'Jazz: A Cool Duel', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo2.gif', size: 100, aspectRatio: 1.0 },
+                { number: 3, title: 'Two Sides of Jazz', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo3.gif', size: 100, aspectRatio: 1.0 },
+                { number: 4, title: 'Ski-Roaming,<br>Lift-Shunning', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo1.gif', size: 100, aspectRatio: 1.0 },
+                { number: 5, title: 'A Sanctuary for Deer,<br>Peacocks, and People', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo2.gif', size: 100, aspectRatio: 1.0 },
+                { number: 6, title: 'The Hide-and-Seek<br>Bird of the Timberline', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo3.gif', size: 100, aspectRatio: 1.0 },
+                { number: 7, title: 'Configurations of<br>the New World', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo1.gif', size: 100, aspectRatio: 1.0 },
+                { number: 8, title: 'A Letter from<br>Phyllis Johnson', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo2.gif', size: 100, aspectRatio: 1.0 },
+                { number: 9, title: 'Our Ad Gallery', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo3.gif', size: 100, aspectRatio: 1.0 }
             ],
             2: [
                 // WHITE BOX - Minimalist, clean: small uniform sizes, gallery-like
-                { number: 1, title: 'The White Box', subtitle: 'Frank Kirk & Tony Angotti', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 75, aspectRatio: 0.9 },
-                { number: 2, title: 'Scriabin: Again<br>and Again', subtitle: 'Faubion Bowers', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo2.gif', size: 75, aspectRatio: 1.0 },
-                { number: 3, title: 'Works by Alexander<br>Scriabin', subtitle: 'Daniel Kunin', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 75, aspectRatio: 1.0 },
-                { number: 4, title: 'Ski Racing:<br>Edging the Possible', subtitle: 'Martin Luray', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo2.gif', size: 75, aspectRatio: 0.9 },
-                { number: 5, title: 'The Robert Murrays', subtitle: 'Peggy Clifford', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 75, aspectRatio: 1.0 },
-                { number: 6, title: 'Farewell to<br>a Canyon', subtitle: 'Anonymous', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo2.gif', size: 75, aspectRatio: 1.0 },
-                { number: 7, title: 'The Young Outs vs.<br>The Establishment', subtitle: 'Various Speakers', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 75, aspectRatio: 0.9 }
+                { number: 1, title: 'The White Box', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 75, aspectRatio: 0.9 },
+                { number: 2, title: 'Scriabin: Again<br>and Again', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo2.gif', size: 75, aspectRatio: 1.0 },
+                { number: 3, title: 'Works by Alexander<br>Scriabin', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 75, aspectRatio: 1.0 },
+                { number: 4, title: 'Ski Racing:<br>Edging the Possible', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo2.gif', size: 75, aspectRatio: 0.9 },
+                { number: 5, title: 'The Robert Murrays', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 75, aspectRatio: 1.0 },
+                { number: 6, title: 'Farewell to<br>a Canyon', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo2.gif', size: 75, aspectRatio: 1.0 },
+                { number: 7, title: 'The Young Outs vs.<br>The Establishment', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 75, aspectRatio: 0.9 }
             ],
             3: [
                 // POP ART - Bold, high contrast: mix of very large and small sizes for visual impact
-                { number: 1, title: 'Detergent Box<br>Container', subtitle: 'Andy Warhol & David Dalton', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 200, aspectRatio: 1.25 },
-                { number: 2, title: 'Music, Man,<br>That\'s Where It\'s At', subtitle: 'Various Contributors', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo2.gif', size: 80, aspectRatio: 0.95 },
-                { number: 3, title: 'The View from<br>the Bandstand', subtitle: 'Lou Reed', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo3.gif', size: 170, aspectRatio: 1.1 },
-                { number: 4, title: 'The View from<br>the Critic\'s Desk', subtitle: 'Robert Shelton', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo4.gif', size: 75, aspectRatio: 1.0 },
-                { number: 5, title: 'The View from<br>the Dance Floor', subtitle: 'Bob Chamberlain', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo5.gif', size: 180, aspectRatio: 1.2 },
-                { number: 6, title: 'Peter Walker &<br>John Cale Recording', subtitle: 'Peter Walker & John Cale', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 85, aspectRatio: 0.9 },
-                { number: 7, title: 'Homeward Bound:<br>The Rand House', subtitle: 'Bob Chamberlain', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo2.gif', size: 160, aspectRatio: 1.15 },
-                { number: 8, title: 'Art Reproductions', subtitle: 'Various Artists', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo3.gif', size: 190, aspectRatio: 1.0 },
-                { number: 9, title: 'Underground Film<br>Flip Book', subtitle: 'Jack Smith & Andy Warhol', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo4.gif', size: 70, aspectRatio: 1.3 },
-                { number: 10, title: 'Ten Trip<br>Ticket Book', subtitle: 'Various Speakers', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo5.gif', size: 175, aspectRatio: 0.85 },
-                { number: 11, title: 'The Plastic Exploding<br>Inevitable', subtitle: 'Warhol Factory', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 195, aspectRatio: 1.1 },
-                { number: 12, title: 'Advertisements', subtitle: 'Various Advertisers', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo2.gif', size: 65, aspectRatio: 1.0 },
+                { number: 1, title: 'Box', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 200, aspectRatio: 1.25 },
+                { number: 2, title: 'Music, Man,<br>That\'s Where It\'s At', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo2.gif', size: 80, aspectRatio: 0.95 },
+                { number: 3, title: 'The View from<br>the Bandstand', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo3.gif', size: 170, aspectRatio: 1.1 },
+                { number: 4, title: 'The View from<br>the Critic\'s Desk', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo4.gif', size: 75, aspectRatio: 1.0 },
+                { number: 5, title: 'The View from<br>the Dance Floor', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo5.gif', size: 180, aspectRatio: 1.2 },
+                { number: 6, title: 'Peter Walker &<br>John Cale Recording', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 85, aspectRatio: 0.9 },
+                { number: 7, title: 'Homeward Bound:<br>The Rand House', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo2.gif', size: 160, aspectRatio: 1.15 },
+                { number: 8, title: 'Art Reproductions', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo3.gif', size: 190, aspectRatio: 1.0 },
+                { number: 9, title: 'Underground Film<br>Flip Book', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo4.gif', size: 70, aspectRatio: 1.3 },
+                { number: 10, title: 'Ten Trip<br>Ticket Book', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo5.gif', size: 175, aspectRatio: 0.85 },
+                { number: 11, title: 'The Plastic Exploding<br>Inevitable', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 195, aspectRatio: 1.1 },
+                { number: 12, title: 'Advertisements', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo2.gif', size: 65, aspectRatio: 1.0 }
             ],
             4: [
                 // MCLUHAN - Media/technology focus: medium-large with emphasis on key media works
-                { number: 1, title: 'Box Container', subtitle: 'Quentin Fiore', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 120, aspectRatio: 0.8 },
-                { number: 2, title: 'The Medium Is<br>the Massage', subtitle: 'Marshall McLuhan & Quentin Fiore', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo2.gif', size: 180, aspectRatio: 1.2 },
-                { number: 3, title: 'The TV Generation', subtitle: 'Various Contributors', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo3.gif', size: 140, aspectRatio: 0.95 },
-                { number: 4, title: 'Diary', subtitle: 'John Cage', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 100, aspectRatio: 1.1 },
-                { number: 5, title: 'The Electronics<br>of Music', subtitle: 'Faubion Bowers & Daniel Kunin', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo2.gif', size: 130, aspectRatio: 0.9 },
-                { number: 6, title: 'A Recorded Sampler<br>of Electronic Music', subtitle: 'Mario Davidovsky & Gordon Mumma', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo3.gif', size: 150, aspectRatio: 1.0 },
-                { number: 7, title: 'The Braille Trail', subtitle: 'Bob Lewis & Alfred Etter', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 90, aspectRatio: 1.15 },
-                { number: 8, title: 'Psycles', subtitle: 'Danny Lyon', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo2.gif', size: 160, aspectRatio: 0.85 },
-                { number: 9, title: 'Advertisements<br>Folder', subtitle: 'Various Advertisers', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo3.gif', size: 85, aspectRatio: 1.25 }
+                { number: 1, title: 'Box Container', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 120, aspectRatio: 0.8 },
+                { number: 2, title: 'The Medium Is<br>the Massage', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo2.gif', size: 180, aspectRatio: 1.2 },
+                { number: 3, title: 'The TV Generation', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo3.gif', size: 140, aspectRatio: 0.95 },
+                { number: 4, title: 'Diary', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 100, aspectRatio: 1.1 },
+                { number: 5, title: 'The Electronics<br>of Music', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo2.gif', size: 130, aspectRatio: 0.9 },
+                { number: 6, title: 'A Recorded Sampler<br>of Electronic Music', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo3.gif', size: 150, aspectRatio: 1.0 },
+                { number: 7, title: 'The Braille Trail', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 90, aspectRatio: 1.15 },
+                { number: 8, title: 'Psycles', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo2.gif', size: 160, aspectRatio: 0.85 },
+                { number: 9, title: 'Advertisements<br>Folder', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo3.gif', size: 85, aspectRatio: 1.25 }
             ],
             5: [
                 // MINIMALISM - Small uniform sizes, maximum white space, clean gallery aesthetic
-                { number: 1, title: 'White Two-Piece Box', subtitle: 'Brian O\'Doherty, David Dalton, Lynn Letterman', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo1.gif', size: 65, aspectRatio: 1.15 },
-                { number: 2, title: 'Contents', subtitle: 'Brian O\'Doherty', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo2.gif', size: 60, aspectRatio: 1.0 },
-                { number: 3, title: 'Three Essays', subtitle: 'Barthes, Kubler, Sontag', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo3.gif', size: 70, aspectRatio: 0.95 },
-                { number: 4, title: 'Beckett/Gabo &<br>Pevsner Recording', subtitle: 'Samuel Beckett, Naum Gabo, Antoine Pevsner', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo4.gif', size: 65, aspectRatio: 1.1 },
-                { number: 5, title: 'Burroughs/Robbe-<br>Grillet Recording', subtitle: 'William S. Burroughs, Alain Robbe-Grillet', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo5.gif', size: 60, aspectRatio: 0.9 },
-                { number: 6, title: 'Feldman/Cage<br>Recording', subtitle: 'Morton Feldman, John Cage', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo6.gif', size: 65, aspectRatio: 1.2 },
-                { number: 7, title: 'Maze Model Parts', subtitle: 'Tony Smith', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo7.jpg', size: 70, aspectRatio: 1.0 },
-                { number: 8, title: 'Merce Cunningham<br>Recording', subtitle: 'Merce Cunningham', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo8.gif', size: 60, aspectRatio: 0.85 },
-                { number: 9, title: 'Duchamp and<br>Huelsenbeck Recording', subtitle: 'Marcel Duchamp, Richard Huelsenbeck', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo9.gif', size: 65, aspectRatio: 1.15 },
-                { number: 10, title: 'The Russian Desert', subtitle: 'Douglas MacAgy', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo1.gif', size: 60, aspectRatio: 0.95 },
-                { number: 11, title: 'Visual/Conceptual<br>Works', subtitle: 'Various Artists', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo2.gif', size: 70, aspectRatio: 1.1 },
-                { number: 12, title: 'Musical Scores', subtitle: 'Morton Feldman, John Cage', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo3.gif', size: 55, aspectRatio: 1.3 },
-                { number: 13, title: 'Drawings', subtitle: 'Tony Smith', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo4.gif', size: 65, aspectRatio: 0.9 },
-                { number: 14, title: 'Translation', subtitle: 'Richard Howard', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo5.gif', size: 55, aspectRatio: 1.0 },
-                { number: 15, title: 'Film Reel', subtitle: 'Richter, Moholy-Nagy, Morris, VanDerBeek, Rauschenberg', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo6.gif', size: 70, aspectRatio: 1.2 },
-                { number: 16, title: 'Advertisements<br>Folder', subtitle: 'Various', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo7.jpg', size: 55, aspectRatio: 0.85 }
+                { number: 1, title: 'White Two-Piece Box', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo1.gif', size: 65, aspectRatio: 1.15 },
+                { number: 2, title: 'Contents', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo2.gif', size: 60, aspectRatio: 1.0 },
+                { number: 3, title: 'Three Essays', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo3.gif', size: 70, aspectRatio: 0.95 },
+                { number: 4, title: 'Beckett/Gabo &<br>Pevsner Recording', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo4.gif', size: 65, aspectRatio: 1.1 },
+                { number: 5, title: 'Burroughs/Robbe-<br>Grillet Recording', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo5.gif', size: 60, aspectRatio: 0.9 },
+                { number: 6, title: 'Feldman/Cage<br>Recording', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo6.gif', size: 65, aspectRatio: 1.2 },
+                { number: 7, title: 'Maze Model Parts', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo7.jpg', size: 70, aspectRatio: 1.0 },
+                { number: 8, title: 'Merce Cunningham<br>Recording', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo8.gif', size: 60, aspectRatio: 0.85 },
+                { number: 9, title: 'Duchamp and<br>Huelsenbeck Recording', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo9.gif', size: 65, aspectRatio: 1.15 },
+                { number: 10, title: 'The Russian Desert', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo1.gif', size: 60, aspectRatio: 0.95 },
+                { number: 11, title: 'Visual/Conceptual<br>Works', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo2.gif', size: 70, aspectRatio: 1.1 },
+                { number: 12, title: 'Musical Scores', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo3.gif', size: 55, aspectRatio: 1.3 },
+                { number: 13, title: 'Drawings', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo4.gif', size: 65, aspectRatio: 0.9 },
+                { number: 14, title: 'Translation', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo5.gif', size: 55, aspectRatio: 1.0 },
+                { number: 15, title: 'Film Reel', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo6.gif', size: 70, aspectRatio: 1.2 },
+                { number: 16, title: 'Advertisements<br>Folder', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo7.jpg', size: 55, aspectRatio: 0.85 }
             ],
             6: [
                 // PERFORMANCE ART - Energetic, dynamic: varied sizes reflecting performance energy
-                { number: 1, title: 'Envelope', subtitle: 'Ralph Ortiz', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 130, aspectRatio: 0.75 },
-                { number: 2, title: 'Peace Object', subtitle: 'Lil Picard', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 85, aspectRatio: 1.0 },
-                { number: 3, title: 'Sky/Change', subtitle: 'Geoffrey Hendricks', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 145, aspectRatio: 1.2 },
-                { number: 4, title: 'No', subtitle: 'Kate Millett', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 75, aspectRatio: 0.9 },
-                { number: 5, title: 'Push and Pull:<br>A Furniture Comedy', subtitle: 'Allan Kaprow', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 165, aspectRatio: 1.1 },
-                { number: 6, title: 'Program Notes<br>for "Soft Transformations"', subtitle: 'Nam June Paik, Charlotte Moorman, Takahiko Iimura, Jud Yalkut', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 155, aspectRatio: 0.85 },
-                { number: 7, title: 'The Diagram of<br>Projection', subtitle: 'Takahiko Iimura', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 90, aspectRatio: 1.0 },
-                { number: 8, title: 'Summer in<br>Easthampton Letter', subtitle: 'Ken Jacobs', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 100, aspectRatio: 1.15 },
-                { number: 9, title: 'Viking Dada', subtitle: 'Al Hansen', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 140, aspectRatio: 0.95 },
-                { number: 10, title: 'Divisions and Rubble', subtitle: 'Carolee Schneemann', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 120, aspectRatio: 1.2 },
-                { number: 11, title: 'Heavy Yoga', subtitle: 'Steve Rose', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 95, aspectRatio: 0.85 },
-                { number: 12, title: 'Destruction Theater<br>Manifesto', subtitle: 'Ralph Ortiz', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 170, aspectRatio: 1.0 },
-                { number: 13, title: 'Labyrinths and<br>Psychological Stress', subtitle: 'Jean Toche', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 110, aspectRatio: 1.1 },
-                { number: 14, title: 'Deteriorations', subtitle: 'Bici Hendricks', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 80, aspectRatio: 0.9 },
-                { number: 15, title: 'Some Notes', subtitle: 'Jon Hendricks', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 105, aspectRatio: 1.25 }
+                { number: 1, title: 'Envelope', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 130, aspectRatio: 0.75 },
+                { number: 2, title: 'Peace Object', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 85, aspectRatio: 1.0 },
+                { number: 3, title: 'Sky/Change', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 145, aspectRatio: 1.2 },
+                { number: 4, title: 'No', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 75, aspectRatio: 0.9 },
+                { number: 5, title: 'Push and Pull:<br>A Furniture Comedy', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 165, aspectRatio: 1.1 },
+                { number: 6, title: 'Program Notes<br>for "Soft Transformations"', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 155, aspectRatio: 0.85 },
+                { number: 7, title: 'The Diagram of<br>Projection', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 90, aspectRatio: 1.0 },
+                { number: 8, title: 'Summer in<br>Easthampton Letter', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 100, aspectRatio: 1.15 },
+                { number: 9, title: 'Viking Dada', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 140, aspectRatio: 0.95 },
+                { number: 10, title: 'Divisions and Rubble', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 120, aspectRatio: 1.2 },
+                { number: 11, title: 'Heavy Yoga', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 95, aspectRatio: 0.85 },
+                { number: 12, title: 'Destruction Theater<br>Manifesto', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 170, aspectRatio: 1.0 },
+                { number: 13, title: 'Labyrinths and<br>Psychological Stress', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 110, aspectRatio: 1.1 },
+                { number: 14, title: 'Deteriorations', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 80, aspectRatio: 0.9 },
+                { number: 15, title: 'Some Notes', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 105, aspectRatio: 1.25 }
             ],
             7: [
                 // BRITISH - Elegant, refined: medium sizes with subtle variation, sophisticated
-                { number: 1, title: 'Box', subtitle: 'Richard Smith & John Kosh', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif', size: 110, aspectRatio: 1.3 },
-                { number: 2, title: 'British Knickers', subtitle: 'Ossie Clark', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo2.gif', size: 100, aspectRatio: 0.95 },
-                { number: 3, title: 'Order Form', subtitle: 'Various', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo3.gif', size: 85, aspectRatio: 1.0 },
-                { number: 4, title: 'The Gay Atomic<br>Coloring Book', subtitle: 'Eduardo Paolozzi', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo4.gif', size: 130, aspectRatio: 1.2 },
-                { number: 5, title: 'Five Essays and<br>One Fiction', subtitle: 'Various Contributors', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif', size: 115, aspectRatio: 0.9 },
-                { number: 6, title: 'Souvenirs 1', subtitle: 'Peter Blake', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo2.gif', size: 105, aspectRatio: 1.1 },
-                { number: 7, title: 'Souvenirs 2', subtitle: 'Peter Blake', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo3.gif', size: 95, aspectRatio: 1.15 },
-                { number: 8, title: 'The Lennon<br>Diary 1969', subtitle: 'John Lennon', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo4.gif', size: 140, aspectRatio: 1.0 },
-                { number: 9, title: 'Lyrics Folder', subtitle: 'Various', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif', size: 90, aspectRatio: 0.85 },
-                { number: 10, title: 'Phonograph<br>Recording 1', subtitle: 'John Tavener & Christopher Logue', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo2.gif', size: 110, aspectRatio: 1.25 },
-                { number: 11, title: 'Phonograph<br>Recording 2', subtitle: 'Yoko Ono & John Lennon', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo3.gif', size: 125, aspectRatio: 0.95 },
-                { number: 12, title: 'Europa & Her Bull', subtitle: 'John Furnival', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo4.gif', size: 100, aspectRatio: 1.3 },
-                { number: 13, title: 'Wave/rock', subtitle: 'Ian Hamilton Finlay', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif', size: 85, aspectRatio: 1.1 },
-                { number: 14, title: 'Notes on<br>Rumpelstiltskin', subtitle: 'David Hockney', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo2.gif', size: 120, aspectRatio: 0.9 }
+                { number: 1, title: 'Box', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif', size: 110, aspectRatio: 1.3 },
+                { number: 2, title: 'British Knickers', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo2.gif', size: 100, aspectRatio: 0.95 },
+                { number: 3, title: 'Order Form', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo3.gif', size: 85, aspectRatio: 1.0 },
+                { number: 4, title: 'The Gay Atomic<br>Coloring Book', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo4.gif', size: 130, aspectRatio: 1.2 },
+                { number: 5, title: 'Five Essays and<br>One Fiction', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif', size: 115, aspectRatio: 0.9 },
+                { number: 6, title: 'Souvenirs 1', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo2.gif', size: 105, aspectRatio: 1.1 },
+                { number: 7, title: 'Souvenirs 2', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo3.gif', size: 95, aspectRatio: 1.15 },
+                { number: 8, title: 'The Lennon<br>Diary 1969', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo4.gif', size: 140, aspectRatio: 1.0 },
+                { number: 9, title: 'Lyrics Folder', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif', size: 90, aspectRatio: 0.85 },
+                { number: 10, title: 'Phonograph<br>Recording 1', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo2.gif', size: 110, aspectRatio: 1.25 },
+                { number: 11, title: 'Phonograph<br>Recording 2', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo3.gif', size: 125, aspectRatio: 0.95 },
+                { number: 12, title: 'Europa & Her Bull', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo4.gif', size: 100, aspectRatio: 1.3 },
+                { number: 13, title: 'Wave/rock', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif', size: 85, aspectRatio: 1.1 },
+                { number: 14, title: 'Notes on<br>Rumpelstiltskin', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo2.gif', size: 120, aspectRatio: 0.9 }
             ],
             8: [
                 // CONCEPTUAL ART - Small, document-like: intellectual, text-based aesthetic
-                { number: 1, title: 'Folder', subtitle: 'Jo Baer', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 80, aspectRatio: 0.85 },
-                { number: 2, title: 'In Place of a Lecture', subtitle: 'Eleanor Antin & David Antin', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 85, aspectRatio: 1.0 },
-                { number: 3, title: 'Hot/Cold Book', subtitle: 'Terry Atkinson & Michael Baldwin', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 75, aspectRatio: 1.2 },
-                { number: 4, title: 'Musical Score', subtitle: 'Philip Glass', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 80, aspectRatio: 0.9 },
-                { number: 5, title: 'Phonograph<br>Recording', subtitle: 'Jackson MacLow & La Monte Young', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 90, aspectRatio: 1.1 },
-                { number: 6, title: 'Sculptures/Audio', subtitle: 'Richard Serra & Steve Reich', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 85, aspectRatio: 0.95 },
-                { number: 7, title: 'Notes', subtitle: 'La Monte Young', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 70, aspectRatio: 1.15 },
-                { number: 8, title: 'Three Distributions', subtitle: 'Yvonne Rainer', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 75, aspectRatio: 1.0 },
-                { number: 9, title: 'Art & Vision', subtitle: 'Jo Baer', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 80, aspectRatio: 1.25 },
-                { number: 10, title: 'Poetry Instructions', subtitle: 'Jackson MacLow', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 70, aspectRatio: 0.85 },
-                { number: 11, title: 'Environmental Works', subtitle: 'Dennis Oppenheim & Robert Morris', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 95, aspectRatio: 1.1 },
-                { number: 12, title: 'Narrative Text', subtitle: 'Robert Smithson', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 85, aspectRatio: 0.9 },
-                { number: 13, title: 'Photography', subtitle: 'Edward Ruscha', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 90, aspectRatio: 1.2 },
-                { number: 14, title: 'Subscription Form', subtitle: 'Mail Order', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 65, aspectRatio: 1.0 }
+                { number: 1, title: 'Folder', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 80, aspectRatio: 0.85 },
+                { number: 2, title: 'In Place of a Lecture', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 85, aspectRatio: 1.0 },
+                { number: 3, title: 'Hot/Cold Book', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 75, aspectRatio: 1.2 },
+                { number: 4, title: 'Musical Score', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 80, aspectRatio: 0.9 },
+                { number: 5, title: 'Phonograph<br>Recording', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 90, aspectRatio: 1.1 },
+                { number: 6, title: 'Sculptures/Audio', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 85, aspectRatio: 0.95 },
+                { number: 7, title: 'Notes', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 70, aspectRatio: 1.15 },
+                { number: 8, title: 'Three Distributions', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 75, aspectRatio: 1.0 },
+                { number: 9, title: 'Art & Vision', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 80, aspectRatio: 1.25 },
+                { number: 10, title: 'Poetry Instructions', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 70, aspectRatio: 0.85 },
+                { number: 11, title: 'Environmental Works', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 95, aspectRatio: 1.1 },
+                { number: 12, title: 'Narrative Text', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 85, aspectRatio: 0.9 },
+                { number: 13, title: 'Photography', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 90, aspectRatio: 1.2 },
+                { number: 14, title: 'Subscription Form', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 65, aspectRatio: 1.0 }
             ],
             9: [
                 // PSYCHEDELIC - Organic, flowing: varied sizes with natural, dreamy variation
-                { number: 1, title: 'Dream of<br>Goeralegan', subtitle: 'Don Snyder', imageUrl: 'https://ubu.com/aspen/aspen9/images/goeleregan02.gif', size: 165, aspectRatio: 1.25 },
-                { number: 2, title: 'From The Invasion of<br>Thunderbolt Pagoda', subtitle: 'Ira Cohen & Bill Devore', imageUrl: 'https://ubu.com/aspen/aspen9/images/invasionTitle.gif', size: 100, aspectRatio: 1.4 },
-                { number: 3, title: 'Musical Scores<br>and Glyphs', subtitle: 'Aymon de Sales', imageUrl: 'https://ubu.com/aspen/aspen9/images/musical_small.gif', size: 145, aspectRatio: 0.75 },
-                { number: 4, title: 'Triptych', subtitle: 'Dale Wilbourn', imageUrl: 'https://ubu.com/aspen/aspen9/images/triptych1.jpg', size: 120, aspectRatio: 1.35 },
-                { number: 5, title: 'Lumagraphs', subtitle: 'Don Snyder', imageUrl: 'https://ubu.com/aspen/aspen9/images/luma01.jpg', size: 90, aspectRatio: 0.85 },
-                { number: 6, title: 'Benno<br>Friedman\'s Westerns', subtitle: 'Benno Friedman', imageUrl: 'https://ubu.com/aspen/aspen9/images/benno_01.jpg', size: 110, aspectRatio: 1.15 },
-                { number: 7, title: 'Letter to<br>Diane and Shelley', subtitle: 'Vali Myers', imageUrl: 'https://ubu.com/aspen/aspen9/images/vali1.jpg', size: 155, aspectRatio: 0.7 },
-                { number: 8, title: 'Poetry Sheet', subtitle: 'Gerard Malanga', imageUrl: 'https://ubu.com/aspen/aspen9/images/poetryMalanga_02.jpg', size: 85, aspectRatio: 1.3 },
-                { number: 9, title: 'The Soul of the Word', subtitle: 'Marian Zazeela', imageUrl: 'https://ubu.com/aspen/aspen9/images/soul1.gif', size: 135, aspectRatio: 0.8 },
-                { number: 10, title: 'Dream Music', subtitle: 'Terry Riley', imageUrl: 'https://ubu.com/aspen/aspen9/images/riley.gif', size: 105, aspectRatio: 1.2 },
-                { number: 11, title: 'Audio: Joyous Lake', subtitle: 'Christopher Tree', imageUrl: 'https://ubu.com/aspen/aspen9/images/audio9a.gif', size: 150, aspectRatio: 0.9 },
-                { number: 12, title: 'Sentimental<br>Metaphrastic', subtitle: 'Lionel Ziprin', imageUrl: 'https://ubu.com/aspen/aspen9/images/sentimental1.jpg', size: 95, aspectRatio: 1.1 }
+                { number: 1, title: 'Dream of<br>Goeralegan', imageUrl: 'https://ubu.com/aspen/aspen9/images/goeleregan02.gif', size: 165, aspectRatio: 1.25 },
+                { number: 2, title: 'From The Invasion of<br>Thunderbolt Pagoda', imageUrl: 'https://ubu.com/aspen/aspen9/images/invasionTitle.gif', size: 100, aspectRatio: 1.4 },
+                { number: 3, title: 'Musical Scores<br>and Glyphs', imageUrl: 'https://ubu.com/aspen/aspen9/images/musical_small.gif', size: 145, aspectRatio: 0.75 },
+                { number: 4, title: 'Triptych', imageUrl: 'https://ubu.com/aspen/aspen9/images/triptych1.jpg', size: 120, aspectRatio: 1.35 },
+                { number: 5, title: 'Lumagraphs', imageUrl: 'https://ubu.com/aspen/aspen9/images/luma01.jpg', size: 90, aspectRatio: 0.85 },
+                { number: 6, title: 'Benno<br>Friedman\'s Westerns', imageUrl: 'https://ubu.com/aspen/aspen9/images/benno_01.jpg', size: 110, aspectRatio: 1.15 },
+                { number: 7, title: 'Letter to<br>Diane and Shelley', imageUrl: 'https://ubu.com/aspen/aspen9/images/vali1.jpg', size: 155, aspectRatio: 0.7 },
+                { number: 8, title: 'Poetry Sheet', imageUrl: 'https://ubu.com/aspen/aspen9/images/poetryMalanga_02.jpg', size: 85, aspectRatio: 1.3 },
+                { number: 9, title: 'The Soul of the Word', imageUrl: 'https://ubu.com/aspen/aspen9/images/soul1.gif', size: 135, aspectRatio: 0.8 },
+                { number: 10, title: 'Dream Music', imageUrl: 'https://ubu.com/aspen/aspen9/images/riley.gif', size: 105, aspectRatio: 1.2 },
+                { number: 11, title: 'Audio: Joyous Lake', imageUrl: 'https://ubu.com/aspen/aspen9/images/audio9a.gif', size: 150, aspectRatio: 0.9 },
+                { number: 12, title: 'Sentimental<br>Metaphrastic', imageUrl: 'https://ubu.com/aspen/aspen9/images/sentimental1.jpg', size: 95, aspectRatio: 1.1 }
             ],
             10: [
                 // JAPANESE - Small, harmonious: zen-like consistency, tranquil uniform sizes
-                { number: 1, title: 'Clearing Autumn Skies', subtitle: 'Kuo Hsi & Allen Atwell', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 90, aspectRatio: 0.95 },
-                { number: 2, title: 'Thou Art That', subtitle: 'Michael Thomas & Kenneth Metzner', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 85, aspectRatio: 1.1 },
-                { number: 3, title: 'The Yama Tanka', subtitle: 'Allen Atwell', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 80, aspectRatio: 0.9 },
-                { number: 4, title: 'Indian Miniature<br>Paintings', subtitle: 'Allen Atwell', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 95, aspectRatio: 1.2 },
-                { number: 5, title: 'First Time Round', subtitle: 'Gary Snyder', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 85, aspectRatio: 0.85 },
-                { number: 6, title: 'Monkeys', subtitle: 'Hasegawa Tokaku', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 90, aspectRatio: 1.0 },
-                { number: 7, title: 'Waves', subtitle: 'Ogata Korin', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 80, aspectRatio: 1.15 },
-                { number: 8, title: 'The Idea In the<br>Brush', subtitle: 'Ching Ying', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 85, aspectRatio: 1.25 },
-                { number: 9, title: 'A Mountain Village<br>in Clearing Mist', subtitle: 'Ying Yu-Chien & Osvald Siren', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 95, aspectRatio: 0.9 },
-                { number: 10, title: 'Tagasode<br>(Whose Sleeves?)', subtitle: 'Anonymous', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 80, aspectRatio: 1.1 },
-                { number: 11, title: 'Noh and<br>Kyogen Plays', subtitle: 'Anonymous', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 90, aspectRatio: 0.95 },
-                { number: 12, title: 'Treatise on<br>Understanding', subtitle: 'Tung Ch\'i-ch\'ang', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 85, aspectRatio: 1.0 }
+                { number: 1, title: 'Clearing Autumn Skies', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 90, aspectRatio: 0.95 },
+                { number: 2, title: 'Thou Art That', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 85, aspectRatio: 1.1 },
+                { number: 3, title: 'The Yama Tanka', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 80, aspectRatio: 0.9 },
+                { number: 4, title: 'Indian Miniature<br>Paintings', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 95, aspectRatio: 1.2 },
+                { number: 5, title: 'First Time Round', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 85, aspectRatio: 0.85 },
+                { number: 6, title: 'Monkeys', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 90, aspectRatio: 1.0 },
+                { number: 7, title: 'Waves', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 80, aspectRatio: 1.15 },
+                { number: 8, title: 'The Idea In the<br>Brush', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 85, aspectRatio: 1.25 },
+                { number: 9, title: 'A Mountain Village<br>in Clearing Mist', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 95, aspectRatio: 0.9 },
+                { number: 10, title: 'Tagasode<br>(Whose Sleeves?)', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 80, aspectRatio: 1.1 },
+                { number: 11, title: 'Noh and<br>Kyogen Plays', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 90, aspectRatio: 0.95 },
+                { number: 12, title: 'Treatise on<br>Understanding', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 85, aspectRatio: 1.0 }
             ]
         };
 
@@ -316,6 +316,20 @@
 
         // Item files (documents attached to specific items in issues)
         const itemFiles = {
+            
+            '3-1': [
+                {
+                    id: 'box-description',
+                    name: 'Box',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 400, height: 200 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Box.</strong> Hinged box, 9-1/2 by 12-1/2 by 3/4 inches. Imitates a brand-name detergent box on front and back. An ad for Verve Records is printed inside the bottom. Contains sections 2 through 11, and ads.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
             '3-3': [
                 {
                     id: 'bandstand-page-1',
@@ -1358,7 +1372,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     folderLabel.innerHTML = `
                         <span class="folder-number" style="font-size: ${0.8 * baseFontSize}rem;">ISSUE ${item.number}</span>
                         <span class="folder-title" style="font-size: ${1.0 * baseFontSize}rem;">${titleParts}</span>
-                        <span class="folder-subtitle" style="font-size: ${0.8 * baseFontSize}rem;">${item.subtitle}</span>
+                        ${item.subtitle ? `<span class="folder-subtitle" style="font-size: ${0.8 * baseFontSize}rem;">${item.subtitle}</span>` : ''}
                     `;
                 }
 
@@ -2452,7 +2466,7 @@ contents.`
                         folderLabel.innerHTML = `
                             <span class="folder-number" style="font-size: ${0.65 * baseFontSize}rem;">ITEM ${item.number}</span>
                             <span class="folder-title" style="font-size: ${0.8 * baseFontSize}rem;">${titleParts}</span>
-                            <span class="folder-subtitle" style="font-size: ${0.65 * baseFontSize}rem;">${item.subtitle}</span>
+                            ${item.subtitle ? `<span class="folder-subtitle" style="font-size: ${0.65 * baseFontSize}rem;">${item.subtitle}</span>` : ''}
                         `;
                     }
 
@@ -4060,8 +4074,7 @@ contents.`
                 // ISSUE 1 - THE BLACK BOX (1965)
                 1: {
                     number: 'ITEM 1',
-                    title: 'The Container',
-                    subtitle: 'George Lois, Tom Courtos, Ralph Tuzzo',
+                    title: 'Box',
                     text: `The inaugural issue arrives in a distinctive black hinged box measuring 9-1/2 × 12-1/2 × 3/4 inches, marked with the letter A. This elegant container sets the tone for ASPEN's multimedia approach—packaging as art object, magazine as experience. The black box immediately signals departure from traditional magazine format, promising something experimental and precious within. Designed by George Lois with Tom Courtos and Ralph Tuzzo, it establishes ASPEN's identity as a "magazine in a box."`
                 },
                 2: {
@@ -6820,7 +6833,7 @@ contents.`
 
             const deltaX = e.clientX - resizeStartX;
             const deltaY = e.clientY - resizeStartY;
-
+            
             let newWidth = resizeStartWidth;
             let newHeight = resizeStartHeight;
 
@@ -6834,17 +6847,37 @@ contents.`
             const maxWidth = window.innerWidth - 40;
             const maxHeight = window.innerHeight - 80;
 
+            // Apply width change
             if (resizeMode === 'right' || resizeMode === 'corner') {
+
                 newWidth = Math.min(maxWidth, Math.max(minWidth, resizeStartWidth + deltaX));
+                // draggedElement.style.width = newWidth + 'px';
             }
 
+            // Apply height change
             if (resizeMode === 'bottom' || resizeMode === 'corner') {
-                newHeight = Math.min(maxHeight, Math.max(minHeight, resizeStartHeight + deltaY));
+                                newHeight = Math.min(maxHeight, Math.max(minHeight, resizeStartHeight + deltaY));
+
+                
+                // // Calculate content height at current width (text has reflowed)
+                // const panelHeader = draggedElement.querySelector('.panel-header');
+                // const panelContent = draggedElement.querySelector('.panel-content');
+                // const headerHeight = panelHeader ? panelHeader.offsetHeight : 0;
+                // const contentScrollHeight = panelContent ? panelContent.scrollHeight : 0;
+                // const borderHeight = 6; // Account for borders
+                // const maxContentHeight = headerHeight + contentScrollHeight + borderHeight;
+
+                // Max height is the smaller of viewport limit and content height at current width
+                // const maxHeight = Math.min(maxViewportHeight, maxContentHeight);
+
+                // const newHeight = Math.min(maxHeight, Math.max(minHeight, resizeStartHeight + deltaY));
+                // draggedElement.style.height = newHeight + 'px';
             }
 
             draggedElement.style.width = newWidth + 'px';
             draggedElement.style.height = newHeight + 'px';
             draggedElement.style.maxHeight = 'none'; // Allow the explicit height to take over
+
         }
 
         function stopDragging() {
