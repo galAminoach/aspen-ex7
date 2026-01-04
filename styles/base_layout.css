@@ -45,6 +45,18 @@ html, body {
     letter-spacing: 1.12px;
 }
 
+/* === DESKTOP BOTTOM BAR === */
+.desktop-bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    height: 0;
+    border-top: 1.5px solid rgba(11, 11, 13, 0.08);
+    background: transparent;
+}
+
 .status-logo {
     font-family: 'Space Grotesk', sans-serif;
     font-size: 1.4rem;
@@ -399,7 +411,7 @@ html, body {
 
 .pane-title {
     font-family: 'Inter', sans-serif;
-    font-size: 0.85rem;
+    font-size: 0.75rem;
     font-weight: 700;
     color: var(--theme-primary, #222222);
     text-transform: uppercase;

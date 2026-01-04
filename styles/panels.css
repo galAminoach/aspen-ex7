@@ -87,6 +87,40 @@
     cursor: grabbing;
 }
 
+/* === PANEL TITLE (in header bar) === */
+.panel-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 1;
+    margin-left: 12px;
+    gap: 16px;
+    overflow: hidden;
+}
+
+.panel-title-left,
+.panel-title-right {
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    white-space: nowrap;
+}
+
+.panel-title-right {
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+}
+
+/* Header style when panel has title - match form panel background */
+.panel-header:has(.panel-title) {
+    background: #FFFEF5;
+    border-bottom-color: var(--panel-border-color, #1a1a1a);
+}
+
 /* === PANEL CONTROLS === */
 .panel-controls {
     display: flex;
@@ -95,10 +129,10 @@
 }
 
 .panel-control-btn {
-    width: 14px;
-    height: 14px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
-    border: 1.5px solid #343434;
+    border: 1.5px solid #222222;
     background: transparent;
     cursor: pointer;
     flex-shrink: 0;
@@ -113,9 +147,9 @@
 .panel-control-btn.close::after {
     content: '';
     position: absolute;
-    width: 6px;
+    width: 8px;
     height: 1.5px;
-    background: #343434;
+    background: #222222;
 }
 
 .panel-control-btn.close::before {
@@ -134,7 +168,7 @@
     position: absolute;
     width: 6px;
     height: 1.5px;
-    background: #343434;
+    background: #222222;
 }
 */
 
@@ -144,7 +178,7 @@
 .panel-control-btn.maximize::after {
     content: '';
     position: absolute;
-    background: #343434;
+    background: #222222;
 }
 
 .panel-control-btn.maximize::before {
@@ -166,6 +200,7 @@
 .panel-control-btn:hover::after {
     background: #000;
 }
+
 
 /* === PANEL CONTENT === */
 .panel-content {
@@ -320,7 +355,7 @@
     right: 2px;
     width: 16px;
     height: 16px;
-    color: #343434;
+    color: #222222;
     pointer-events: none;
     background: transparent;
     fill: none;
@@ -578,10 +613,6 @@
         -webkit-overflow-scrolling: touch;
         z-index: 10000;
         pointer-events: none;
-    }
-
-    .floating-panels-container:has(.file-panel) {
-        pointer-events: auto;
     }
 
     /* Panels flow horizontally */

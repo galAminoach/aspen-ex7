@@ -1,0 +1,477 @@
+/* ========================================
+   ISSUE DESCRIPTION PANEL
+   Bold, confident panels inspired by Werkplaats Typografie
+   ======================================== */
+
+/* === BASE PANEL STRUCTURE === */
+.issue-description-panel {
+    position: fixed;
+    top: 80px;
+    left: 20px;
+    z-index: 10100;
+    /* background: #FFFFFF; */
+    border: 2px solid #1a1a1a;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    max-width: 480px;
+    min-width: 380px;
+    pointer-events: auto;
+}
+
+/* === PANEL HEADER === */
+.issue-description-panel .panel-header {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 20px;
+    border-bottom: none;
+    cursor: grab;
+    user-select: none;
+    background: transparent;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 45px;
+    padding-left: 20px;
+    padding-top: 20px;
+    box-sizing: border-box;
+}
+
+.issue-description-panel .panel-header:active {
+    cursor: grabbing;
+}
+
+/* === MINIMIZE/EXPAND BUTTON - circular with symbol === */
+.issue-description-panel .panel-toggle-btn {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid #1a1a1a;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+    color: #1a1a1a;
+    padding: 0;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.issue-description-panel .panel-toggle-btn:hover {
+    background: #1a1a1a;
+    color: #FFFFFF;
+}
+
+/* === PANEL CONTENT === */
+.issue-description-panel .panel-body {
+    padding: 50px 30px 30px 50px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #1a1a1a;
+}
+
+.issue-description-panel .panel-body p {
+    margin: 0;
+}
+
+.issue-description-panel .issue-date {
+    font-size: 11px;
+    opacity: 0.8;
+    margin-bottom: 12px;
+}
+
+/* === RESIZE GRIP SVG === */
+.issue-description-panel .resize-grip-svg {
+    color: #1a1a1a;
+}
+
+/* === PANEL TITLE === */
+.issue-description-panel .panel-title {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-left: 10px;
+}
+
+/* === MINIMIZED STATE - appears in bottom bar === */
+.issue-description-panel.minimized {
+    position: fixed;
+    top: auto !important;
+    bottom: 0 !important;
+    left: auto !important;
+    right: 20px !important;
+    min-width: auto;
+    max-width: none;
+    width: auto;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-bottom: none;
+    background: transparent !important;
+}
+
+.issue-description-panel.minimized .panel-header {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    height: auto;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.issue-description-panel.minimized .panel-title {
+    display: block;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #1a1a1a;
+}
+
+.issue-description-panel.minimized .panel-toggle-btn {
+    order: 2;
+    width: 18px;
+    height: 18px;
+    font-size: 16px;
+    border: none;
+}
+
+.issue-description-panel.minimized .panel-body {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    overflow: hidden;
+}
+
+.issue-description-panel.minimized .resize-handle {
+    display: none;
+}
+
+/* ========================================
+   ISSUE-SPECIFIC STYLING
+   Background in issue color, text/frame in folder text color
+   ======================================== */
+
+/* === ISSUE 1: Black Box - Black bg, white text === */
+body.issue-1-active .issue-description-panel {
+    background: #000000;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+body.issue-1-active .issue-description-panel .panel-header {
+    background: #000000;
+}
+body.issue-1-active .issue-description-panel .panel-body {
+    background: #000000;
+    color: #FFFFFF;
+}
+body.issue-1-active .issue-description-panel .panel-label {
+    color: #FFFFFF;
+}
+body.issue-1-active .issue-description-panel .panel-toggle-btn {
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #FFFFFF;
+}
+body.issue-1-active .issue-description-panel .panel-toggle-btn:hover {
+    background: #FFFFFF;
+    color: #000000;
+}
+body.issue-1-active .issue-description-panel .resize-grip-svg {
+    color: #FFFFFF;
+}
+body.issue-1-active .issue-description-panel .panel-title {
+    color: #FFFFFF;
+}
+
+/* === ISSUE 2: White Box - Paper white bg, dark gray text === */
+body.issue-2-active .issue-description-panel {
+    background: #FAFAF8;
+    border-color: #666666;
+}
+body.issue-2-active .issue-description-panel .panel-header {
+    background: #FAFAF8;
+}
+body.issue-2-active .issue-description-panel .panel-body {
+    background: #FAFAF8;
+    color: #1a1a1a;
+}
+body.issue-2-active .issue-description-panel .panel-label {
+    color: #1a1a1a;
+}
+body.issue-2-active .issue-description-panel .panel-toggle-btn {
+    border-color: #666666;
+    color: #666666;
+}
+body.issue-2-active .issue-description-panel .panel-toggle-btn:hover {
+    background: #666666;
+    color: #FFFFFF;
+}
+body.issue-2-active .issue-description-panel .resize-grip-svg {
+    color: #666666;
+}
+body.issue-2-active .issue-description-panel .panel-title {
+    color: #666666;
+}
+
+/* === ISSUE 3: Pop Art - Hot pink bg, blue text === */
+body.issue-3-active .issue-description-panel {
+    background: #ff0088;
+    border-color: #0055FF;
+}
+body.issue-3-active .issue-description-panel .panel-header {
+    background: #ff0088;
+}
+body.issue-3-active .issue-description-panel .panel-body {
+    background: #ff0088;
+    color: #0055FF;
+}
+body.issue-3-active .issue-description-panel .panel-label {
+    color: #0055FF;
+}
+body.issue-3-active .issue-description-panel .panel-toggle-btn {
+    border-color: #0055FF;
+    color: #0055FF;
+}
+body.issue-3-active .issue-description-panel .panel-toggle-btn:hover {
+    background: #0055FF;
+    color: #ff0088;
+}
+body.issue-3-active .issue-description-panel .resize-grip-svg {
+    color: #0055FF;
+}
+body.issue-3-active .issue-description-panel .panel-title {
+    color: #0055FF;
+}
+
+/* === ISSUE 4: McLuhan - Orange bg, black text === */
+body.issue-4-active .issue-description-panel {
+    background: #ff5900;
+    border-color: #000000;
+}
+body.issue-4-active .issue-description-panel .panel-header {
+    background: #ff5900;
+}
+body.issue-4-active .issue-description-panel .panel-body {
+    background: #ff5900;
+    color: #000000;
+}
+body.issue-4-active .issue-description-panel .panel-label {
+    color: #000000;
+}
+body.issue-4-active .issue-description-panel .panel-toggle-btn {
+    border-color: #000000;
+    color: #000000;
+}
+body.issue-4-active .issue-description-panel .panel-toggle-btn:hover {
+    background: #000000;
+    color: #ff5900;
+}
+body.issue-4-active .issue-description-panel .resize-grip-svg {
+    color: #000000;
+}
+body.issue-4-active .issue-description-panel .panel-title {
+    color: #000000;
+}
+
+/* === ISSUE 5: Minimalism - White bg, black text, thin border === */
+body.issue-5-active .issue-description-panel {
+    background: #FFFFFF;
+    border-color: #000000;
+    border-width: 1px;
+}
+body.issue-5-active .issue-description-panel .panel-header {
+    background: #FFFFFF;
+}
+body.issue-5-active .issue-description-panel .panel-body {
+    background: #FFFFFF;
+    color: #000000;
+}
+body.issue-5-active .issue-description-panel .panel-label {
+    color: #000000;
+}
+body.issue-5-active .issue-description-panel .panel-toggle-btn {
+    border-color: #000000;
+    color: #000000;
+    border-width: 1px;
+}
+body.issue-5-active .issue-description-panel .panel-toggle-btn:hover {
+    background: #000000;
+    color: #FFFFFF;
+}
+body.issue-5-active .issue-description-panel .resize-grip-svg {
+    color: #000000;
+}
+body.issue-5-active .issue-description-panel .panel-title {
+    color: #000000;
+}
+
+/* === ISSUE 6: Performance Art - Kraft/off-white bg, black text === */
+body.issue-6-active .issue-description-panel {
+    background: #F5F2E8;
+    border-color: #1a1a1a;
+}
+body.issue-6-active .issue-description-panel .panel-header {
+    background: #F5F2E8;
+}
+body.issue-6-active .issue-description-panel .panel-body {
+    background: #F5F2E8;
+    color: #1a1a1a;
+}
+body.issue-6-active .issue-description-panel .panel-label {
+    color: #1a1a1a;
+}
+body.issue-6-active .issue-description-panel .panel-toggle-btn {
+    border-color: #1a1a1a;
+    color: #1a1a1a;
+}
+body.issue-6-active .issue-description-panel .panel-toggle-btn:hover {
+    background: #1a1a1a;
+    color: #F5F2E8;
+}
+body.issue-6-active .issue-description-panel .resize-grip-svg {
+    color: #1a1a1a;
+}
+body.issue-6-active .issue-description-panel .panel-title {
+    color: #1a1a1a;
+}
+
+/* === ISSUE 7: British - Cream bg, dark text === */
+body.issue-7-active .issue-description-panel {
+    background: #F0EDE5;
+    border-color: #1a1a1a;
+}
+body.issue-7-active .issue-description-panel .panel-header {
+    background: #F0EDE5;
+}
+body.issue-7-active .issue-description-panel .panel-body {
+    background: #F0EDE5;
+    color: #1a1a1a;
+}
+body.issue-7-active .issue-description-panel .panel-label {
+    color: #1a1a1a;
+}
+body.issue-7-active .issue-description-panel .panel-toggle-btn {
+    border-color: #1a1a1a;
+    color: #1a1a1a;
+}
+body.issue-7-active .issue-description-panel .panel-toggle-btn:hover {
+    background: #1a1a1a;
+    color: #F0EDE5;
+}
+body.issue-7-active .issue-description-panel .resize-grip-svg {
+    color: #1a1a1a;
+}
+body.issue-7-active .issue-description-panel .panel-title {
+    color: #1a1a1a;
+}
+
+/* === ISSUE 8: Fluxus - Manila tan bg, black text === */
+body.issue-8-active .issue-description-panel {
+    background: #E8D5B7;
+    border-color: #000000;
+}
+body.issue-8-active .issue-description-panel .panel-header {
+    background: #E8D5B7;
+}
+body.issue-8-active .issue-description-panel .panel-body {
+    background: #E8D5B7;
+    color: #000000;
+}
+body.issue-8-active .issue-description-panel .panel-label {
+    color: #000000;
+}
+body.issue-8-active .issue-description-panel .panel-toggle-btn {
+    border-color: #000000;
+    color: #000000;
+}
+body.issue-8-active .issue-description-panel .panel-toggle-btn:hover {
+    background: #000000;
+    color: #E8D5B7;
+}
+body.issue-8-active .issue-description-panel .resize-grip-svg {
+    color: #000000;
+}
+body.issue-8-active .issue-description-panel .panel-title {
+    color: #000000;
+}
+
+/* === ISSUE 9: Psychedelia - Blue bg, white text === */
+body.issue-9-active .issue-description-panel {
+    background: #0066FF;
+    border-color: #FFFFFF;
+}
+body.issue-9-active .issue-description-panel .panel-header {
+    background: #0066FF !important;
+}
+body.issue-9-active .issue-description-panel .panel-body {
+    background: #0066FF !important;
+    color: #FFFFFF;
+}
+body.issue-9-active .issue-description-panel .panel-label {
+    color: #FFFFFF;
+}
+body.issue-9-active .issue-description-panel .panel-toggle-btn {
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+}
+body.issue-9-active .issue-description-panel .panel-toggle-btn:hover {
+    background: #FFFFFF;
+    color: #0066FF;
+}
+body.issue-9-active .issue-description-panel .resize-grip-svg {
+    color: #FFFFFF;
+}
+body.issue-9-active .issue-description-panel .panel-title {
+    color: #FFFFFF;
+}
+
+/* === ISSUE 10: Asia/Japanese - Paper beige bg, black text === */
+body.issue-10-active .issue-description-panel {
+    background: #E8DCC8;
+    border-color: #1a1a1a;
+}
+body.issue-10-active .issue-description-panel .panel-header {
+    background: #E8DCC8;
+}
+body.issue-10-active .issue-description-panel .panel-body {
+    background: #E8DCC8;
+    color: #1a1a1a;
+}
+body.issue-10-active .issue-description-panel .panel-label {
+    color: #1a1a1a;
+}
+body.issue-10-active .issue-description-panel .panel-toggle-btn {
+    border-color: #1a1a1a;
+    color: #1a1a1a;
+}
+body.issue-10-active .issue-description-panel .panel-toggle-btn:hover {
+    background: #1a1a1a;
+    color: #E8DCC8;
+}
+body.issue-10-active .issue-description-panel .resize-grip-svg {
+    color: #1a1a1a;
+}
+body.issue-10-active .issue-description-panel .panel-title {
+    color: #1a1a1a;
+}
+
+/* === MOBILE RESPONSIVE === */
+@media (max-width: 768px) {
+    .issue-description-panel {
+        top: auto;
+        bottom: 70px;
+        left: 10px;
+        right: 10px;
+        max-width: none;
+    }
+
+    .issue-description-panel .panel-body {
+        max-height: 150px;
+    }
+}

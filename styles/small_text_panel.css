@@ -1,26 +1,78 @@
 /* ========================================
    SMALL TEXT PANEL - Compact Text Content
-   Inherits from text_panel.css
-   Only overrides sizing for short descriptions
+   Bold, confident panels inspired by Werkplaats Typografie
    ======================================== */
 
+/* === SMALL TEXT PANEL BASE === */
+.file-panel.small-text-panel,
+.file-panel:has(.panel-text.small) {
+    min-width: 280px;
+    max-width: 420px;
+    border: 2px solid #1a1a1a !important;
+    background: #FFFFFF;
+}
+
+/* === SMALL TEXT PANEL HEADER === */
+.file-panel.small-text-panel .panel-header {
+    border-bottom: none !important;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #FFFFFF;
+}
+
+/* Close button - circular with x */
+.file-panel.small-text-panel .panel-control-btn.close {
+    width: 18px !important;
+    height: 18px !important;
+    border: 1.5px solid #1a1a1a !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    position: relative;
+}
+
+.file-panel.small-text-panel .panel-control-btn.close::before,
+.file-panel.small-text-panel .panel-control-btn.close::after {
+    width: 8px !important;
+    height: 1.5px !important;
+    background: #1a1a1a !important;
+}
+/* 
+.file-panel.small-text-panel .panel-control-btn.close:hover {
+    background: #1a1a1a !important;
+}
+
+.file-panel.small-text-panel .panel-control-btn.close:hover::before,
+.file-panel.small-text-panel .panel-control-btn.close:hover::after {
+    background: #FFFFFF !important;
+} */
+
+/* Panel header name */
+.file-panel.small-text-panel .panel-header-name {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    flex: 1;
+}
+
 /* === SMALL TEXT PANEL CONTENT === */
+.file-panel.small-text-panel > .panel-content,
+.file-panel:has(.panel-text.small) > .panel-content {
+    min-height: auto;
+    /* max-height: auto; */
+    padding: 0 20px 20px 20px;
+}
+
 .panel-text.small {
     font-family: 'EB Garamond', Georgia, serif;
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1.5;
 }
 
 .panel-text.small p {
     margin-bottom: 0;
-}
-
-/* === COMPACT PANEL SIZE === */
-.file-panel:has(.panel-text.small) {
-    min-width: 280px;
-    max-width: 420px;
-}
-
-.file-panel:has(.panel-text.small) > .panel-content {
-    min-height: auto;
 }

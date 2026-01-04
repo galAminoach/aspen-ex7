@@ -120,26 +120,12 @@
         }
 
         function savePosition(type, id, left, top) {
-            try {
-                const positions = getSavedPositions();
-                if (type === 'folder') {
-                    positions.folders[id] = { left, top };
-                } else if (type === 'panel') {
-                    positions.panels[id] = { left, top };
-                }
-                localStorage.setItem(POSITIONS_STORAGE_KEY, JSON.stringify(positions));
-            } catch (e) {
-                console.warn('Could not save position:', e);
-            }
+            // Position saving disabled - panels reset on refresh
+            return;
         }
 
         function getSavedPosition(type, id) {
-            const positions = getSavedPositions();
-            if (type === 'folder') {
-                return positions.folders[id] || null;
-            } else if (type === 'panel') {
-                return positions.panels[id] || null;
-            }
+            // Position loading disabled - always return null to use default centered position
             return null;
         }
 
@@ -171,9 +157,9 @@
                 // POP ART - Bold, high contrast: mix of very large and small sizes for visual impact
                 { number: 1, title: 'Box', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 200, aspectRatio: 1.25 },
                 { number: 2, title: 'Music, Man,<br>That\'s Where It\'s At', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo2.gif', size: 80, aspectRatio: 0.95 },
-                { number: 3, title: 'The View from<br>the Bandstand', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo3.gif', size: 170, aspectRatio: 1.1 },
-                { number: 4, title: 'The View from<br>the Critic\'s Desk', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo4.gif', size: 75, aspectRatio: 1.0 },
-                { number: 5, title: 'The View from<br>the Dance Floor', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo5.gif', size: 180, aspectRatio: 1.2 },
+                { number: 3, title: 'The View from<br>the Bandstand', imageUrl: 'images/issue3/aspen-letter-item3.png?v=3', size: 170, aspectRatio: 1.1 },
+                { number: 4, title: 'The View from<br>the Critic\'s Desk', imageUrl: 'images/issue3/aspen-letter-item4.png?v=4', size: 75, aspectRatio: 1.0 },
+                { number: 5, title: 'The View from<br>the Dance Floor', imageUrl: 'images/issue3/aspen-letter-item5.png?v=5', size: 180, aspectRatio: 1.2 },
                 { number: 6, title: 'Peter Walker &<br>John Cale Recording', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 85, aspectRatio: 0.9 },
                 { number: 7, title: 'Homeward Bound:<br>The Rand House', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo2.gif', size: 160, aspectRatio: 1.15 },
                 { number: 8, title: 'Art Reproductions', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo3.gif', size: 190, aspectRatio: 1.0 },
@@ -299,16 +285,16 @@
 
         // Desktop items (for main index page)
         let items = [
-            { number: 1, title: 'The Groundbreakers', subtitle: 'Fall 1965', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo1.gif', size: 140, aspectRatio: 1.1 },
-            { number: 2, title: 'White Box', subtitle: 'Winter 1966', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 130, aspectRatio: 0.9 },
-            { number: 3, title: 'Pop Art Issue', subtitle: 'Fall 1966', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 160, aspectRatio: 1.25 },
-            { number: 4, title: 'McLuhan Issue', subtitle: 'Fall 1966', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 140, aspectRatio: 0.8 },
-            { number: 5, title: 'Minimalism Issue', subtitle: 'Fall 1967', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo1.gif', size: 140, aspectRatio: 1.15 },
-            { number: 6, title: 'Performance Art', subtitle: 'Fall 1967', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 120, aspectRatio: 0.75 },
-            { number: 7, title: 'British Issue', subtitle: 'Fall 1970', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif', size: 130, aspectRatio: 1.3 },
-            { number: 8, title: 'Conceptual Art', subtitle: 'Fall 1970', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 120, aspectRatio: 0.85 },
-            { number: 9, title: 'Psychedelic Issue', subtitle: 'Fall 1970', imageUrl: 'https://ubu.com/aspen/aspen9/images/goeleregan02.gif', size: 200, aspectRatio: 1.25 },
-            { number: 10, title: 'Japanese Issue', subtitle: 'Fall 1970', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 140, aspectRatio: 0.95 },
+            { number: 1, title: 'The Black Box', subtitle: 'Fall 1965', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo1.gif', size: 140, aspectRatio: 1.1 },
+            { number: 2, title: 'The White Box', subtitle: 'Winter 1966', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 130, aspectRatio: 0.9 },
+            { number: 3, title: 'The Pop Art Issue', subtitle: 'Fall 1966', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 160, aspectRatio: 1.25 },
+            { number: 4, title: 'The McLuhan Issue', subtitle: 'Fall 1966', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 140, aspectRatio: 0.8 },
+            { number: 5, title: 'The Minimalism Issue', subtitle: 'Fall 1967', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo1.gif', size: 140, aspectRatio: 1.15 },
+            { number: 6, title: 'The Performance Art Issue', subtitle: 'Fall 1967', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 120, aspectRatio: 0.75 },
+            { number: 7, title: 'The British Issue', subtitle: 'Fall 1970', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif', size: 130, aspectRatio: 1.3 },
+            { number: 8, title: 'The Fluxus Issue', subtitle: 'Fall 1970', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 120, aspectRatio: 0.85 },
+            { number: 9, title: 'The Psychedelic Issue', subtitle: 'Fall 1970', imageUrl: 'https://ubu.com/aspen/aspen9/images/goeleregan02.gif', size: 200, aspectRatio: 1.25 },
+            { number: 10, title: 'The Asia Issue', subtitle: 'Fall 1970', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 140, aspectRatio: 0.95 },
             { number: 'doc1', title: 'About ASPEN', subtitle: '', imageUrl: 'ℹ', size: 85, aspectRatio: 1.0 },
             { number: 'doc2', title: 'About The<br>Phonograph<br>Recordings', subtitle: '', imageUrl: '♫', size: 85, aspectRatio: 1.0 },
             { number: 'doc3', title: 'About The<br>Films', subtitle: '', imageUrl: '▶', size: 85, aspectRatio: 1.0 }
@@ -316,7 +302,156 @@
 
         // Item files (documents attached to specific items in issues)
         const itemFiles = {
-            
+
+            // ========================================
+            // ISSUE 2: THE WHITE BOX
+            // ========================================
+            '2-1': [
+                {
+                    id: 'box-2-description',
+                    name: 'Box',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 400, height: 180 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Box.</strong> A white hinged box (9-1/2 by 12-1/2 by 3/4 inches) serving as the container. Contains sections 2 through 7, with no advertisements.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '2-2': [
+                {
+                    id: 'scriabin-essay',
+                    name: 'Scriabin Essay',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 520, height: 600 },
+                    content: `<div class="panel-text">
+                        <h2>Scriabin: Again and Again</h2>
+                        <p class="byline">by Faubion Bowers</p>
+                        <p>Alexander Scriabin (1871-1915) was a Russian composer who lived in relative obscurity but made groundbreaking contributions to music. He introduced eroticism into classical composition, pioneered left-hand piano works, and explored synesthetic concepts linking music with color and light.</p>
+                        <p>Scriabin created music incorporating "fire," "color," and "light" imagery, experimenting with modernistic harmonies that predated Schoenberg. His pieces carried titles like "Desire" and "Danced Caress," imbued with mystical and philosophical dimensions.</p>
+                        <p>He maintained friendships with major figures including Rachmaninoff and Koussevitsky. Despite his elegant, polite demeanor, Scriabin was intensely ambitious about artistic matters.</p>
+                        <p>Initially condemned as an "enemy of socialism" in Soviet Russia, Scriabin was eventually rehabilitated. By the mid-1960s, performers like Horowitz and Richter were championing his work, marking a significant cultural revival.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '2-3': [
+                {
+                    id: 'scriabin-recording',
+                    name: 'Scriabin Recording',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 400, height: 450 },
+                    content: `<div class="audio-panel">
+                        <div class="audio-body">
+                            <section class="audio-artist-section">
+                                <div class="artist-header">
+                                    <div class="album-art-container">
+                                        <img src="https://ubu.com/aspen/aspen2/images/index2illo1.gif" alt="Vinyl Record" class="audio-album-art">
+                                        <div class="audio-vinyl-deco"></div>
+                                    </div>
+                                    <div class="artist-info">
+                                        <h2 class="artist-name">Daniel Kunin</h2>
+                                        <p class="album-title">performs <strong>Works by Alexander Scriabin</strong></p>
+                                        <p class="album-credits">Recorded March 23, 1966 at Steinway Hall</p>
+                                    </div>
+                                </div>
+                                <div class="track-list">
+                                    <div class="track-item">
+                                        <div class="track-info">
+                                            <span class="track-title"><strong>Side A:</strong> Preludes</span>
+                                        </div>
+                                    </div>
+                                    <div class="track-item">
+                                        <div class="track-info">
+                                            <span class="track-title"><strong>Side B:</strong> Sonata</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '2-4': [
+                {
+                    id: 'ski-racing-essay',
+                    name: 'Ski Racing',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 520, height: 580 },
+                    content: `<div class="panel-text">
+                        <h2>Ski Racing: Edging the Possible</h2>
+                        <p class="byline">by Martin Luray</p>
+                        <p>This piece explores the psychology and motivations behind competitive ski racing, examining why athletes pursue such a dangerous sport and what drives their obsessive dedication.</p>
+                        <p>Ski racing centers on one concept: <em>challenge</em>. Athletes constantly pursue "staying on the edge of what is possible," pushing physical and mental boundaries to discover their own limits.</p>
+                        <p>What it takes: Intense, solitary training over years. Absolute concentration during races. Mental dexterity as much as physical strength. Exceptional willpower and will to win.</p>
+                        <blockquote>"The only moment I really love is during a race, and afterwards I fall into a sort of a hole." — Francois Bonlieu</blockquote>
+                        <p>The article draws parallels between ski racing and mountain climbing, noting both demand total absorption and personal limit-testing.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '2-5': [
+                {
+                    id: 'robert-murrays',
+                    name: 'The Robert Murrays',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 240 },
+                    content: `<div class="panel-text small">
+                        <p><strong>The Robert Murrays.</strong> Peggy Clifford visits a mountain home and its residents in this profile piece exploring life in Aspen's artistic community.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '2-6': [
+                {
+                    id: 'farewell-canyon',
+                    name: 'Farewell to a Canyon',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 520, height: 560 },
+                    content: `<div class="panel-text">
+                        <h2>Farewell to a Canyon</h2>
+                        <p class="byline">Anonymous</p>
+                        <p>This article documents the planned destruction of Glenwood Canyon in Colorado to make way for an Interstate highway.</p>
+                        <p>Glenwood Canyon is described as a spectacular twelve-mile gorge carved by the Colorado River near Glenwood Springs. Its beauty once inspired the state legislature to ban billboards there, and even inspired the Vista Dome train design.</p>
+                        <p>Highway officials planned to convert the narrow, winding canyon road into a four-lane interstate expressway, requiring blasting through cliffs and removing riverside vegetation.</p>
+                        <p>The author argues that the existing road's curves provide "surprise views at every curve," and that an interstate would destroy cottonwoods, Russian olives, and other native vegetation.</p>
+                        <blockquote>"We'd rather ruin a beautiful canyon" for minor savings per motorist.</blockquote>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '2-7': [
+                {
+                    id: 'young-outs',
+                    name: 'Film Conference',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 560, height: 640 },
+                    content: `<div class="panel-text">
+                        <h2>The Young Outs vs. The Establishment</h2>
+                        <p class="byline">17 excerpts from Aspen Film Conference papers</p>
+                        <p>This collection presents excerpts from the Aspen Film Conference, examining tensions between established Hollywood and emerging young filmmakers.</p>
+                        <h3>Notable Contributors:</h3>
+                        <p><strong>Lionel Trilling</strong> (Critic): Warns that cinema risks becoming merely fashionable rather than truly challenging.</p>
+                        <p><strong>Norman Corwin</strong> (Dramatist): Contrasts the artistic security of young filmmakers with the cautious Establishment constrained by financial fears.</p>
+                        <p><strong>Robert Blumofe</strong> (United Artists VP): Defends the Establishment's position, explaining financial constraints.</p>
+                        <p><strong>Jean Renoir</strong> (Director): Emphasizes flexibility during production and respect for actors' psychological fragility.</p>
+                        <p><strong>Arthur Knight</strong> (Critic): Discusses how artistic innovation naturally provokes resistance but eventually becomes accepted.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+
+            // ========================================
+            // ISSUE 3: THE POP ART ISSUE
+            // ========================================
             '3-1': [
                 {
                     id: 'box-description',
@@ -547,6 +682,1094 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     panelSize: { width: 320, height: 400 }
                 }
             ],
+            '3-2': [
+                {
+                    id: 'music-man-folder',
+                    name: 'Music, Man',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 200 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Music, Man, That's Where It's At.</strong> Press-kit-style folder enclosing items 3-6. Contains essays and audio exploring rock and roll from multiple perspectives.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '3-4': [
+                {
+                    id: 'critics-desk-page-1',
+                    name: 'Page 1',
+                    type: 'text',
+                    extension: 'txt',
+                    panelType: 'letterprint-panel',
+                    panelSize: { width: 530, height: 650 },
+                    content: `<div class="letterprint-panel">
+                        <div class="panel-content">
+                            <header class="letterprint-letterhead">
+                             <div class="letterprint-title-block">
+                                <h1 class="letterprint-title">The View from the Critic's Desk</h1>
+                                <p class="letterprint-byline">by <span class="autor">Robert Shelton</span></p>
+                            </div>
+                            </header>
+
+                            <article class="letterprint-body">
+                            <div class="letterhead-tagline">Sheet 1 of 3</div>
+
+                                <p>Shelton's essay celebrates the emergence of poet-musicians revolutionizing popular music in the mid-1960s. He argues that genuine avant-garde artistry now flourishes in pop music rather than academia, as serious poets like Bob Dylan reach mass audiences through rock and folk compositions.</p>
+
+                                <p>The author documents a cultural shift where artists blur traditional boundaries—poets perform with rock bands, painters use cameras, and musicians write illustrated books. He describes 1966 rock concerts as "total art forms" combining music, poetry, dance, lighting, and film projections.</p>
+
+                                <div class="letterprint-verse">
+                                    <p>"More people are listening to poetry at the moment than have in the history of mankind."</p>
+                                </div>
+
+                                <p>The essay argues that the place to find new poetry is on a pop record, as artists like Dylan bring modern poetry to the largest audience in history. This represents a fundamental transformation of cultural consciousness.</p>
+
+                            </article>
+
+                            <div class="letterprint-page-number">— 1 —</div>
+                        </div>
+                    </div>`,
+                    size: 'medium'
+                },
+                {
+                    id: 'critics-desk-page-2',
+                    name: 'Page 2',
+                    type: 'text',
+                    extension: 'txt',
+                    panelType: 'letterprint-panel',
+                    panelSize: { width: 530, height: 650 },
+                    content: `<div class="letterprint-panel">
+                        <div class="panel-content">
+                            <div class="letterhead-tagline">Sheet 2 of 3</div>
+
+                            <article class="letterprint-body">
+                                <p><strong>Bob Dylan</strong> receives extensive analysis as the voice bringing modern poetry to the largest audience. Shelton traces Dylan's evolution from protest songs to more personal, introspective material, noting his linguistic sophistication:</p>
+
+                                <div class="letterprint-quote">
+                                    <p>"Woody Guthrie was a genius, but he wrote on only one level."</p>
+                                </div>
+
+                                <p>Dylan's work operates on multiple levels simultaneously, combining social commentary with deeply personal imagery. His influence has transformed what's possible in popular music.</p>
+
+                                <p><strong>Eric Andersen</strong> emerges as a romantic lyricist addressing social phoniness and the search for authenticity in a conformist world.</p>
+
+                                <p><strong>The Fugs</strong> represent the avant-garde shock poetry set to rock—direct descendants of Beat poetry translated into musical form, challenging bourgeois sensibilities.</p>
+
+                                <p><strong>Simon & Garfunkel</strong> explore themes of alienation with sophisticated harmonies and literary lyrics that bridge folk and rock traditions.</p>
+
+                            </article>
+
+                            <div class="letterprint-page-number">— 2 —</div>
+                        </div>
+                    </div>`,
+                    size: 'medium'
+                },
+                {
+                    id: 'critics-desk-page-3',
+                    name: 'Page 3',
+                    type: 'text',
+                    extension: 'txt',
+                    panelType: 'letterprint-panel',
+                    panelSize: { width: 530, height: 650 },
+                    content: `<div class="letterprint-panel">
+                        <div class="panel-content">
+                            <div class="letterhead-tagline">Sheet 3 of 3</div>
+
+                            <article class="letterprint-body">
+                                <p><strong>Allen Ginsberg</strong> provides the crucial link between poetry, music, and raga rock fusion—the Beat generation's greatest poet now chanting mantras alongside rock musicians.</p>
+
+                                <p>Other significant figures include <strong>Leonard Cohen</strong>, the Canadian poet-novelist turned singer; <strong>Rod McKuen</strong>, bridging popular and serious poetry; <strong>Phil Ochs</strong>, the political songster; and <strong>Richard Farina</strong>, whose early death cut short a brilliant career.</p>
+
+                                <div class="letterprint-divider line"> </div>
+
+                                <p>The essay concludes that we are witnessing an unprecedented moment in cultural history. The barriers between high and low art have collapsed. Poetry is no longer the province of little magazines and university quarterlies but thunders from transistor radios and fills concert halls.</p>
+
+                                <div class="letterprint-verse">
+                                    <p>"Rock concerts have become total art forms—combining music, poetry, dance, lights, and film into multimedia celebrations."</p>
+                                </div>
+
+                                <p>This is the democratization of poetry through technology and popular culture. The revolution will be broadcast.</p>
+
+                            </article>
+
+                            <div class="letterprint-page-number">— 3 —</div>
+                        </div>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '3-5': [
+                {
+                    id: 'dance-floor-page-1',
+                    name: 'Page 1',
+                    type: 'text',
+                    extension: 'txt',
+                    panelType: 'letterprint-panel',
+                    panelSize: { width: 530, height: 650 },
+                    content: `<div class="letterprint-panel">
+                        <div class="panel-content">
+                            <header class="letterprint-letterhead">
+                             <div class="letterprint-title-block">
+                                <h1 class="letterprint-title">The View from the Dance Floor</h1>
+                                <p class="letterprint-byline">by <span class="autor">Bob Chamberlain</span></p>
+                            </div>
+                            </header>
+
+                            <article class="letterprint-body">
+                            <div class="letterhead-tagline">Sheet 1 of 3</div>
+
+                                <p>Chamberlain's piece captures an evening at San Francisco's Avalon Ballroom, describing the sensory and communal experience of a psychedelic dance event. The narrative follows the author from arrival through various performances, primarily focusing on The Blues Project.</p>
+
+                                <div class="letterprint-verse">
+                                    <p>"IT'S ALL OKAY"</p>
+                                </div>
+
+                                <p>The author describes the venue's physical features—mirrors, chandeliers, spring dance floor, and elaborate light shows with strobe effects and ultraviolet installations. The atmosphere is electric, transformative.</p>
+
+                                <p>A recurring message emphasizes that everyone belongs in this space. The environment is inclusive, non-judgmental—people of all backgrounds dance together in the pulsing light.</p>
+
+                            </article>
+
+                            <div class="letterprint-page-number">— 1 —</div>
+                        </div>
+                    </div>`,
+                    size: 'medium'
+                },
+                {
+                    id: 'dance-floor-page-2',
+                    name: 'Page 2',
+                    type: 'text',
+                    extension: 'txt',
+                    panelType: 'letterprint-panel',
+                    panelSize: { width: 530, height: 650 },
+                    content: `<div class="letterprint-panel">
+                        <div class="panel-content">
+                            <div class="letterhead-tagline">Sheet 2 of 3</div>
+
+                            <article class="letterprint-body">
+                                <p>The piece features vivid sketches of various attendees—a young child who mirrors dancers' movements, learning the vocabulary of the body. A girl discovering her own body's potential for movement, transcending self-consciousness.</p>
+
+                                <p>An African student dances to what Chamberlain calls "some interminable tribal epic"—the music triggering deep ancestral memories, connecting present to past.</p>
+
+                                <div class="letterprint-divider line"> </div>
+
+                                <p>The author explores how strobelight effects create sequential imagery—motion decomposed into frames, reality flickering between presence and absence. The light show synchronizes with the music, creating what he calls a shared artistic experience.</p>
+
+                                <div class="letterprint-quote">
+                                    <p>"The boundaries between performer and audience dissolve in the pulsing light."</p>
+                                </div>
+
+                                <p>People sketch, paint faces with fluorescent paint, and play instruments alongside the band. The distinction between artist and spectator becomes meaningless.</p>
+
+                            </article>
+
+                            <div class="letterprint-page-number">— 2 —</div>
+                        </div>
+                    </div>`,
+                    size: 'medium'
+                },
+                {
+                    id: 'dance-floor-page-3',
+                    name: 'Page 3',
+                    type: 'text',
+                    extension: 'txt',
+                    panelType: 'letterprint-panel',
+                    panelSize: { width: 530, height: 650 },
+                    content: `<div class="letterprint-panel">
+                        <div class="panel-content">
+                            <div class="letterhead-tagline">Sheet 3 of 3</div>
+
+                            <article class="letterprint-body">
+                                <p>Even the private security and police become absorbed into the scene, normalized through exposure rather than confrontation. The venue serves non-alcoholic refreshments—this is not about escape through substances but transformation through sensation.</p>
+
+                                <p>Despite initial hesitation, dancers discover collective experience, forming human chains and moving as one organism. Individual identity merges with the crowd.</p>
+
+                                <div class="letterprint-verse">
+                                    <p>"We are all dancing the same dance, breathing the same breath, feeling the same pulse."</p>
+                                </div>
+
+                                <p>The essay concludes with the author's observation that this event represents an emerging cultural shift toward outdoor, multi-band gatherings and community-centered celebration.</p>
+
+                                <div class="letterprint-divider line"> </div>
+
+                                <p>This is the future being born on the dance floor—not revolution through rhetoric but transformation through rhythm. The body knows what the mind cannot articulate.</p>
+
+                            </article>
+
+                            <div class="letterprint-page-number">— 3 —</div>
+                        </div>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '3-6': [
+                {
+
+                    id: 'audio-recording-3',
+                    name: 'Audio Recording',
+                    type: 'text',
+                    extension: 'txt',
+                     panelType: 'audio-panel',
+                                        panelSize: { width: 420, height: 480 },
+                    content: `<div class="audio-panel">
+                        <div class="audio-body">
+                            <section class="audio-artist-section">
+                                <div class="artist-header">
+                                    <div class="album-art-container">
+                                        <img src="https://ubu.com/aspen/aspen3/images/index3illo1.gif" alt="Vinyl Record" class="audio-album-art">
+                                        <div class="audio-vinyl-deco"></div>
+                                    </div>
+                                    <div class="artist-info">
+                                        <h2 class="artist-name">Peter Walker & John Cale</h2>
+                                        <p class="album-title"><strong>Phonograph Recording</strong></p>
+                                    </div>
+                                </div>
+                                <div class="track-list">
+                                    <div class="track-item">
+                                        <div class="track-info">
+                                            <span class="track-title"><strong>Side A:</strong> Peter Walker - "White Wind"</span>
+                                        </div>
+                                    </div>
+                                    <div class="track-item">
+                                        <div class="track-info">
+                                            <span class="track-title"><strong>Side B:</strong> John Cale - "Loop"</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '3-7': [
+                {
+                    id: 'rand-house',
+                    name: 'The Rand House',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 520, height: 580 },
+                    content: `<div class="panel-text">
+                        <h2>Homeward Bound: The Rand House</h2>
+                        <p class="byline">by Bob Chamberlain</p>
+                        <p>An interview with Chuck (32) and his Parisian wife Lydia (26) about building their own home near Aspen, Colorado, at the junction of Conundrum and Castle Creeks.</p>
+                        <p>They used lodge pole pine beams from nearby forests and stones from local rock slides. Their philosophy emphasized natural materials—wood, glass, and stone—while avoiding plaster, paint, and plywood.</p>
+                        <p>Neither had prior building experience. They spent one summer on the foundation and stone walls (over 7 feet tall), and another getting the roof installed.</p>
+                        <p>The house includes a redwood bathroom, an unplanned sun porch, and a circular stairway. They furnished it with artifacts collected during world travels—Indian statuary, Moroccan brass, Afghan rugs.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '3-8': [
+                {
+                    id: 'powers-collection',
+                    name: 'Powers Collection',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 540, height: 560 },
+                    content: `<div class="panel-text">
+                        <h2>Twelve Paintings from the Powers' Collection</h2>
+                        <p>A curated collection of 12 modern artworks presented as cards with reproductions and commentary. Featured artists include Rosenquist, Riley, Lichtenstein, Warhol, and de Kooning.</p>
+                        <h3>Featured Works:</h3>
+                        <p>• Abstract/optical pieces (Riley's "Intake," Poons' "Reuben")</p>
+                        <p>• Pop Art examples (Warhol's "200 Campbell Soup Cans," Lichtenstein's "VAROOM")</p>
+                        <p>• Figurative and sculptural works (de Kooning's "Woman," Oldenburg's "Ghost Telephone")</p>
+                        <p>The collector notes: "Art is not nature; it has a fully independent existence, and its success depends not on whether it pictures something else, but whether it makes a forceful artistic statement."</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '3-9': [
+                {
+                    id: 'flipbook',
+                    name: 'Flip Book',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 440, height: 280 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Underground Movie Flip Book.</strong> A reversible 36-page booklet (6 by 3 inches) featuring two experimental films:</p>
+                        <p>• <em>Buzzards Over Bagdad</em> by Jack Smith</p>
+                        <p>• <em>Kiss</em> by Andy Warhol</p>
+                        <p>Flip the pages to animate scenes from these avant-garde films.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '3-10': [
+                {
+                    id: 'ten-trips',
+                    name: 'Ten Trip Ticket Book',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 560, height: 640 },
+                    content: `<div class="panel-text">
+                        <h2>Ten Trip Ticket Book</h2>
+                        <p class="byline">Excerpts from 14 speeches at the Berkeley Conference on LSD</p>
+                        <p>This publication presents excerpts from speeches delivered at the Berkeley Conference on LSD, sponsored by UC Extension. The "ticket book" format frames discussions about psychedelic experiences from scientific, therapeutic, anthropological, and philosophical perspectives.</p>
+                        <h3>Medical & Psychiatric Perspectives:</h3>
+                        <p>Speakers address adverse reactions, therapeutic applications for dying patients, and alcoholism treatment. Dr. Eric Kast notes that LSD can help terminal patients overcome fear and isolation.</p>
+                        <h3>Cultural & Legal Concerns:</h3>
+                        <p>Speakers critique prohibition approaches. Michael Harner advocates for institutional frameworks to safely integrate psychedelics into society.</p>
+                        <h3>Philosophical Framework:</h3>
+                        <p>Paul Lee uses Homer's Odyssey as metaphor—emphasizing the need for "home" as a psychological anchor before and after transformative experiences.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '3-11': [
+                {
+                    id: 'plastic-exploding',
+                    name: 'Plastic Exploding',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 560, height: 640 },
+                    content: `<div class="panel-text">
+                        <h2>The Plastic Exploding Inevitable</h2>
+                        <p class="byline">Warhol Factory underground newspaper</p>
+                        <p>A comprehensive arts and culture anthology from the 1960s Underground movement, featuring critical essays and poetry about experimental cinema, avant-garde theater, and contemporary poetry.</p>
+                        <h3>Underground Cinema:</h3>
+                        <p>Ron Tavel provides analysis of independent filmmakers including Kenneth Anger, Andy Warhol, Stan Brakhage, and Jack Smith. Jonas Mekas defends Warhol's "Chelsea Girls."</p>
+                        <h3>Poetry and Literary Analysis:</h3>
+                        <p>Gerard Malanga surveys modern American poetry from 1945 onward, discussing the Black Mountain School, San Francisco poets (Snyder, Whalen), and the New York School (Ashbery, Koch, O'Hara).</p>
+                        <h3>Cultural Commentary:</h3>
+                        <p>Contributors examine the counterculture movement, including Allen Ginsberg's thoughts on political activism and underground magazines as platforms for artistic expression.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '3-12': [
+                {
+                    id: 'advertisements-3',
+                    name: 'Advertisements',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 220 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Advertisements.</strong> Loose sheets featuring promotional materials from Paraphernalia, Guild Musical Instruments, Vanguard Records, and other contemporary brands and organizations.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+
+            // ========================================
+            // ISSUE 4: THE MCLUHAN ISSUE
+            // ========================================
+            '4-1': [
+                {
+                    id: 'box-4',
+                    name: 'Box',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 200 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Box.</strong> Hinged container (9-1/2 × 12-1/2 × 3/4 inches) with circuit board illustration. Contains sections 2 through 9.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '4-2': [
+                {
+                    id: 'medium-massage',
+                    name: 'Medium Is Massage',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 460, height: 280 },
+                    content: `<div class="panel-text small">
+                        <p><strong>The Medium Is the Massage.</strong> Poster-sized mosaic (36 by 24 inches) from McLuhan and Quentin Fiore's work of the same title. A visual exploration of media theory concepts, examining how communication mediums shape human experience and perception.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '4-3': [
+                {
+                    id: 'tv-generation',
+                    name: 'TV Generation',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 560, height: 640 },
+                    content: `<div class="panel-text">
+                        <h2>The TV Generation</h2>
+                        <p>This publication explores countercultural communities emerging in response to mass society, featuring three case studies:</p>
+                        <h3>USCO/Solux Project:</h3>
+                        <p>A McLuhan-inspired collective of artists and engineers planned a spiritual commune near Taos, New Mexico, designed around Buckminster Fuller's geodesic domes.</p>
+                        <h3>Haight-Ashbury Scene:</h3>
+                        <p>San Francisco Oracle editor Allen Cohen describes how the neighborhood organically developed tribal living—multiple residents sharing Victorian flats, raising children communally.</p>
+                        <h3>Drop City, Colorado:</h3>
+                        <p>An anarchistic artist community of 14 people living in geodesic domes built from salvaged materials, embracing the "pleasure principle."</p>
+                        <p>All three communities rejected mainstream society's structures, seeking authentic human connection through tribe-like living.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '4-4': [
+                {
+                    id: 'cage-diary',
+                    name: 'Cage Diary',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 520, height: 520 },
+                    content: `<div class="panel-text">
+                        <h2>Diary: How to Improve the World (You Will Only Make Matters Worse)</h2>
+                        <p class="byline">by John Cage</p>
+                        <p>A conceptual diary presented in an unusual physical format—an accordion-folded single sheet (8-7/8 by 35-1/4 inches).</p>
+                        <p>The title embodies Cage's characteristic irony and paradox. Drawing on an epigraph from "The Medium Is the Massage," Cage explores the tension between good intentions and unintended consequences.</p>
+                        <p>The work reflects Cage's broader philosophical interests in chance operations, indeterminacy, and the complex interconnectedness of systems where simple interventions yield complex outcomes.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '4-5': [
+                {
+                    id: 'electronics-music',
+                    name: 'Electronics of Music',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 560, height: 620 },
+                    content: `<div class="panel-text">
+                        <h2>The Electronics of Music</h2>
+                        <p class="byline">by Faubion Bowers and Daniel Kunin</p>
+                        <p>This article explores how electronic technology fundamentally transformed musical composition in the mid-20th century.</p>
+                        <p>Traditional composers faced an impasse—orchestral possibilities were exhausted. Schoenberg developed serial composition, while John Cage liberated composers to use any sound.</p>
+                        <h3>Key Technologies:</h3>
+                        <p>• <strong>Musique concrète</strong> (French): Recording and manipulating everyday sounds</p>
+                        <p>• <strong>Electronic synthesis</strong> (German): Building sounds from sine tones</p>
+                        <p>• <strong>RCA Sound Synthesizer</strong>: Massive machine at Columbia-Princeton</p>
+                        <p>• <strong>Computer music</strong>: The future frontier</p>
+                        <p>A tone's eight elements (pitch, length, loudness, reverberation, harmonics, vibrato, attack, decay) became individually manipulable, enabling entirely new sounds.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '4-6': [
+                {
+                    id: 'electronic-sampler',
+                    name: 'Electronic Sampler',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 420, height: 480 },
+                    content: `<div class="audio-panel">
+                        <div class="audio-body">
+                            <section class="audio-artist-section">
+                                <div class="artist-header">
+                                    <div class="album-art-container">
+                                        <img src="https://ubu.com/aspen/aspen4/images/index4illo1.gif" alt="Vinyl Record" class="audio-album-art">
+                                        <div class="audio-vinyl-deco"></div>
+                                    </div>
+                                    <div class="artist-info">
+                                        <h2 class="artist-name">Electronic Music Sampler</h2>
+                                        <p class="album-title"><strong>Phonograph Recording</strong></p>
+                                    </div>
+                                </div>
+                                <div class="track-list">
+                                    <div class="track-item">
+                                        <div class="track-info">
+                                            <span class="track-title"><strong>Side A:</strong> Mario Davidovsky</span>
+                                        </div>
+                                    </div>
+                                    <div class="track-item">
+                                        <div class="track-info">
+                                            <span class="track-title"><strong>Side B:</strong> Gordon Mumma</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '4-7': [
+                {
+                    id: 'braille-trail',
+                    name: 'Braille Trail',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 540, height: 580 },
+                    content: `<div class="panel-text">
+                        <h2>The Braille Trail</h2>
+                        <p class="byline">by Bob Lewis and Alfred Etter</p>
+                        <p>This document describes an experimental nature trail built in Aspen, Colorado at 10,400 feet elevation. The Roaring Fork Braille Trail was created to enable blind and sighted visitors alike to experience nature through touch, smell, and hearing.</p>
+                        <h3>Features:</h3>
+                        <p>• 23 stations with detailed descriptions in both Braille and print</p>
+                        <p>• Guiding wires for safe navigation</p>
+                        <p>• Diverse environments: spruce-fir forest, glacial moraine, alpine meadow, bog, and stream edge</p>
+                        <p>The trail teaches visitors to "sense the variety of nature" through direct tactile experience—feeling tree bark and moss, listening to the Roaring Fork River, smelling balsam aroma.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '4-8': [
+                {
+                    id: 'psycles',
+                    name: 'Psycles',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 540, height: 580 },
+                    content: `<div class="panel-text">
+                        <h2>Psycles</h2>
+                        <p class="byline">by Danny Lyon, prefaced by Bob Chamberlain</p>
+                        <p>A photo essay documenting outlaw motorcycle culture in 1960s America, particularly the Chicago Outlaws.</p>
+                        <p>Lyon argues that published coverage of outlaw bikers has "long ago surpassed the reality it claimed to deal with." The 1947 Hollister incident, immortalized in <em>The Wild One</em>, became the blueprint for public perception.</p>
+                        <p>Rather than a unified "gang," these riders represent diverse personalities bound by passion for motorcycles. Members held jobs, owned homes, or lived transient lives—defying easy categorization.</p>
+                        <p>The piece includes taped interviews with club members (Cal, Eddie, Sonny, Cockroach, Kid, Kathy, Johnny), revealing perspectives on freedom, belonging, and societal rejection.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '4-9': [
+                {
+                    id: 'advertisements-4',
+                    name: 'Advertisements',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 200 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Advertisements Folder.</strong> Magenta folder containing various branded materials and promotional items from contemporary organizations.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+
+            // ========================================
+            // ISSUE 5+6: THE MINIMALISM ISSUE
+            // ========================================
+            '5-1': [
+                {
+                    id: 'box-5',
+                    name: 'Box',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 200 },
+                    content: `<div class="panel-text small">
+                        <p><strong>White Two-Piece Box.</strong> Contains sections 2 through 28. Edited and designed by Brian O'Doherty, with art direction by David Dalton and Lynn Letterman.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '5-2': [
+                {
+                    id: 'contents-5',
+                    name: 'Contents',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 200 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Contents.</strong> Editor's descriptions of all items in this double issue. A comprehensive guide to the 28 sections contained within.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '5-3': [
+                {
+                    id: 'three-essays',
+                    name: 'Three Essays',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 540, height: 500 },
+                    content: `<div class="panel-text">
+                        <h2>Three Essays</h2>
+                        <p>Essays on post-modern perspectives by three influential thinkers:</p>
+                        <p><strong>Roland Barthes</strong> — "The Death of the Author"</p>
+                        <p><strong>George Kubler</strong> — On the shape of time and visual art history</p>
+                        <p><strong>Susan Sontag</strong> — "The Aesthetics of Silence"</p>
+                        <p>These texts formed the theoretical foundation for understanding minimalist and conceptual art movements.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '5-4': [
+                {
+                    id: 'audio-5a',
+                    name: 'Beckett/Gabo Recording',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 420, height: 400 },
+                    content: `<div class="audio-panel">
+                        <div class="audio-body">
+                            <section class="audio-artist-section">
+                                <div class="artist-header">
+                                    <div class="artist-info">
+                                        <h2 class="artist-name">Beckett / Gabo & Pevsner</h2>
+                                        <p class="album-title"><strong>Phonograph Recording</strong></p>
+                                    </div>
+                                </div>
+                                <div class="track-list">
+                                    <div class="track-item">
+                                        <div class="track-info">
+                                            <span class="track-title"><strong>Side A:</strong> Samuel Beckett</span>
+                                        </div>
+                                    </div>
+                                    <div class="track-item">
+                                        <div class="track-info">
+                                            <span class="track-title"><strong>Side B:</strong> Naum Gabo & Antoine Pevsner</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '5-5': [
+                {
+                    id: 'audio-5b',
+                    name: 'Burroughs/Robbe-Grillet',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 420, height: 400 },
+                    content: `<div class="audio-panel">
+                        <div class="audio-body">
+                            <section class="audio-artist-section">
+                                <div class="artist-header">
+                                    <div class="artist-info">
+                                        <h2 class="artist-name">Burroughs / Robbe-Grillet</h2>
+                                        <p class="album-title"><strong>Phonograph Recording</strong></p>
+                                    </div>
+                                </div>
+                                <div class="track-list">
+                                    <div class="track-item">
+                                        <div class="track-info">
+                                            <span class="track-title"><strong>Side A:</strong> William S. Burroughs</span>
+                                        </div>
+                                    </div>
+                                    <div class="track-item">
+                                        <div class="track-info">
+                                            <span class="track-title"><strong>Side B:</strong> Alain Robbe-Grillet</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '5-6': [
+                {
+                    id: 'audio-5c',
+                    name: 'Feldman/Cage Recording',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 420, height: 400 },
+                    content: `<div class="audio-panel">
+                        <div class="audio-body">
+                            <section class="audio-artist-section">
+                                <div class="artist-header">
+                                    <div class="artist-info">
+                                        <h2 class="artist-name">Feldman / Cage</h2>
+                                        <p class="album-title"><strong>Musical recordings realized by Max Neuhaus</strong></p>
+                                    </div>
+                                </div>
+                                <div class="track-list">
+                                    <div class="track-item">
+                                        <div class="track-info">
+                                            <span class="track-title"><strong>Side A:</strong> Morton Feldman</span>
+                                        </div>
+                                    </div>
+                                    <div class="track-item">
+                                        <div class="track-info">
+                                            <span class="track-title"><strong>Side B:</strong> John Cage</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '5-7': [
+                {
+                    id: 'maze-model',
+                    name: 'Maze Model',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 440, height: 260 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Maze Model Parts.</strong> Eight cardboard model components designed by Tony Smith. Cut out and assemble to construct a three-dimensional maze sculpture based on Smith's monumental work.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '5-8': [
+                {
+                    id: 'audio-5d',
+                    name: 'Merce Cunningham',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 420, height: 380 },
+                    content: `<div class="audio-panel">
+                        <div class="audio-body">
+                            <section class="audio-artist-section">
+                                <div class="artist-header">
+                                    <div class="artist-info">
+                                        <h2 class="artist-name">Merce Cunningham</h2>
+                                        <p class="album-title"><strong>Phonograph recording about dance</strong></p>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '5-9': [
+                {
+                    id: 'audio-5e',
+                    name: 'Duchamp/Huelsenbeck',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 420, height: 400 },
+                    content: `<div class="audio-panel">
+                        <div class="audio-body">
+                            <section class="audio-artist-section">
+                                <div class="artist-header">
+                                    <div class="artist-info">
+                                        <h2 class="artist-name">Duchamp / Huelsenbeck</h2>
+                                        <p class="album-title"><strong>Phonograph Recording</strong></p>
+                                    </div>
+                                </div>
+                                <div class="track-list">
+                                    <div class="track-item">
+                                        <div class="track-info">
+                                            <span class="track-title"><strong>Side A:</strong> Marcel Duchamp</span>
+                                        </div>
+                                    </div>
+                                    <div class="track-item">
+                                        <div class="track-info">
+                                            <span class="track-title"><strong>Side B:</strong> Richard Huelsenbeck</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '5-10': [
+                {
+                    id: 'russian-desert',
+                    name: 'Russian Desert',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 520, height: 500 },
+                    content: `<div class="panel-text">
+                        <h2>The Russian Desert</h2>
+                        <p class="byline">by Douglas MacAgy</p>
+                        <p>An essay on Russian art history examining the suppression of avant-garde movements under Soviet rule.</p>
+                        <p>MacAgy traces the vibrant Russian avant-garde of the early 20th century—Suprematism, Constructivism, and related movements—and their subsequent erasure from official Soviet culture.</p>
+                        <p>The essay contextualizes how artists like Malevich and Rodchenko influenced Western minimalism despite being virtually unknown in their own country for decades.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '5-11': [
+                {
+                    id: 'visual-conceptual',
+                    name: 'Visual/Conceptual Works',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 480, height: 320 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Visual/Conceptual Works.</strong> A collection including:</p>
+                        <p>• <em>Conditionnement/Repair</em> — Poem by Michael Butor translated by Michael Benedikt</p>
+                        <p>• <em>Poem, March 1966</em> — Conceptual poetry by Dan Graham</p>
+                        <p>• <em>Serial Project #1</em> — Sol Lewitt installation description</p>
+                        <p>• <em>Seven Translucent Tiers</em> — 3D grid study by Mel Bochner</p>
+                        <p>• <em>Structural Play #3</em> — Performance piece by Brian O'Doherty</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '5-12': [
+                {
+                    id: 'musical-scores',
+                    name: 'Musical Scores',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 440, height: 260 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Musical Scores.</strong></p>
+                        <p>• <em>The King of Denmark</em> — Score by Morton Feldman</p>
+                        <p>• <em>Fontana Mix</em> — Score by John Cage</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '5-13': [
+                {
+                    id: 'drawings',
+                    name: 'Drawings',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 220 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Drawings for The Maze.</strong> Eight model descriptions by Tony Smith, detailing the components of his sculptural maze work.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '5-14': [
+                {
+                    id: 'translation',
+                    name: 'Translation',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 440, height: 220 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Translation of Jealousy.</strong> Translation by Richard Howard of recorded excerpt from Robbe-Grillet's work.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '5-15': [
+                {
+                    id: 'film-reel',
+                    name: 'Film Reel',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 440, height: 260 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Four Films by Four Artists.</strong> Super-8 film reel containing four clips by experimental filmmakers. Part of ASPEN's commitment to multimedia publishing.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '5-16': [
+                {
+                    id: 'advertisements-5',
+                    name: 'Advertisements',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 200 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Advertisements Folder.</strong> Various promotional materials from contemporary organizations and brands.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+
+            // ========================================
+            // ISSUE 6A: THE PERFORMANCE ART ISSUE
+            // ========================================
+            '6-1': [
+                {
+                    id: 'envelope-6',
+                    name: 'Envelope',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 200 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Envelope.</strong> Mailing envelope designed by Ralph Ortiz. Published Winter 1968-69, edited by Jon Hendricks.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '6-2': [
+                {
+                    id: 'peace-object',
+                    name: 'Peace Object',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 200 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Peace Object.</strong> Collage by Lil Picard. A mixed-media work reflecting the counterculture's antiwar sentiments.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '6-3': [
+                {
+                    id: 'sky-change',
+                    name: 'Sky/Change',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 440, height: 240 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Sky/Change.</strong> Notes on projected sky environment by Geoffrey Hendricks. A conceptual piece exploring the sky as an artistic medium and site for intervention.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '6-4': [
+                {
+                    id: 'no-event',
+                    name: 'No',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 200 },
+                    content: `<div class="panel-text small">
+                        <p><strong>No.</strong> Event notes arranged by Kate Millett. Performance instructions for a participatory event.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '6-5': [
+                {
+                    id: 'push-pull',
+                    name: 'Push and Pull',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 500, height: 440 },
+                    content: `<div class="panel-text">
+                        <h2>Push and Pull: A Furniture Comedy for Hans Hoffman</h2>
+                        <p class="byline">by Allan Kaprow</p>
+                        <p>Performance description for a Happening—one of Kaprow's signature participatory art events. Participants rearrange furniture according to instructions, creating unexpected spatial configurations.</p>
+                        <p>The piece pays homage to painter Hans Hofmann's "push and pull" theory of pictorial space, translating it into three-dimensional action.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '6-6': [
+                {
+                    id: 'soft-transformations',
+                    name: 'Soft Transformations',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 500, height: 420 },
+                    content: `<div class="panel-text">
+                        <h2>Program Notes for "Soft Transformations"</h2>
+                        <p>Performance notes featuring Nam June Paik and others. Documents an intermedia event combining video, music, and live performance.</p>
+                        <p>Paik's pioneering video art challenged conventional boundaries between electronic media and live performance.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '6-7': [
+                {
+                    id: 'diagram-projection',
+                    name: 'Diagram of Projection',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 440, height: 240 },
+                    content: `<div class="panel-text small">
+                        <p><strong>The Diagram of Projection of "White Calligraphy".</strong> Performance notes by Takahiko Iimura. Documents the conceptual framework for a projected visual piece.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '6-8': [
+                {
+                    id: 'easthampton-letter',
+                    name: 'Easthampton Letter',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 500, height: 420 },
+                    content: `<div class="panel-text">
+                        <h2>Descriptive Letter of Our Summer in Easthampton</h2>
+                        <p class="byline">by Ken Jacobs</p>
+                        <p>A letter describing a film experiment conducted over the summer. Jacobs documents his process and reflections on experimental filmmaking.</p>
+                        <p>The personal, epistolary format reflects the intimate, process-oriented nature of avant-garde art making in the 1960s.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '6-9': [
+                {
+                    id: 'viking-dada',
+                    name: 'Viking Dada',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 440, height: 240 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Viking Dada.</strong> Collage and memos by Al Hansen. A playful yet serious engagement with Dada traditions, combining visual and textual elements.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '6-10': [
+                {
+                    id: 'divisions-rubble',
+                    name: 'Divisions and Rubble',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 500, height: 420 },
+                    content: `<div class="panel-text">
+                        <h2>Divisions and Rubble</h2>
+                        <p class="byline">by Carolee Schneemann</p>
+                        <p>Performance notes documenting one of Schneemann's visceral, body-centered works. Her performances challenged conventions of the female body in art.</p>
+                        <p>The piece explores themes of fragmentation, destruction, and transformation.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '6-11': [
+                {
+                    id: 'heavy-yoga',
+                    name: 'Heavy Yoga',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 220 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Heavy Yoga.</strong> Performance description by Steve Rose. Documents a physical performance exploring bodily limits and meditative practice.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '6-12': [
+                {
+                    id: 'destruction-theater',
+                    name: 'Destruction Theater',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 520, height: 480 },
+                    content: `<div class="panel-text">
+                        <h2>Destruction Theater Manifesto</h2>
+                        <p class="byline">by Ralph Ortiz</p>
+                        <p>Notes outlining Ortiz's philosophy of destruction as creative act. Drawing on Antonin Artaud's Theater of Cruelty, Ortiz advocated for art that confronted audiences viscerally.</p>
+                        <p>The manifesto articulates how destruction can be a form of renewal and transformation, challenging bourgeois art conventions.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '6-13': [
+                {
+                    id: 'labyrinths',
+                    name: 'Labyrinths',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 500, height: 420 },
+                    content: `<div class="panel-text">
+                        <h2>Labyrinths and Psychological Stress</h2>
+                        <p class="byline">by Jean Toche</p>
+                        <p>Performance notes exploring the labyrinth as both physical structure and psychological metaphor. The piece investigates how spatial disorientation produces emotional and cognitive effects.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '6-14': [
+                {
+                    id: 'deteriorations',
+                    name: 'Deteriorations',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 220 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Deteriorations.</strong> Notes by Bici Hendricks. Documents processes of decay and transformation in materials and concepts.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '6-15': [
+                {
+                    id: 'some-notes',
+                    name: 'Some Notes',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 440, height: 260 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Some Notes.</strong> Notes by Jon Hendricks with publication details. Contains editor's reflections and information about the issue's production.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+
+            // ========================================
+            // ISSUE 7: THE BRITISH ISSUE
+            // ========================================
             '7-3': [
                 {
                     id: 'order-form',
@@ -682,7 +1905,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     type: 'text',
                     extension: 'txt',
                     panelType: 'audio-panel',
-                    panelSize: { width: 400, height: 520 },
+                                        panelSize: { width: 400, height: 520 },
                     panelTitle: { left: '♫ Audio Tavener', right: 'SIDE A' },
                     content: `<div class="audio-panel">
 <div class="audio-body">
@@ -736,7 +1959,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     type: 'text',
                     extension: 'txt',
                     panelType: 'audio-panel',
-                    panelSize: { width: 400, height: 400 },
+                                        panelSize: { width: 400, height: 400 },
                     panelTitle: { left: '♫ Audio Logue', right: 'SIDE B' },
                     content: `<div class="audio-panel">
 <div class="audio-body">
@@ -959,8 +2182,942 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
 </div>`,
                     size: 'medium'
                 }
+            ],
+            // Issue 7 remaining items
+            '7-1': [
+                {
+                    id: 'box-7',
+                    name: 'Box',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 200 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Box.</strong> Hinged container designed by Richard Smith, housing all sections of the British Issue.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '7-2': [
+                {
+                    id: 'british-knickers',
+                    name: 'British Knickers',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 440, height: 240 },
+                    content: `<div class="panel-text small">
+                        <p><strong>British Knickers.</strong> A sewing pattern created by fashion designer Ossie Clark. This functional artwork allows readers to create their own British-style undergarments.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '7-4': [
+                {
+                    id: 'gay-atomic-coloring',
+                    name: 'Gay Atomic Coloring Book',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 460, height: 280 },
+                    content: `<div class="panel-text small">
+                        <p><strong>The Gay Atomic Coloring Book.</strong> Illustrated work featuring drawings by Eduardo Paolozzi. A playful yet critical engagement with nuclear age imagery and pop culture iconography.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '7-5': [
+                {
+                    id: 'five-essays',
+                    name: 'Five Essays',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 540, height: 540 },
+                    content: `<div class="panel-text">
+                        <h2>Five Essays and One Fiction</h2>
+                        <p>A 24-page book containing critical essays about British culture and a fictional excerpt.</p>
+                        <h3>Contributors:</h3>
+                        <p>• <strong>Mario Amaya</strong> — Essay on British arts</p>
+                        <p>• <strong>Michael Instone</strong> — Cultural criticism</p>
+                        <p>• <strong>Christopher Finch</strong> — Art commentary</p>
+                        <p>• <strong>David Robinson</strong> — Cultural analysis</p>
+                        <p>• <strong>Edward Lucie-Smith</strong> — Art criticism</p>
+                        <p>• <strong>J.G. Ballard</strong> — Fictional excerpt</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '7-6': [
+                {
+                    id: 'souvenir-1',
+                    name: 'Souvenir No. 1',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 200 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Souvenir No. 1.</strong> Kitsch collectible curated by Peter Blake, celebrating British popular culture and its artifacts.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '7-7': [
+                {
+                    id: 'souvenir-2',
+                    name: 'Souvenir No. 2',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 200 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Souvenir No. 2.</strong> Additional kitsch item curated by Peter Blake, continuing the exploration of British popular culture.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '7-8': [
+                {
+                    id: 'lennon-diary',
+                    name: 'Lennon Diary',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 500, height: 480 },
+                    content: `<div class="panel-text">
+                        <h2>The Lennon Diary 1969</h2>
+                        <p class="byline">by John Lennon</p>
+                        <p>A facsimile pocket diary written by John Lennon in November 1968, presenting his predictions and reflections for 1969.</p>
+                        <p>This intimate document offers a glimpse into Lennon's mind during a pivotal period—between the White Album and the Abbey Road sessions, during the intensification of his relationship with Yoko Ono.</p>
+                        <p>The diary format combines personal musings with artistic observations in Lennon's distinctive voice.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '7-9': [
+                {
+                    id: 'lyrics-7',
+                    name: 'Lyrics',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 440, height: 260 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Lyrics.</strong> Folder containing text from phonograph recordings by Yoko Ono, John Lennon, and John Tavener. Includes lyrics for "Three Songs for Surrealists" and spoken word pieces.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '7-11': [
+                {
+                    id: 'audio-7b',
+                    name: 'Phonograph B',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 420, height: 420 },
+                    content: `<div class="audio-panel">
+                        <div class="audio-body">
+                            <section class="audio-artist-section">
+                                <div class="artist-header">
+                                    <div class="artist-info">
+                                        <h2 class="artist-name">Yoko Ono & John Lennon</h2>
+                                        <p class="album-title"><strong>Phonograph Recording B</strong></p>
+                                    </div>
+                                </div>
+                                <div class="track-list">
+                                    <div class="track-item">
+                                        <div class="track-info">
+                                            <span class="track-title">Musical and spoken-word compositions</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '7-12': [
+                {
+                    id: 'europa-bull',
+                    name: 'Europa & Her Bull',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 440, height: 240 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Europa & Her Bull.</strong> Typographical artwork by John Furnival. A visual poem exploring classical mythology through experimental typography.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '7-13': [
+                {
+                    id: 'wave-rock',
+                    name: 'Wave/rock',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 220 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Wave/rock.</strong> Concrete poetry by Ian Hamilton Finlay. A minimalist visual poem exploring natural forms through typography.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '7-14': [
+                {
+                    id: 'rumpelstiltskin',
+                    name: 'Rumpelstiltskin',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 460, height: 260 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Notes on Rumpelstiltskin.</strong> Illustrated work with drawings by David Hockney. A visual reinterpretation of the classic fairy tale.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+
+            // ========================================
+            // ISSUE 8: THE FLUXUS ISSUE - remaining items
+            // ========================================
+            '8-1': [
+                {
+                    id: 'folder-8',
+                    name: 'Folder',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 440, height: 260 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Folder.</strong> Editorial wrapper with table of contents and artist biographies. Features cover art by Jo Baer and contains all subsequent sections. Designed by George Maciunas, edited by Dan Graham.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '8-2': [
+                {
+                    id: 'three-musics',
+                    name: 'Three Musics',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 500, height: 440 },
+                    content: `<div class="panel-text">
+                        <h2>In Place of a Lecture. Three Musics for Two Voices</h2>
+                        <p class="byline">by Eleanor Antin and David Antin</p>
+                        <p>A text collaboration exploring musical performance through language. The Antins create a conceptual piece that blurs boundaries between speech, music, and poetry.</p>
+                        <p>The work reflects the interdisciplinary spirit of Fluxus, treating ordinary language as musical material.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '8-3': [
+                {
+                    id: 'hot-cold-book',
+                    name: 'Hot/Cold Book',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 520, height: 460 },
+                    content: `<div class="panel-text">
+                        <h2>Hot / Cold Book</h2>
+                        <p class="byline">by Terry Atkinson and Michael Baldwin</p>
+                        <p>A conceptual work organizing "terms describing similar and opposite physical properties, and hierarchies among them."</p>
+                        <p>This piece exemplifies the language-based conceptual art emerging from Art & Language group, investigating how words create systems of meaning and opposition.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '8-4': [
+                {
+                    id: 'philip-glass-score',
+                    name: 'Philip Glass Score',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 460, height: 280 },
+                    content: `<div class="panel-text small">
+                        <p><strong>1 + 1 for One Player and Amplified Table-Top.</strong> Musical composition by Philip Glass presenting a notated score for solo performance with amplified percussion elements. An early example of Glass's minimalist approach.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '8-5': [
+                {
+                    id: 'audio-8',
+                    name: 'Phonograph Recording',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 420, height: 420 },
+                    content: `<div class="audio-panel">
+                        <div class="audio-body">
+                            <section class="audio-artist-section">
+                                <div class="artist-header">
+                                    <div class="artist-info">
+                                        <h2 class="artist-name">MacLow / Young</h2>
+                                        <p class="album-title"><strong>Phonograph Recording</strong></p>
+                                    </div>
+                                </div>
+                                <div class="track-list">
+                                    <div class="track-item">
+                                        <div class="track-info">
+                                            <span class="track-title"><strong>Side A:</strong> Jackson MacLow</span>
+                                        </div>
+                                    </div>
+                                    <div class="track-item">
+                                        <div class="track-info">
+                                            <span class="track-title"><strong>Side B:</strong> La Monte Young</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '8-6': [
+                {
+                    id: 'lead-shot-pendulum',
+                    name: 'Lead Shot / Pendulum Music',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 480, height: 280 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Lead Shot / Pendulum Music.</strong> Richard Serra's sculptural project description on one side, paired with Steve Reich's "Pendulum Music" audio study on the reverse. Two minimalist investigations of gravity and time.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '8-7': [
+                {
+                    id: 'la-monte-notes',
+                    name: 'La Monte Young Notes',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 520, height: 480 },
+                    content: `<div class="panel-text">
+                        <h2>Notes on Continuous Periodic Composite Sound Waveform Environment Realizations</h2>
+                        <p class="byline">by La Monte Young</p>
+                        <p>Theoretical notes on oscillating drone compositions. Young elaborates his philosophy of sustained tones and harmonic relationships.</p>
+                        <p>This text accompanies the phonograph recording and provides conceptual grounding for his groundbreaking minimalist sound work.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '8-8': [
+                {
+                    id: 'three-distributions',
+                    name: 'Three Distributions',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 500, height: 440 },
+                    content: `<div class="panel-text">
+                        <h2>Three Distributions</h2>
+                        <p class="byline">by Yvonne Rainer</p>
+                        <p>A multifaceted work combining schematic drawings, movement documentation, and photographic selections. Rainer documents and analyzes her choreographic practice.</p>
+                        <p>The piece reflects Rainer's influential approach to postmodern dance, treating movement as information to be distributed and analyzed.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '8-9': [
+                {
+                    id: 'art-vision-mach',
+                    name: 'Art & Vision',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 520, height: 460 },
+                    content: `<div class="panel-text">
+                        <h2>Art & Vision: Mach Bands</h2>
+                        <p class="byline">by Jo Baer</p>
+                        <p>An essay examining "physiological rules of perception" through visual phenomena. Baer investigates how the eye and brain process edges and contrast.</p>
+                        <p>This theoretical text grounds Baer's minimalist painting practice in perceptual science, demonstrating the intellectual rigor underlying her apparently simple canvases.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '8-10': [
+                {
+                    id: 'young-turtle',
+                    name: 'Young Turtle Asymmetries',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 480, height: 280 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Introduction to the Young Turtle Asymmetries.</strong> Jackson MacLow's guide to chance-based simultaneous performance poetry with detachable instruction cards. A systematic approach to aleatory composition.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '8-11': [
+                {
+                    id: 'ecologic-projects',
+                    name: 'Ecologic Projects',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 520, height: 460 },
+                    content: `<div class="panel-text">
+                        <h2>Ecologic Projects</h2>
+                        <p class="byline">by Dennis Oppenheim and Robert Morris</p>
+                        <p>Large-scale environmental works exploring landscape intervention. Both artists document earthwork projects that engage directly with natural terrain.</p>
+                        <p>These pieces represent the emergence of Land Art, moving sculpture beyond the gallery into the environment itself.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '8-12': [
+                {
+                    id: 'strata',
+                    name: 'Strata',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 500, height: 420 },
+                    content: `<div class="panel-text">
+                        <h2>Strata: A Geophotographic Fiction</h2>
+                        <p class="byline">by Robert Smithson</p>
+                        <p>A text-based conceptual work examining geological time and photographic documentation. Smithson layers language and image to explore entropy and deep time.</p>
+                        <p>This piece anticipates Smithson's later earthworks, particularly his interest in sedimentation and crystalline structures.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '8-13': [
+                {
+                    id: 'parking-lot',
+                    name: 'Parking Lot',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 460, height: 260 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Parking Lot.</strong> Edward Ruscha's photographic series from "Thirtyfour Parking Lots" (1967). Aerial photographs document the geometry and emptiness of Los Angeles parking infrastructure.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+
+            // ========================================
+            // ISSUE 9: THE PSYCHEDELIC ISSUE
+            // ========================================
+            '9-1': [
+                {
+                    id: 'dream-goeralegan',
+                    name: 'Dream of Goeralegan',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 460, height: 260 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Dream of Goeralegan.</strong> Text and illustration by Don Snyder exploring dreamlike imagery. A visionary piece combining prose and visual art.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '9-2': [
+                {
+                    id: 'thunderbolt-pagoda',
+                    name: 'Thunderbolt Pagoda',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 480, height: 280 },
+                    content: `<div class="panel-text small">
+                        <p><strong>From The Invasion of Thunderbolt Pagoda.</strong> Color photographs by Ira Cohen and Bill Devore documenting psychedelic visual material. These mylar-warped images create hallucinatory portraits.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '9-3': [
+                {
+                    id: 'musical-scores-glyphs',
+                    name: 'Musical Scores and Glyphs',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 460, height: 260 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Musical Scores and Glyphs.</strong> Mayan-style drawing by Aymon de Sales accompanied by poetic text. Ancient visual language reimagined for psychedelic consciousness.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '9-4': [
+                {
+                    id: 'triptych-9',
+                    name: 'Triptych',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 200 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Triptych.</strong> A three-panel drawing composition by Dale Wilbourn exploring spiritual and visionary imagery.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '9-5': [
+                {
+                    id: 'lumagraphs',
+                    name: 'Lumagraphs',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 460, height: 260 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Lumagraphs.</strong> Perforated gummed stamps featuring color photographs of female nudes by Don Snyder. Collectible erotic art in stamp form.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '9-6': [
+                {
+                    id: 'friedman-westerns',
+                    name: 'Friedman Westerns',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 480, height: 280 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Benno Friedman's Westerns.</strong> Classic Western film frames chemically altered by Benno Friedman for artistic effect. Found footage transformed into psychedelic visions.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '9-7': [
+                {
+                    id: 'letter-vali',
+                    name: 'Letter from Vali',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 460, height: 260 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Letter to Diane and Shelley from Vali.</strong> Correspondence with text and drawings by Vali, including photographs by Diane Rochlin. An intimate document from the counterculture.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '9-8': [
+                {
+                    id: 'poetry-sheet-9',
+                    name: 'Poetry Sheet',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 500, height: 440 },
+                    content: `<div class="panel-text">
+                        <h2>Poetry Sheet</h2>
+                        <p>Verse by Gerard Malanga, Paolo Lionni, Nikki Grand, Harvey Cohen, and John Cale.</p>
+                        <p>The reverse side features photograph transformations. Poetry from the Warhol Factory circle and beyond, exploring consciousness expansion through language.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '9-9': [
+                {
+                    id: 'soul-of-word',
+                    name: 'Soul of the Word',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 460, height: 260 },
+                    content: `<div class="panel-text small">
+                        <p><strong>The Soul of the Word.</strong> Calligraphic designs and text by Marian Zazeela. Visual poetry exploring the mystical dimensions of language and form.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '9-10': [
+                {
+                    id: 'dream-music',
+                    name: 'Dream Music',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 500, height: 460 },
+                    content: `<div class="panel-text">
+                        <h2>Dream Music</h2>
+                        <p class="byline">by La Monte Young</p>
+                        <p>An essay on oneiric music with a circular musical score by Terry Riley on reverse. Young explores the relationship between sustained sound and dream states.</p>
+                        <p>This theoretical text complements Young's drone compositions, articulating a philosophy of music as consciousness transformation.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '9-11': [
+                {
+                    id: 'audio-9',
+                    name: 'Phonograph Recording',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 420, height: 380 },
+                    content: `<div class="audio-panel">
+                        <div class="audio-body">
+                            <section class="audio-artist-section">
+                                <div class="artist-header">
+                                    <div class="artist-info">
+                                        <h2 class="artist-name">Spontaneous Sound</h2>
+                                        <p class="album-title"><strong>Phonograph Recording</strong></p>
+                                        <p class="album-credits">Improvised psychedelic performances</p>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '9-12': [
+                {
+                    id: 'sentential-metaphrastic',
+                    name: 'Sentential Metaphrastic',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 460, height: 260 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Sentential Metaphrastic.</strong> Poem by Lionel Ziprin with photograph by Tom Carroll. Mystical poetry engaging Kabbalistic traditions.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '9-13': [
+                {
+                    id: 'printed-folder-9',
+                    name: 'Printed Folder',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 200 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Printed Folder.</strong> 9-3/8 by 12-5/8 inch folder designed by Hetty MacLise enclosing sections 2–13.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '9-14': [
+                {
+                    id: 'subscription-9',
+                    name: 'Subscription Form',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 200 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Subscription Form.</strong> Perforated advertisement for magazine subscriptions.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+
+            // ========================================
+            // ISSUE 10: THE ASIA ISSUE
+            // ========================================
+            '10-1': [
+                {
+                    id: 'clearing-autumn',
+                    name: 'Clearing Autumn Skies',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 520, height: 480 },
+                    content: `<div class="panel-text">
+                        <h2>Clearing Autumn Skies Over Mountains and Valleys</h2>
+                        <p class="byline">Commentary by Allen Atwell</p>
+                        <p>A painting by Kuo Hsi (1020-1090) paired with analytical commentary. This Song Dynasty masterwork exemplifies Chinese landscape painting traditions.</p>
+                        <p>Atwell's analysis explores the philosophical and aesthetic principles underlying Chinese brush painting.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '10-2': [
+                {
+                    id: 'thou-art-that',
+                    name: 'Thou Art That',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 520, height: 480 },
+                    content: `<div class="panel-text">
+                        <h2>Thou Art That</h2>
+                        <p class="byline">by Michael Thomas, photographs by Kenneth Metzner</p>
+                        <p>An exploration of Hindu philosophy accompanied by photographic documentation of Indian temple sculpture.</p>
+                        <p>The title references the Vedantic concept "Tat Tvam Asi" (Thou Art That), expressing the identity of individual self with cosmic consciousness.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '10-3': [
+                {
+                    id: 'yama-tanka',
+                    name: 'Yama Tanka',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 500, height: 440 },
+                    content: `<div class="panel-text">
+                        <h2>The Yama Tanka</h2>
+                        <p class="byline">by Allen Atwell</p>
+                        <p>An examination of a Tibetan hanging scroll depicting Yama, the Lord of Death. Atwell analyzes the iconography and spiritual significance of this thangka painting.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '10-4': [
+                {
+                    id: 'indian-miniatures',
+                    name: 'Indian Miniatures',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 500, height: 440 },
+                    content: `<div class="panel-text">
+                        <h2>Indian Miniature Paintings</h2>
+                        <p class="byline">by Allen Atwell</p>
+                        <p>Written analysis and visual documentation of the Indian miniature painting tradition. Atwell explores the techniques, themes, and cultural context of this refined art form.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '10-5': [
+                {
+                    id: 'first-time-round',
+                    name: 'First Time Round',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 520, height: 500 },
+                    content: `<div class="panel-text">
+                        <h2>First Time Round</h2>
+                        <p class="byline">by Gary Snyder</p>
+                        <p>Personal journal entries documenting a Zen meditation retreat experience. Snyder—poet, essayist, and environmental activist—shares intimate reflections on practice.</p>
+                        <p>The piece reflects Snyder's lifelong engagement with Buddhism and Japanese culture, bridging Eastern spirituality and American letters.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '10-6': [
+                {
+                    id: 'monkeys',
+                    name: 'Monkeys',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 460, height: 260 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Monkeys.</strong> A 16th-century screen painting by Hasegawa Tokaku with accompanying notes. This Japanese masterwork depicts monkeys in a natural setting with characteristic Momoyama period style.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '10-7': [
+                {
+                    id: 'waves',
+                    name: 'Waves',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 480, height: 280 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Waves.</strong> A screen artwork by Ogata Korin (1658-1716) with contextual information from the Metropolitan Museum of Art. Korin's stylized waves exemplify Rinpa school aesthetics.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '10-8': [
+                {
+                    id: 'idea-brush',
+                    name: 'Idea in the Brush',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 500, height: 440 },
+                    content: `<div class="panel-text">
+                        <h2>The Idea In the Brush and the Brush In the Idea</h2>
+                        <p class="byline">by Ching Ying</p>
+                        <p>Calligraphy examples paired with an essay exploring the philosophy of Chinese brushwork. The interplay between concept and execution in traditional calligraphy.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '10-9': [
+                {
+                    id: 'mountain-village',
+                    name: 'Mountain Village',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 500, height: 440 },
+                    content: `<div class="panel-text">
+                        <h2>A Mountain Village in Clearing Mist</h2>
+                        <p class="byline">Analysis by Osvald Siren</p>
+                        <p>A painting by Ying Yu-Chien with scholarly analysis. This atmospheric work demonstrates Chinese landscape painting's mastery of empty space and suggestion.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '10-10': [
+                {
+                    id: 'tagasode',
+                    name: 'Tagasode',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 480, height: 280 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Tagasode (Whose Sleeves?).</strong> An anonymous 17th-century screen painting with explanatory notes. This traditional Japanese subject depicts kimono draped over a rack, suggesting absent presence.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '10-11': [
+                {
+                    id: 'noh-kyogen',
+                    name: 'Noh and Kyogen',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 480, height: 280 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Noh and Kyogen Plays.</strong> An anonymous 17th-century screen artwork with accompanying text. Documents traditional Japanese theatrical forms through visual art.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '10-12': [
+                {
+                    id: 'treatise-understanding',
+                    name: 'Treatise on Understanding',
+                    type: 'text',
+                    extension: 'txt',
+                                        panelSize: { width: 500, height: 460 },
+                    content: `<div class="panel-text">
+                        <h2>Treatise on Understanding</h2>
+                        <p class="byline">Calligraphy by Tung Ch'i-ch'ang</p>
+                        <p>A philosophical text presented in calligraphic form. Includes instructions for kite-making, blending contemplative philosophy with practical craft.</p>
+                        <p>Tung Ch'i-ch'ang (1555-1636) was one of the most influential Chinese calligraphers and painting theorists.</p>
+                    </div>`,
+                    size: 'medium'
+                }
+            ],
+            '10-14': [
+                {
+                    id: 'order-form-10',
+                    name: 'Order Form',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 200 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Order Form.</strong> Subscription and ordering information for ASPEN magazine.</p>
+                    </div>`,
+                    size: 'small'
+                }
+            ],
+            '10-15': [
+                {
+                    id: 'box-10',
+                    name: 'Box',
+                    type: 'text',
+                    extension: 'txt',
+                    panelSize: { width: 420, height: 200 },
+                    content: `<div class="panel-text small">
+                        <p><strong>Box.</strong> Container designed by Nori Sinoto housing all sections of the Asia Issue.</p>
+                    </div>`,
+                    size: 'small'
+                }
             ]
         };
+
+        // Issue descriptions - shown in collapsible panel when opening each issue
+        const issueDescriptions = {
+            1: {
+                label: 'Issue 1',
+                title: 'The Ski/Culture Issue',
+                date: '1965',
+                description: 'Nine unnumbered items, including advertisements folder. Designed by George Lois, Tom Courtos, and Ralph Tuzzo. Published 1965 by Roaring Fork Press, NYC. A black hinged box (9-1/2 by 12-1/2 by 3/4 inches) containing diverse topics—from jazz perspectives and winter sports to wildlife and design.'
+            },
+            2: {
+                label: 'Issue 2',
+                title: 'The White Box',
+                date: '1966',
+                description: 'Seven unnumbered items; no advertisements. Designed by Frank Kirk, with Tony Angotti. Published 1966 by Roaring Fork Press, NYC. A white hinged box containing essays on Scriabin, phonograph recordings, articles about skiing and mountain life, and excerpts from the Aspen Film Conference.'
+            },
+            3: {
+                label: 'Issue 3',
+                title: 'The Pop Art Issue',
+                date: 'December 1966',
+                description: 'Eleven items plus loose advertisements. Designed by Andy Warhol and David Dalton. A hinged box resembling a detergent box, containing sections on rock and roll, visual art, psychedelic culture, and underground film.'
+            },
+            4: {
+                label: 'Issue 4',
+                title: 'The McLuhan Issue',
+                date: 'Spring 1967',
+                description: 'Nine numbered components. Designed by Quentin Fiore. A hinged box illustrated with circuit board imagery, centering on Marshall McLuhan\'s media theory: "All media work us over completely."'
+            },
+            5: {
+                label: 'Issue 5+6',
+                title: 'The Minimalism Issue',
+                date: 'Fall-Winter 1967',
+                description: 'Twenty-eight numbered items. Edited and designed by Brian O\'Doherty. A two-piece white box (8-1/4 by 8-1/4 by 2-1/8 inches) containing essays, recordings, cardboard models, and a super-8 film reel.'
+            },
+            6: {
+                label: 'Issue 6A',
+                title: 'The Performance Art Issue',
+                date: 'Winter 1968-69',
+                description: 'Fifteen items; no advertisements. Edited by Jon Hendricks. Focused on performance art with contributions documenting experimental performances at the Judson Gallery, October 1967.'
+            },
+            7: {
+                label: 'Issue 7',
+                title: 'The British Issue',
+                date: 'Spring-Summer 1970',
+                description: 'Fourteen numbered items. Edited by Mario Amaya, designed by John Kosh. Box designed by Richard Smith. British-focused edition including sewing patterns, essays, a coloring book, vinyl recordings, and works by John Lennon, Yoko Ono, and David Hockney.'
+            },
+            8: {
+                label: 'Issue 8',
+                title: 'The Fluxus Issue',
+                date: 'Fall-Winter 1970-71',
+                description: 'Fourteen numbered items; no advertisements. Edited by Dan Graham, designed by George Maciunas. A unified collection of Fluxus and experimental art featuring Philip Glass, La Monte Young, Jackson MacLow, and Robert Smithson.'
+            },
+            9: {
+                label: 'Issue 9',
+                title: 'The Psychedelic Issue',
+                date: 'Winter-Spring 1971',
+                description: 'Thirteen numbered items. Edited by Angus MacLise and Hetty MacLise. Multimedia content including visual art, photography, musical scores, poetry, and phonograph recordings.'
+            },
+            10: {
+                label: 'Issue 10',
+                title: 'The Asia Issue',
+                date: '1971',
+                description: 'Fifteen numbered items; no advertisements. Themed around Asian art and culture with Chinese landscape paintings, Indian and Tibetan art, Japanese screens, and Zen philosophical texts.'
+            }
+        };
+
+        // Issue Description Panel Functions
+        function createIssueDescriptionPanel(issueNumber) {
+            // Remove existing panel if any
+            const existingPanel = document.querySelector('.issue-description-panel');
+            if (existingPanel) {
+                existingPanel.remove();
+            }
+
+            const issueData = issueDescriptions[issueNumber];
+            if (!issueData) return;
+
+            const panel = document.createElement('div');
+            panel.className = 'issue-description-panel';
+            panel.id = 'issue-description-panel';
+
+            panel.innerHTML = `
+                <div class="panel-header">
+                    <button class="panel-toggle-btn" title="Minimize">−</button>
+                    <span class="panel-title">${issueData.title}</span>
+                </div>
+                <div class="panel-body">
+                    <div class="issue-date">${issueData.date}</div>
+                    <p>${issueData.description}</p>
+                </div>
+                <div class="resize-handle right"></div>
+                <div class="resize-handle bottom"></div>
+                <div class="resize-handle corner"><svg class="resize-grip-svg" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 1L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 6L6 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 11L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 15L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            `;
+
+            // Add to floating panels container
+            const container = document.getElementById('floatingPanelsContainer');
+            if (container) {
+                container.appendChild(panel);
+            } else {
+                document.body.appendChild(panel);
+            }
+
+            // Toggle button functionality
+            const toggleBtn = panel.querySelector('.panel-toggle-btn');
+            toggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleIssueDescriptionPanel(panel, toggleBtn);
+            });
+
+            // Make draggable
+            makeElementDraggable(panel);
+
+            return panel;
+        }
+
+        function toggleIssueDescriptionPanel(panel, toggleBtn) {
+            const isMinimized = panel.classList.toggle('minimized');
+            toggleBtn.textContent = isMinimized ? '⊕' : '−';
+            toggleBtn.title = isMinimized ? 'Expand' : 'Minimize';
+        }
+
+        function closeIssueDescriptionPanel() {
+            const panel = document.querySelector('.issue-description-panel');
+            if (panel) {
+                panel.remove();
+            }
+        }
 
         let currentItem = null;
         let selectedFolderNumber = null;
@@ -2192,7 +4349,10 @@ contents.`
 
             // Show pane first
             pane.classList.add('active');
-            
+
+            // Create the issue description panel
+            createIssueDescriptionPanel(issueNumber);
+
             // Wait for pane to render, then populate
             setTimeout(() => {
                 const content = issueContents[issueNumber] || [];
@@ -2305,6 +4465,7 @@ contents.`
                             }
 
                             if (!bestPos) {
+                                // Fallback: random position
                                 bestPos = {
                                     x: paddingLeft + Math.random() * usableWidth,
                                     y: paddingTop + Math.random() * usableHeight
@@ -2372,7 +4533,7 @@ contents.`
                         if (!itemContentType && firstFile.type) {
                             if (firstFile.type === 'audio') itemContentType = 'audio';
                             else if (firstFile.type === 'video') itemContentType = 'video';
-                            else if (firstFile.type === 'text') itemContentType = 'text';
+                            // 'text' type items show cover images, not file icons
                             else if (firstFile.type === 'image') itemContentType = 'image';
                         }
                     }
@@ -2418,6 +4579,8 @@ contents.`
 
                         // Add file-item class to folder-item for CSS styling
                         folderItem.classList.add('file-item', itemContentType);
+                        // Add item-specific class for different background images per item
+                        folderItem.classList.add(`item-${item.number}`);
                     } else {
                         folderIcon.style.cssText = `
                             width: ${iconWidth}px;
@@ -3828,6 +5991,9 @@ contents.`
             const paneContent = document.getElementById('paneContent');
             pane.classList.remove('active');
             selectPaneFolder(null);
+
+            // Close the issue description panel
+            closeIssueDescriptionPanel();
 
             // Reset to neutral desktop theme
             restoreNeutralTheme();
@@ -5855,8 +8021,9 @@ contents.`
                 }
             } else if (file.type === 'text' || (file.name && file.name.match(/\.(txt|md|text)$/i))) {
                 const textContent = file.content || `[Text file: ${file.name}]`;
-                // If panelType is specified, content already has its own wrapper (e.g., letterprint-panel)
-                contentHTML = file.panelType ? textContent : `<div class="panel-text">${textContent}</div>`;
+                // If content already has panel-text class or panelType is specified, use as-is
+                const hasWrapper = file.panelType || (file.content && file.content.includes('panel-text'));
+                contentHTML = hasWrapper ? textContent : `<div class="panel-text">${textContent}</div>`;
             } else if (file.name && file.name.match(/\.pdf$/i)) {
                 contentHTML = `<div class="panel-pdf">📄 PDF</div>`;
             } else if (file.name && file.name.match(/\.(mp3|wav|aac|flac|ogg)$/i)) {
@@ -5870,6 +8037,12 @@ contents.`
                 contentHTML = `<div class="panel-video">▶</div>`;
             }
             
+            // Check if this is a small text panel (has .panel-text.small content)
+            const isSmallTextPanel = file.size === 'small' || (file.content && file.content.includes('panel-text small'));
+            if (isSmallTextPanel) {
+                panel.classList.add('small-text-panel');
+            }
+
             // Build panel title HTML if provided
             let panelTitleHTML = '';
             if (file.panelTitle) {
@@ -5881,7 +8054,9 @@ contents.`
                 `;
             }
 
-            // Build panel HTML
+            // Build panel HTML - include file name in header for small text panels
+            const headerName = (isSmallTextPanel && file.name) ? `<span class="panel-header-name">${file.name}</span>` : '';
+
             panel.innerHTML = `
                 <div class="panel-header">
                     <div class="panel-controls">
@@ -5891,6 +8066,7 @@ contents.`
                         <button class="panel-control-btn maximize" title="Fullscreen"></button>
                         -->
                     </div>
+                    ${headerName}
                     ${panelTitleHTML}
                 </div>
                 <div class="panel-content">
@@ -6120,7 +8296,9 @@ contents.`
             } else if (file.type === 'text' || (file.name && file.name.match(/\.(txt|md|text)$/i))) {
                 fileType = 'text';
                 const textContent = file.content || `[Text file: ${file.name}]`;
-                contentHTML = `<div class="panel-text">${textContent}</div>`;
+                // If content already has panel-text class or panelType is specified, use as-is
+                const hasWrapper = file.panelType || (file.content && file.content.includes('panel-text'));
+                contentHTML = hasWrapper ? textContent : `<div class="panel-text">${textContent}</div>`;
             } else if (file.name && file.name.match(/\.pdf$/i)) {
                 fileType = 'pdf';
                 contentHTML = `<div class="panel-pdf">📄 PDF</div>`;
@@ -6137,7 +8315,15 @@ contents.`
                 contentHTML = `<div class="panel-video">▶</div>`;
             }
 
-            // Build panel HTML
+            // Check if this is a small text panel (has .panel-text.small content)
+            const isSmallTextPanel = file.size === 'small' || (file.content && file.content.includes('panel-text small'));
+            if (isSmallTextPanel) {
+                panel.classList.add('small-text-panel');
+            }
+
+            // Build panel HTML - include file name in header for small text panels only
+            const headerName = (isSmallTextPanel && file.name) ? `<span class="panel-header-name">${file.name}</span>` : '';
+
             panel.innerHTML = `
                 <div class="panel-header">
                     <div class="panel-controls">
@@ -6147,6 +8333,7 @@ contents.`
                         <button class="panel-control-btn maximize" title="Fullscreen"></button>
                         -->
                     </div>
+                    ${headerName}
                 </div>
                 <div class="panel-content">
                     ${contentHTML}
@@ -7566,7 +9753,7 @@ contents.`
                         if (!itemContentType && firstFile.type) {
                             if (firstFile.type === 'audio') itemContentType = 'audio';
                             else if (firstFile.type === 'video') itemContentType = 'video';
-                            else if (firstFile.type === 'text') itemContentType = 'text';
+                            // 'text' type items show cover images, not file icons
                             else if (firstFile.type === 'image') itemContentType = 'image';
                         }
                     }
@@ -7612,6 +9799,8 @@ contents.`
 
                         // Add file-item class to folder-item for CSS styling
                         folderItem.classList.add('file-item', itemContentType);
+                        // Add item-specific class for different background images per item
+                        folderItem.classList.add(`item-${item.number}`);
                     } else {
                         folderIcon.style.cssText = `
                             width: ${iconWidth}px;
