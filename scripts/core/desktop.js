@@ -111,28 +111,29 @@ function generateRandomFolderPositions(items, containerWidth, containerHeight, s
     const positions = [];
 
     // Padding values - generous margins to prevent folder cutoff
-    const paddingTop = 0.22;    // 22% from top (below header + space for large folders)
+    // paddingTop accounts for header AND description panel (positioned at top: 80px, ~200px tall)
+    const paddingTop = 0.32;    // 32% from top (below header + description panel + space)
     const paddingBottom = 0.18; // 18% from bottom (account for folder labels)
     const paddingLeft = 0.08;   // 8% from left edge
     const paddingRight = 0.08;  // 8% from right edge
 
     // Define zones for issue folders - distributed around the about files
     // Zones overlap slightly to allow folders to cluster naturally
-    // About files are at x: 0.32-0.68, y: 0.44-0.60 - zones keep large distance from them
+    // About files are at x: 0.32-0.68, y: 0.50-0.65 - zones keep large distance from them
     const issueZones = [
-        // Top row - 3 overlapping zones (stay well above about files)
-        { minX: paddingLeft, maxX: 0.35, minY: paddingTop, maxY: 0.32 },        // Top-left
-        { minX: 0.25, maxX: 0.75, minY: paddingTop, maxY: 0.28 },               // Top-center
-        { minX: 0.65, maxX: 1 - paddingRight, minY: paddingTop, maxY: 0.32 },   // Top-right
+        // Top row - 3 overlapping zones (below the description panel, stay above about files)
+        { minX: paddingLeft, maxX: 0.35, minY: paddingTop, maxY: 0.42 },        // Top-left
+        { minX: 0.25, maxX: 0.75, minY: paddingTop, maxY: 0.40 },               // Top-center
+        { minX: 0.65, maxX: 1 - paddingRight, minY: paddingTop, maxY: 0.42 },   // Top-right
         // Middle row - 2 side zones (keep far from center horizontally)
-        { minX: paddingLeft, maxX: 0.18, minY: 0.28, maxY: 0.76 },              // Middle-left
-        { minX: 0.82, maxX: 1 - paddingRight, minY: 0.28, maxY: 0.76 },         // Middle-right
+        { minX: paddingLeft, maxX: 0.18, minY: 0.38, maxY: 0.76 },              // Middle-left
+        { minX: 0.82, maxX: 1 - paddingRight, minY: 0.38, maxY: 0.76 },         // Middle-right
         // Bottom row - 3 overlapping zones (stay well below about files)
         { minX: paddingLeft, maxX: 0.35, minY: 0.74, maxY: 1 - paddingBottom }, // Bottom-left
         { minX: 0.25, maxX: 0.75, minY: 0.78, maxY: 1 - paddingBottom },        // Bottom-center
         { minX: 0.65, maxX: 1 - paddingRight, minY: 0.74, maxY: 1 - paddingBottom }, // Bottom-right
         // Corner zones (diagonal from about files)
-        { minX: 0.12, maxX: 0.26, minY: 0.26, maxY: 0.38 },                     // Upper-inner-left
+        { minX: 0.12, maxX: 0.26, minY: 0.36, maxY: 0.48 },                     // Upper-inner-left
         { minX: 0.74, maxX: 0.88, minY: 0.66, maxY: 0.78 }                      // Lower-inner-right
     ];
 
@@ -200,13 +201,13 @@ function generateRandomFolderPositions(items, containerWidth, containerHeight, s
     }
 
     // Place about files in center region with random positions
-    // Centered roughly in x: 0.30-0.70, y: 0.42-0.62
+    // Centered roughly in x: 0.30-0.70, y: 0.50-0.65 (pushed down to account for description panel)
     const aboutPositionsTemp = [];
     const aboutBounds = {
         minX: 0.32,
         maxX: 0.68,
-        minY: 0.44,
-        maxY: 0.60
+        minY: 0.50,
+        maxY: 0.65
     };
     const aboutMinDistance = 0.12; // Minimum distance between about files
 
@@ -580,6 +581,9 @@ function initDesktop() {
 
     // Create views panel on main desktop
     createViewsPanel();
+
+    // Create main description panel on desktop
+    createMainDescriptionPanel();
 }
 
 // Select folder

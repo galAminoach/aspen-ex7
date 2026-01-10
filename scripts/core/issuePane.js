@@ -28,6 +28,12 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
         desktopPanelsHidden = true;
     }
 
+    // Hide the main description panel when entering an issue
+    const mainDescPanel = document.querySelector('.main-description-panel');
+    if (mainDescPanel) {
+        mainDescPanel.style.display = 'none';
+    }
+
     // Hide panels from other issues, show panels from this issue
     const allIssuePanels = document.querySelectorAll('.file-panel[id^="panel-issue"]');
     allIssuePanels.forEach(panel => {

@@ -48,6 +48,12 @@ function closeIssuePane(skipHistoryUpdate = false) {
         desktopPanelsHidden = false;
     }
 
+    // Show the main description panel when returning to desktop
+    const mainDescPanel = document.querySelector('.main-description-panel');
+    if (mainDescPanel) {
+        mainDescPanel.style.display = '';
+    }
+
     // Hide all issue panels (panels opened while viewing an issue)
     // These have IDs like "panel-issue5-item2-file0"
     // They will be shown again if user returns to the same issue

@@ -1,4 +1,259 @@
 /* ========================================
+   MAIN DESKTOP DESCRIPTION PANEL
+   Welcome text panel on main desktop
+   Matches issue-description-panel styling
+   ======================================== */
+
+/* === BASE PANEL STRUCTURE === */
+.main-description-panel {
+    position: fixed;
+    top: 80px;
+    left: 20px;
+    z-index: 10100;
+    background: #FFFFFF;
+    border: 2px solid #1a1a1a;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    max-width: 480px;
+    min-width: 280px;
+    height: auto !important;
+    pointer-events: auto;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+}
+
+/* === PANEL HEADER === */
+.main-description-panel .panel-header {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 20px;
+    border-bottom: none !important;
+    cursor: grab;
+    user-select: none;
+    background: transparent !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 45px;
+    padding-left: 20px;
+    padding-top: 20px;
+    box-sizing: border-box;
+}
+
+.main-description-panel .panel-header:active {
+    cursor: grabbing;
+}
+
+/* === MINIMIZE/EXPAND BUTTON - circular with symbol === */
+.main-description-panel .panel-toggle-btn {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid #1a1a1a;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+    color: #1a1a1a;
+    padding: 0;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.main-description-panel .panel-toggle-btn:hover {
+    background: #1a1a1a;
+    color: #FFFFFF;
+}
+
+/* === PANEL CONTENT === */
+.main-description-panel .panel-body {
+    padding: 50px 30px 30px 50px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #1a1a1a;
+    box-sizing: border-box;
+}
+
+.main-description-panel .panel-body p {
+    margin: 0;
+}
+
+/* === RESIZE GRIP SVG === */
+.main-description-panel .resize-grip-svg {
+    color: #1a1a1a;
+}
+
+/* === PANEL TITLE === */
+.main-description-panel .panel-title {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-left: 10px;
+}
+
+/* === MINIMIZED STATE - appears in bottom bar === */
+.main-description-panel.minimized {
+    position: fixed;
+    top: auto !important;
+    bottom: 0 !important;
+    left: auto !important;
+    right: 20px !important;
+    min-width: 380px;
+    max-width: 480px;
+    width: auto;
+    border: 2px solid #1a1a1a;
+    border-bottom: none;
+}
+
+.main-description-panel.minimized .panel-header {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    height: auto;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.main-description-panel.minimized .panel-title {
+    display: block;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #1a1a1a;
+}
+
+.main-description-panel.minimized .panel-toggle-btn {
+    width: 18px;
+    height: 18px;
+    font-size: 14px;
+    border: 1.5px solid #1a1a1a;
+    border-radius: 50%;
+    background: transparent;
+}
+
+.main-description-panel.minimized .panel-body {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    overflow: hidden;
+}
+
+.main-description-panel.minimized .resize-handle {
+    display: none;
+}
+
+/* === RESPONSIVE DESIGN === */
+
+/* Tablet and smaller desktops */
+@media (max-width: 1024px) {
+    .main-description-panel {
+        max-width: 380px;
+        min-width: 280px;
+    }
+
+    .main-description-panel .panel-body {
+        padding: 45px 20px 20px 35px;
+        font-size: 15px;
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .main-description-panel {
+        position: fixed;
+        top: auto;
+        bottom: 70px;
+        left: 15px;
+        right: auto;
+        max-width: 340px;
+        min-width: 260px;
+        width: auto;
+    }
+
+    .main-description-panel .panel-body {
+        padding: 40px 18px 18px 25px;
+        font-size: 14px;
+        max-height: 140px;
+        overflow-y: auto;
+    }
+
+    .main-description-panel.minimized {
+        left: auto !important;
+        right: 15px !important;
+        min-width: unset;
+        max-width: 300px;
+        width: auto;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+    .main-description-panel {
+        left: 10px;
+        right: auto;
+        bottom: 60px;
+        max-width: calc(100vw - 80px);
+        min-width: 220px;
+    }
+
+    .main-description-panel .panel-body {
+        padding: 38px 15px 15px 20px;
+        font-size: 13px;
+        line-height: 1.4;
+        max-height: 120px;
+    }
+
+    .main-description-panel .panel-header {
+        padding: 12px 15px;
+        height: 35px;
+    }
+
+    .main-description-panel .panel-toggle-btn {
+        width: 16px;
+        height: 16px;
+        font-size: 12px;
+    }
+
+    .main-description-panel .panel-title {
+        font-size: 11px;
+    }
+
+    .main-description-panel.minimized {
+        right: 10px !important;
+        left: auto !important;
+    }
+
+    .main-description-panel.minimized .panel-header {
+        padding: 10px 12px;
+    }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+    .main-description-panel {
+        max-width: calc(100vw - 60px);
+        min-width: 200px;
+    }
+
+    .main-description-panel .panel-body {
+        padding: 35px 12px 12px 15px;
+        font-size: 12px;
+        max-height: 100px;
+    }
+}
+
+/* ========================================
    ISSUE DESCRIPTION PANEL
    Simple square panels - fancy shapes moved to views panel
    ======================================== */
@@ -13,9 +268,11 @@
     border: 2px solid #1a1a1a;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     max-width: 480px;
-    min-width: 380px;
+    min-width: 280px;
+    height: auto !important;
     pointer-events: auto;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
 }
 
 /* === PANEL HEADER === */
@@ -24,10 +281,10 @@
     justify-content: flex-start;
     align-items: center;
     padding: 20px;
-    border-bottom: none;
+    border-bottom: none !important;
     cursor: grab;
     user-select: none;
-    background: transparent;
+    background: transparent !important;
     position: absolute;
     top: 0;
     left: 0;
@@ -74,6 +331,7 @@
     font-weight: 500;
     line-height: 1.5;
     color: #1a1a1a;
+    box-sizing: border-box;
 }
 
 .issue-description-panel .panel-body p {
@@ -107,8 +365,8 @@
     bottom: 0 !important;
     left: auto !important;
     right: 20px !important;
-    min-width: 380px;
-    max-width: 480px;
+    /* min-width: 380px; */
+    max-width: 200px;
     width: auto;
     border: 2px solid #1a1a1a;
     border-bottom: none;
@@ -120,9 +378,7 @@
     left: auto;
     right: auto;
     height: auto;
-    padding: 20px;
-    padding-top: 12px;
-    padding-bottom: 12px;
+    padding: 8px 16px;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -436,17 +692,124 @@ body.issue-10-active .issue-description-panel .panel-title {
     color: #1a1a1a;
 }
 
-/* === MOBILE RESPONSIVE === */
-@media (max-width: 768px) {
+/* === RESPONSIVE DESIGN === */
+
+/* Tablet and smaller desktops */
+@media (max-width: 1024px) {
     .issue-description-panel {
-        top: auto;
-        bottom: 70px;
-        left: 10px;
-        right: 10px;
-        max-width: none;
+        max-width: 380px;
+        min-width: 280px;
     }
 
     .issue-description-panel .panel-body {
-        max-height: 150px;
+        padding: 45px 20px 20px 35px;
+        font-size: 15px;
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .issue-description-panel {
+        position: fixed;
+        top: auto;
+        bottom: 70px;
+        left: 15px;
+        right: auto;
+        max-width: 340px;
+        min-width: 260px;
+        width: auto;
+    }
+
+    /* When being dragged or has been repositioned, use inline styles */
+    .issue-description-panel.dragging,
+    .issue-description-panel[style*="top:"],
+    .issue-description-panel[style*="left:"] {
+        top: unset;
+        bottom: auto !important;
+        right: auto !important;
+        max-width: none;
+        min-width: unset;
+        width: auto;
+    }
+
+    .issue-description-panel .panel-body {
+        padding: 40px 18px 18px 25px;
+        font-size: 14px;
+        max-height: 140px;
+        overflow-y: auto;
+    }
+
+    .issue-description-panel.minimized {
+        left: auto !important;
+        right: 15px !important;
+        min-width: unset;
+        max-width: 300px;
+        width: auto;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+    .issue-description-panel {
+        left: 10px;
+        right: auto;
+        bottom: 60px;
+        max-width: calc(100vw - 80px);
+        min-width: 220px;
+    }
+
+    /* When being dragged or repositioned on mobile */
+    .issue-description-panel.dragging,
+    .issue-description-panel[style*="top:"],
+    .issue-description-panel[style*="left:"] {
+        bottom: auto !important;
+        max-width: none;
+        min-width: unset;
+        width: auto;
+    }
+
+    .issue-description-panel .panel-body {
+        padding: 38px 15px 15px 20px;
+        font-size: 13px;
+        line-height: 1.4;
+        max-height: 120px;
+    }
+/* 
+    .issue-description-panel .panel-header {
+        padding: 12px 15px;
+        height: 15px;
+    } */
+
+    .issue-description-panel .panel-toggle-btn {
+        width: 16px;
+        height: 16px;
+        font-size: 12px;
+    }
+
+    .issue-description-panel .panel-title {
+        font-size: 11px;
+    }
+
+    .issue-description-panel.minimized {
+        right: 10px !important;
+        left: auto !important;
+    }
+
+    /* .issue-description-panel.minimized .panel-header {
+        padding: 10px 12px;
+    } */
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+    .issue-description-panel {
+        max-width: calc(100vw - 60px);
+        min-width: 200px;
+    }
+
+    .issue-description-panel .panel-body {
+        padding: 35px 12px 12px 15px;
+        font-size: 12px;
+        max-height: 100px;
     }
 }

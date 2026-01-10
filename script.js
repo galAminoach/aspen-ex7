@@ -3125,6 +3125,65 @@ function closeIssueDescriptionPanel() {
     }
 }
 
+// Main Desktop Description Panel
+function createMainDescriptionPanel() {
+    // Remove existing panel if any
+    const existingPanel = document.querySelector('.main-description-panel');
+    if (existingPanel) {
+        existingPanel.remove();
+    }
+
+    const panel = document.createElement('div');
+    panel.className = 'main-description-panel';
+    panel.id = 'main-description-panel';
+
+    panel.innerHTML = `
+        <div class="panel-header">
+            <button class="panel-toggle-btn" title="Minimize">−</button>
+            <span class="panel-title">Welcome to Aspen</span>
+        </div>
+        <div class="panel-body">
+            <p>This is a web version of Aspen, a multimedia magazine of the arts published by Phyllis Johnson from 1965 to 1971. Each issue came in a customized box filled with booklets, phonograph recordings, posters, postcards — one issue even included a spool of Super-8 movie film. It's all here.</p>
+        </div>
+        <div class="resize-handle right"></div>
+        <div class="resize-handle bottom"></div>
+        <div class="resize-handle corner"><svg class="resize-grip-svg" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 1L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 6L6 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 11L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 15L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    `;
+
+    // Add to floating panels container
+    const container = document.getElementById('floatingPanelsContainer');
+    if (container) {
+        container.appendChild(panel);
+    } else {
+        document.body.appendChild(panel);
+    }
+
+    // Toggle button functionality
+    const toggleBtn = panel.querySelector('.panel-toggle-btn');
+    toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMainDescriptionPanel(panel, toggleBtn);
+    });
+
+    // Make draggable
+    makeElementDraggable(panel);
+
+    return panel;
+}
+
+function toggleMainDescriptionPanel(panel, toggleBtn) {
+    const isMinimized = panel.classList.toggle('minimized');
+    toggleBtn.textContent = isMinimized ? '+' : '−';
+    toggleBtn.title = isMinimized ? 'Expand' : 'Minimize';
+}
+
+function closeMainDescriptionPanel() {
+    const panel = document.querySelector('.main-description-panel');
+    if (panel) {
+        panel.remove();
+    }
+}
+
 
 // Views Panel Functions - Small floating panel for view mode selection
 function createViewsPanel() {
@@ -3385,28 +3444,29 @@ function generateRandomFolderPositions(items, containerWidth, containerHeight, s
     const positions = [];
 
     // Padding values - generous margins to prevent folder cutoff
-    const paddingTop = 0.22;    // 22% from top (below header + space for large folders)
+    // paddingTop accounts for header AND description panel (positioned at top: 80px, ~200px tall)
+    const paddingTop = 0.32;    // 32% from top (below header + description panel + space)
     const paddingBottom = 0.18; // 18% from bottom (account for folder labels)
     const paddingLeft = 0.08;   // 8% from left edge
     const paddingRight = 0.08;  // 8% from right edge
 
     // Define zones for issue folders - distributed around the about files
     // Zones overlap slightly to allow folders to cluster naturally
-    // About files are at x: 0.32-0.68, y: 0.44-0.60 - zones keep large distance from them
+    // About files are at x: 0.32-0.68, y: 0.50-0.65 - zones keep large distance from them
     const issueZones = [
-        // Top row - 3 overlapping zones (stay well above about files)
-        { minX: paddingLeft, maxX: 0.35, minY: paddingTop, maxY: 0.32 },        // Top-left
-        { minX: 0.25, maxX: 0.75, minY: paddingTop, maxY: 0.28 },               // Top-center
-        { minX: 0.65, maxX: 1 - paddingRight, minY: paddingTop, maxY: 0.32 },   // Top-right
+        // Top row - 3 overlapping zones (below the description panel, stay above about files)
+        { minX: paddingLeft, maxX: 0.35, minY: paddingTop, maxY: 0.42 },        // Top-left
+        { minX: 0.25, maxX: 0.75, minY: paddingTop, maxY: 0.40 },               // Top-center
+        { minX: 0.65, maxX: 1 - paddingRight, minY: paddingTop, maxY: 0.42 },   // Top-right
         // Middle row - 2 side zones (keep far from center horizontally)
-        { minX: paddingLeft, maxX: 0.18, minY: 0.28, maxY: 0.76 },              // Middle-left
-        { minX: 0.82, maxX: 1 - paddingRight, minY: 0.28, maxY: 0.76 },         // Middle-right
+        { minX: paddingLeft, maxX: 0.18, minY: 0.38, maxY: 0.76 },              // Middle-left
+        { minX: 0.82, maxX: 1 - paddingRight, minY: 0.38, maxY: 0.76 },         // Middle-right
         // Bottom row - 3 overlapping zones (stay well below about files)
         { minX: paddingLeft, maxX: 0.35, minY: 0.74, maxY: 1 - paddingBottom }, // Bottom-left
         { minX: 0.25, maxX: 0.75, minY: 0.78, maxY: 1 - paddingBottom },        // Bottom-center
         { minX: 0.65, maxX: 1 - paddingRight, minY: 0.74, maxY: 1 - paddingBottom }, // Bottom-right
         // Corner zones (diagonal from about files)
-        { minX: 0.12, maxX: 0.26, minY: 0.26, maxY: 0.38 },                     // Upper-inner-left
+        { minX: 0.12, maxX: 0.26, minY: 0.36, maxY: 0.48 },                     // Upper-inner-left
         { minX: 0.74, maxX: 0.88, minY: 0.66, maxY: 0.78 }                      // Lower-inner-right
     ];
 
@@ -3474,13 +3534,13 @@ function generateRandomFolderPositions(items, containerWidth, containerHeight, s
     }
 
     // Place about files in center region with random positions
-    // Centered roughly in x: 0.30-0.70, y: 0.42-0.62
+    // Centered roughly in x: 0.30-0.70, y: 0.50-0.65 (pushed down to account for description panel)
     const aboutPositionsTemp = [];
     const aboutBounds = {
         minX: 0.32,
         maxX: 0.68,
-        minY: 0.44,
-        maxY: 0.60
+        minY: 0.50,
+        maxY: 0.65
     };
     const aboutMinDistance = 0.12; // Minimum distance between about files
 
@@ -3854,6 +3914,9 @@ function initDesktop() {
 
     // Create views panel on main desktop
     createViewsPanel();
+
+    // Create main description panel on desktop
+    createMainDescriptionPanel();
 }
 
 // Select folder
@@ -4488,6 +4551,12 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
     });
     if (desktopPanels.length > 0) {
         desktopPanelsHidden = true;
+    }
+
+    // Hide the main description panel when entering an issue
+    const mainDescPanel = document.querySelector('.main-description-panel');
+    if (mainDescPanel) {
+        mainDescPanel.style.display = 'none';
     }
 
     // Hide panels from other issues, show panels from this issue
@@ -6720,6 +6789,12 @@ function closeIssuePane(skipHistoryUpdate = false) {
             delete panel.dataset.hiddenForIssue;
         });
         desktopPanelsHidden = false;
+    }
+
+    // Show the main description panel when returning to desktop
+    const mainDescPanel = document.querySelector('.main-description-panel');
+    if (mainDescPanel) {
+        mainDescPanel.style.display = '';
     }
 
     // Hide all issue panels (panels opened while viewing an issue)
