@@ -23,7 +23,9 @@ body.issue-3-active .list-header {
 
 /* === TEXT COLORS === */
 body.issue-3-active .folder-label,
-body.issue-3-active .pane-title {
+body.issue-3-active .pane-title,
+body.issue-3-active .issue-date-display,
+body.issue-3-active .status-bar > div {
     color: rgb(0, 85, 255) !important;
 }
 
@@ -185,6 +187,33 @@ body.issue-3-active .folder-item:not(.file-item):hover .folder-icon::after,
         repeating-conic-gradient(#000 0% 25%, transparent 0% 50%) 50% / 16px 16px;
     background-position: 0 0, 8px 8px;
     opacity: 0.15;
+}
+
+/* === LIST & COLUMNS MODE === */
+/* Folder-item styles are now unified in view_modes.css */
+/* Issue-specific theming for hover/selected states only */
+body.issue-3-active .pane-folders-container.mode-list .folder-item:hover,
+body.issue-3-active .pane-folders-container.mode-columns .folder-item:hover {
+    background: rgba(0, 85, 255, 0.15) !important;
+}
+
+body.issue-3-active .pane-folders-container.mode-list .folder-item.selected,
+body.issue-3-active .pane-folders-container.mode-columns .folder-item.selected {
+    background: rgba(255, 237, 0, 0.4) !important;
+}
+
+/* Selected folder-icon styling for Issue 3 - yellow accent */
+body.issue-3-active .folder-item.selected .folder-icon {
+    border-color: #FFED00 !important;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 1),
+                0 6px 20px rgba(0, 0, 0, 0.8),
+                0 0 0 3px #FFED00,
+                inset 0 2px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Issue list items in first column - use blue color */
+body.issue-3-active .column-issue-item {
+    color: rgb(0, 85, 255) !important;
 }
 
 /* === GALLERY THUMBNAILS === */

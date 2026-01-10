@@ -116,3 +116,24 @@ body.issue-5-active .gallery-thumbnail-item > div,
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.3); }
 }
+
+/* === LIST & COLUMNS MODE === */
+/* Folder-item styles are now unified in view_modes.css */
+/* Issue-specific theming for hover/selected states only */
+body.issue-5-active .pane-folders-container.mode-list .folder-item:hover,
+body.issue-5-active .pane-folders-container.mode-columns .folder-item:hover {
+    background: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Selected folder-icon styling for Issue 5 - minimal gray accent */
+body.issue-5-active .folder-item.selected .folder-icon {
+    border-color: #A8A8A8 !important;
+    box-shadow: none !important;
+    outline: 2px solid #A8A8A8;
+    outline-offset: 2px;
+}
+
+body.issue-5-active .pane-folders-container.mode-list .folder-item.selected,
+body.issue-5-active .pane-folders-container.mode-columns .folder-item.selected {
+    background: rgba(168, 168, 168, 0.2) !important;
+}

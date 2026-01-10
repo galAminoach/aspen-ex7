@@ -370,3 +370,7 @@ body.issue-9-active .screensaver {
     from { top: 0; opacity: 1; }
     to { top: 100%; opacity: 0; }
 }
+
+.list-header-name.issue-9-header {
+            color: #0066FF !important;
+        }

@@ -428,3 +428,44 @@ body.issue-9-active .panel-image {
         transform: scale(1);
     }
 }
+
+/* === LIST & COLUMNS MODE === */
+/* Folder-item styles are now unified in view_modes.css */
+/* Issue-specific theming for hover/selected states only */
+body.issue-9-active .pane-folders-container.mode-list .folder-item:hover,
+body.issue-9-active .pane-folders-container.mode-columns .folder-item:hover {
+    background: rgba(255, 0, 255, 0.1) !important;
+}
+
+/* Ensure folder-icon hover effects work in list/columns mode */
+body.issue-9-active .pane-folders-container.mode-list .folder-item:hover .folder-icon,
+body.issue-9-active .pane-folders-container.mode-columns .folder-item:hover .folder-icon {
+    animation: psychedelicGlow 3s ease-in-out infinite,
+               borderWarp 1.5s ease-in-out infinite !important;
+}
+
+/* Selected folder-icon styling for Issue 9 - cyan accent */
+/* Applies to ALL view modes including icons, list, columns, gallery */
+body.issue-9-active .folder-item.selected .folder-icon {
+    border-color: #00FFFF !important;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.6),
+                0 0 40px rgba(255, 0, 255, 0.4),
+                0 0 0 3px #00FFFF,
+                inset 0 0 20px rgba(0, 255, 255, 0.2) !important;
+    animation: psychedelicGlow 3s ease-in-out infinite,
+               borderWarp 1.5s ease-in-out infinite !important;
+}
+
+body.issue-9-active .pane-folders-container.mode-list .folder-item.selected,
+body.issue-9-active .pane-folders-container.mode-columns .folder-item.selected {
+    background: rgba(0, 255, 255, 0.25) !important;
+}
+
+body.issue-9-active .pane-folders-container.mode-icons .folder-item.nearby-dragging {
+    animation: scaredFolderJump 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.pane-folders-container.mode-icons .folder-item.selected {
+    filter: drop-shadow(0 0 20px var(--theme-selected-glow));
+}
+

@@ -17,11 +17,72 @@
     gap: 12px;
 }
 
-/* === VIEW MODE CONTROLS === */
+/* === VIEW MODE CONTROLS (in header - hidden when views panel exists) === */
 .view-mode-container {
     display: flex;
     align-items: center;
     gap: 6px;
+}
+
+/* Hide header view controls when views panel is active */
+body.views-panel-active .view-mode-container {
+    display: none;
+}
+
+/* === VIEWS PANEL - Small floating panel, draggable === */
+.views-panel {
+    position: fixed;
+    top: 60px;
+    right: 20px;
+    left: auto;
+    z-index: 10100;
+    /* background: #E5E5E5; */
+    border: 2px solid #1a1a1a;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    pointer-events: auto;
+    display: flex;
+    gap: 4px;
+    padding: 8px 10px;
+    cursor: grab;
+}
+
+.views-panel:active {
+    cursor: grabbing;
+}
+
+/* Views panel icon buttons - always gray styling */
+.views-panel .view-icon-btn {
+    width: 32px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1.5px solid rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    color: #333333;
+    opacity: 0.8;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.views-panel .view-icon-btn:hover {
+    background: rgba(255, 255, 255, 1);
+    border-color: rgba(0, 0, 0, 0.4);
+    color: #1a1a1a;
+    opacity: 1;
+}
+
+.views-panel .view-icon-btn.active {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+    color: #FFFFFF;
+    opacity: 1;
+}
+
+.views-panel .view-icon-btn svg {
+    width: 16px;
+    height: 16px;
 }
 
 .view-icon-btn {
@@ -114,13 +175,13 @@
     z-index: 100;
 }
 
-.pane-folders-container.mode-icons .folder-item.selected {
+/* .pane-folders-container.mode-icons .folder-item.selected {
     filter: drop-shadow(0 0 20px var(--theme-selected-glow));
-}
+} */
 
-.pane-folders-container.mode-icons .folder-item.nearby-dragging {
+/* .pane-folders-container.mode-icons .folder-item.nearby-dragging {
     animation: scaredFolderJump 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
+} */
 
 .pane-folders-container.mode-icons .folder-item.dragging {
     z-index: 1000;
@@ -133,19 +194,22 @@
 }
 
 /* === LIST MODE === */
+/* Unified folder-item styles for list mode - consistent across all issues */
+/* Note: folder-icon styles (clip-path, border, shadow, hover) are preserved from issue-specific CSS */
 .pane-folders-container.mode-list .folder-item {
     position: relative !important;
     left: auto !important;
     top: auto !important;
-    transform: none !important;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 8px 12px;
-    margin-bottom: 2px;
-    border-radius: 6px;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 8px 12px !important;
+    margin-bottom: 2px !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+    /* Remove transform:none to allow hover effects on children */
     transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    animation: slideInList 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 .pane-folders-container.mode-list .folder-item:nth-child(odd) {
@@ -160,24 +224,16 @@
     animation: listCollisionThird 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
 }
 
-.pane-folders-container.mode-list .folder-item:hover {
-    background: rgba(255, 255, 255, 0.08);
-    filter: brightness(1.1);
-}
 
-.pane-folders-container.mode-list .folder-item.selected {
-    background: var(--theme-selected-glow);
-    box-shadow:
-        0 0 20px var(--theme-selected-glow),
-        inset 0 0 20px var(--theme-selected-glow);
-}
-
+/* Folder-icon sizing in list mode - preserve issue-specific decorative styles */
+/* Issue-specific hover effects (scale, rotate, shadows) are inherited from issue CSS */
 .pane-folders-container.mode-list .folder-icon {
-    width: auto !important;
-    height: auto !important;
-    min-width: auto;
-    flex-shrink: 0;
-    border-radius: 4px !important;
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    flex-shrink: 0 !important;
+    /* Ensure hover transitions work */
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1) !important;
 }
 
 .pane-folders-container.mode-list .folder-label {
@@ -220,20 +276,46 @@
 }
 
 /* === COLUMNS MODE === */
-/* .pane-folders-container.mode-columns .folder-item {
+/* Unified folder-item styles for columns mode - consistent across all issues */
+/* Note: folder-icon styles (clip-path, border, shadow, hover) are preserved from issue-specific CSS */
+.pane-folders-container.mode-columns {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 0 !important;
+    height: 100% !important;
+    overflow-x: auto !important;
+}
+
+.pane-folders-container.mode-columns .column-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 280px !important;
+    border-right: 1px solid rgba(128, 128, 128, 0.15) !important;
+    padding: 12px !important;
+    overflow-y: auto !important;
+    background: transparent !important;
+}
+
+.pane-folders-container.mode-columns .column-panel:last-child {
+    border-right: none !important;
+}
+
+.pane-folders-container.mode-columns .folder-item {
     position: relative !important;
     left: auto !important;
     top: auto !important;
-    transform: none !important;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 12px;
-    margin-bottom: 0px;
-    border-radius: 6px;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 8px !important;
+    margin-bottom: 2px !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+    /* Remove transform:none to allow hover effects on children */
     transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
     animation: dropInColumns 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-} */
+}
 
 .pane-folders-container.mode-columns .folder-item:nth-child(odd) {
     animation: dropInColumns 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
@@ -250,28 +332,16 @@
                columnWiggleThird 3s ease-in-out infinite 0.5s;
 }
 
-.pane-folders-container.mode-columns .folder-item:hover {
-    background: rgba(255, 255, 255, 0.08);
-    filter: brightness(1.1);
-    animation: columnsHoverFlash 0.5s ease-in-out infinite;
-    box-shadow:
-        inset 0 0 20px rgba(255, 0, 255, 0.3),
-        0 0 15px rgba(0, 255, 255, 0.5);
-}
 
-.pane-folders-container.mode-columns .folder-item.selected {
-    background: var(--theme-selected-glow, rgba(255, 140, 0, 0.2));
-    animation: columnsSelectedGlow 1.2s ease-in-out infinite;
-    box-shadow:
-        0 0 25px var(--theme-hover-glow, rgba(255, 140, 0, 0.8)),
-        inset 0 0 15px var(--theme-hover-glow, rgba(255, 140, 0, 0.3));
-}
-
+/* Folder-icon sizing in columns mode - preserve issue-specific decorative styles */
+/* Issue-specific hover effects (scale, rotate, shadows) are inherited from issue CSS */
 .pane-folders-container.mode-columns .folder-icon {
-    width: auto !important;
-    height: auto !important;
-    min-width: auto;
-    flex-shrink: 0;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    flex-shrink: 0 !important;
+    /* Ensure hover transitions work */
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1) !important;
 }
 
 .pane-folders-container.mode-columns .folder-label {
@@ -280,10 +350,11 @@
     left: auto !important;
     transform: none !important;
     flex: 1;
-    text-align: left;
+    text-align: left !important;
     display: flex;
-    align-items: center;
-    gap: 12px;
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 2px;
 }
 
 .pane-folders-container.mode-columns .folder-number {
@@ -301,7 +372,18 @@
 .pane-folders-container.mode-columns .folder-title {
     font-size: 0.75rem;
     font-weight: 700;
-    text-align: left;
+    text-align: left !important;
+}
+
+/* === COLUMNS VIEW - Issue List (First Column) === */
+/* Style the issue list items in columns view to use theme color */
+.column-issue-item {
+    color: var(--theme-primary, #222222) !important;
+}
+
+/* Ensure all text in columns mode is left-aligned */
+.pane-folders-container.mode-columns .folder-item .folder-label {
+    text-align: left !important;
 }
 
 .pane-folders-container.mode-columns .folder-title span {
@@ -325,6 +407,7 @@
 }
 
 /* === GALLERY MODE === */
+/* Unified folder-item styles for gallery mode - consistent across all issues */
 .pane-folders-container.mode-gallery {
     display: flex;
     flex-direction: row;
@@ -350,31 +433,20 @@
     display: none !important;
 }
 
+/* Gallery thumbnails - preserve issue-specific decorative styles */
+.gallery-thumbnails .folder-item {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    background: transparent !important;
+}
+
 /* === PANE CONTENT FOLDER ITEMS === */
 .pane-content .folder-item {
     position: absolute;
     user-select: none;
     cursor: pointer;
-}
-
-.pane-content .folder-icon::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.08);
-    pointer-events: none;
-}
-
-.pane-content .folder-icon::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
-    pointer-events: none;
-}
-
-.pane-content .folder-item.clickable:hover .folder-icon {
-    filter: brightness(1.05);
 }
 
 .pane-content .folder-item.dragging {
@@ -386,17 +458,6 @@
 .pane-content .folder-item.dragging .folder-icon {
     transition: none !important;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 -2px 0 rgba(0, 0, 0, 0.2) !important;
-}
-
-.pane-content .folder-item.selected .folder-icon {
-    border: 3px solid var(--theme-primary, rgba(255, 255, 255, 0.95));
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.2), inset 0 0 0 2px var(--theme-primary, rgba(255, 255, 255, 0.2)) !important;
-}
-
-.pane-content .folder-item.selected .folder-label {
-    background: var(--theme-selected-glow, rgba(255, 140, 0, 0.3));
-    padding: 0;
-    border-radius: 2px;
 }
 
 /* === SCREENSAVER FOLDER === */
@@ -825,4 +886,297 @@
 @keyframes audioBar {
     0%, 100% { height: 5px; }
     50% { height: 40px; }
+}
+
+/* ========================================
+   VIEWS PANEL - ISSUE-SPECIFIC FANCY SHAPES
+   The small views panel gets the animated shapes
+   ======================================== */
+
+/* === ISSUE 1: Black Box - Brutalist corner cuts === */
+body.issue-1-active .views-panel {
+    background: #000000;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 1),
+                0 4px 12px rgba(0, 0, 0, 0.8),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    clip-path: polygon(
+        0 8px, 8px 0, calc(100% - 8px) 0, 100% 8px,
+        100% calc(100% - 8px), calc(100% - 8px) 100%,
+        8px 100%, 0 calc(100% - 8px)
+    );
+    padding: 12px 14px;
+}
+body.issue-1-active .views-panel .view-icon-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #FFFFFF;
+}
+body.issue-1-active .views-panel .view-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+body.issue-1-active .views-panel .view-icon-btn.active {
+    background: #FFFFFF;
+    border-color: #FFFFFF;
+    color: #000000;
+}
+body.issue-1-active .views-panel:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 1),
+                0 6px 16px rgba(0, 0, 0, 0.9);
+}
+
+/* === ISSUE 2: White Box - Soft rounded === */
+body.issue-2-active .views-panel {
+    background: #FAFAF8;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04),
+                0 2px 6px rgba(0, 0, 0, 0.02),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+body.issue-2-active .views-panel .view-icon-btn {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.1);
+    color: #666666;
+}
+body.issue-2-active .views-panel .view-icon-btn:hover {
+    background: rgba(0, 0, 0, 0.1);
+    border-color: rgba(0, 0, 0, 0.2);
+    color: #333333;
+}
+body.issue-2-active .views-panel .view-icon-btn.active {
+    background: #666666;
+    border-color: #666666;
+    color: #FFFFFF;
+}
+body.issue-2-active .views-panel:hover {
+    transform: scale(1.015) translateY(-1px);
+}
+
+/* === ISSUE 3: Pop Art - Starburst explosion shape === */
+body.issue-3-active .views-panel {
+    background: #ff0088;
+    border: 4px solid #000000;
+    box-shadow: 0 6px 0 #DC143C,
+                0 6px 16px rgba(0, 0, 0, 0.4);
+    clip-path: polygon(
+        50% 0%, 58% 8%, 70% 3%, 78% 12%,
+        92% 8%, 95% 22%, 100% 35%, 95% 50%,
+        100% 65%, 95% 78%, 92% 92%, 78% 88%,
+        70% 97%, 58% 92%, 50% 100%, 42% 92%,
+        30% 97%, 22% 88%, 8% 92%, 5% 78%,
+        0% 65%, 5% 50%, 0% 35%, 5% 22%,
+        8% 8%, 22% 12%, 30% 3%, 42% 8%
+    );
+    padding: 16px 20px;
+}
+body.issue-3-active .views-panel .view-icon-btn {
+    background: #FFFF00;
+    border: 3px solid #000000;
+    color: #000000;
+    border-radius: 0;
+}
+body.issue-3-active .views-panel .view-icon-btn:hover {
+    background: #00FFFF;
+    border-color: #000000;
+    transform: scale(1.1);
+}
+body.issue-3-active .views-panel .view-icon-btn.active {
+    background: #000000;
+    border: 3px solid #FFFF00;
+    color: #FFFF00;
+    box-shadow: 4px 4px 0 #0055FF;
+}
+body.issue-3-active .views-panel:hover {
+    transform: scale(1.03) rotate(2deg);
+    box-shadow: 0 10px 0 #DC143C,
+                0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* === ISSUE 4: McLuhan - Circuit chip with notches === */
+body.issue-4-active .views-panel {
+    background: #ff5900;
+    border: 2px solid rgba(0, 255, 65, 0.6);
+    box-shadow: 0 3px 10px rgba(0, 71, 171, 0.4),
+                inset 0 0 0 1px rgba(0, 255, 65, 0.3),
+                inset 0 0 15px rgba(0, 255, 65, 0.1);
+    clip-path: polygon(
+        0 0, calc(100% - 16px) 0, 100% 16px,
+        100% calc(100% - 16px), calc(100% - 16px) 100%,
+        16px 100%, 0 calc(100% - 16px)
+    );
+    padding: 12px 16px;
+}
+body.issue-4-active .views-panel .view-icon-btn {
+    background: rgba(0, 0, 0, 0.15);
+    border-color: #000000;
+    color: #000000;
+}
+body.issue-4-active .views-panel .view-icon-btn:hover {
+    background: rgba(0, 0, 0, 0.25);
+    box-shadow: 0 0 8px rgba(0, 255, 65, 0.4);
+}
+body.issue-4-active .views-panel .view-icon-btn.active {
+    background: #000000;
+    border-color: #000000;
+    color: #ff5900;
+}
+body.issue-4-active .views-panel:hover {
+    transform: scale(1.02);
+    box-shadow: 0 5px 14px rgba(0, 71, 171, 0.5),
+                inset 0 0 0 1px rgba(0, 255, 65, 0.5),
+                inset 0 0 25px rgba(0, 255, 65, 0.15);
+}
+
+/* === ISSUE 5: Minimalism - Strict square, 1px hairline === */
+body.issue-5-active .views-panel {
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.9);
+    box-shadow: none;
+    border-radius: 0;
+}
+body.issue-5-active .views-panel .view-icon-btn {
+    background: transparent;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 0;
+    color: #000000;
+}
+body.issue-5-active .views-panel .view-icon-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.6);
+}
+body.issue-5-active .views-panel .view-icon-btn.active {
+    background: #000000;
+    border-color: #000000;
+    color: #FFFFFF;
+}
+body.issue-5-active .views-panel:hover {
+    transform: none;
+}
+
+/* === ISSUE 6: Performance Art - Kraft paper === */
+body.issue-6-active .views-panel {
+    background: #F5F2E8;
+    border: 2px solid #1a1a1a;
+}
+body.issue-6-active .views-panel .view-icon-btn {
+    background: rgba(26, 26, 26, 0.1);
+    border-color: #1a1a1a;
+    color: #1a1a1a;
+}
+body.issue-6-active .views-panel .view-icon-btn:hover {
+    background: rgba(26, 26, 26, 0.2);
+}
+body.issue-6-active .views-panel .view-icon-btn.active {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+    color: #F5F2E8;
+}
+
+/* === ISSUE 7: British - Cream elegant === */
+body.issue-7-active .views-panel {
+    background: #F0EDE5;
+    border: 2px solid #1a1a1a;
+}
+body.issue-7-active .views-panel .view-icon-btn {
+    background: rgba(26, 26, 26, 0.1);
+    border-color: #1a1a1a;
+    color: #1a1a1a;
+}
+body.issue-7-active .views-panel .view-icon-btn:hover {
+    background: rgba(26, 26, 26, 0.2);
+}
+body.issue-7-active .views-panel .view-icon-btn.active {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+    color: #F0EDE5;
+}
+
+/* === ISSUE 8: Fluxus - Manila tan === */
+body.issue-8-active .views-panel {
+    background: #E8D5B7;
+    border: 2px solid #000000;
+}
+body.issue-8-active .views-panel .view-icon-btn {
+    background: rgba(0, 0, 0, 0.1);
+    border-color: #000000;
+    color: #000000;
+}
+body.issue-8-active .views-panel .view-icon-btn:hover {
+    background: rgba(0, 0, 0, 0.2);
+}
+body.issue-8-active .views-panel .view-icon-btn.active {
+    background: #000000;
+    border-color: #000000;
+    color: #E8D5B7;
+}
+
+/* === ISSUE 9: Psychedelia - Liquid blob with animation === */
+body.issue-9-active .views-panel {
+    background: #0066FF;
+    border: 3px solid rgba(255, 0, 255, 0.8);
+    border-radius: 60% 40% 50% 50% / 50% 55% 45% 50%;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.5),
+                0 0 40px rgba(0, 255, 255, 0.3),
+                0 0 60px rgba(255, 255, 0, 0.2),
+                inset 0 0 20px rgba(255, 0, 255, 0.15);
+    animation: viewsPanelPsychedelicMorph 3s ease-in-out infinite;
+    padding: 14px 18px;
+}
+@keyframes viewsPanelPsychedelicMorph {
+    0%, 100% {
+        border-radius: 60% 40% 50% 50% / 50% 55% 45% 50%;
+        box-shadow: 0 0 15px rgba(255, 0, 255, 0.4),
+                    0 0 30px rgba(0, 255, 255, 0.25),
+                    inset 0 0 15px rgba(255, 255, 0, 0.08);
+    }
+    33% {
+        border-radius: 40% 60% 55% 45% / 55% 45% 55% 45%;
+        box-shadow: 0 0 18px rgba(0, 255, 255, 0.45),
+                    0 0 35px rgba(255, 255, 0, 0.3),
+                    inset 0 0 18px rgba(255, 0, 255, 0.1);
+    }
+    66% {
+        border-radius: 50% 50% 40% 60% / 45% 50% 50% 55%;
+        box-shadow: 0 0 22px rgba(255, 255, 0, 0.4),
+                    0 0 40px rgba(255, 0, 255, 0.3),
+                    inset 0 0 22px rgba(0, 255, 255, 0.1);
+    }
+}
+body.issue-9-active .views-panel .view-icon-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #FFFFFF;
+    border-radius: 50%;
+}
+body.issue-9-active .views-panel .view-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 12px rgba(255, 0, 255, 0.6);
+}
+body.issue-9-active .views-panel .view-icon-btn.active {
+    background: #FFFFFF;
+    border-color: #FFFFFF;
+    color: #0066FF;
+}
+
+/* === ISSUE 10: Asia/Japanese - Paper beige === */
+body.issue-10-active .views-panel {
+    background: #E8DCC8;
+    border: 2px solid #1a1a1a;
+}
+body.issue-10-active .views-panel .view-icon-btn {
+    background: rgba(26, 26, 26, 0.1);
+    border-color: #1a1a1a;
+    color: #1a1a1a;
+}
+body.issue-10-active .views-panel .view-icon-btn:hover {
+    background: rgba(26, 26, 26, 0.2);
+}
+body.issue-10-active .views-panel .view-icon-btn.active {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+    color: #E8DCC8;
 }

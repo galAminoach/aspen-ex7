@@ -24,6 +24,13 @@ body.issue-4-active .list-header {
     border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
 }
 
+/* === TEXT COLORS === */
+body.issue-4-active .pane-title,
+body.issue-4-active .issue-date-display,
+body.issue-4-active .status-bar > div {
+    color: #000000 !important;
+}
+
 /* === FOLDER FRAMES === */
 body.issue-4-active .folder-icon,
 .issue-4-view .folder-icon,
@@ -129,4 +136,26 @@ body.issue-4-active .gallery-thumbnail-item > div,
     0%, 100% { filter: drop-shadow(0 0 0 transparent); }
     33% { filter: drop-shadow(3px 0 0 #00FF41) drop-shadow(-3px 0 0 #0047AB); }
     66% { filter: drop-shadow(-2px 0 0 #FFED00) drop-shadow(2px 0 0 #00FF41); }
+}
+
+/* === LIST & COLUMNS MODE === */
+/* Folder-item styles are now unified in view_modes.css */
+/* Issue-specific theming for hover/selected states only */
+body.issue-4-active .pane-folders-container.mode-list .folder-item:hover,
+body.issue-4-active .pane-folders-container.mode-columns .folder-item:hover {
+    background: rgba(0, 255, 65, 0.1) !important;
+}
+
+/* Selected folder-icon styling for Issue 4 - cobalt blue accent */
+body.issue-4-active .folder-item.selected .folder-icon {
+    border-color: #0047AB !important;
+    box-shadow: 0 3px 10px rgba(0, 71, 171, 0.4),
+                inset 0 0 0 1px rgba(0, 255, 65, 0.3),
+                0 0 0 3px #0047AB,
+                inset 0 0 15px rgba(0, 255, 65, 0.1) !important;
+}
+
+body.issue-4-active .pane-folders-container.mode-list .folder-item.selected,
+body.issue-4-active .pane-folders-container.mode-columns .folder-item.selected {
+    background: rgba(0, 71, 171, 0.25) !important;
 }

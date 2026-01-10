@@ -45,6 +45,21 @@ html, body {
     letter-spacing: 1.12px;
 }
 
+/* Issue date display in pane header */
+.issue-date-display {
+    font-size: 11.2px;
+    font-weight: 600;
+    letter-spacing: 1.12px;
+    text-transform: uppercase;
+    color: var(--theme-primary, #222222);
+}
+
+.pane-header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
 /* === DESKTOP BOTTOM BAR === */
 .desktop-bottom-bar {
     position: fixed;
@@ -59,10 +74,10 @@ html, body {
 
 .status-logo {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 1.4rem;
+    font-size: 0.75rem;
     font-weight: 700;
     text-decoration: none;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.1em;
     transition: all 0.4s cubic-bezier(0.73, 1, 0.32, 1);
     position: relative;
     display: inline-block;
@@ -472,14 +487,17 @@ html, body {
 }
 
 .column-panel {
-    min-width: 420px;
-    /* max-width: 1000px; */
-
-    border-right: 2px solid rgba(255, 255, 255, 0.15);
+    min-width: 280px;
+    border-right: 1px solid var(--theme-border, rgba(255, 255, 255, 0.1));
     display: flex;
     flex-direction: column;
     padding: 12px;
     overflow-y: auto;
+    background: transparent;
+}
+
+.column-panel:last-child {
+    border-right: none;
 }
 
 .files-column {
@@ -916,7 +934,7 @@ html, body {
     }
 
     .status-logo {
-        font-size: 1.2rem;
+        font-size: 0.7rem;
     }
 
     .pane-title {
@@ -972,7 +990,7 @@ html, body {
     }
 
     .status-logo {
-        font-size: 1.1rem;
+        font-size: 0.65rem;
     }
 
     .pane-title {
@@ -1035,7 +1053,7 @@ html, body {
     }
 
     .status-logo {
-        font-size: 1.15rem;
+        font-size: 0.6rem;
     }
 
     .pane-title {
@@ -1092,7 +1110,7 @@ html, body {
     }
 
     .status-logo {
-        font-size: 1.1rem;
+        font-size: 0.55rem;
     }
 
     .pane-title {

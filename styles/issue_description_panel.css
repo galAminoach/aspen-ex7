@@ -1,6 +1,6 @@
 /* ========================================
    ISSUE DESCRIPTION PANEL
-   Bold, confident panels inspired by Werkplaats Typografie
+   Simple square panels - fancy shapes moved to views panel
    ======================================== */
 
 /* === BASE PANEL STRUCTURE === */
@@ -9,12 +9,13 @@
     top: 80px;
     left: 20px;
     z-index: 10100;
-    /* background: #FFFFFF; */
+    background: #FFFFFF;
     border: 2px solid #1a1a1a;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     max-width: 480px;
     min-width: 380px;
     pointer-events: auto;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 /* === PANEL HEADER === */
@@ -106,12 +107,11 @@
     bottom: 0 !important;
     left: auto !important;
     right: 20px !important;
-    min-width: auto;
-    max-width: none;
+    min-width: 380px;
+    max-width: 480px;
     width: auto;
-    border: 1px solid rgba(0, 0, 0, 0.15);
+    border: 2px solid #1a1a1a;
     border-bottom: none;
-    background: transparent !important;
 }
 
 .issue-description-panel.minimized .panel-header {
@@ -120,7 +120,9 @@
     left: auto;
     right: auto;
     height: auto;
-    padding: 6px 12px;
+    padding: 20px;
+    padding-top: 12px;
+    padding-bottom: 12px;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -136,11 +138,12 @@
 }
 
 .issue-description-panel.minimized .panel-toggle-btn {
-    order: 2;
     width: 18px;
     height: 18px;
-    font-size: 16px;
-    border: none;
+    font-size: 14px;
+    border: 1.5px solid #1a1a1a;
+    border-radius: 50%;
+    background: transparent;
 }
 
 .issue-description-panel.minimized .panel-body {
@@ -156,22 +159,19 @@
 
 /* ========================================
    ISSUE-SPECIFIC STYLING
-   Background in issue color, text/frame in folder text color
+   Simple color changes only - no fancy shapes
    ======================================== */
 
-/* === ISSUE 1: Black Box - Black bg, white text === */
+/* === ISSUE 1: Black Box === */
 body.issue-1-active .issue-description-panel {
     background: #000000;
-    border-color: rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.3);
 }
 body.issue-1-active .issue-description-panel .panel-header {
-    background: #000000;
+    background: transparent;
 }
 body.issue-1-active .issue-description-panel .panel-body {
-    background: #000000;
-    color: #FFFFFF;
-}
-body.issue-1-active .issue-description-panel .panel-label {
+    background: transparent;
     color: #FFFFFF;
 }
 body.issue-1-active .issue-description-panel .panel-toggle-btn {
@@ -188,20 +188,20 @@ body.issue-1-active .issue-description-panel .resize-grip-svg {
 body.issue-1-active .issue-description-panel .panel-title {
     color: #FFFFFF;
 }
+body.issue-1-active .issue-description-panel.minimized {
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
 
-/* === ISSUE 2: White Box - Paper white bg, dark gray text === */
+/* === ISSUE 2: White Box === */
 body.issue-2-active .issue-description-panel {
     background: #FAFAF8;
-    border-color: #666666;
+    border: 1px solid rgba(0, 0, 0, 0.15);
 }
 body.issue-2-active .issue-description-panel .panel-header {
-    background: #FAFAF8;
+    background: transparent;
 }
 body.issue-2-active .issue-description-panel .panel-body {
-    background: #FAFAF8;
-    color: #1a1a1a;
-}
-body.issue-2-active .issue-description-panel .panel-label {
+    background: transparent;
     color: #1a1a1a;
 }
 body.issue-2-active .issue-description-panel .panel-toggle-btn {
@@ -219,19 +219,16 @@ body.issue-2-active .issue-description-panel .panel-title {
     color: #666666;
 }
 
-/* === ISSUE 3: Pop Art - Hot pink bg, blue text === */
+/* === ISSUE 3: Pop Art === */
 body.issue-3-active .issue-description-panel {
     background: #ff0088;
-    border-color: #0055FF;
+    border: 3px solid #000000;
 }
 body.issue-3-active .issue-description-panel .panel-header {
-    background: #ff0088;
+    background: transparent;
 }
 body.issue-3-active .issue-description-panel .panel-body {
-    background: #ff0088;
-    color: #0055FF;
-}
-body.issue-3-active .issue-description-panel .panel-label {
+    background: transparent;
     color: #0055FF;
 }
 body.issue-3-active .issue-description-panel .panel-toggle-btn {
@@ -249,19 +246,16 @@ body.issue-3-active .issue-description-panel .panel-title {
     color: #0055FF;
 }
 
-/* === ISSUE 4: McLuhan - Orange bg, black text === */
+/* === ISSUE 4: McLuhan === */
 body.issue-4-active .issue-description-panel {
     background: #ff5900;
-    border-color: #000000;
+    border: 2px solid rgba(0, 255, 65, 0.6);
 }
 body.issue-4-active .issue-description-panel .panel-header {
-    background: #ff5900;
+    background: transparent;
 }
 body.issue-4-active .issue-description-panel .panel-body {
-    background: #ff5900;
-    color: #000000;
-}
-body.issue-4-active .issue-description-panel .panel-label {
+    background: transparent;
     color: #000000;
 }
 body.issue-4-active .issue-description-panel .panel-toggle-btn {
@@ -279,20 +273,16 @@ body.issue-4-active .issue-description-panel .panel-title {
     color: #000000;
 }
 
-/* === ISSUE 5: Minimalism - White bg, black text, thin border === */
+/* === ISSUE 5: Minimalism === */
 body.issue-5-active .issue-description-panel {
     background: #FFFFFF;
-    border-color: #000000;
-    border-width: 1px;
+    border: 1px solid rgba(0, 0, 0, 0.9);
 }
 body.issue-5-active .issue-description-panel .panel-header {
-    background: #FFFFFF;
+    background: transparent;
 }
 body.issue-5-active .issue-description-panel .panel-body {
-    background: #FFFFFF;
-    color: #000000;
-}
-body.issue-5-active .issue-description-panel .panel-label {
+    background: transparent;
     color: #000000;
 }
 body.issue-5-active .issue-description-panel .panel-toggle-btn {
@@ -311,19 +301,16 @@ body.issue-5-active .issue-description-panel .panel-title {
     color: #000000;
 }
 
-/* === ISSUE 6: Performance Art - Kraft/off-white bg, black text === */
+/* === ISSUE 6: Performance Art === */
 body.issue-6-active .issue-description-panel {
     background: #F5F2E8;
     border-color: #1a1a1a;
 }
 body.issue-6-active .issue-description-panel .panel-header {
-    background: #F5F2E8;
+    background: transparent;
 }
 body.issue-6-active .issue-description-panel .panel-body {
-    background: #F5F2E8;
-    color: #1a1a1a;
-}
-body.issue-6-active .issue-description-panel .panel-label {
+    background: transparent;
     color: #1a1a1a;
 }
 body.issue-6-active .issue-description-panel .panel-toggle-btn {
@@ -341,19 +328,16 @@ body.issue-6-active .issue-description-panel .panel-title {
     color: #1a1a1a;
 }
 
-/* === ISSUE 7: British - Cream bg, dark text === */
+/* === ISSUE 7: British === */
 body.issue-7-active .issue-description-panel {
     background: #F0EDE5;
     border-color: #1a1a1a;
 }
 body.issue-7-active .issue-description-panel .panel-header {
-    background: #F0EDE5;
+    background: transparent;
 }
 body.issue-7-active .issue-description-panel .panel-body {
-    background: #F0EDE5;
-    color: #1a1a1a;
-}
-body.issue-7-active .issue-description-panel .panel-label {
+    background: transparent;
     color: #1a1a1a;
 }
 body.issue-7-active .issue-description-panel .panel-toggle-btn {
@@ -371,19 +355,16 @@ body.issue-7-active .issue-description-panel .panel-title {
     color: #1a1a1a;
 }
 
-/* === ISSUE 8: Fluxus - Manila tan bg, black text === */
+/* === ISSUE 8: Fluxus === */
 body.issue-8-active .issue-description-panel {
     background: #E8D5B7;
     border-color: #000000;
 }
 body.issue-8-active .issue-description-panel .panel-header {
-    background: #E8D5B7;
+    background: transparent;
 }
 body.issue-8-active .issue-description-panel .panel-body {
-    background: #E8D5B7;
-    color: #000000;
-}
-body.issue-8-active .issue-description-panel .panel-label {
+    background: transparent;
     color: #000000;
 }
 body.issue-8-active .issue-description-panel .panel-toggle-btn {
@@ -401,19 +382,16 @@ body.issue-8-active .issue-description-panel .panel-title {
     color: #000000;
 }
 
-/* === ISSUE 9: Psychedelia - Blue bg, white text === */
+/* === ISSUE 9: Psychedelia === */
 body.issue-9-active .issue-description-panel {
     background: #0066FF;
-    border-color: #FFFFFF;
+    border: 2px solid rgba(255, 0, 255, 0.6);
 }
 body.issue-9-active .issue-description-panel .panel-header {
-    background: #0066FF !important;
+    background: transparent;
 }
 body.issue-9-active .issue-description-panel .panel-body {
-    background: #0066FF !important;
-    color: #FFFFFF;
-}
-body.issue-9-active .issue-description-panel .panel-label {
+    background: transparent;
     color: #FFFFFF;
 }
 body.issue-9-active .issue-description-panel .panel-toggle-btn {
@@ -431,19 +409,16 @@ body.issue-9-active .issue-description-panel .panel-title {
     color: #FFFFFF;
 }
 
-/* === ISSUE 10: Asia/Japanese - Paper beige bg, black text === */
+/* === ISSUE 10: Asia/Japanese === */
 body.issue-10-active .issue-description-panel {
     background: #E8DCC8;
     border-color: #1a1a1a;
 }
 body.issue-10-active .issue-description-panel .panel-header {
-    background: #E8DCC8;
+    background: transparent;
 }
 body.issue-10-active .issue-description-panel .panel-body {
-    background: #E8DCC8;
-    color: #1a1a1a;
-}
-body.issue-10-active .issue-description-panel .panel-label {
+    background: transparent;
     color: #1a1a1a;
 }
 body.issue-10-active .issue-description-panel .panel-toggle-btn {

@@ -193,3 +193,23 @@ body.issue-8-active .gallery-thumbnail-item > div,
     border: 3px dashed #333;
     border-radius: 0;
 } */
+
+/* === LIST & COLUMNS MODE === */
+/* Folder-item styles are now unified in view_modes.css */
+/* Issue-specific theming for hover/selected states only */
+body.issue-8-active .pane-folders-container.mode-list .folder-item:hover,
+body.issue-8-active .pane-folders-container.mode-columns .folder-item:hover {
+    background: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Selected folder-icon styling for Issue 8 - red accent */
+body.issue-8-active .folder-item.selected .folder-icon {
+    border-color: #D93025 !important;
+    box-shadow: 0 2px 6px rgba(217, 48, 37, 0.3),
+                0 0 0 3px #D93025 !important;
+}
+
+body.issue-8-active .pane-folders-container.mode-list .folder-item.selected,
+body.issue-8-active .pane-folders-container.mode-columns .folder-item.selected {
+    background: rgba(217, 48, 37, 0.2) !important;
+}

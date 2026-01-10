@@ -21,6 +21,13 @@ body.issue-1-active .list-header {
     border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
 }
 
+/* === TEXT COLORS === */
+body.issue-1-active .pane-title,
+body.issue-1-active .issue-date-display,
+body.issue-1-active .status-bar > div {
+    color: #FFFFFF !important;
+}
+
 /* === FOLDER FRAMES === */
 body.issue-1-active .folder-icon,
 .issue-1-view .folder-icon,
@@ -114,4 +121,26 @@ body.issue-1-active .gallery-thumbnail-item > div,
 @keyframes screenInvert {
     0%, 100% { filter: invert(0) brightness(1); }
     50% { filter: invert(1) brightness(1.5); }
+}
+
+/* === LIST & COLUMNS MODE === */
+/* Folder-item styles are now unified in view_modes.css */
+/* Issue-specific theming for hover/selected states only */
+body.issue-1-active .pane-folders-container.mode-list .folder-item:hover,
+body.issue-1-active .pane-folders-container.mode-columns .folder-item:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Selected folder-icon styling for Issue 1 - blue accent */
+body.issue-1-active .folder-item.selected .folder-icon {
+    border-color: #126DFF !important;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 1),
+                0 6px 20px rgba(0, 0, 0, 0.8),
+                0 0 0 3px #126DFF,
+                inset 0 2px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+body.issue-1-active .pane-folders-container.mode-list .folder-item.selected,
+body.issue-1-active .pane-folders-container.mode-columns .folder-item.selected {
+    background: rgba(18, 109, 255, 0.3) !important;
 }

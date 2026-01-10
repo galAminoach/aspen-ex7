@@ -3077,7 +3077,6 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     <span class="panel-title">${issueData.title}</span>
                 </div>
                 <div class="panel-body">
-                    <div class="issue-date">${issueData.date}</div>
                     <p>${issueData.description}</p>
                 </div>
                 <div class="resize-handle right"></div>
@@ -3108,7 +3107,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
 
         function toggleIssueDescriptionPanel(panel, toggleBtn) {
             const isMinimized = panel.classList.toggle('minimized');
-            toggleBtn.textContent = isMinimized ? '⊕' : '−';
+            toggleBtn.textContent = isMinimized ? '+' : '−';
             toggleBtn.title = isMinimized ? 'Expand' : 'Minimize';
         }
 
@@ -3117,6 +3116,157 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             if (panel) {
                 panel.remove();
             }
+        }
+
+        // Views Panel Functions - Small floating panel for view mode selection
+        function createViewsPanel() {
+            // Remove existing panel if any
+            const existingPanel = document.querySelector('.views-panel');
+            if (existingPanel) {
+                existingPanel.remove();
+            }
+
+            const panel = document.createElement('div');
+            panel.className = 'views-panel';
+            panel.id = 'views-panel';
+
+            panel.innerHTML = `
+                <button class="view-icon-btn" data-mode="gallery" title="Gallery">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <rect height="11" rx="1.5" width="16" x="4" y="4"></rect>
+                        <circle cx="7" cy="19" r="1"></circle>
+                        <circle cx="11" cy="19" r="1"></circle>
+                        <circle cx="15" cy="19" r="1"></circle>
+                        <circle cx="19" cy="19" r="1"></circle>
+                    </svg>
+                </button>
+                <button class="view-icon-btn" data-mode="columns" title="Columns">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <rect height="14" rx="1" width="4.5" x="4" y="5"></rect>
+                        <rect height="14" rx="1" width="4.5" x="9.75" y="5"></rect>
+                        <rect height="14" rx="1" width="4.5" x="15.5" y="5"></rect>
+                    </svg>
+                </button>
+                <button class="view-icon-btn" data-mode="list" title="List">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <line x1="10" x2="20" y1="7" y2="7"></line>
+                        <line x1="10" x2="20" y1="12" y2="12"></line>
+                        <line x1="10" x2="20" y1="17" y2="17"></line>
+                        <circle cx="5.5" cy="7" fill="currentColor" r="1.25"></circle>
+                        <circle cx="5.5" cy="12" fill="currentColor" r="1.25"></circle>
+                        <circle cx="5.5" cy="17" fill="currentColor" r="1.25"></circle>
+                    </svg>
+                </button>
+                <button class="view-icon-btn active" data-mode="icons" title="Icons">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <rect height="6" rx="1" width="6" x="5" y="5"></rect>
+                        <rect height="6" rx="1" width="6" x="13" y="5"></rect>
+                        <rect height="6" rx="1" width="6" x="5" y="13"></rect>
+                        <rect height="6" rx="1" width="6" x="13" y="13"></rect>
+                    </svg>
+                </button>
+            `;
+
+            // Add to floating panels container
+            const container = document.getElementById('floatingPanelsContainer');
+            if (container) {
+                container.appendChild(panel);
+            } else {
+                document.body.appendChild(panel);
+            }
+
+            // Add class to body to hide header view controls
+            document.body.classList.add('views-panel-active');
+
+            // Set initial active state based on currentViewMode
+            panel.querySelectorAll('.view-icon-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.mode === currentViewMode) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Add click handlers for view buttons
+            panel.querySelectorAll('.view-icon-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const mode = btn.dataset.mode;
+                    setViewModeManual(mode);
+                    // Update active state in views panel
+                    panel.querySelectorAll('.view-icon-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                });
+            });
+
+            // Make views panel draggable (simple drag without header)
+            let isDraggingViewsPanel = false;
+            let viewsPanelStartX, viewsPanelStartY, viewsPanelStartLeft, viewsPanelStartTop;
+
+            panel.addEventListener('mousedown', (e) => {
+                // Don't start drag if clicking on a button
+                if (e.target.closest('.view-icon-btn')) return;
+
+                isDraggingViewsPanel = true;
+                const rect = panel.getBoundingClientRect();
+                viewsPanelStartX = e.clientX;
+                viewsPanelStartY = e.clientY;
+                viewsPanelStartLeft = rect.left;
+                viewsPanelStartTop = rect.top;
+                // Clear right positioning to prevent stretch when setting left
+                panel.style.right = 'auto';
+                panel.style.cursor = 'grabbing';
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!isDraggingViewsPanel) return;
+                const dx = e.clientX - viewsPanelStartX;
+                const dy = e.clientY - viewsPanelStartY;
+                panel.style.left = (viewsPanelStartLeft + dx) + 'px';
+                panel.style.top = (viewsPanelStartTop + dy) + 'px';
+            });
+
+            document.addEventListener('mouseup', () => {
+                if (isDraggingViewsPanel) {
+                    isDraggingViewsPanel = false;
+                    panel.style.cursor = 'grab';
+                }
+            });
+
+            // Touch drag support
+            let viewsTouchStartX, viewsTouchStartY, viewsTouchStartLeft, viewsTouchStartTop;
+
+            panel.addEventListener('touchstart', (e) => {
+                if (e.target.closest('.view-icon-btn')) return;
+                const touch = e.touches[0];
+                const rect = panel.getBoundingClientRect();
+                viewsTouchStartX = touch.clientX;
+                viewsTouchStartY = touch.clientY;
+                viewsTouchStartLeft = rect.left;
+                viewsTouchStartTop = rect.top;
+                // Clear right positioning to prevent stretch when setting left
+                panel.style.right = 'auto';
+            }, { passive: true });
+
+            panel.addEventListener('touchmove', (e) => {
+                if (e.target.closest('.view-icon-btn')) return;
+                const touch = e.touches[0];
+                const dx = touch.clientX - viewsTouchStartX;
+                const dy = touch.clientY - viewsTouchStartY;
+                panel.style.left = (viewsTouchStartLeft + dx) + 'px';
+                panel.style.top = (viewsTouchStartTop + dy) + 'px';
+                e.preventDefault();
+            }, { passive: false });
+
+            return panel;
+        }
+
+        function closeViewsPanel() {
+            const panel = document.querySelector('.views-panel');
+            if (panel) {
+                panel.remove();
+            }
+            document.body.classList.remove('views-panel-active');
         }
 
         let currentItem = null;
@@ -3692,6 +3842,9 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
 
                 container.appendChild(folderItem);
             });
+
+            // Create views panel on main desktop
+            createViewsPanel();
         }
 
         // Select folder
@@ -4339,19 +4492,28 @@ contents.`
 
             paneTitle.textContent = `ISSUE ${issueNumber} — ${issue.title.toUpperCase()}`;
 
+            // Update issue date display in header
+            const issueData = issueDescriptions[issueNumber];
+            const issueDateDisplay = document.getElementById('issueDateDisplay');
+            if (issueDateDisplay && issueData) {
+                issueDateDisplay.textContent = issueData.date;
+            }
+
             // Update URL hash for browser navigation (unless triggered by popstate)
             if (!skipHistoryPush) {
                 history.pushState({ issue: issueNumber }, '', `#issue/${issueNumber}`);
             }
 
-            // Clear previous content
-            paneContent.innerHTML = '<div class="pane-folders-container mode-icons" id="paneFoldersContainer"></div>';
+            // Clear previous content - use current view mode instead of hardcoded icons
+            paneContent.innerHTML = `<div class="pane-folders-container mode-${currentViewMode}" id="paneFoldersContainer"></div>`;
 
             // Show pane first
             pane.classList.add('active');
 
             // Create the issue description panel
             createIssueDescriptionPanel(issueNumber);
+
+            // Views panel already exists on desktop - don't recreate it
 
             // Wait for pane to render, then populate
             setTimeout(() => {
@@ -4860,15 +5022,32 @@ contents.`
         function switchViewMode(mode) {
             console.log('Switching to mode:', mode);
             currentViewMode = mode;
-            const container = document.getElementById('paneFoldersContainer');
+
+            // Update view button icon
+            updateViewIcon(mode);
+
+            // Update active state on view buttons
+            document.querySelectorAll('.views-panel .view-icon-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.mode === mode);
+            });
+
+            // Check if we're in an issue or on main desktop
+            let container = document.getElementById('paneFoldersContainer');
             const paneWindow = document.querySelector('.pane-window');
-            
-            if (!container) {
-                console.error('Container not found!');
-                return;
+            const isMainDesktop = !container;
+
+            // If on main desktop, use the foldersContainer
+            if (isMainDesktop) {
+                container = document.getElementById('foldersContainer');
+                if (!container) {
+                    console.log('No container found');
+                    return;
+                }
+                // Add pane-folders-container class so the existing CSS works
+                container.classList.add('pane-folders-container');
             }
 
-            console.log('Container found, switching mode');
+            console.log('Container found, switching mode, isMainDesktop:', isMainDesktop);
 
             // Issue-specific view transition effects
             if (paneWindow) {
@@ -4927,11 +5106,13 @@ contents.`
                 }, duration * 1000);
             }
 
-            // Update view button icon
-            updateViewIcon(mode);
-
-            // Remove all mode classes
-            container.className = 'pane-folders-container';
+            // Remove all mode classes and set base class
+            // For desktop, keep folders-container class; for issues, use pane-folders-container
+            if (isMainDesktop) {
+                container.className = 'folders-container pane-folders-container';
+            } else {
+                container.className = 'pane-folders-container';
+            }
             container.classList.add(`mode-${mode}`);
 
             // Store original HTML before any reorganization (only once)
@@ -4954,7 +5135,7 @@ contents.`
             } else if (mode === 'gallery') {
                 reorganizeAsGallery(container);
             }
-            
+
             console.log('Mode switch complete');
         }
 
@@ -5311,63 +5492,76 @@ contents.`
 
         function reorganizeAsList(container) {
             console.log('reorganizeAsList called');
-            const items = Array.from(container.querySelectorAll('.folder-item'));
-            console.log('Found items:', items.length);
-            
-            // Clear container
-            container.innerHTML = '';
-            
-            // Add list header
-            const header = document.createElement('div');
-            header.className = 'list-header';
-            header.innerHTML = `
-                <div class="list-header-icon"></div>
-                <div class="list-header-name">Name</div>
-            `;
-            container.appendChild(header);
-            
-            // Re-add items with scaled icons
-            items.forEach((item, i) => {
-                item.style.animationDelay = `${i * 0.04}s`;
-                item.style.cssText += `
-                    position: relative !important;
-                    left: auto !important;
-                    top: auto !important;
-                    display: flex !important;
-                    align-items: center;
-                    gap: 12px;
-                    width: 100% !important;
-                    margin-bottom: 8px !important;
+
+            // Check if we're on main desktop - use DOM check (paneFoldersContainer only exists in issues)
+            const isMainDesktop = !document.getElementById('paneFoldersContainer');
+
+            // For main desktop, build list from global items array
+            if (isMainDesktop) {
+                container.innerHTML = '';
+                container.style.cssText = `
+                    display: flex;
+                    flex-direction: column;
+                    gap: 4px;
+                    padding: 20px 40px;
+                    overflow-y: auto;
                 `;
-                
-                // Get icon and scale it
-                const icon = item.querySelector('.folder-icon');
-                if (icon && currentIssueItems[i]) {
-                    const itemData = currentIssueItems[i];
-                    const baseSize = itemData.size || 100;
-                    const aspectRatio = itemData.aspectRatio || 1;
-                    const scaledSize = Math.max(baseSize * 0.25, 20);
-                    const scaledWidth = scaledSize;
-                    const scaledHeight = scaledSize * aspectRatio;
-                    const imageUrl = itemData.imageUrl;
-                    
-                    icon.style.width = scaledWidth + 'px';
-                    icon.style.height = scaledHeight + 'px';
-                    icon.style.minWidth = scaledWidth + 'px';
-                    icon.style.minHeight = scaledHeight + 'px';
-                    icon.style.backgroundImage = `url('${imageUrl}')`;
-                    icon.style.backgroundSize = 'cover';
-                    icon.style.backgroundPosition = 'center';
-                    icon.style.backgroundColor = '#666';
-                    icon.style.flex = '0 0 auto';
-                    icon.style.borderRadius = '4px';
-                }
-                
-                // Show label with title only (compact)
-                const label = item.querySelector('.folder-label');
-                if (label) {
+
+                // Add list header
+                const header = document.createElement('div');
+                header.className = 'list-header';
+                header.innerHTML = `
+                    <div class="list-header-icon"></div>
+                    <div class="list-header-name">Name</div>
+                `;
+                container.appendChild(header);
+
+                // Use global items array (filter to issues 1-10)
+                const issueItems = items.filter(item => typeof item.number === 'number' && item.number >= 1 && item.number <= 10);
+                console.log('Building list from global items array, count:', issueItems.length);
+
+                issueItems.forEach((itemData, i) => {
+                    const listItem = document.createElement('div');
+                    listItem.className = 'folder-item';
+                    listItem.dataset.number = itemData.number;
+                    listItem.dataset.issue = itemData.number;
+                    listItem.style.cssText = `
+                        position: relative !important;
+                        left: auto !important;
+                        top: auto !important;
+                        display: flex !important;
+                        align-items: center;
+                        gap: 16px;
+                        padding: 10px 16px;
+                        border-radius: 8px;
+                        background: rgba(0, 0, 0, 0.05);
+                        border: 1px solid rgba(0, 0, 0, 0.1);
+                        cursor: pointer;
+                    `;
+                    listItem.style.animationDelay = `${i * 0.04}s`;
+
+                    // Create icon
+                    const icon = document.createElement('div');
+                    icon.className = 'folder-icon';
+                    icon.style.cssText = `
+                        width: 50px;
+                        height: 50px;
+                        min-width: 50px;
+                        min-height: 50px;
+                        background-image: url('${itemData.imageUrl}');
+                        background-size: cover;
+                        background-position: center;
+                        background-color: #666;
+                        border-radius: 6px;
+                        flex: 0 0 auto;
+                    `;
+
+                    // Create label
+                    const label = document.createElement('div');
+                    label.className = 'folder-label';
                     label.style.cssText = `
                         position: relative !important;
+                        top: auto !important;
                         left: auto !important;
                         transform: none !important;
                         flex: 1;
@@ -5376,22 +5570,375 @@ contents.`
                         text-align: left;
                         background: none;
                         padding: 0;
+                        color: rgba(0, 0, 0, 0.8);
                     `;
-                }
-                
-                container.appendChild(item);
+                    label.innerHTML = `
+                        <span class="folder-number" style="font-size: 0.7rem; display: block; opacity: 0.6;">ISSUE ${itemData.number}</span>
+                        <span class="folder-title" style="font-size: 0.9rem;">${itemData.title}</span>
+                        ${itemData.subtitle ? `<span class="folder-subtitle" style="font-size: 0.75rem; opacity: 0.7;">${itemData.subtitle}</span>` : ''}
+                    `;
+
+                    listItem.appendChild(icon);
+                    listItem.appendChild(label);
+
+                    // Hover effect
+                    listItem.addEventListener('mouseover', () => {
+                        listItem.style.background = 'rgba(0, 0, 0, 0.08)';
+                    });
+                    listItem.addEventListener('mouseout', () => {
+                        listItem.style.background = 'rgba(0, 0, 0, 0.05)';
+                    });
+
+                    // Click to open issue
+                    listItem.addEventListener('click', () => {
+                        openIssue(itemData.number);
+                    });
+
+                    container.appendChild(listItem);
+                });
+
+                console.log('Desktop list reorganization complete');
+                return;
+            }
+
+            // For issues, build list from currentIssueItems array
+            console.log('Building list from currentIssueItems, count:', currentIssueItems.length);
+
+            // Clear container
+            container.innerHTML = '';
+
+            // Set container style for list layout
+            container.style.cssText = `
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                padding: 20px 40px;
+                overflow-y: auto;
+            `;
+
+            // Add list header
+            const header = document.createElement('div');
+            header.className = 'list-header';
+            header.innerHTML = `
+                <div class="list-header-icon"></div>
+                <div class="list-header-name">Name</div>
+            `;
+            container.appendChild(header);
+
+            // Build items from currentIssueItems array
+            currentIssueItems.forEach((itemData, i) => {
+                const listItem = document.createElement('div');
+                listItem.className = 'folder-item';
+                listItem.dataset.number = itemData.number;
+                listItem.style.animationDelay = `${i * 0.04}s`;
+                listItem.style.cssText = `
+                    position: relative !important;
+                    left: auto !important;
+                    top: auto !important;
+                    display: flex !important;
+                    align-items: center;
+                    gap: 16px;
+                    padding: 10px 16px;
+                    border-radius: 8px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    cursor: pointer;
+                `;
+
+                // Create icon with scaled size
+                const icon = document.createElement('div');
+                icon.className = 'folder-icon';
+                const baseSize = itemData.size || 100;
+                const aspectRatio = itemData.aspectRatio || 1;
+                const scaledSize = Math.max(baseSize * 0.25, 20);
+                const scaledWidth = scaledSize;
+                const scaledHeight = scaledSize * aspectRatio;
+                const imageUrl = itemData.imageUrl;
+
+                icon.style.cssText = `
+                    width: ${scaledWidth}px;
+                    height: ${scaledHeight}px;
+                    min-width: ${scaledWidth}px;
+                    min-height: ${scaledHeight}px;
+                    background-image: url('${imageUrl}');
+                    background-size: cover;
+                    background-position: center;
+                    background-color: #666;
+                    flex: 0 0 auto;
+                    border-radius: 4px;
+                `;
+                listItem.appendChild(icon);
+
+                // Create label with title
+                const label = document.createElement('div');
+                label.className = 'folder-label';
+                label.style.cssText = `
+                    position: relative !important;
+                    left: auto !important;
+                    top: auto !important;
+                    transform: none !important;
+                    flex: 1;
+                    max-width: none;
+                    white-space: normal;
+                    text-align: left;
+                    background: none;
+                    padding: 0;
+                `;
+                label.innerHTML = `
+                    <span class="folder-number" style="font-size: 0.65rem; display: block; opacity: 0.6;">ITEM ${itemData.number}</span>
+                    <span class="folder-title" style="font-size: 0.85rem;">${itemData.title.replace(/<br>/g, ' ')}</span>
+                    ${itemData.subtitle ? `<span class="folder-subtitle" style="font-size: 0.7rem; opacity: 0.7;">${itemData.subtitle}</span>` : ''}
+                `;
+                listItem.appendChild(label);
+
+                // Click handler - select item, on mobile opens directly
+                listItem.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const itemNumber = parseInt(listItem.dataset.number);
+
+                    // FLASH EFFECT on click
+                    listItem.style.animation = `issue${currentIssueNumber}ClickFlash 0.3s ease-out`;
+                    setTimeout(() => {
+                        listItem.style.animation = '';
+                    }, 300);
+
+                    if (isMobile() || isTouchDevice) {
+                        // On mobile: single tap opens directly (if has files)
+                        const key = `${currentIssueNumber}-${itemNumber}`;
+                        listItem.classList.add('selected');
+                        if (itemFiles[key]) {
+                            setTimeout(() => {
+                                openAllFilePanes(itemNumber);
+                            }, 150);
+                        }
+                    } else {
+                        selectPaneFolder(itemNumber);
+                    }
+                });
+
+                // Double-click to open files (desktop only)
+                listItem.addEventListener('dblclick', (e) => {
+                    e.stopPropagation();
+                    if (isMobile() || isTouchDevice) return;
+
+                    const itemNumber = parseInt(listItem.dataset.number);
+                    const key = `${currentIssueNumber}-${itemNumber}`;
+                    if (itemFiles[key]) {
+                        openAllFilePanes(itemNumber);
+                    }
+                });
+
+                container.appendChild(listItem);
             });
             console.log('List reorganization complete');
         }
 
         function reorganizeAsColumns(container) {
             console.log('reorganizeAsColumns called');
-            const items = Array.from(container.querySelectorAll('.folder-item'));
-            console.log('Found items:', items.length);
-            
+
+            // Check if we're on main desktop - use DOM check (paneFoldersContainer only exists in issues)
+            const isMainDesktop = !document.getElementById('paneFoldersContainer');
+
+            // For main desktop, create a proper 3-column finder-style layout using global items array
+            if (isMainDesktop) {
+                container.innerHTML = '';
+                container.style.cssText = `
+                    display: flex;
+                    flex-direction: row;
+                    gap: 0;
+                    height: 100%;
+                    overflow-x: auto;
+                `;
+
+                // Column 1: All Issues (categories)
+                const issuesColumn = document.createElement('div');
+                issuesColumn.className = 'column-panel';
+                issuesColumn.style.cssText = `
+                    min-width: 280px;
+                    border-right: 1px solid rgba(0, 0, 0, 0.1);
+                    display: flex;
+                    flex-direction: column;
+                    padding: 12px;
+                    overflow-y: auto;
+                `;
+
+                const issuesHeader = document.createElement('div');
+                issuesHeader.style.cssText = `
+                    font-size: 0.7rem;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 0.1em;
+                    color: rgba(0, 0, 0, 0.5);
+                    padding: 8px 0;
+                    margin-bottom: 8px;
+                    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+                `;
+                issuesHeader.textContent = 'ISSUES';
+                issuesColumn.appendChild(issuesHeader);
+
+                // Use global items array to build issues list (filter only issues 1-10)
+                const issueItems = items.filter(item => typeof item.number === 'number' && item.number >= 1 && item.number <= 10);
+                console.log('Building columns from global items array, issue count:', issueItems.length);
+
+                // Add each issue as a row item
+                issueItems.forEach((itemData, i) => {
+                    const issueItem = document.createElement('div');
+                    issueItem.className = 'folder-item';
+                    issueItem.dataset.number = itemData.number;
+                    issueItem.dataset.issue = itemData.number;
+                    issueItem.style.cssText = `
+                        position: relative !important;
+                        left: auto !important;
+                        top: auto !important;
+                        display: flex !important;
+                        flex-direction: row;
+                        align-items: center;
+                        gap: 12px;
+                        padding: 8px;
+                        margin-bottom: 2px;
+                        border-radius: 4px;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                        color: rgba(0, 0, 0, 0.8);
+                    `;
+                    issueItem.style.animationDelay = `${i * 0.04}s`;
+
+                    // Create folder icon
+                    const icon = document.createElement('div');
+                    icon.className = 'folder-icon';
+                    icon.style.cssText = `
+                        width: 32px;
+                        height: 32px;
+                        min-width: 32px;
+                        min-height: 32px;
+                        background-image: url('${itemData.imageUrl}');
+                        background-size: cover;
+                        background-position: center;
+                        background-color: #666;
+                        border-radius: 4px;
+                        flex: 0 0 auto;
+                    `;
+
+                    // Create label
+                    const label = document.createElement('div');
+                    label.className = 'folder-label';
+                    label.style.cssText = `
+                        position: relative !important;
+                        top: auto !important;
+                        left: auto !important;
+                        transform: none !important;
+                        text-align: left;
+                        flex: 1;
+                        color: rgba(0, 0, 0, 0.8);
+                    `;
+                    label.innerHTML = `
+                        <span class="folder-number" style="font-size: 0.7rem; display: block; opacity: 0.6;">ISSUE ${itemData.number}</span>
+                        <span class="folder-title" style="font-size: 0.85rem;">${itemData.title}</span>
+                    `;
+
+                    issueItem.appendChild(icon);
+                    issueItem.appendChild(label);
+
+                    // Add hover effect
+                    issueItem.addEventListener('mouseover', () => {
+                        issueItem.style.background = 'rgba(0, 0, 0, 0.05)';
+                    });
+                    issueItem.addEventListener('mouseout', () => {
+                        issueItem.style.background = 'transparent';
+                    });
+
+                    // Add click to open issue
+                    issueItem.addEventListener('click', () => {
+                        openIssue(itemData.number);
+                    });
+
+                    issuesColumn.appendChild(issueItem);
+                });
+
+                // Column 2: Items placeholder
+                const itemsColumn = document.createElement('div');
+                itemsColumn.className = 'column-panel';
+                itemsColumn.style.cssText = `
+                    min-width: 280px;
+                    border-right: 1px solid rgba(0, 0, 0, 0.1);
+                    display: flex;
+                    flex-direction: column;
+                    padding: 12px;
+                    overflow-y: auto;
+                `;
+
+                const itemsHeader = document.createElement('div');
+                itemsHeader.style.cssText = `
+                    font-size: 0.7rem;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 0.1em;
+                    color: rgba(0, 0, 0, 0.5);
+                    padding: 8px 0;
+                    margin-bottom: 8px;
+                    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+                `;
+                itemsHeader.textContent = 'ITEMS';
+                itemsColumn.appendChild(itemsHeader);
+
+                const itemsPlaceholder = document.createElement('div');
+                itemsPlaceholder.style.cssText = `
+                    padding: 12px;
+                    font-size: 0.8rem;
+                    color: rgba(0, 0, 0, 0.4);
+                    text-align: center;
+                `;
+                itemsPlaceholder.textContent = 'Select an issue to view items';
+                itemsColumn.appendChild(itemsPlaceholder);
+
+                // Column 3: Files placeholder
+                const filesColumn = document.createElement('div');
+                filesColumn.className = 'column-panel';
+                filesColumn.style.cssText = `
+                    flex: 1;
+                    min-width: 280px;
+                    display: flex;
+                    flex-direction: column;
+                    padding: 12px;
+                    overflow-y: auto;
+                `;
+
+                const filesHeader = document.createElement('div');
+                filesHeader.style.cssText = `
+                    font-size: 0.7rem;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 0.1em;
+                    color: rgba(0, 0, 0, 0.5);
+                    padding: 8px 0;
+                    margin-bottom: 8px;
+                    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+                `;
+                filesHeader.textContent = 'FILES';
+                filesColumn.appendChild(filesHeader);
+
+                const filesPlaceholder = document.createElement('div');
+                filesPlaceholder.style.cssText = `
+                    padding: 12px;
+                    font-size: 0.8rem;
+                    color: rgba(0, 0, 0, 0.4);
+                    text-align: center;
+                `;
+                filesPlaceholder.textContent = 'Select an item to view files';
+                filesColumn.appendChild(filesPlaceholder);
+
+                // Append all columns
+                container.appendChild(issuesColumn);
+                container.appendChild(itemsColumn);
+                container.appendChild(filesColumn);
+
+                console.log('Desktop columns reorganization complete, issues:', issueItems.length);
+                return;
+            }
+
             // Clear container
             container.innerHTML = '';
-            
+
             // Get current issue number from pane title
             const paneTitle = document.getElementById('paneTitle');
             const issueMatch = paneTitle?.textContent.match(/ISSUE (\d+)/);
@@ -5421,27 +5968,49 @@ contents.`
             issuesHeader.textContent = 'ISSUES';
             issuesColumn.appendChild(issuesHeader);
             
-            // Add issue items to first column (simulate showing issues)
+            // Add issue items to first column
             const allIssues = Object.keys(issueContents);
+            const themeFaded15 = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.15)') : 'rgba(255, 140, 0, 0.15)';
+            const themeFaded25 = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.25)') : 'rgba(255, 140, 0, 0.25)';
+
             allIssues.forEach(issueNum => {
                 const issueItem = document.createElement('div');
-                const selectedBg = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.2)') : 'rgba(255, 140, 0, 0.2)';
-                const selectedBorder = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.6)') : 'rgba(255, 140, 0, 0.6)';
+                issueItem.className = 'column-issue-item';
+                issueItem.dataset.issueNum = issueNum;
+                const isSelected = issueNum == currentIssue;
                 issueItem.style.cssText = `
                     padding: 8px 12px;
                     margin-bottom: 2px;
                     border-radius: 4px;
                     cursor: pointer;
-                    transition: all 0.3s ease;
+                    transition: all 0.2s ease;
                     font-size: 0.8rem;
-                    background: ${issueNum == currentIssue ? selectedBg : 'transparent'};
-                    color: ${issueNum == currentIssue ? themeColor : 'rgba(255, 255, 255, 0.7)'};
-                    border: ${issueNum == currentIssue ? `1px solid ${selectedBorder}` : 'none'};
+                    background: ${isSelected ? themeFaded25 : 'transparent'};
+                    color: ${isSelected ? themeColor : 'inherit'};
+                    font-weight: ${isSelected ? '600' : '400'};
                 `;
                 issueItem.textContent = `Issue ${issueNum}`;
-                issueItem.addEventListener('hover', () => {
-                    issueItem.style.background = 'rgba(255, 255, 255, 0.1)';
+
+                // Hover effects
+                issueItem.addEventListener('mouseover', () => {
+                    if (issueNum != currentIssue) {
+                        issueItem.style.background = themeFaded15;
+                    }
                 });
+                issueItem.addEventListener('mouseout', () => {
+                    if (issueNum != currentIssue) {
+                        issueItem.style.background = 'transparent';
+                    }
+                });
+
+                // Click to navigate to different issue
+                issueItem.addEventListener('click', () => {
+                    if (issueNum != currentIssue) {
+                        // Navigate to the clicked issue
+                        openIssue(parseInt(issueNum));
+                    }
+                });
+
                 issuesColumn.appendChild(issueItem);
             });
             
@@ -5463,10 +6032,13 @@ contents.`
             itemsHeader.textContent = 'ITEMS';
             itemsColumn.appendChild(itemsHeader);
             
-            // Add current issue items to second column
-            items.forEach((item, i) => {
-                const itemClone = item.cloneNode(true);
-                itemClone.style.cssText = `
+            // Add current issue items to second column - build from currentIssueItems array
+            console.log('Building items column from currentIssueItems, count:', currentIssueItems.length);
+            currentIssueItems.forEach((itemData, i) => {
+                const itemEl = document.createElement('div');
+                itemEl.className = 'folder-item';
+                itemEl.dataset.number = itemData.number;
+                itemEl.style.cssText = `
                     position: relative !important;
                     left: auto !important;
                     top: auto !important;
@@ -5480,54 +6052,47 @@ contents.`
                     cursor: pointer;
                     transition: all 0.3s ease;
                 `;
-                
-                // Style the icon for columns view - scale based on item size
-                const icon = itemClone.querySelector('.folder-icon');
-                if (icon && currentIssueItems[i]) {
-                    const itemData = currentIssueItems[i];
-                    const baseSize = itemData?.size || 100;
-                    const aspectRatio = itemData?.aspectRatio || 1;
-                    const scaledSize = Math.max(baseSize * 0.2, 18);
-                    const scaledWidth = scaledSize;
-                    const scaledHeight = scaledSize * aspectRatio;
-                    const imageUrl = itemData.imageUrl;
-                    
-                    icon.style.width = scaledWidth + 'px';
-                    icon.style.height = scaledHeight + 'px';
-                    icon.style.minWidth = scaledWidth + 'px';
-                    icon.style.minHeight = scaledHeight + 'px';
-                    icon.style.backgroundImage = `url('${imageUrl}')`;
-                    icon.style.backgroundSize = 'cover';
-                    icon.style.backgroundPosition = 'center';
-                    icon.style.backgroundColor = '#666';
-                    icon.style.borderRadius = '2px';
-                    icon.style.flex = '0 0 auto';
-                }
-                
-                // Hide the label
-                const label = itemClone.querySelector('.folder-label');
-                if (label) {
-                    label.style.display = 'none';
-                }
-                
+
+                // Create the icon - scale based on item size
+                const icon = document.createElement('div');
+                icon.className = 'folder-icon';
+                const baseSize = itemData?.size || 100;
+                const aspectRatio = itemData?.aspectRatio || 1;
+                const scaledSize = Math.max(baseSize * 0.2, 18);
+                const scaledWidth = scaledSize;
+                const scaledHeight = scaledSize * aspectRatio;
+                const imageUrl = itemData.imageUrl;
+
+                icon.style.cssText = `
+                    width: ${scaledWidth}px;
+                    height: ${scaledHeight}px;
+                    min-width: ${scaledWidth}px;
+                    min-height: ${scaledHeight}px;
+                    background-image: url('${imageUrl}');
+                    background-size: cover;
+                    background-position: center;
+                    background-color: #666;
+                    border-radius: 2px;
+                    flex: 0 0 auto;
+                `;
+
+                itemEl.appendChild(icon);
+
                 // Add item text
-                const itemData = currentIssueItems[items.indexOf(item)];
-                if (itemData) {
-                    const textWrapper = document.createElement('div');
-                    textWrapper.style.cssText = `
-                        flex: 1;
-                        display: flex;
-                        flex-direction: column;
-                        gap: 2px;
-                    `;
-                    textWrapper.innerHTML = `
-                        <div class="folder-label" style="font-size: 0.5rem; opacity: 0.7; font-weight: 700;">ITEM ${itemData.number}</div>
-                        <div class="folder-label" style="font-size: 9px; font-weight: 600;">${itemData.title.replace(/<br>/g, ' ')}</div>
-                    `;
-                    itemClone.appendChild(textWrapper);
-                }
-                
-                itemsColumn.appendChild(itemClone);
+                const textWrapper = document.createElement('div');
+                textWrapper.style.cssText = `
+                    flex: 1;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 2px;
+                `;
+                textWrapper.innerHTML = `
+                    <div class="folder-label" style="font-size: 0.5rem; opacity: 0.7; font-weight: 700;">ITEM ${itemData.number}</div>
+                    <div class="folder-label" style="font-size: 9px; font-weight: 600;">${itemData.title.replace(/<br>/g, ' ')}</div>
+                `;
+                itemEl.appendChild(textWrapper);
+
+                itemsColumn.appendChild(itemEl);
             });
             
             // Third column: Show files for selected item
@@ -5553,19 +6118,19 @@ contents.`
             let selectedItemNum = null;
 
             // Get theme color variables for file display
-            const themeFaded08 = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.08)') : 'rgba(255, 140, 0, 0.08)';
-            const themeFaded10 = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.1)') : 'rgba(255, 140, 0, 0.1)';
-            const themeFaded12 = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.12)') : 'rgba(255, 140, 0, 0.12)';
-            const themeFaded15 = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.15)') : 'rgba(255, 140, 0, 0.15)';
-            const themeFaded20 = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.2)') : 'rgba(255, 140, 0, 0.2)';
-            const themeFaded30 = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.3)') : 'rgba(255, 140, 0, 0.3)';
-            const themeFaded40 = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.4)') : 'rgba(255, 140, 0, 0.4)';
-            const themeFaded60 = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.6)') : 'rgba(255, 140, 0, 0.6)';
-            const themeFaded70 = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.7)') : 'rgba(255, 140, 0, 0.7)';
-            const themeFaded85 = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.85)') : 'rgba(255, 140, 0, 0.85)';
+            const fileFaded08 = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.08)') : 'rgba(255, 140, 0, 0.08)';
+            const fileFaded10 = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.1)') : 'rgba(255, 140, 0, 0.1)';
+            const fileFaded12 = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.12)') : 'rgba(255, 140, 0, 0.12)';
+            const fileFaded15 = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.15)') : 'rgba(255, 140, 0, 0.15)';
+            const fileFaded20 = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.2)') : 'rgba(255, 140, 0, 0.2)';
+            const fileFaded30 = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.3)') : 'rgba(255, 140, 0, 0.3)';
+            const fileFaded40 = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.4)') : 'rgba(255, 140, 0, 0.4)';
+            const fileFaded60 = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.6)') : 'rgba(255, 140, 0, 0.6)';
+            const fileFaded70 = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.7)') : 'rgba(255, 140, 0, 0.7)';
+            const fileFaded85 = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.85)') : 'rgba(255, 140, 0, 0.85)';
 
             itemRows.forEach((row, idx) => {
-                row.addEventListener('click', () => {
+                row.addEventListener('click', (e) => {
                     // Remove selection from all items in this column
                     itemRows.forEach(r => {
                         r.style.background = 'transparent';
@@ -5576,18 +6141,28 @@ contents.`
                     });
 
                     // Apply selection style to clicked item
-                    row.style.background = themeFaded15;
-                    row.style.border = `2px solid ${themeFaded60}`;
-                    row.style.boxShadow = `0 0 12px ${themeFaded40}, inset 0 0 8px ${themeFaded10}`;
+                    row.style.background = fileFaded15;
+                    row.style.border = `2px solid ${fileFaded60}`;
+                    row.style.boxShadow = `0 0 12px ${fileFaded40}, inset 0 0 8px ${fileFaded10}`;
                     row.style.borderRadius = '6px';
+                    row.classList.add('selected');
+
+                    // On mobile: single tap opens directly (if has files)
+                    const itemNum = currentIssueItems[idx]?.number;
+                    if (isMobile() || isTouchDevice) {
+                        const key = `${currentIssueNumber}-${itemNum}`;
+                        if (itemFiles[key]) {
+                            setTimeout(() => {
+                                openAllFilePanes(itemNum);
+                            }, 150);
+                        }
+                    }
 
                     // Clear previous files
                     while (filesColumn.children.length > 1) {
                         filesColumn.removeChild(filesColumn.lastChild);
                     }
 
-                    // Get the item number
-                    const itemNum = currentIssueItems[idx]?.number;
                     selectedItemNum = itemNum;
 
                     // Check if this item has files
@@ -5608,8 +6183,8 @@ contents.`
                                 border-radius: 6px;
                                 cursor: pointer;
                                 transition: all 0.3s ease;
-                                border: 1px solid ${themeFaded30};
-                                background: ${themeFaded08};
+                                border: 1px solid ${fileFaded30};
+                                background: ${fileFaded08};
                             `;
 
                             const fileIcon = document.createElement('span');
@@ -5625,7 +6200,7 @@ contents.`
                             const fileName = document.createElement('span');
                             fileName.style.cssText = `
                                 font-size: 0.75rem;
-                                color: ${themeFaded85};
+                                color: ${fileFaded85};
                                 font-weight: 600;
                                 flex: 1;
                                 letter-spacing: 0.05em;
@@ -5639,11 +6214,11 @@ contents.`
                             fileRow.addEventListener('click', (e) => {
                                 e.stopPropagation();
                                 filesColumn.querySelectorAll('[data-file-id]').forEach(el => {
-                                    el.style.background = themeFaded08;
-                                    el.style.border = `1px solid ${themeFaded30}`;
+                                    el.style.background = fileFaded08;
+                                    el.style.border = `1px solid ${fileFaded30}`;
                                 });
-                                fileRow.style.background = themeFaded20;
-                                fileRow.style.border = `1px solid ${themeFaded70}`;
+                                fileRow.style.background = fileFaded20;
+                                fileRow.style.border = `1px solid ${fileFaded70}`;
 
                                 // On mobile: single tap opens directly
                                 if (isMobile() || isTouchDevice) {
@@ -5663,14 +6238,14 @@ contents.`
                             // Hover effect
                             fileRow.addEventListener('mouseover', () => {
                                 if (!fileRow.style.background.includes('0.2')) {
-                                    fileRow.style.background = themeFaded12;
-                                    fileRow.style.filter = `drop-shadow(0 0 8px ${themeFaded30})`;
+                                    fileRow.style.background = fileFaded12;
+                                    fileRow.style.filter = `drop-shadow(0 0 8px ${fileFaded30})`;
                                 }
                             });
 
                             fileRow.addEventListener('mouseout', () => {
                                 if (!fileRow.style.background.includes('0.2')) {
-                                    fileRow.style.background = themeFaded08;
+                                    fileRow.style.background = fileFaded08;
                                     fileRow.style.filter = 'none';
                                 }
                             });
@@ -5690,7 +6265,19 @@ contents.`
                         filesColumn.appendChild(emptyFile);
                     }
                 });
-            });;
+
+                // Double-click to open all files (desktop only)
+                row.addEventListener('dblclick', (e) => {
+                    e.stopPropagation();
+                    if (isMobile() || isTouchDevice) return;
+
+                    const itemNum = currentIssueItems[idx]?.number;
+                    const key = `${currentIssueNumber}-${itemNum}`;
+                    if (itemFiles[key]) {
+                        openAllFilePanes(itemNum);
+                    }
+                });
+            });
             
             const emptyFile = document.createElement('div');
             emptyFile.style.cssText = `
@@ -5712,13 +6299,110 @@ contents.`
 
         function reorganizeAsGallery(container) {
             console.log('reorganizeAsGallery called');
-            const items = Array.from(container.querySelectorAll('.folder-item'));
-            console.log('Found items:', items.length);
-            if (items.length === 0) {
+
+            // Check if we're on main desktop - use DOM check (paneFoldersContainer only exists in issues)
+            const isMainDesktop = !document.getElementById('paneFoldersContainer');
+
+            // For main desktop, build gallery from global items array
+            if (isMainDesktop) {
+                container.innerHTML = '';
+                container.style.cssText = `
+                    display: grid;
+                    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                    gap: 8px;
+                    padding: 20px;
+                    overflow-y: auto;
+                `;
+
+                // Use global items array (filter to issues 1-10)
+                const issueItems = items.filter(item => typeof item.number === 'number' && item.number >= 1 && item.number <= 10);
+                console.log('Building gallery from global items array, count:', issueItems.length);
+
+                issueItems.forEach((itemData, i) => {
+                    const galleryItem = document.createElement('div');
+                    galleryItem.className = 'folder-item';
+                    galleryItem.dataset.number = itemData.number;
+                    galleryItem.dataset.issue = itemData.number;
+                    galleryItem.style.cssText = `
+                        position: relative !important;
+                        left: auto !important;
+                        top: auto !important;
+                        aspect-ratio: 1;
+                        border-radius: 8px;
+                        overflow: hidden;
+                        background: rgba(0, 0, 0, 0.1);
+                        border: 2px solid rgba(0, 0, 0, 0.1);
+                        cursor: pointer;
+                    `;
+                    galleryItem.style.animationDelay = `${i * 0.03}s`;
+
+                    // Create icon
+                    const icon = document.createElement('div');
+                    icon.className = 'folder-icon';
+                    icon.style.cssText = `
+                        width: 100%;
+                        height: 100%;
+                        min-width: 100%;
+                        min-height: 100%;
+                        background-image: url('${itemData.imageUrl}');
+                        background-size: cover;
+                        background-position: center;
+                        background-color: #666;
+                        border-radius: 0;
+                    `;
+
+                    // Create label
+                    const label = document.createElement('div');
+                    label.className = 'folder-label';
+                    label.style.cssText = `
+                        position: absolute !important;
+                        bottom: 0 !important;
+                        left: 0 !important;
+                        right: 0 !important;
+                        top: auto !important;
+                        transform: none !important;
+                        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+                        padding: 20px 8px 8px;
+                        text-align: center;
+                        color: white;
+                    `;
+                    label.innerHTML = `
+                        <span class="folder-number" style="font-size: 0.65rem; display: block; opacity: 0.8;">ISSUE ${itemData.number}</span>
+                        <span class="folder-title" style="font-size: 0.8rem;">${itemData.title}</span>
+                    `;
+
+                    galleryItem.appendChild(icon);
+                    galleryItem.appendChild(label);
+
+                    // Hover effect
+                    galleryItem.addEventListener('mouseover', () => {
+                        galleryItem.style.transform = 'scale(1.03)';
+                        galleryItem.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.3)';
+                    });
+                    galleryItem.addEventListener('mouseout', () => {
+                        galleryItem.style.transform = 'scale(1)';
+                        galleryItem.style.boxShadow = 'none';
+                    });
+
+                    // Click to open issue
+                    galleryItem.addEventListener('click', () => {
+                        openIssue(itemData.number);
+                    });
+
+                    container.appendChild(galleryItem);
+                });
+
+                console.log('Desktop gallery reorganization complete');
+                return;
+            }
+
+            // For issues, use currentIssueItems array
+            console.log('Building gallery from currentIssueItems, count:', currentIssueItems.length);
+            if (currentIssueItems.length === 0) {
                 console.error('No items found for gallery');
                 return;
             }
-            
+
             // Clear container
             container.innerHTML = '';
             
@@ -5791,8 +6475,7 @@ contents.`
             }
             
             // Add all items to thumbnails with proportional sizing
-            items.forEach((item, index) => {
-                const itemData = currentIssueItems[index];
+            currentIssueItems.forEach((itemData, index) => {
                 if (!itemData) return;
                 
                 // Get image URL from currentIssueItems
@@ -5995,15 +6678,18 @@ contents.`
             // Close the issue description panel
             closeIssueDescriptionPanel();
 
+            // Views panel stays visible on desktop - don't close it
+
             // Reset to neutral desktop theme
             restoreNeutralTheme();
 
-            // Reset view mode to icons
-            currentViewMode = 'icons';
+            // Keep the current view mode - don't reset it
+            // The selected view will be applied when opening the next issue
+            // Update button states to reflect current mode
             const viewButtons = document.querySelectorAll('.view-icon-btn');
             viewButtons.forEach(btn => {
                 btn.classList.remove('active');
-                if (btn.dataset.mode === 'icons') {
+                if (btn.dataset.mode === currentViewMode) {
                     btn.classList.add('active');
                 }
             });
@@ -6068,6 +6754,12 @@ contents.`
             if (statusBar) {
                 statusBar.style.background = '#F2F3F5';
                 statusBar.style.borderBottomColor = 'rgba(11, 11, 13, 0.08)';
+            }
+
+            // Clear issue date display
+            const issueDateDisplay = document.getElementById('issueDateDisplay');
+            if (issueDateDisplay) {
+                issueDateDisplay.textContent = '';
             }
 
             // Reset CSS variables to neutral desktop colors
@@ -7765,9 +8457,34 @@ contents.`
                 return;
             }
 
+            // Auto-minimize the description panel when opening any item
+            const descPanel = document.querySelector('.issue-description-panel');
+            if (descPanel && !descPanel.classList.contains('minimized')) {
+                const toggleBtn = descPanel.querySelector('.panel-toggle-btn');
+                if (toggleBtn) {
+                    toggleIssueDescriptionPanel(descPanel, toggleBtn);
+                }
+            }
+
             // Get viewport dimensions for positioning
             const viewportWidth = window.innerWidth;
             const viewportHeight = window.innerHeight;
+
+            // If only one file, center it on screen
+            if (files.length === 1) {
+                const file = files[0];
+                // Use a default size for centering calculation
+                const defaultWidth = 240;
+                const defaultHeight = 200;
+
+                const position = {
+                    x: (viewportWidth - defaultWidth) / 2,
+                    y: (viewportHeight - defaultHeight) / 2 - 20,
+                    z: 10010
+                };
+                createFloatingPanelAtPosition(file, itemNumber, position);
+                return;
+            }
 
             // Pre-defined artistic positions - "messy but intentional" editorial layout
             // Positions are percentages of viewport - creates scattered but curated look
@@ -8925,10 +9642,12 @@ contents.`
             }
 
             // Add touch listeners to both header AND entire panel for long-press drag
-            header.addEventListener('touchstart', handlePanelTouchStart, { passive: true });
-            header.addEventListener('touchmove', handlePanelTouchMove, { passive: false });
-            header.addEventListener('touchend', handlePanelTouchEnd);
-            header.addEventListener('touchcancel', handlePanelTouchCancel);
+            if (header) {
+                header.addEventListener('touchstart', handlePanelTouchStart, { passive: true });
+                header.addEventListener('touchmove', handlePanelTouchMove, { passive: false });
+                header.addEventListener('touchend', handlePanelTouchEnd);
+                header.addEventListener('touchcancel', handlePanelTouchCancel);
+            }
 
             // Also add to entire panel for long-press anywhere
             element.addEventListener('touchstart', handlePanelTouchStart, { passive: true });
@@ -8937,27 +9656,29 @@ contents.`
             element.addEventListener('touchcancel', handlePanelTouchCancel);
 
             // Dragging from header (mouse for desktop)
-            header.addEventListener('mousedown', (e) => {
-                // On tablet with scrolling content, disable dragging - let user scroll instead
-                if (isTabletWithScrolling()) return;
+            if (header) {
+                header.addEventListener('mousedown', (e) => {
+                    // On tablet with scrolling content, disable dragging - let user scroll instead
+                    if (isTabletWithScrolling()) return;
 
-                // Get actual screen position using getBoundingClientRect (works for both relative and fixed)
-                const rect = element.getBoundingClientRect();
+                    // Get actual screen position using getBoundingClientRect (works for both relative and fixed)
+                    const rect = element.getBoundingClientRect();
 
-                draggedElement = element;
-                dragOffsetX = e.clientX - rect.left;
-                dragOffsetY = e.clientY - rect.top;
-                hasDraggedPanel = false;
+                    draggedElement = element;
+                    dragOffsetX = e.clientX - rect.left;
+                    dragOffsetY = e.clientY - rect.top;
+                    hasDraggedPanel = false;
 
-                element.style.cursor = 'grabbing';
+                    element.style.cursor = 'grabbing';
 
-                // Bring panel to top when clicking
-                maxZIndex += 10;
-                element.style.zIndex = maxZIndex;
+                    // Bring panel to top when clicking
+                    maxZIndex += 10;
+                    element.style.zIndex = maxZIndex;
 
-                document.addEventListener('mousemove', dragElement);
-                document.addEventListener('mouseup', stopDragging);
-            });
+                    document.addEventListener('mousemove', dragElement);
+                    document.addEventListener('mouseup', stopDragging);
+                });
+            }
 
             // Resizing from edges
             const resizeHandles = element.querySelectorAll('.resize-handle');
@@ -9627,8 +10348,8 @@ contents.`
             const paneContent = document.getElementById('paneContent');
             if (!paneContent) return;
 
-            // Clear previous content
-            paneContent.innerHTML = '<div class="pane-folders-container mode-icons" id="paneFoldersContainer"></div>';
+            // Clear previous content - use current view mode
+            paneContent.innerHTML = `<div class="pane-folders-container mode-${currentViewMode}" id="paneFoldersContainer"></div>`;
 
             // Wait for pane to render, then populate
             setTimeout(() => {

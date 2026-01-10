@@ -148,6 +148,26 @@ body.issue-7-active .gallery-thumbnail-item > div,
     50% { transform: translateY(-15px); }
 }
 
+/* === LIST & COLUMNS MODE === */
+/* Folder-item styles are now unified in view_modes.css */
+/* Issue-specific theming for hover/selected states only */
+body.issue-7-active .pane-folders-container.mode-list .folder-item:hover,
+body.issue-7-active .pane-folders-container.mode-columns .folder-item:hover {
+    background: rgba(26, 26, 26, 0.08) !important;
+}
+
+/* Selected folder-icon styling for Issue 7 - blue accent */
+body.issue-7-active .folder-item.selected .folder-icon {
+    border-color: #0072CE !important;
+    box-shadow: 0 3px 8px rgba(0, 114, 206, 0.3),
+                0 0 0 3px #0072CE !important;
+}
+
+body.issue-7-active .pane-folders-container.mode-list .folder-item.selected,
+body.issue-7-active .pane-folders-container.mode-columns .folder-item.selected {
+    background: rgba(0, 114, 206, 0.2) !important;
+}
+
 /* ========================================
    AUDIO PANEL - Issue 7 Theme
    British mod aesthetic - Matching letterprint panel style
