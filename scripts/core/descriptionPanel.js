@@ -1,0 +1,68 @@
+// ------------------------------------------------------------
+// descriptionPanel.js
+// Issue description panel functions
+// Lines 3059-3120 from script-old.js
+// ------------------------------------------------------------
+
+// Issue Description Panel Functions
+function createIssueDescriptionPanel(issueNumber) {
+    // Remove existing panel if any
+    const existingPanel = document.querySelector('.issue-description-panel');
+    if (existingPanel) {
+        existingPanel.remove();
+    }
+
+    const issueData = issueDescriptions[issueNumber];
+    if (!issueData) return;
+
+    const panel = document.createElement('div');
+    panel.className = 'issue-description-panel';
+    panel.id = 'issue-description-panel';
+
+    panel.innerHTML = `
+        <div class="panel-header">
+            <button class="panel-toggle-btn" title="Minimize">−</button>
+            <span class="panel-title">${issueData.title}</span>
+        </div>
+        <div class="panel-body">
+            <p>${issueData.description}</p>
+        </div>
+        <div class="resize-handle right"></div>
+        <div class="resize-handle bottom"></div>
+        <div class="resize-handle corner"><svg class="resize-grip-svg" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 1L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 6L6 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 11L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 15L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    `;
+
+    // Add to floating panels container
+    const container = document.getElementById('floatingPanelsContainer');
+    if (container) {
+        container.appendChild(panel);
+    } else {
+        document.body.appendChild(panel);
+    }
+
+    // Toggle button functionality
+    const toggleBtn = panel.querySelector('.panel-toggle-btn');
+    toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleIssueDescriptionPanel(panel, toggleBtn);
+    });
+
+    // Make draggable
+    makeElementDraggable(panel);
+
+    return panel;
+}
+
+function toggleIssueDescriptionPanel(panel, toggleBtn) {
+    const isMinimized = panel.classList.toggle('minimized');
+    toggleBtn.textContent = isMinimized ? '+' : '−';
+    toggleBtn.title = isMinimized ? 'Expand' : 'Minimize';
+}
+
+function closeIssueDescriptionPanel() {
+    const panel = document.querySelector('.issue-description-panel');
+    if (panel) {
+        panel.remove();
+    }
+}
+
