@@ -664,11 +664,20 @@ function displayFilesInColumnsMode(itemNumber, containerSelector) {
     filesColumn.appendChild(fileGrid);
 }
 
+// Track currently open item number
+let currentOpenItemNumber = null;
+
 function openAllFilePanes(itemNumber) {
     const key = `${currentIssueNumber}-${itemNumber}`;
     const files = itemFiles[key];
     if (!files) {
         console.log(`No files found for issue ${currentIssueNumber}, item ${itemNumber}`);
+        return;
+    }
+
+    // Check if this is a small text panel item - show in description panel instead
+    if (isSmallTextPanelItem(currentIssueNumber, itemNumber)) {
+        showItemInDescriptionPanel(currentIssueNumber, itemNumber);
         return;
     }
 
@@ -678,6 +687,15 @@ function openAllFilePanes(itemNumber) {
         console.log(`Panels for item ${itemNumber} already open`);
         return;
     }
+
+    // Track the currently open item
+    currentOpenItemNumber = itemNumber;
+
+    // Get item name from the first file or issue contents
+    const itemName = files[0]?.name || `Item ${itemNumber}`;
+
+    // Update the pane title breadcrumb to show item
+    updatePaneTitleBreadcrumb(currentIssueNumber, itemNumber, itemName);
 
     // Auto-minimize the description panel when opening any item
     const descPanel = document.querySelector('.issue-description-panel');

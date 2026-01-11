@@ -435,6 +435,36 @@ html, body {
     cursor: default;
 }
 
+/* Pane breadcrumb navigation */
+.pane-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pane-breadcrumb-item {
+    transition: opacity 0.15s ease;
+}
+
+.pane-breadcrumb-item:not(.active) {
+    opacity: 0.5;
+    cursor: pointer;
+}
+
+.pane-breadcrumb-item:not(.active):hover {
+    opacity: 0.8;
+}
+
+.pane-breadcrumb-item.active {
+    opacity: 1;
+    cursor: default;
+}
+
+.pane-breadcrumb-separator {
+    opacity: 0.3;
+    font-size: 0.65rem;
+}
+
 .pane-content {
     flex: 1;
     overflow-y: auto;

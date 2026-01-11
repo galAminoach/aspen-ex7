@@ -45,7 +45,23 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
         }
     });
 
-    paneTitle.textContent = `ISSUE ${issueNumber} — ${issue.title.toUpperCase()}`;
+    // Set breadcrumb navigation in pane title
+    paneTitle.innerHTML = `
+        <span class="pane-breadcrumb">
+            <span class="pane-breadcrumb-item pane-breadcrumb-aspen" title="Return to Desktop">ASPEN</span>
+            <span class="pane-breadcrumb-separator">›</span>
+            <span class="pane-breadcrumb-item pane-breadcrumb-issue active">ISSUE ${issueNumber} — ${issue.title.toUpperCase()}</span>
+        </span>
+    `;
+
+    // Add click handler for ASPEN breadcrumb
+    const aspenBreadcrumb = paneTitle.querySelector('.pane-breadcrumb-aspen');
+    if (aspenBreadcrumb) {
+        aspenBreadcrumb.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeIssuePane();
+        });
+    }
 
     // Update issue date display in header
     const issueData = issueDescriptions[issueNumber];
