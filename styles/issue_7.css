@@ -139,13 +139,42 @@ body.issue-7-active .gallery-thumbnail-item > div,
 }
 
 /* === SCREENSAVER === */
-.screensaver-issue-7 .screensaver-folder {
-    animation: screenFloat 3s ease-in-out infinite;
+/* Issue 7: British - Refined, elegant, steady floating like paper */
+.screensaver-issue-7 {
+    background: #F0EDE5 !important;
 }
 
-@keyframes screenFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
+.screensaver-issue-7 .screensaver-folder {
+    animation: screen7ElegantFloat 4s ease-in-out infinite;
+}
+
+/* Alternating timing for refined wave effect */
+.screensaver-issue-7 .screensaver-folder:nth-child(odd) {
+    animation-delay: 0.5s;
+}
+
+@keyframes screen7ElegantFloat {
+    0%, 100% {
+        transform: translateY(0) perspective(800px) rotateY(0deg);
+        opacity: 1;
+    }
+    25% {
+        transform: translateY(-8px) perspective(800px) rotateY(3deg);
+        opacity: 0.95;
+    }
+    50% {
+        transform: translateY(-15px) perspective(800px) rotateY(0deg);
+        opacity: 0.9;
+    }
+    75% {
+        transform: translateY(-8px) perspective(800px) rotateY(-3deg);
+        opacity: 0.95;
+    }
+}
+
+/* Enhanced dog-ear fold shadow */
+.screensaver-issue-7 .screensaver-folder .folder-icon {
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12) !important;
 }
 
 /* === LIST & COLUMNS MODE === */

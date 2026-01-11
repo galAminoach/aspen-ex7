@@ -44,6 +44,7 @@ MODULES=(
     "$SCRIPTS_DIR/core/issuePaneClose.js"
     "$SCRIPTS_DIR/features/fileSystem.js"
     "$SCRIPTS_DIR/features/filePreview.js"
+    "$SCRIPTS_DIR/features/ambientBehaviors.js"
     "$SCRIPTS_DIR/features/screensaver.js"
     "$SCRIPTS_DIR/features/uiEffects.js"
     "$SCRIPTS_DIR/core/initialization.js"

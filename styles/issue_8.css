@@ -177,15 +177,74 @@ body.issue-8-active .gallery-thumbnail-item > div,
 }
 
 /* === SCREENSAVER === */
-.screensaver-issue-8 .screensaver-folder {
-    animation: screenWobble 0.8s ease-in-out infinite;
+/* Issue 8: Fluxus - Chaotic, unpredictable, playful random movements */
+.screensaver-issue-8 {
+    background: #E8D5B7 !important;
 }
 
-@keyframes screenWobble {
-    0%, 100% { transform: rotate(0deg) scale(1); }
-    25% { transform: rotate(3deg) scale(1.05); }
-    50% { transform: rotate(-3deg) scale(0.95); }
-    75% { transform: rotate(2deg) scale(1.02); }
+.screensaver-issue-8 .screensaver-folder {
+    animation: screen8ChaoticWobble 1.2s ease-in-out infinite;
+}
+
+/* Random timing offsets for chaotic feel */
+.screensaver-issue-8 .screensaver-folder:nth-child(5n+1) {
+    animation-duration: 0.9s;
+    animation-delay: 0s;
+}
+.screensaver-issue-8 .screensaver-folder:nth-child(5n+2) {
+    animation-duration: 1.4s;
+    animation-delay: 0.2s;
+}
+.screensaver-issue-8 .screensaver-folder:nth-child(5n+3) {
+    animation-duration: 0.7s;
+    animation-delay: 0.1s;
+}
+.screensaver-issue-8 .screensaver-folder:nth-child(5n+4) {
+    animation-duration: 1.1s;
+    animation-delay: 0.3s;
+}
+.screensaver-issue-8 .screensaver-folder:nth-child(5n+5) {
+    animation-duration: 0.8s;
+    animation-delay: 0.15s;
+}
+
+@keyframes screen8ChaoticWobble {
+    0%, 100% {
+        transform: rotate(0deg) scale(1) skewX(0deg);
+    }
+    15% {
+        transform: rotate(5deg) scale(1.08) skewX(2deg);
+    }
+    30% {
+        transform: rotate(-4deg) scale(0.92) skewX(-3deg);
+    }
+    50% {
+        transform: rotate(3deg) scale(1.05) skewX(1deg);
+    }
+    70% {
+        transform: rotate(-6deg) scale(0.95) skewX(-2deg);
+    }
+    85% {
+        transform: rotate(2deg) scale(1.03) skewX(1deg);
+    }
+}
+
+/* COPY stamp appears on some screensaver folders */
+.screensaver-issue-8 .screensaver-folder:nth-child(3n) .folder-icon::after {
+    content: 'COPY';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-12deg);
+    padding: 4px 12px;
+    border: 2px solid rgba(220, 38, 38, 0.6);
+    border-radius: 4px;
+    color: rgba(220, 38, 38, 0.6);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    pointer-events: none;
+    z-index: 10;
 }
 
 /* === ISSUE 8 FILE PANELS - Dashed Border Style === */

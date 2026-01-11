@@ -254,10 +254,29 @@ function createFloatingPanelForDocument(doc, docId) {
 let currentIssueItems = [];
 let currentIssueNumber = null;
 
+// ============================================
 // ISSUE THEMES - Complete visual identity for each issue
+// ============================================
+// Each issue has TWO types of properties:
+//
+// 1. VISUAL IDENTITY (colors, particles, etc.)
+//    - These define what the issue LOOKS like
+//
+// 2. BEHAVIORAL IDENTITY (movement, rhythm, personality)
+//    - These define how the issue FEELS/MOVES
+//    - Implemented in ambientBehaviors.js
+// ============================================
+
 const issueThemes = {
-    1: { // Black Box - Bold monochrome with blue accent
+    // ════════════════════════════════════════════════════════════
+    // ISSUE 1: BLACK BOX
+    // ════════════════════════════════════════════════════════════
+    // Visual: Bold monochrome, hard edges, brutalist
+    // Behavior: Mechanical precision - like a machine
+    // Movement feels: Sharp, deliberate, controlled, no randomness
+    1: {
         name: 'Black Box',
+        // Visual Identity
         primaryColor: '#FFFFFF',
         secondaryColor: '#000000',
         accentColor: '#126DFF',
@@ -266,11 +285,22 @@ const issueThemes = {
         hoverGlow: 'rgba(255, 255, 255, 0.9)',
         selectedGlow: 'rgba(18, 109, 255, 1)',
         particleColors: ['rgba(255, 255, 255, 0.08)', 'rgba(18, 109, 255, 0.1)', 'rgba(255, 255, 255, 0.06)'],
+        // Behavioral Identity
         animationSpeed: 'slow',
-        animationStyle: 'sharp'
+        animationStyle: 'sharp',
+        behaviorDescription: 'Mechanical precision - sharp, deliberate, no randomness',
+        movementCharacter: 'machine'
     },
-    2: { // White Box - Paper whites, warm gray, faint graphite
+
+    // ════════════════════════════════════════════════════════════
+    // ISSUE 2: WHITE BOX
+    // ════════════════════════════════════════════════════════════
+    // Visual: Paper whites, warm gray, archival aesthetic
+    // Behavior: Scholarly stillness - like pages settling
+    // Movement feels: Gentle, quiet, contemplative, paper-like
+    2: {
         name: 'White Box',
+        // Visual Identity
         primaryColor: '#4A4A4A',
         secondaryColor: '#FAFAF8',
         accentColor: '#B8B8B0',
@@ -279,11 +309,22 @@ const issueThemes = {
         hoverGlow: 'rgba(74, 74, 74, 0.15)',
         selectedGlow: 'rgba(184, 184, 176, 0.4)',
         particleColors: ['rgba(184, 184, 176, 0.06)', 'rgba(74, 74, 74, 0.04)', 'rgba(200, 200, 196, 0.05)'],
+        // Behavioral Identity
         animationSpeed: 'gentle',
-        animationStyle: 'soft'
+        animationStyle: 'soft',
+        behaviorDescription: 'Scholarly stillness - gentle settling, paper-like quiet',
+        movementCharacter: 'paper'
     },
-    3: { // Pop Art - Saturated CMYK, loud retail colors
+
+    // ════════════════════════════════════════════════════════════
+    // ISSUE 3: POP ART
+    // ════════════════════════════════════════════════════════════
+    // Visual: Saturated CMYK, comic book explosions
+    // Behavior: Comic energy - like a comic book panel
+    // Movement feels: Snappy, explosive, POW! BAM!, attention-grabbing
+    3: {
         name: 'Pop Art',
+        // Visual Identity
         primaryColor: '#FF006E',
         secondaryColor: '#00D9FF',
         accentColor: '#FFED00',
@@ -292,11 +333,22 @@ const issueThemes = {
         hoverGlow: 'rgba(255, 0, 110, 0.9)',
         selectedGlow: 'rgba(255, 237, 0, 0.9)',
         particleColors: ['rgba(0, 217, 255, 0.2)', 'rgba(255, 0, 110, 0.2)', 'rgba(255, 237, 0, 0.18)'],
+        // Behavioral Identity
         animationSpeed: 'fast',
-        animationStyle: 'pop'
+        animationStyle: 'pop',
+        behaviorDescription: 'Comic energy - snappy, explosive, attention-grabbing',
+        movementCharacter: 'comic'
     },
-    4: { // McLuhan - White/black + signal accents (cobalt, yellow, phosphor green)
+
+    // ════════════════════════════════════════════════════════════
+    // ISSUE 4: McLUHAN
+    // ════════════════════════════════════════════════════════════
+    // Visual: Terminal green, phosphor glow, circuit board
+    // Behavior: Digital glitch - like a CRT monitor
+    // Movement feels: Glitchy, scanlines, digital artifacts, stuttering
+    4: {
         name: 'McLuhan',
+        // Visual Identity
         primaryColor: '#00FF41',
         secondaryColor: '#0047AB',
         accentColor: '#FFED00',
@@ -305,11 +357,22 @@ const issueThemes = {
         hoverGlow: 'rgba(0, 255, 65, 0.7)',
         selectedGlow: 'rgba(0, 71, 171, 0.8)',
         particleColors: ['rgba(0, 255, 65, 0.12)', 'rgba(0, 71, 171, 0.1)', 'rgba(255, 237, 0, 0.1)'],
+        // Behavioral Identity
         animationSpeed: 'glitchy',
-        animationStyle: 'digital'
+        animationStyle: 'digital',
+        behaviorDescription: 'Digital glitch - terminal aesthetics, scan line artifacts',
+        movementCharacter: 'terminal'
     },
-    5: { // Minimalism - Pure white + hairline black + neutral grays
+
+    // ════════════════════════════════════════════════════════════
+    // ISSUE 5: MINIMALISM
+    // ════════════════════════════════════════════════════════════
+    // Visual: Pure white, hairline black, mathematical grid
+    // Behavior: Grid precision - like a blueprint
+    // Movement feels: Mathematical, aligned, measured, intentional
+    5: {
         name: 'Minimalism',
+        // Visual Identity
         primaryColor: '#000000',
         secondaryColor: '#A8A8A8',
         accentColor: '#FFFFFF',
@@ -318,11 +381,22 @@ const issueThemes = {
         hoverGlow: 'rgba(0, 0, 0, 0.15)',
         selectedGlow: 'rgba(168, 168, 168, 0.3)',
         particleColors: ['rgba(0, 0, 0, 0.03)', 'rgba(168, 168, 168, 0.04)', 'rgba(230, 230, 230, 0.05)'],
+        // Behavioral Identity
         animationSpeed: 'precise',
-        animationStyle: 'geometric'
+        animationStyle: 'geometric',
+        behaviorDescription: 'Grid precision - mathematical, aligned, measured',
+        movementCharacter: 'blueprint'
     },
-    6: { // Performance - Off-white, kraft, stamps (red/blue), photocopy gray
+
+    // ════════════════════════════════════════════════════════════
+    // ISSUE 6: PERFORMANCE ART
+    // ════════════════════════════════════════════════════════════
+    // Visual: Off-white kraft, red/blue stamps, photocopy gray
+    // Behavior: Theatrical presence - like a stage performance
+    // Movement feels: Dramatic, expressive, spotlight moments
+    6: {
         name: 'Performance Art',
+        // Visual Identity
         primaryColor: '#D93025',
         secondaryColor: '#4285F4',
         accentColor: '#665544',
@@ -331,11 +405,22 @@ const issueThemes = {
         hoverGlow: 'rgba(217, 48, 37, 0.6)',
         selectedGlow: 'rgba(66, 133, 244, 0.7)',
         particleColors: ['rgba(217, 48, 37, 0.1)', 'rgba(66, 133, 244, 0.08)', 'rgba(102, 85, 68, 0.06)'],
+        // Behavioral Identity
         animationSpeed: 'dramatic',
-        animationStyle: 'theatrical'
+        animationStyle: 'theatrical',
+        behaviorDescription: 'Theatrical presence - dramatic, expressive, spotlight moments',
+        movementCharacter: 'stage'
     },
-    7: { // British - Mod brights + muted print-era tones
+
+    // ════════════════════════════════════════════════════════════
+    // ISSUE 7: BRITISH
+    // ════════════════════════════════════════════════════════════
+    // Visual: Mod brights, muted print-era tones, dog-ear fold
+    // Behavior: Refined floating - like paper in gentle wind
+    // Movement feels: Elegant, dignified, effortless lift
+    7: {
         name: 'British',
+        // Visual Identity
         primaryColor: '#E6332A',
         secondaryColor: '#0072CE',
         accentColor: '#FFD300',
@@ -344,11 +429,22 @@ const issueThemes = {
         hoverGlow: 'rgba(230, 51, 42, 0.5)',
         selectedGlow: 'rgba(0, 114, 206, 0.6)',
         particleColors: ['rgba(230, 51, 42, 0.08)', 'rgba(0, 114, 206, 0.1)', 'rgba(255, 211, 0, 0.08)'],
+        // Behavioral Identity
         animationSpeed: 'refined',
-        animationStyle: 'elegant'
+        animationStyle: 'elegant',
+        behaviorDescription: 'Refined floating - elegant, dignified, effortless lift',
+        movementCharacter: 'wind'
     },
-    8: { // Fluxus - Manila tan, black ink, rubber-stamp red/blue
+
+    // ════════════════════════════════════════════════════════════
+    // ISSUE 8: FLUXUS
+    // ════════════════════════════════════════════════════════════
+    // Visual: Manila tan, black ink, rubber-stamp aesthetic
+    // Behavior: Playful chaos - like a xerox machine gone wild
+    // Movement feels: Random, wobbling, copy errors, playful
+    8: {
         name: 'Fluxus',
+        // Visual Identity
         primaryColor: '#000000',
         secondaryColor: '#D93025',
         accentColor: '#4285F4',
@@ -357,11 +453,22 @@ const issueThemes = {
         hoverGlow: 'rgba(0, 0, 0, 0.5)',
         selectedGlow: 'rgba(217, 48, 37, 0.7)',
         particleColors: ['rgba(0, 0, 0, 0.12)', 'rgba(217, 48, 37, 0.15)', 'rgba(66, 133, 244, 0.12)'],
+        // Behavioral Identity
         animationSpeed: 'chaotic',
-        animationStyle: 'playful'
+        animationStyle: 'playful',
+        behaviorDescription: 'Playful chaos - xerox wobble, random stamps, copy errors',
+        movementCharacter: 'xerox'
     },
-    9: { // Psychedelic - SOLID BLUE background (ORIGINAL)
+
+    // ════════════════════════════════════════════════════════════
+    // ISSUE 9: PSYCHEDELIC
+    // ════════════════════════════════════════════════════════════
+    // Visual: Neon colors on blue, liquid blob shapes
+    // Behavior: Liquid flow - like lava lamp blobs
+    // Movement feels: Swimming, morphing, pulsing, hypnotic waves
+    9: {
         name: 'Psychedelic',
+        // Visual Identity
         primaryColor: '#00FF00',
         secondaryColor: '#FF00FF',
         accentColor: '#00FFFF',
@@ -370,11 +477,22 @@ const issueThemes = {
         hoverGlow: 'rgba(0, 255, 0, 0.8)',
         selectedGlow: 'rgba(0, 255, 255, 0.8)',
         particleColors: ['rgba(0, 255, 0, 0.25)', 'rgba(0, 255, 255, 0.2)', 'rgba(255, 0, 255, 0.25)', 'rgba(255, 100, 0, 0.2)'],
+        // Behavioral Identity
         animationSpeed: 'psychedelic',
-        animationStyle: 'fluid'
+        animationStyle: 'fluid',
+        behaviorDescription: 'Liquid flow - morphing, pulsing, hypnotic waves',
+        movementCharacter: 'lava'
     },
-    10: { // Japanese - Paper beige, ink black, muted indigo, vermilion seal
+
+    // ════════════════════════════════════════════════════════════
+    // ISSUE 10: JAPANESE / ZEN
+    // ════════════════════════════════════════════════════════════
+    // Visual: Paper beige, ink black, vermilion seal
+    // Behavior: Zen balance - like leaves on water
+    // Movement feels: Meditative, gentle, purposeful, accepting imperfection
+    10: {
         name: 'Japanese',
+        // Visual Identity
         primaryColor: '#1A1A1A',
         secondaryColor: '#CC3333',
         accentColor: '#4A5568',
@@ -383,8 +501,11 @@ const issueThemes = {
         hoverGlow: 'rgba(204, 51, 51, 0.5)',
         selectedGlow: 'rgba(74, 85, 104, 0.6)',
         particleColors: ['rgba(26, 26, 26, 0.08)', 'rgba(204, 51, 51, 0.12)', 'rgba(74, 85, 104, 0.08)'],
+        // Behavioral Identity
         animationSpeed: 'zen',
-        animationStyle: 'balanced'
+        animationStyle: 'balanced',
+        behaviorDescription: 'Zen balance - meditative, gentle, purposeful stillness',
+        movementCharacter: 'water'
     }
 };
 

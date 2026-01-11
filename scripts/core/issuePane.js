@@ -10,6 +10,7 @@ let desktopPanelsHidden = false;
 function openIssuePane(issueNumber, skipHistoryPush = false) {
     currentIssueNumber = issueNumber;
     applyIssueTheme(issueNumber);
+
     const pane = document.getElementById('issuePane');
     const paneTitle = document.getElementById('paneTitle');
     const paneContent = document.getElementById('paneContent');

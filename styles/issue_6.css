@@ -97,13 +97,53 @@ body.issue-6-active .gallery-thumbnail-item > div,
 }
 
 /* === SCREENSAVER === */
-.screensaver-issue-6 .screensaver-folder {
-    animation: screenPulse 2s ease-in-out infinite;
+/* Issue 6: Performance Art - Dramatic, theatrical, sweeping movements */
+.screensaver-issue-6 {
+    background: #F5F2E8 !important;
 }
 
-@keyframes screenPulse {
-    0%, 100% { transform: scale(1); filter: brightness(1); }
-    50% { transform: scale(1.15); filter: brightness(1.3) saturate(1.5); }
+.screensaver-issue-6 .screensaver-folder {
+    animation: screen6TheatricalSweep 3s ease-in-out infinite;
+}
+
+/* Staggered timing for dramatic wave effect */
+.screensaver-issue-6 .screensaver-folder:nth-child(odd) {
+    animation-delay: 0.3s;
+}
+
+@keyframes screen6TheatricalSweep {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+        filter: brightness(1);
+    }
+    25% {
+        transform: scale(1.08) rotate(-2deg);
+        filter: brightness(1.1);
+    }
+    50% {
+        transform: scale(1.15) rotate(0deg);
+        filter: brightness(1.3) saturate(1.5);
+    }
+    75% {
+        transform: scale(1.08) rotate(2deg);
+        filter: brightness(1.1);
+    }
+}
+
+/* Spotlight effect on some folders */
+.screensaver-issue-6 .screensaver-folder:nth-child(3n) {
+    animation: screen6TheatricalSweep 3s ease-in-out infinite,
+               screen6Spotlight 5s ease-in-out infinite;
+}
+
+@keyframes screen6Spotlight {
+    0%, 100% {
+        box-shadow: none;
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(255, 255, 255, 0.8),
+                    0 0 80px rgba(255, 215, 0, 0.4);
+    }
 }
 
 /* === LIST & COLUMNS MODE === */

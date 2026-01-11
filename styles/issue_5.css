@@ -66,10 +66,25 @@ body.issue-5-active .gallery-thumbnail-item > div,
     box-shadow: none !important;
 }
 
+/* === AMBIENT FOLDER MOVEMENT === */
+/* Issue 5: Minimalism - Almost NO movement, just very slow synchronized breathing */
+body.issue-5-active .folder-item {
+    animation: issue5MinimalBreath 8s ease-in-out infinite;
+}
+
+/* ALL folders breathe in SYNC - no delay variation (geometric order) */
+@keyframes issue5MinimalBreath {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.01);
+    }
+}
+
 /* === HOVER ANIMATIONS === */
 .issue-5-hover:hover {
     animation: issue5HoverGeometric 3s cubic-bezier(0.45, 0, 0.55, 1) infinite !important;
-}
 
 .issue-5-hover:hover::after {
     content: '';
@@ -108,13 +123,55 @@ body.issue-5-active .gallery-thumbnail-item > div,
 }
 
 /* === SCREENSAVER === */
-.screensaver-issue-5 .screensaver-folder {
-    animation: screenZoom 4s ease-in-out infinite;
+/* Issue 5: Minimalism - Grid-based, precise, almost no movement */
+.screensaver-issue-5 {
+    background: #FFFFFF !important;
 }
 
-@keyframes screenZoom {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.3); }
+.screensaver-issue-5 .screensaver-folder {
+    animation: screen5MinimalBreath 10s ease-in-out infinite;
+}
+
+/* ALL folders in SYNC - geometric precision */
+@keyframes screen5MinimalBreath {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.02);
+        opacity: 0.95;
+    }
+}
+
+/* Subtle grid alignment feel */
+.screensaver-issue-5 .screensaver-folder .folder-icon {
+    box-shadow: none !important;
+    border: 1px solid rgba(0, 0, 0, 0.9) !important;
+}
+
+/* Measurement tick marks on folders */
+.screensaver-issue-5 .screensaver-folder .folder-icon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(
+            to right,
+            transparent 0,
+            transparent 9px,
+            rgba(0, 0, 0, 0.2) 9px,
+            rgba(0, 0, 0, 0.2) 10px
+        ) 0 0 / 100% 3px,
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 9px,
+            rgba(0, 0, 0, 0.2) 9px,
+            rgba(0, 0, 0, 0.2) 10px
+        ) 0 0 / 3px 100%;
+    background-repeat: no-repeat;
+    pointer-events: none;
 }
 
 /* === LIST & COLUMNS MODE === */

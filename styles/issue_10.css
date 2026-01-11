@@ -139,13 +139,86 @@ body.issue-10-active .gallery-thumbnail-item > div,
 }
 
 /* === SCREENSAVER === */
-.screensaver-issue-10 .screensaver-folder {
-    animation: screenZenFade 5s ease-in-out infinite;
+/* Issue 10: Japanese/Asian - Zen, smooth, flowing like calligraphy brush */
+.screensaver-issue-10 {
+    background: #E8DCC8 !important;
 }
 
-@keyframes screenZenFade {
-    0%, 100% { opacity: 1; transform: translateX(0); }
-    50% { opacity: 0.5; transform: translateX(-10px); }
+.screensaver-issue-10 .screensaver-folder {
+    animation: screen10ZenFlow 6s ease-in-out infinite;
+}
+
+/* Gentle staggered delays for zen wave effect */
+.screensaver-issue-10 .screensaver-folder:nth-child(odd) {
+    animation-delay: 0.8s;
+}
+
+@keyframes screen10ZenFlow {
+    0%, 100% {
+        opacity: 1;
+        transform: translateX(0) translateY(0) scale(1);
+    }
+    25% {
+        opacity: 0.9;
+        transform: translateX(-5px) translateY(-3px) scale(1.01);
+    }
+    50% {
+        opacity: 0.6;
+        transform: translateX(-10px) translateY(0) scale(0.99);
+    }
+    75% {
+        opacity: 0.85;
+        transform: translateX(-5px) translateY(3px) scale(1);
+    }
+}
+
+/* Paper texture on screensaver folders */
+.screensaver-issue-10 .screensaver-folder .folder-icon {
+    background-color: rgba(250, 248, 245, 1);
+    box-shadow: 0 2px 6px rgba(26, 26, 26, 0.08),
+                0 1px 3px rgba(26, 26, 26, 0.04) !important;
+}
+
+/* Subtle paper fiber texture */
+.screensaver-issue-10 .screensaver-folder .folder-icon::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0,
+            transparent 1px,
+            rgba(26, 26, 26, 0.02) 1px,
+            rgba(26, 26, 26, 0.02) 2px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0,
+            transparent 1px,
+            rgba(26, 26, 26, 0.015) 1px,
+            rgba(26, 26, 26, 0.015) 2px
+        );
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+
+/* Vermilion seal stamp appears on some folders */
+.screensaver-issue-10 .screensaver-folder:nth-child(4n) .folder-icon::before {
+    content: '';
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 24px;
+    height: 24px;
+    background: radial-gradient(circle,
+        rgba(220, 38, 38, 0.15) 0%,
+        rgba(220, 38, 38, 0.25) 40%,
+        rgba(220, 38, 38, 0.1) 70%,
+        transparent 100%);
+    border: 2px solid rgba(220, 38, 38, 0.4);
+    border-radius: 50%;
+    z-index: 10;
 }
 
 /* === LIST & COLUMNS MODE === */

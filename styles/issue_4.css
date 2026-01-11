@@ -91,6 +91,63 @@ body.issue-4-active .gallery-thumbnail-item > div,
     ) !important;
 }
 
+/* === AMBIENT FOLDER MOVEMENT === */
+/* Issue 4: McLuhan - Glitchy, digital, sudden displacements */
+body.issue-4-active .folder-item {
+    animation: issue4DigitalJitter 3s steps(8) infinite;
+}
+
+/* Staggered glitch timing */
+body.issue-4-active .folder-item:nth-child(6n+1) { animation-delay: 0s; }
+body.issue-4-active .folder-item:nth-child(6n+2) { animation-delay: 0.4s; }
+body.issue-4-active .folder-item:nth-child(6n+3) { animation-delay: 0.8s; }
+body.issue-4-active .folder-item:nth-child(6n+4) { animation-delay: 1.2s; }
+body.issue-4-active .folder-item:nth-child(6n+5) { animation-delay: 1.6s; }
+body.issue-4-active .folder-item:nth-child(6n+6) { animation-delay: 2s; }
+
+@keyframes issue4DigitalJitter {
+    0%, 85%, 100% {
+        transform: translate(0, 0);
+        filter: none;
+    }
+    87% {
+        transform: translate(-8px, 2px);
+        filter: drop-shadow(3px 0 0 #00FF41) drop-shadow(-3px 0 0 #0047AB);
+    }
+    89% {
+        transform: translate(10px, -3px);
+        filter: drop-shadow(-2px 0 0 #FFED00) drop-shadow(2px 0 0 #00FF41);
+    }
+    91% {
+        transform: translate(-5px, 5px);
+        filter: drop-shadow(4px 0 0 #0047AB);
+    }
+    93% {
+        transform: translate(3px, -2px);
+        filter: none;
+    }
+}
+
+/* Extra glitchy folders */
+body.issue-4-active .folder-item:nth-child(4n) {
+    animation: issue4DigitalJitter 3s steps(8) infinite,
+               issue4ChromaticSplit 5s steps(1) infinite;
+}
+
+@keyframes issue4ChromaticSplit {
+    0%, 90%, 100% {
+        filter: none;
+    }
+    92% {
+        filter: drop-shadow(5px 0 0 rgba(255, 0, 0, 0.8))
+                drop-shadow(-5px 0 0 rgba(0, 255, 255, 0.8));
+    }
+    94% {
+        filter: drop-shadow(-3px 0 0 rgba(0, 255, 0, 0.8))
+                drop-shadow(3px 0 0 rgba(255, 0, 255, 0.8));
+    }
+}
+
 /* === HOVER ANIMATIONS === */
 .issue-4-hover:hover {
     animation: issue4HoverGlitchy 0.2s steps(3) infinite !important;
@@ -128,14 +185,76 @@ body.issue-4-active .gallery-thumbnail-item > div,
 }
 
 /* === SCREENSAVER === */
-.screensaver-issue-4 .screensaver-folder {
-    animation: screenChromatic 1s steps(4) infinite;
+/* Issue 4: McLuhan - Digital glitch, stuttering, chromatic aberration */
+.screensaver-issue-4 {
+    background: #ff5900 !important;
 }
 
-@keyframes screenChromatic {
-    0%, 100% { filter: drop-shadow(0 0 0 transparent); }
-    33% { filter: drop-shadow(3px 0 0 #00FF41) drop-shadow(-3px 0 0 #0047AB); }
-    66% { filter: drop-shadow(-2px 0 0 #FFED00) drop-shadow(2px 0 0 #00FF41); }
+.screensaver-issue-4 .screensaver-folder {
+    animation: screen4DigitalGlitch 2s steps(6) infinite;
+}
+
+/* Random timing offsets for desynchronized glitch feel */
+.screensaver-issue-4 .screensaver-folder:nth-child(4n+1) { animation-delay: 0s; }
+.screensaver-issue-4 .screensaver-folder:nth-child(4n+2) { animation-delay: 0.3s; }
+.screensaver-issue-4 .screensaver-folder:nth-child(4n+3) { animation-delay: 0.6s; }
+.screensaver-issue-4 .screensaver-folder:nth-child(4n+4) { animation-delay: 0.9s; }
+
+@keyframes screen4DigitalGlitch {
+    0%, 75%, 100% {
+        filter: none;
+        transform: translate(0, 0);
+    }
+    78% {
+        filter: drop-shadow(4px 0 0 #00FF41) drop-shadow(-4px 0 0 #0047AB);
+        transform: translate(-6px, 2px);
+    }
+    82% {
+        filter: drop-shadow(-3px 0 0 #FFED00) drop-shadow(3px 0 0 #00FF41);
+        transform: translate(8px, -3px);
+    }
+    86% {
+        filter: drop-shadow(5px 0 0 #0047AB) drop-shadow(-5px 0 0 #FFED00);
+        transform: translate(-4px, 4px);
+    }
+    90% {
+        filter: none;
+        transform: translate(3px, -1px);
+    }
+}
+
+/* Scanline overlay for the whole screensaver */
+.screensaver-issue-4::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent 0,
+        transparent 2px,
+        rgba(0, 255, 65, 0.03) 2px,
+        rgba(0, 255, 65, 0.03) 4px
+    );
+    pointer-events: none;
+    animation: screen4Scanline 0.1s steps(2) infinite;
+}
+
+@keyframes screen4Scanline {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(4px); }
+}
+
+/* Random position jump on some folders */
+.screensaver-issue-4 .screensaver-folder:nth-child(3n) {
+    animation: screen4DigitalGlitch 2s steps(6) infinite,
+               screen4PositionJump 4s steps(1) infinite;
+}
+
+@keyframes screen4PositionJump {
+    0%, 85%, 100% { margin: 0; }
+    87% { margin: -10px 15px 0 0; }
+    89% { margin: 8px 0 0 -12px; }
+    91% { margin: -5px -8px 0 0; }
 }
 
 /* === LIST & COLUMNS MODE === */

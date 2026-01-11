@@ -170,6 +170,54 @@ body.issue-9-active .image-folder-item:hover {
         0 0 50px rgba(0, 255, 255, 0.3);
 }
 
+/* === AMBIENT FOLDER MOVEMENT === */
+/* Issue 9: Psychedelic - Flowing, swimming, hypnotic wave motion */
+body.issue-9-active .folder-item {
+    animation: issue9LiquidSwim 6s ease-in-out infinite;
+}
+
+/* Each folder swims at a different phase - creates wave effect */
+body.issue-9-active .folder-item:nth-child(10n+1) { animation-delay: 0s; }
+body.issue-9-active .folder-item:nth-child(10n+2) { animation-delay: 0.5s; }
+body.issue-9-active .folder-item:nth-child(10n+3) { animation-delay: 1s; }
+body.issue-9-active .folder-item:nth-child(10n+4) { animation-delay: 1.5s; }
+body.issue-9-active .folder-item:nth-child(10n+5) { animation-delay: 2s; }
+body.issue-9-active .folder-item:nth-child(10n+6) { animation-delay: 2.5s; }
+body.issue-9-active .folder-item:nth-child(10n+7) { animation-delay: 3s; }
+body.issue-9-active .folder-item:nth-child(10n+8) { animation-delay: 3.5s; }
+body.issue-9-active .folder-item:nth-child(10n+9) { animation-delay: 4s; }
+body.issue-9-active .folder-item:nth-child(10n+10) { animation-delay: 4.5s; }
+
+@keyframes issue9LiquidSwim {
+    0%, 100% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        filter: hue-rotate(0deg);
+    }
+    25% {
+        transform: translate(15px, -10px) scale(1.05) rotate(2deg);
+        filter: hue-rotate(30deg);
+    }
+    50% {
+        transform: translate(-10px, 15px) scale(0.98) rotate(-3deg);
+        filter: hue-rotate(60deg);
+    }
+    75% {
+        transform: translate(8px, 5px) scale(1.03) rotate(1deg);
+        filter: hue-rotate(30deg);
+    }
+}
+
+/* Extra trippy effect on some folders */
+body.issue-9-active .folder-item:nth-child(3n) {
+    animation: issue9LiquidSwim 6s ease-in-out infinite,
+               issue9HueShift 3s linear infinite;
+}
+
+@keyframes issue9HueShift {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+}
+
 /* === HOVER ANIMATIONS === */
 .issue-9-hover:hover {
     background: rgba(255, 255, 255, 0.08);

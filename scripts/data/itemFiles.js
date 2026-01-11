@@ -356,8 +356,9 @@ const itemFiles = {
             name: 'Box',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 400, height: 200 },
-            content: `<div class="panel-text small">
+            panelSize: { width: 560, height: 260 },
+            content: `<div class="panel-text small" style="display: flex; gap: 24px; align-items: flex-start;">
+                <img src="https://ubu.com/aspen/aspen3/images/index3illo1.gif" alt="Aspen Issue 3 Box" style="width: 160px; height: auto; flex-shrink: 0;">
                 <p><strong>Box.</strong> Hinged box, 9-1/2 by 12-1/2 by 3/4 inches. Imitates a brand-name detergent box on front and back. An ad for Verve Records is printed inside the bottom. Contains sections 2 through 11, and ads.</p>
             </div>`,
             size: 'small'

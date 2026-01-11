@@ -1,0 +1,426 @@
+/* ============================================
+   AMBIENT BEHAVIORS CSS
+   Supports the ambient animation system
+   Separates GENERAL from ISSUE-SPECIFIC behaviors
+   ============================================ */
+
+/* ============================================
+   GENERAL BEHAVIOR STYLES
+   These apply to ALL folders on the neutral desktop
+   ============================================ */
+
+.folder-item {
+    /* Enable smooth transform transitions for ambient effects */
+    transition:
+        box-shadow 0.3s ease,
+        filter 0.3s ease;
+    /* Preserve transform origin for scaling/rotation */
+    transform-origin: center center;
+    /* Enable GPU acceleration for smooth animations */
+    will-change: transform, opacity, filter;
+}
+
+/* Folder icon receives glow effects from ambient system */
+.folder-item .folder-icon {
+    transition: box-shadow 0.5s ease;
+}
+
+/* ============================================
+   ISSUE 1: BLACK BOX - Mechanical Precision
+   ============================================ */
+body.issue-1-active .folder-item {
+    /* Sharp, instant transitions for mechanical feel */
+    transition:
+        transform 0.05s steps(1),
+        box-shadow 0.1s ease,
+        filter 0.1s steps(2);
+}
+
+body.issue-1-active .folder-item .folder-icon {
+    /* Subtle white glow pulse support */
+    transition: box-shadow 0.3s ease;
+}
+
+/* Step movement indicator */
+body.issue-1-active .folder-item.step-active {
+    transition: transform 0.05s steps(1) !important;
+}
+
+/* ============================================
+   ISSUE 2: WHITE BOX - Scholarly Stillness
+   ============================================ */
+body.issue-2-active .folder-item {
+    /* Very slow, gentle transitions */
+    transition:
+        transform 1.5s cubic-bezier(0.25, 0.1, 0.25, 1),
+        opacity 0.8s ease,
+        box-shadow 1s ease;
+}
+
+/* Paper flutter opacity effect */
+body.issue-2-active .folder-item.flutter {
+    animation: paperFlutter 0.8s ease;
+}
+
+@keyframes paperFlutter {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.92; }
+}
+
+/* ============================================
+   ISSUE 3: POP ART - Comic Energy
+   ============================================ */
+body.issue-3-active .folder-item {
+    /* Snappy, energetic transitions */
+    transition:
+        transform 0.15s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+        filter 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Pop burst effect */
+body.issue-3-active .folder-item.pop-burst {
+    animation: popBurst 0.15s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes popBurst {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+/* Saturation pulse support */
+body.issue-3-active .folder-item .folder-icon {
+    transition: filter 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ============================================
+   ISSUE 4: McLUHAN - Digital Glitch
+   ============================================ */
+body.issue-4-active .folder-item {
+    /* Stepped, digital transitions */
+    transition:
+        transform 0.08s steps(3),
+        filter 0.1s steps(4),
+        box-shadow 0.2s ease;
+}
+
+/* Glitch displacement effect */
+body.issue-4-active .folder-item.glitching {
+    animation: glitchDisplace 0.08s steps(2);
+}
+
+@keyframes glitchDisplace {
+    0% { transform: translate(0, 0); filter: none; }
+    25% { transform: translate(4px, -2px); filter: hue-rotate(90deg); }
+    50% { transform: translate(-4px, 2px); filter: hue-rotate(-90deg); }
+    75% { transform: translate(2px, 4px); filter: hue-rotate(180deg); }
+    100% { transform: translate(0, 0); filter: none; }
+}
+
+/* Chromatic aberration effect */
+body.issue-4-active .folder-item.chromatic {
+    text-shadow:
+        -2px 0 rgba(255, 0, 0, 0.5),
+        2px 0 rgba(0, 255, 255, 0.5);
+}
+
+/* Scanline overlay */
+body.issue-4-active .folder-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 2px,
+        rgba(0, 255, 65, 0.03) 2px,
+        rgba(0, 255, 65, 0.03) 4px
+    );
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+body.issue-4-active .folder-item:hover::after {
+    opacity: 1;
+}
+
+/* ============================================
+   ISSUE 5: MINIMALISM - Grid Precision
+   ============================================ */
+body.issue-5-active .folder-item {
+    /* Precise, mathematical transitions */
+    transition:
+        transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1),
+        border-width 0.2s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Grid snap effect */
+body.issue-5-active .folder-item.grid-snap {
+    transition: transform 0.2s cubic-bezier(0.25, 0.1, 0.25, 1) !important;
+}
+
+/* Measurement pulse - border emphasis */
+body.issue-5-active .folder-item .folder-icon {
+    transition: border-width 0.3s ease;
+}
+
+/* ============================================
+   ISSUE 6: PERFORMANCE ART - Theatrical
+   ============================================ */
+body.issue-6-active .folder-item {
+    /* Dramatic, expressive transitions */
+    transition:
+        transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+        filter 0.5s ease,
+        box-shadow 0.4s ease;
+}
+
+/* Spotlight moment */
+body.issue-6-active .folder-item.spotlight {
+    animation: spotlightMoment 1.5s ease;
+    z-index: 100 !important;
+}
+
+@keyframes spotlightMoment {
+    0%, 100% {
+        filter: brightness(1);
+        transform: scale(1);
+    }
+    50% {
+        filter: brightness(1.15);
+        transform: scale(1.02);
+    }
+}
+
+/* Dramatic sway support */
+body.issue-6-active .folder-item .folder-icon {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* ============================================
+   ISSUE 7: BRITISH - Refined Floating
+   ============================================ */
+body.issue-7-active .folder-item {
+    /* Elegant, floating transitions */
+    transition:
+        transform 0.6s cubic-bezier(0.25, 0.1, 0.25, 1),
+        box-shadow 0.5s ease;
+    /* Enable 3D transforms for perspective tilt */
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+/* Gentle float animation */
+body.issue-7-active .folder-item.floating {
+    animation: gentleFloat 3s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+    0%, 100% { transform: translateY(0) rotateY(0deg); }
+    50% { transform: translateY(-2px) rotateY(3deg); }
+}
+
+/* ============================================
+   ISSUE 8: FLUXUS - Playful Chaos
+   ============================================ */
+body.issue-8-active .folder-item {
+    /* Chaotic, unpredictable transitions */
+    transition:
+        transform 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+        filter 0.15s ease;
+}
+
+/* Xerox wobble effect */
+body.issue-8-active .folder-item.wobbling {
+    animation: xeroxWobble 0.3s ease;
+}
+
+@keyframes xeroxWobble {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(2deg); }
+    75% { transform: rotate(-2deg); }
+}
+
+/* Copy stutter freeze */
+body.issue-8-active .folder-item.stuttering {
+    animation: copyStutter 0.1s steps(1) forwards;
+}
+
+@keyframes copyStutter {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; transform: translate(4px, 4px); }
+}
+
+/* ============================================
+   ISSUE 9: PSYCHEDELIC - Liquid Flow
+   ============================================ */
+body.issue-9-active .folder-item {
+    /* Fluid, morphing transitions */
+    transition:
+        transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1),
+        filter 0.5s ease,
+        border-radius 0.8s ease;
+}
+
+/* Continuous sine swimming */
+body.issue-9-active .folder-item {
+    animation: sineSwim 4s ease-in-out infinite;
+    animation-delay: calc(var(--folder-index, 0) * 0.3s);
+}
+
+@keyframes sineSwim {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    25% {
+        transform: translate(4px, -3px);
+    }
+    50% {
+        transform: translate(0, 3px);
+    }
+    75% {
+        transform: translate(-4px, -3px);
+    }
+}
+
+/* Hue rotation flow */
+body.issue-9-active .folder-item .folder-icon {
+    animation: hueFlow 6s linear infinite;
+    animation-delay: calc(var(--folder-index, 0) * 0.5s);
+}
+
+@keyframes hueFlow {
+    0% { filter: hue-rotate(0deg); }
+    50% { filter: hue-rotate(15deg); }
+    100% { filter: hue-rotate(0deg); }
+}
+
+/* Blob morph animation (for folder icons that support it) */
+body.issue-9-active .folder-item .folder-icon {
+    transition: border-radius 0.8s ease;
+}
+
+/* Collision flash */
+body.issue-9-active .folder-item.colliding {
+    animation: collisionFlash 0.6s ease;
+}
+
+@keyframes collisionFlash {
+    0%, 100% { filter: hue-rotate(0deg) brightness(1); }
+    25% { filter: hue-rotate(60deg) brightness(1.5); }
+    50% { filter: hue-rotate(120deg) brightness(1.8); }
+    75% { filter: hue-rotate(180deg) brightness(1.3); }
+}
+
+/* ============================================
+   ISSUE 10: JAPANESE - Zen Balance
+   ============================================ */
+body.issue-10-active .folder-item {
+    /* Meditative, slow transitions */
+    transition:
+        transform 1.2s cubic-bezier(0.25, 0.1, 0.25, 1),
+        opacity 1.5s ease,
+        box-shadow 1s ease;
+}
+
+/* Ink flow animation */
+body.issue-10-active .folder-item {
+    animation: inkFlow 8s ease-in-out infinite;
+    animation-delay: calc(var(--folder-index, 0) * 0.8s);
+}
+
+@keyframes inkFlow {
+    0%, 100% { transform: translateX(0); opacity: 1; }
+    50% { transform: translateX(1.5px); opacity: 0.97; }
+}
+
+/* Paper settle rotation */
+body.issue-10-active .folder-item.settling {
+    animation: paperSettle 3s ease-out;
+}
+
+@keyframes paperSettle {
+    0% { transform: rotate(0.5deg); }
+    50% { transform: rotate(-0.3deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* Opacity meditation breathing */
+body.issue-10-active .folder-item .folder-icon {
+    animation: opacityMeditate 10s ease-in-out infinite;
+    animation-delay: calc(var(--folder-index, 0) * 1s);
+}
+
+@keyframes opacityMeditate {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.95; }
+}
+
+/* ============================================
+   AMBIENT BEHAVIOR UTILITY CLASSES
+   ============================================ */
+
+/* Disable ambient animations during drag */
+.folder-item.dragging {
+    animation: none !important;
+    transition: none !important;
+}
+
+.folder-item.dragging .folder-icon {
+    animation: none !important;
+}
+
+/* Disable ambient during screensaver */
+.screensaver.active ~ .desktop .folder-item,
+.screensaver.active ~ .issue-pane .folder-item {
+    animation: none !important;
+}
+
+/* Performance optimization: reduce animations on low-power mode */
+@media (prefers-reduced-motion: reduce) {
+    .folder-item,
+    .folder-item .folder-icon {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ============================================
+   BEHAVIOR INDICATOR (Debug Mode)
+   ============================================ */
+.ambient-indicator {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    font-size: 11px;
+    font-family: monospace;
+    border-radius: 4px;
+    z-index: 99999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.ambient-indicator.visible {
+    opacity: 1;
+}
+
+.ambient-indicator .behavior-name {
+    font-weight: bold;
+    color: #00ff00;
+}
+
+.ambient-indicator .behavior-desc {
+    color: #aaa;
+    margin-top: 4px;
+}

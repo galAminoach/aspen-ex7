@@ -76,3 +76,50 @@
 .panel-text.small p {
     margin-bottom: 0;
 }
+
+/* === ISSUE 3: Pop Art Theme === */
+body.issue-3-active .file-panel:has(.panel-text.small),
+.issue-3-view .file-panel:has(.panel-text.small) {
+    background: #ff0088 !important;
+    border-color: #000000 !important;
+    max-width: none !important;
+}
+
+body.issue-3-active .file-panel:has(.panel-text.small) .panel-header,
+.issue-3-view .file-panel:has(.panel-text.small) .panel-header {
+    background: #ff0088 !important;
+}
+
+body.issue-3-active .file-panel:has(.panel-text.small) .panel-header-name,
+.issue-3-view .file-panel:has(.panel-text.small) .panel-header-name {
+    color: #0055FF !important;
+}
+
+body.issue-3-active .file-panel:has(.panel-text.small) .panel-control-btn.close,
+.issue-3-view .file-panel:has(.panel-text.small) .panel-control-btn.close {
+    border-color: #0055FF !important;
+}
+
+body.issue-3-active .file-panel:has(.panel-text.small) .panel-control-btn.close::before,
+body.issue-3-active .file-panel:has(.panel-text.small) .panel-control-btn.close::after,
+.issue-3-view .file-panel:has(.panel-text.small) .panel-control-btn.close::before,
+.issue-3-view .file-panel:has(.panel-text.small) .panel-control-btn.close::after {
+    background: #0055FF !important;
+}
+
+body.issue-3-active .file-panel:has(.panel-text.small) > .panel-content,
+.issue-3-view .file-panel:has(.panel-text.small) > .panel-content {
+    padding: 0 24px 24px 24px !important;
+}
+
+body.issue-3-active .panel-text.small,
+body.issue-3-active .panel-text.small p,
+.issue-3-view .panel-text.small,
+.issue-3-view .panel-text.small p {
+    color: #0055FF !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    font-style: normal !important;
+    font-size: 18px !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+}

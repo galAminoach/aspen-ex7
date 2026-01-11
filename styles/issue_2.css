@@ -85,13 +85,48 @@ body.issue-2-active .gallery-thumbnail-item > div,
 }
 
 /* === SCREENSAVER === */
-.screensaver-issue-2 .screensaver-folder {
-    animation: screenFade 3s ease-in-out infinite;
+/* Issue 2: Gentle, floating, dreamy - soft paper whites */
+.screensaver-issue-2 {
+    background: #FAFAF8 !important;
 }
 
-@keyframes screenFade {
-    0%, 100% { opacity: 1; filter: grayscale(0); }
-    50% { opacity: 0.7; filter: grayscale(0.8); }
+.screensaver-issue-2 .screensaver-folder {
+    animation: screen2GentleFloat 4s ease-in-out infinite;
+}
+
+/* Staggered delays for organic floating feel */
+.screensaver-issue-2 .screensaver-folder:nth-child(odd) {
+    animation-delay: 0.5s;
+}
+
+@keyframes screen2GentleFloat {
+    0%, 100% {
+        opacity: 1;
+        filter: grayscale(0) blur(0);
+        transform: translateY(0) scale(1);
+    }
+    25% {
+        opacity: 0.9;
+        filter: grayscale(0.2) blur(0.5px);
+        transform: translateY(-5px) scale(1.01);
+    }
+    50% {
+        opacity: 0.7;
+        filter: grayscale(0.5) blur(1px);
+        transform: translateY(0) scale(0.99);
+    }
+    75% {
+        opacity: 0.85;
+        filter: grayscale(0.3) blur(0.5px);
+        transform: translateY(3px) scale(1);
+    }
+}
+
+/* Soft inner emboss effect */
+.screensaver-issue-2 .screensaver-folder .folder-icon {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04),
+                0 2px 6px rgba(0, 0, 0, 0.02),
+                inset 0 2px 4px rgba(0, 0, 0, 0.06) !important;
 }
 
 /* === LIST & COLUMNS MODE === */
