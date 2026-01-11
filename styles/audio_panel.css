@@ -6,18 +6,32 @@
 
 /* === AUDIO PANEL FRAME - Override issue themes === */
 .file-panel:has(.audio-panel),
-.file-panel.vinyl-audio-player {
-    --panel-border-color: #2a2a2a !important;
-    border-color: #2a2a2a !important;
-    border-radius: 8px !important;
+.file-panel.vinyl-audio-player,
+.file-panel:has(.audio-player-content) {
+    --panel-border-color: transparent !important;
+    --theme-primary: transparent !important;
+    border: 0 !important;
+    border-width: 0 !important;
+    border-style: none !important;
+    border-color: transparent !important;
+    outline: 0 !important;
+    outline-width: 0 !important;
+    border-radius: 12px !important;
     overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5) !important;
 }
 
 .file-panel:has(.audio-panel) .panel-header,
-.file-panel.vinyl-audio-player .panel-header {
-    border-bottom-color: transparent !important;
+.file-panel.vinyl-audio-player .panel-header,
+.file-panel:has(.audio-player-content) .panel-header {
+    border: 0 !important;
+    border-width: 0 !important;
+    border-style: none !important;
+    border-color: transparent !important;
+    border-bottom: 0 !important;
     background: #1a1a1a !important;
-    padding: 6px 10px;
+    outline: 0 !important;
+    box-shadow: none !important;
 }
 
 .file-panel:has(.audio-panel) .panel-control-btn,
@@ -81,6 +95,8 @@
     display: flex;
     flex-direction: column;
     width: 100%;
+    max-width: 400px;
+
     height: auto;
     overflow-y: visible;
     background: #1a1a1a;
@@ -89,7 +105,6 @@
 
 .audio-panel .panel-content {
     width: 100%;
-    max-width: 100%;
     margin: 0;
     padding: 0;
 }
@@ -708,18 +723,18 @@
 body.issue-7-active .file-panel.audio-panel,
 body.issue-8-active .file-panel.audio-panel,
 body.issue-9-active .file-panel.audio-panel {
-    border-radius: 10px !important;
-    border: 1px solid #333 !important;
-    border-style: solid !important;
+    border-radius: 12px !important;
+    border: none !important;
+    outline: none !important;
     background: #1a1a1a !important;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.4) !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5) !important;
 }
 
 .file-panel.audio-panel .panel-header,
 body.issue-7-active .file-panel.audio-panel .panel-header {
     background: #1a1a1a !important;
-    border-bottom: none !important;
-    border-style: solid !important;
+    border: none !important;
+    outline: none !important;
 }
 
 .file-panel.audio-panel .panel-content {
@@ -964,9 +979,10 @@ body.issue-7-active .file-panel.audio-panel .panel-header {
 
 /* === AUDIO PANEL FRAME - Grid Style === */
 .file-panel.vinyl-audio-player {
-    border: 1px solid #2a2a2a !important;
+    border: none !important;
+    outline: none !important;
     background: #1a1a1a !important;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.25) !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5) !important;
     z-index: 99999 !important;
     position: fixed !important;
     overflow: hidden;
@@ -974,7 +990,8 @@ body.issue-7-active .file-panel.audio-panel .panel-header {
 
 .file-panel.vinyl-audio-player .panel-header {
     background: #1a1a1a !important;
-    border-bottom: 1px solid #2a2a2a !important;
+    border: none !important;
+    outline: none !important;
     padding: 5px 10px !important;
 }
 

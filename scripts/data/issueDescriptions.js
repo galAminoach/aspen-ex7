@@ -22,7 +22,7 @@ const issueDescriptions = {
         label: 'Issue 3',
         title: 'The Pop Art Issue',
         date: 'December 1966',
-        description: 'Eleven items plus loose advertisements. Designed by Andy Warhol and David Dalton. A hinged box resembling a detergent box, containing sections on rock and roll, visual art, psychedelic culture, and underground film.'
+        description: 'Eleven items, all but two of them numbered (items 9 and 10 unnumbered in the original), plus loose advertisements. Designed by Andy Warhol and David Dalton. Published December 1966 by Roaring Fork Press, NYC.'
     },
     4: {
         label: 'Issue 4',

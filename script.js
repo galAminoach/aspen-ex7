@@ -309,6 +309,200 @@ let items = [
 const itemFiles = {
 
     // ========================================
+    // ISSUE 1: THE BLACK BOX
+    // ========================================
+    '1-1': [
+        {
+            id: 'box-1-description',
+            name: 'Box',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 400, height: 200 },
+            content: `<div class="panel-text small">
+                <p><strong>Box.</strong> Black hinged box (9-1/2 by 12-1/2 by 3/4 inches) printed with a large letter A on both sides. The first issue's container established ASPEN's distinctive multimedia format.</p>
+            </div>`,
+            size: 'small'
+        }
+    ],
+    '1-2': [
+        {
+            id: 'jazz-cool-duel',
+            name: 'Jazz: A Cool Duel',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 540, height: 600 },
+            content: `<div class="panel-text">
+                <h2>Jazz: A Cool Duel</h2>
+                <p class="byline">Three essays on jazz</p>
+                <p>A folder containing three perspectives on jazz music, exploring the tensions between traditional and contemporary approaches:</p>
+                <h3>Contributors:</h3>
+                <p><strong>Freddie Fisher</strong> — Defense of Dixieland jazz traditions</p>
+                <p><strong>Jon Hendricks</strong> — The evolution of vocal jazz and scat singing</p>
+                <p><strong>Chuck Israels</strong> — Contemporary jazz innovations and the future of the form</p>
+                <p>Together, these essays capture the debates animating jazz in the mid-1960s, as traditional and avant-garde approaches competed for cultural legitimacy.</p>
+            </div>`,
+            size: 'medium'
+        }
+    ],
+    '1-3': [
+        {
+            id: 'audio-1',
+            name: 'Two Sides of Jazz',
+            type: 'text',
+            extension: 'txt',
+            panelType: 'audio-panel',
+            panelSize: { width: 420, height: 480 },
+            content: `<div class="audio-panel">
+                <div class="audio-body">
+                    <section class="audio-artist-section">
+                        <div class="artist-header">
+                            <div class="album-art-container">
+                                <img src="https://ubu.com/aspen/aspen1/images/index1illo3.gif" alt="Vinyl Record" class="audio-album-art">
+                                <div class="audio-vinyl-deco"></div>
+                            </div>
+                            <div class="artist-info">
+                                <h2 class="artist-name">Two Sides of Jazz</h2>
+                                <p class="album-title"><strong>Phonograph Recording</strong></p>
+                                <p class="album-credits">Recorded at the 1964 Aspen Jazz Party</p>
+                            </div>
+                        </div>
+                        <div class="track-list">
+                            <div class="track-item">
+                                <div class="track-info">
+                                    <span class="track-title"><strong>Side A:</strong> Aspen Jazz Party 1964</span>
+                                </div>
+                            </div>
+                            <div class="track-item">
+                                <div class="track-info">
+                                    <span class="track-title"><strong>Side B:</strong> Bill Evans Trio</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>`,
+            size: 'medium'
+        }
+    ],
+    '1-4': [
+        {
+            id: 'ski-roaming',
+            name: 'Ski-Roaming',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 520, height: 560 },
+            content: `<div class="panel-text">
+                <h2>Ski-Roaming, Lift-Shunning, Mountain-Touring</h2>
+                <p class="byline">by Denis Higgins and John Henry Auran</p>
+                <p>An exploration of cross-country skiing and ski touring as alternatives to the increasingly commercialized downhill skiing industry.</p>
+                <p>The authors celebrate the meditative qualities of backcountry skiing—the silence of untouched snow, the self-reliance of navigating without lifts, the connection to landscape achieved through effort.</p>
+                <p>This piece reflects Aspen's origins as a skiing community while questioning the direction of resort development.</p>
+            </div>`,
+            size: 'medium'
+        }
+    ],
+    '1-5': [
+        {
+            id: 'sanctuary',
+            name: 'A Sanctuary',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 520, height: 580 },
+            content: `<div class="panel-text">
+                <h2>A Sanctuary for Deer, Peacocks, and People</h2>
+                <p class="byline">by Peggy Clifford</p>
+                <p>A profile of Stillwater ranch, designed by architect-planner Frederic Benedict. The ranch represents an approach to land use that harmonizes human habitation with wildlife conservation.</p>
+                <p>Clifford documents how Benedict created a living environment where deer roam freely, peacocks display on lawns, and human residents share space with nature rather than dominating it.</p>
+                <p>The piece anticipates environmental consciousness that would become central to 1970s culture.</p>
+            </div>`,
+            size: 'medium'
+        }
+    ],
+    '1-6': [
+        {
+            id: 'ptarmigan',
+            name: 'Hide-and-Seek Bird',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 520, height: 560 },
+            content: `<div class="panel-text">
+                <h2>The Hide-and-Seek Bird of the Timberline</h2>
+                <p class="byline">by Timothy Thomas and Tony Gauba</p>
+                <p>A naturalist study of the white-tailed ptarmigan, a remarkable bird that changes its plumage to match seasonal snowfall.</p>
+                <p>The authors examine the ptarmigan's behavior, habitat, and remarkable camouflage abilities. Found above the timberline in the Colorado Rockies, this bird represents the delicate alpine ecosystem surrounding Aspen.</p>
+                <p>The piece combines scientific observation with appreciation for mountain wilderness.</p>
+            </div>`,
+            size: 'medium'
+        }
+    ],
+    '1-7': [
+        {
+            id: 'configurations',
+            name: 'Configurations',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 560, height: 680 },
+            content: `<div class="panel-text">
+                <h2>Configurations of the New World</h2>
+                <p class="byline">13 excerpts from Aspen Design Conference papers</p>
+                <p>A collection of excerpts from presentations at the International Design Conference in Aspen (IDCA), featuring leading thinkers on technology, planning, and leadership.</p>
+                <h3>Notable Contributors:</h3>
+                <p><strong>Buckminster Fuller</strong> — On comprehensive anticipatory design science</p>
+                <p><strong>Richard Neutra</strong> — Architecture as environmental stewardship</p>
+                <p><strong>Herbert Bayer</strong> — Visual communication in the modern age</p>
+                <p>The conference brought together designers, architects, and futurists to envision human society's relationship with technology and environment.</p>
+            </div>`,
+            size: 'medium'
+        }
+    ],
+    '1-8': [
+        {
+            id: 'letter-phyllis',
+            name: 'Letter from Phyllis',
+            type: 'text',
+            extension: 'txt',
+            panelType: 'letterprint-panel',
+            panelSize: { width: 500, height: 600 },
+            content: `<div class="letterprint-panel">
+                <div class="panel-content">
+                    <header class="letterprint-letterhead">
+                        <div class="letterprint-title-block">
+                            <h1 class="letterprint-title">A Letter from the Publisher</h1>
+                            <p class="letterprint-byline">by <span class="autor">Phyllis Johnson</span></p>
+                        </div>
+                    </header>
+                    <article class="letterprint-body">
+                        <p>Dear Reader,</p>
+                        <p>ASPEN is an experiment in publishing—a magazine in a box. Each issue will contain articles, recordings, artworks, and objects that together create an experience no conventional magazine can offer.</p>
+                        <p>We believe the future of publishing lies in engaging multiple senses, in creating experiences rather than merely conveying information. The magazine you hold is not just something to read, but something to play, to assemble, to explore.</p>
+                        <p>From our mountain home in Aspen, Colorado, we send you this first collection. We hope it delights, provokes, and inspires.</p>
+                        <div class="letterprint-signature">Phyllis Johnson<br>Publisher, ASPEN Magazine</div>
+                    </article>
+                    <footer class="letterprint-colophon">
+                        <strong>ASPEN No. 1</strong>
+                        <p>The Black Box Issue • 1965</p>
+                    </footer>
+                </div>
+            </div>`,
+            size: 'medium'
+        }
+    ],
+    '1-9': [
+        {
+            id: 'ad-gallery-1',
+            name: 'Our Ad Gallery',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 440, height: 280 },
+            content: `<div class="panel-text small">
+                <p><strong>Our Ad Gallery.</strong> A black folder containing corporate advertisements that reflect mid-1960s design aesthetics.</p>
+                <p>Featured advertisers include IBM, Fabergé, Grant's, Xerox, Adele Simpson, and Seven Arts Book Society—companies who saw ASPEN's readership as sophisticated consumers of culture and technology.</p>
+            </div>`,
+            size: 'small'
+        }
+    ],
+
+    // ========================================
     // ISSUE 2: THE WHITE BOX
     // ========================================
     '2-1': [
@@ -695,7 +889,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             extension: 'txt',
             panelSize: { width: 420, height: 200 },
             content: `<div class="panel-text small">
-                <p><strong>Music, Man, That's Where It's At.</strong> Press-kit-style folder enclosing items 3-6. Contains essays and audio exploring rock and roll from multiple perspectives.</p>
+                <p><strong>Music, Man, That's Where It's At.</strong> Folder, enclosing items 3 through 6; resembles a contemporary press kit for a rock and roll band.</p>
             </div>`,
             size: 'small'
         }
@@ -802,6 +996,42 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                 </div>
             </div>`,
             size: 'medium'
+        },
+        {
+            id: 'critics-desk-image-1',
+            name: 'Critics Desk Image 1',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen3/images/criticsDesk1.gif',
+            panelType: 'letterprint-image-panel',
+            panelSize: { width: 320, height: 400 }
+        },
+        {
+            id: 'critics-desk-image-2',
+            name: 'Critics Desk Image 2',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen3/images/criticsDesk2.gif',
+            panelType: 'letterprint-image-panel',
+            panelSize: { width: 320, height: 400 }
+        },
+        {
+            id: 'critics-desk-image-3',
+            name: 'Critics Desk Image 3',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen3/images/criticsDesk3.gif',
+            panelType: 'letterprint-image-panel',
+            panelSize: { width: 320, height: 400 }
+        },
+        {
+            id: 'critics-desk-image-4',
+            name: 'Critics Desk Image 4',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen3/images/criticsDesk4.gif',
+            panelType: 'letterprint-image-panel',
+            panelSize: { width: 320, height: 400 }
         }
     ],
     '3-5': [
@@ -906,17 +1136,52 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                 </div>
             </div>`,
             size: 'medium'
+        },
+        {
+            id: 'dance-floor-image-1',
+            name: 'Dance Floor Image 1',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen3/images/danceFloor1.gif',
+            panelType: 'letterprint-image-panel',
+            panelSize: { width: 320, height: 400 }
+        },
+        {
+            id: 'dance-floor-image-2',
+            name: 'Dance Floor Image 2',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen3/images/danceFloor2.gif',
+            panelType: 'letterprint-image-panel',
+            panelSize: { width: 320, height: 400 }
+        },
+        {
+            id: 'dance-floor-image-3',
+            name: 'Dance Floor Image 3',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen3/images/danceFloor3.gif',
+            panelType: 'letterprint-image-panel',
+            panelSize: { width: 320, height: 400 }
+        },
+        {
+            id: 'dance-floor-image-4',
+            name: 'Dance Floor Image 4',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen3/images/danceFloor4.gif',
+            panelType: 'letterprint-image-panel',
+            panelSize: { width: 320, height: 400 }
         }
     ],
     '3-6': [
         {
-
             id: 'audio-recording-3',
-            name: 'Audio Recording',
+            name: 'Phonograph Recording',
             type: 'text',
             extension: 'txt',
-             panelType: 'audio-panel',
-                                panelSize: { width: 420, height: 480 },
+            panelType: 'audio-panel',
+            panelSize: { width: 460, height: 580 },
             content: `<div class="audio-panel">
                 <div class="audio-body">
                     <section class="audio-artist-section">
@@ -926,20 +1191,27 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                                 <div class="audio-vinyl-deco"></div>
                             </div>
                             <div class="artist-info">
-                                <h2 class="artist-name">Peter Walker & John Cale</h2>
+                                <h2 class="artist-name">Peter Walker / John Cale</h2>
                                 <p class="album-title"><strong>Phonograph Recording</strong></p>
+                                <p class="album-credits">7.25-inch, 33⅓ RPM flexible disc</p>
                             </div>
                         </div>
                         <div class="track-list">
                             <div class="track-item">
                                 <div class="track-info">
-                                    <span class="track-title"><strong>Side A:</strong> Peter Walker - "White Wind"</span>
+                                    <span class="track-title"><strong>Side A:</strong> White Wind</span>
+                                    <span class="track-artist">Peter Walker</span>
+                                    <span class="track-duration">6:18</span>
                                 </div>
+                                <p class="track-description">American folk raga blending Western instruments with Eastern musical traditions. With Monty Dunn (drums), Bruce Longhorne (bass tambourine), Alex Lukeman (12-string drone).</p>
                             </div>
                             <div class="track-item">
                                 <div class="track-info">
-                                    <span class="track-title"><strong>Side B:</strong> John Cale - "Loop"</span>
+                                    <span class="track-title"><strong>Side B:</strong> Loop</span>
+                                    <span class="track-artist">John Cale (Velvet Underground)</span>
+                                    <span class="track-duration">7:14</span>
                                 </div>
+                                <p class="track-description">Electronic experimental music utilizing guitar feedback, tape manipulation, and studio effects. Originally featured a locked groove repeating infinitely.</p>
                             </div>
                         </div>
                     </section>
@@ -968,79 +1240,583 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
     ],
     '3-8': [
         {
-            id: 'powers-collection',
+            id: 'powers-collection-intro',
             name: 'Powers Collection',
             type: 'text',
             extension: 'txt',
-                                panelSize: { width: 540, height: 560 },
+            panelSize: { width: 500, height: 400 },
             content: `<div class="panel-text">
                 <h2>Twelve Paintings from the Powers' Collection</h2>
-                <p>A curated collection of 12 modern artworks presented as cards with reproductions and commentary. Featured artists include Rosenquist, Riley, Lichtenstein, Warhol, and de Kooning.</p>
-                <h3>Featured Works:</h3>
-                <p>• Abstract/optical pieces (Riley's "Intake," Poons' "Reuben")</p>
-                <p>• Pop Art examples (Warhol's "200 Campbell Soup Cans," Lichtenstein's "VAROOM")</p>
-                <p>• Figurative and sculptural works (de Kooning's "Woman," Oldenburg's "Ghost Telephone")</p>
-                <p>The collector notes: "Art is not nature; it has a fully independent existence, and its success depends not on whether it pictures something else, but whether it makes a forceful artistic statement."</p>
+                <p class="byline">Annotated by Thomas Powers</p>
+                <p>Twelve cards reproducing artworks in the collection of Thomas Powers, annotated with comments by the artists and the collector.</p>
+                <p>This collection represents the cutting edge of 1960s art: Pop Art, Op Art, Abstract Expressionism, and Minimalism all represented through high-quality reproductions.</p>
+                <p><em>Open the individual cards below to view each artwork.</em></p>
             </div>`,
             size: 'medium'
+        },
+        {
+            id: 'powers-rosenquist',
+            name: '1. James Rosenquist - Lanai',
+            type: 'image',
+            extension: 'jpg',
+            url: 'https://ubu.com/aspen/aspen3/images/powersRosenquist.jpg',
+            panelSize: { width: 400, height: 480 },
+            content: `<div class="panel-text small">
+                <h3>James Rosenquist</h3>
+                <p><strong>Lanai</strong></p>
+                <p>Rosenquist's billboard-scale technique applied to domestic imagery, fragmenting and recombining consumer culture.</p>
+            </div>`
+        },
+        {
+            id: 'powers-riley',
+            name: '2. Bridget Riley - Intake',
+            type: 'image',
+            extension: 'jpg',
+            url: 'https://ubu.com/aspen/aspen3/images/powersRiley.gif',
+            panelSize: { width: 400, height: 480 },
+            content: `<div class="panel-text small">
+                <h3>Bridget Riley</h3>
+                <p><strong>Intake</strong></p>
+                <p>Op Art masterwork creating visual vibration and movement through precise geometric patterns.</p>
+            </div>`
+        },
+        {
+            id: 'powers-laing',
+            name: '3. Gerald Laing - AA-D',
+            type: 'image',
+            extension: 'jpg',
+            url: 'https://ubu.com/aspen/aspen3/images/powersLaing.jpg',
+            panelSize: { width: 400, height: 480 },
+            content: `<div class="panel-text small">
+                <h3>Gerald Laing</h3>
+                <p><strong>AA-D</strong></p>
+                <p>British Pop artist exploring mass media imagery through painting.</p>
+            </div>`
+        },
+        {
+            id: 'powers-lichtenstein',
+            name: '4. Roy Lichtenstein - Varoom',
+            type: 'image',
+            extension: 'jpg',
+            url: 'https://ubu.com/aspen/aspen3/images/powersLichtenstein.gif',
+            panelSize: { width: 400, height: 480 },
+            content: `<div class="panel-text small">
+                <h3>Roy Lichtenstein</h3>
+                <p><strong>Varoom</strong></p>
+                <p>Comic-book imagery elevated to fine art, with Ben-Day dots and bold outlines capturing explosive action.</p>
+            </div>`
+        },
+        {
+            id: 'powers-noland',
+            name: '5. Kenneth Noland - Mach II',
+            type: 'image',
+            extension: 'jpg',
+            url: 'https://ubu.com/aspen/aspen3/images/powersNoland.jpg',
+            panelSize: { width: 400, height: 480 },
+            content: `<div class="panel-text small">
+                <h3>Kenneth Noland</h3>
+                <p><strong>Mach II</strong></p>
+                <p>Color Field painting exploring pure chromatic relationships through geometric form.</p>
+            </div>`
+        },
+        {
+            id: 'powers-warhol',
+            name: '6. Andy Warhol - 200 Campbell Soup Cans',
+            type: 'image',
+            extension: 'jpg',
+            url: 'https://ubu.com/aspen/aspen3/images/powersWarhol.gif',
+            panelSize: { width: 400, height: 480 },
+            content: `<div class="panel-text small">
+                <h3>Andy Warhol</h3>
+                <p><strong>200 Campbell Soup Cans</strong></p>
+                <p>Iconic Pop Art work transforming commercial products into fine art through repetition.</p>
+            </div>`
+        },
+        {
+            id: 'powers-oldenburg',
+            name: '7. Claes Oldenburg - Ghost Telephone',
+            type: 'image',
+            extension: 'jpg',
+            url: 'https://ubu.com/aspen/aspen3/images/powersOldenburg.jpg',
+            panelSize: { width: 400, height: 480 },
+            content: `<div class="panel-text small">
+                <h3>Claes Oldenburg</h3>
+                <p><strong>Ghost Telephone</strong></p>
+                <p>Soft sculpture transforming everyday objects into uncanny, drooping forms.</p>
+            </div>`
+        },
+        {
+            id: 'powers-poons',
+            name: '8. Larry Poons - Reuben',
+            type: 'image',
+            extension: 'jpg',
+            url: 'https://ubu.com/aspen/aspen3/images/powersPoons.gif',
+            panelSize: { width: 400, height: 480 },
+            content: `<div class="panel-text small">
+                <h3>Larry Poons</h3>
+                <p><strong>Reuben (As the Mississippi Flows Down to the Sea)</strong></p>
+                <p>Op Art exploration of color and pattern creating visual movement.</p>
+            </div>`
+        },
+        {
+            id: 'powers-johns',
+            name: '9. Jasper Johns - Black Map',
+            type: 'image',
+            extension: 'jpg',
+            url: 'https://ubu.com/aspen/aspen3/images/powers09.jpg',
+            panelSize: { width: 400, height: 480 },
+            content: `<div class="panel-text small">
+                <h3>Jasper Johns</h3>
+                <p><strong>Black Map</strong></p>
+                <p>Neo-Dada transformation of familiar American imagery into painterly abstraction.</p>
+            </div>`
+        },
+        {
+            id: 'powers-dekooning',
+            name: '10. Willem de Kooning - Woman',
+            type: 'image',
+            extension: 'jpg',
+            url: 'https://ubu.com/aspen/aspen3/images/powers10.jpg',
+            panelSize: { width: 400, height: 480 },
+            content: `<div class="panel-text small">
+                <h3>Willem de Kooning</h3>
+                <p><strong>Woman</strong></p>
+                <p>Abstract Expressionist masterwork combining gestural brushwork with figurative imagery.</p>
+            </div>`
+        },
+        {
+            id: 'powers-hinman',
+            name: '11. Charles Hinman - Vertical Waves',
+            type: 'image',
+            extension: 'jpg',
+            url: 'https://ubu.com/aspen/aspen3/images/powers11.jpg',
+            panelSize: { width: 400, height: 480 },
+            content: `<div class="panel-text small">
+                <h3>Charles Hinman</h3>
+                <p><strong>Vertical Waves</strong></p>
+                <p>Shaped canvas work extending painting into three-dimensional space.</p>
+            </div>`
+        },
+        {
+            id: 'powers-trova',
+            name: '12. Ernest Trova - Wheel Men',
+            type: 'image',
+            extension: 'jpg',
+            url: 'https://ubu.com/aspen/aspen3/images/powers12.jpg',
+            panelSize: { width: 400, height: 480 },
+            content: `<div class="panel-text small">
+                <h3>Ernest Trova</h3>
+                <p><strong>Wheel Men</strong></p>
+                <p>Sculptural exploration of the human figure in mechanized, dehumanized form.</p>
+            </div>`
         }
     ],
     '3-9': [
         {
-            id: 'flipbook',
+            id: 'flipbook-intro',
             name: 'Flip Book',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 440, height: 280 },
-            content: `<div class="panel-text small">
-                <p><strong>Underground Movie Flip Book.</strong> A reversible 36-page booklet (6 by 3 inches) featuring two experimental films:</p>
-                <p>• <em>Buzzards Over Bagdad</em> by Jack Smith</p>
-                <p>• <em>Kiss</em> by Andy Warhol</p>
-                <p>Flip the pages to animate scenes from these avant-garde films.</p>
+            panelSize: { width: 480, height: 320 },
+            content: `<div class="panel-text">
+                <h2>Underground Movie Flip Book</h2>
+                <p>A reversible 36-page booklet (6 by 3 inches) featuring snippets from two experimental films:</p>
+                <p><strong>Jack Smith</strong> — "Buzzards Over Bagdad"</p>
+                <p><strong>Andy Warhol</strong> — "Kiss"</p>
+                <p>Flip the pages to animate scenes from these avant-garde films. A tactile, interactive engagement with underground cinema.</p>
             </div>`,
-            size: 'small'
+            size: 'medium'
+        },
+        {
+            id: 'flipbook-jacksmith-1',
+            name: 'Buzzards Over Bagdad 1',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen3/images/flip01.gif',
+            panelType: 'image-panel',
+            panelSize: { width: 300, height: 400 }
+        },
+        {
+            id: 'flipbook-jacksmith-2',
+            name: 'Buzzards Over Bagdad 2',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen3/images/flip02.gif',
+            panelType: 'image-panel',
+            panelSize: { width: 300, height: 400 }
+        },
+        {
+            id: 'flipbook-jacksmith-3',
+            name: 'Buzzards Over Bagdad 3',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen3/images/flip03.gif',
+            panelType: 'image-panel',
+            panelSize: { width: 300, height: 400 }
+        },
+        {
+            id: 'flipbook-warhol-1',
+            name: 'Warhol Kiss 1',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen3/images/flip04.gif',
+            panelType: 'image-panel',
+            panelSize: { width: 300, height: 400 }
+        },
+        {
+            id: 'flipbook-warhol-2',
+            name: 'Warhol Kiss 2',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen3/images/flip05.gif',
+            panelType: 'image-panel',
+            panelSize: { width: 300, height: 400 }
+        },
+        {
+            id: 'flipbook-warhol-3',
+            name: 'Warhol Kiss 3',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen3/images/flip06.gif',
+            panelType: 'image-panel',
+            panelSize: { width: 300, height: 400 }
+        },
+        {
+            id: 'flipbook-warhol-4',
+            name: 'Warhol Kiss 4',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen3/images/flip07.gif',
+            panelType: 'image-panel',
+            panelSize: { width: 300, height: 400 }
+        },
+        {
+            id: 'flipbook-warhol-5',
+            name: 'Warhol Kiss 5',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen3/images/flip08.gif',
+            panelType: 'image-panel',
+            panelSize: { width: 300, height: 400 }
         }
     ],
     '3-10': [
         {
-            id: 'ten-trips',
+            id: 'ten-trips-intro',
             name: 'Ten Trip Ticket Book',
             type: 'text',
             extension: 'txt',
-                                panelSize: { width: 560, height: 640 },
+            panelSize: { width: 520, height: 480 },
             content: `<div class="panel-text">
                 <h2>Ten Trip Ticket Book</h2>
-                <p class="byline">Excerpts from 14 speeches at the Berkeley Conference on LSD</p>
-                <p>This publication presents excerpts from speeches delivered at the Berkeley Conference on LSD, sponsored by UC Extension. The "ticket book" format frames discussions about psychedelic experiences from scientific, therapeutic, anthropological, and philosophical perspectives.</p>
-                <h3>Medical & Psychiatric Perspectives:</h3>
-                <p>Speakers address adverse reactions, therapeutic applications for dying patients, and alcoholism treatment. Dr. Eric Kast notes that LSD can help terminal patients overcome fear and isolation.</p>
-                <h3>Cultural & Legal Concerns:</h3>
-                <p>Speakers critique prohibition approaches. Michael Harner advocates for institutional frameworks to safely integrate psychedelics into society.</p>
-                <h3>Philosophical Framework:</h3>
-                <p>Paul Lee uses Homer's Odyssey as metaphor—emphasizing the need for "home" as a psychological anchor before and after transformative experiences.</p>
+                <p class="byline">Excerpts from 14 papers at the Berkeley Conference on LSD</p>
+                <p>Resembling a book of tickets, this publication presents excerpts from fourteen papers presented at the Berkeley Conference on LSD.</p>
+                <p>The "ticket book" format frames discussions about psychedelic experiences from scientific, therapeutic, anthropological, and philosophical perspectives.</p>
+                <p><em>Open individual tickets below to read each presentation.</em></p>
             </div>`,
             size: 'medium'
+        },
+        {
+            id: 'trip-blum',
+            name: 'Richard Blum - Users and Abusers',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 400 },
+            content: `<div class="panel-text">
+                <h3>Users and Abusers of LSD</h3>
+                <p class="byline">by Richard Blum</p>
+                <p>A sociological examination of LSD use patterns, distinguishing between therapeutic, spiritual, and recreational contexts.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'trip-usco',
+            name: 'USCO - We Are All One',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 400 },
+            content: `<div class="panel-text">
+                <h3>We Are All One</h3>
+                <p class="byline">by USCO</p>
+                <p>The artist collective USCO presents their vision of psychedelic consciousness as a path to universal unity and expanded awareness.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'trip-frosch',
+            name: 'William Frosch - Adverse Reactions',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 400 },
+            content: `<div class="panel-text">
+                <h3>Adverse Reactions to LSD</h3>
+                <p class="byline">by William Frosch</p>
+                <p>Medical analysis of negative psychological responses to LSD, including anxiety reactions and prolonged psychotic episodes.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'trip-eckartsberg',
+            name: 'Rolf von Eckartsberg - Descriptive Approach',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 400 },
+            content: `<div class="panel-text">
+                <h3>A Descriptive Approach to the Psychedelic Experience</h3>
+                <p class="byline">by Rolf von Eckartsberg</p>
+                <p>Phenomenological methodology for documenting and understanding altered states of consciousness.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'trip-barron',
+            name: 'Frank Barron - Stability and Change',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 400 },
+            content: `<div class="panel-text">
+                <h3>Stability and Change in Human Intelligence and Consciousness</h3>
+                <p class="byline">by Frank Barron</p>
+                <p>Psychological research on how psychedelics might affect cognitive function and creative potential.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'trip-lohman',
+            name: 'Joseph Lohman - Law Enforcement',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 400 },
+            content: `<div class="panel-text">
+                <h3>LSD: Implications for Law Enforcement</h3>
+                <p class="byline">by Joseph D. Lohman</p>
+                <p>Analysis of the legal and policing challenges posed by psychedelic substances.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'trip-harner',
+            name: 'Michael Harner - Shamanism',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 400 },
+            content: `<div class="panel-text">
+                <h3>The Role of Psychedelics in Shamanism, Witchcraft, and the Vision Quest</h3>
+                <p class="byline">by Michael Harner</p>
+                <p>Anthropological perspective on traditional use of consciousness-altering substances in indigenous cultures.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'trip-alpert',
+            name: 'Richard Alpert - Conscious Living',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 400 },
+            content: `<div class="panel-text">
+                <h3>LSD and the Art of Conscious Living</h3>
+                <p class="byline">by Richard Alpert</p>
+                <p>Alpert (later Ram Dass) on integrating psychedelic insights into everyday spiritual practice.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'trip-kast',
+            name: 'Eric Kast - Dying Patient',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 400 },
+            content: `<div class="panel-text">
+                <h3>LSD and the Dying Patient</h3>
+                <p class="byline">by Eric Kast</p>
+                <p>Medical research on using LSD to help terminal patients overcome fear and find peace with mortality.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'trip-hoffer',
+            name: 'Abram Hoffer - Alcoholism',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 400 },
+            content: `<div class="panel-text">
+                <h3>LSD Therapy of Alcoholism</h3>
+                <p class="byline">by Abram Hoffer</p>
+                <p>Clinical research on psychedelic-assisted treatment for alcohol addiction.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'trip-smith',
+            name: 'Huston Smith - Religious Experience',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 400 },
+            content: `<div class="panel-text">
+                <h3>The Significance of Artificially Induced Religious Experience</h3>
+                <p class="byline">by Huston Smith</p>
+                <p>Philosopher of religion examines whether chemically induced mystical states have genuine spiritual validity.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'trip-naranjo',
+            name: 'Claudio Naranjo - Ibogaine',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 400 },
+            content: `<div class="panel-text">
+                <h3>Therapeutic Uses of Ibogaine</h3>
+                <p class="byline">by Claudio Naranjo</p>
+                <p>Research on ibogaine, an African psychedelic with potential therapeutic applications.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'trip-lee',
+            name: 'Paul Lee - Myth About Drugs',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 400 },
+            content: `<div class="panel-text">
+                <h3>The Myth About Psychedelic Drugs</h3>
+                <p class="byline">by Paul Lee</p>
+                <p>Philosophical critique of misconceptions surrounding psychedelics, using Homer's Odyssey as metaphor.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'trip-leary',
+            name: 'Timothy Leary - Molecular Revolution',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 400 },
+            content: `<div class="panel-text">
+                <h3>The Molecular Revolution</h3>
+                <p class="byline">by Timothy Leary</p>
+                <p>Leary's vision of psychedelics as catalysts for social and spiritual transformation at the molecular level.</p>
+            </div>`,
+            size: 'small'
         }
     ],
     '3-11': [
         {
-            id: 'plastic-exploding',
-            name: 'Plastic Exploding',
+            id: 'plastic-exploding-intro',
+            name: 'Plastic Exploding Inevitable',
             type: 'text',
             extension: 'txt',
-                                panelSize: { width: 560, height: 640 },
+            panelSize: { width: 520, height: 480 },
             content: `<div class="panel-text">
                 <h2>The Plastic Exploding Inevitable</h2>
-                <p class="byline">Warhol Factory underground newspaper</p>
-                <p>A comprehensive arts and culture anthology from the 1960s Underground movement, featuring critical essays and poetry about experimental cinema, avant-garde theater, and contemporary poetry.</p>
-                <h3>Underground Cinema:</h3>
-                <p>Ron Tavel provides analysis of independent filmmakers including Kenneth Anger, Andy Warhol, Stan Brakhage, and Jack Smith. Jonas Mekas defends Warhol's "Chelsea Girls."</p>
-                <h3>Poetry and Literary Analysis:</h3>
-                <p>Gerard Malanga surveys modern American poetry from 1945 onward, discussing the Black Mountain School, San Francisco poets (Snyder, Whalen), and the New York School (Ashbery, Koch, O'Hara).</p>
-                <h3>Cultural Commentary:</h3>
-                <p>Contributors examine the counterculture movement, including Allen Ginsberg's thoughts on political activism and underground magazines as platforms for artistic expression.</p>
+                <p class="byline">Warhol Factory Underground Newspaper</p>
+                <p>A one-shot underground newspaper from the Warhol Factory, featuring essays, poetry, and commentary on experimental cinema, avant-garde theater, and counterculture politics.</p>
+                <p><em>Open individual articles below to read each contribution.</em></p>
             </div>`,
             size: 'medium'
+        },
+        {
+            id: 'plastic-tavel',
+            name: 'Ronald Tavel - The Silver Scum',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 500, height: 440 },
+            content: `<div class="panel-text">
+                <h3>The Silver Scum</h3>
+                <p class="byline">by Ronald Tavel</p>
+                <p>Tavel's essay on underground cinema, analyzing the work of independent filmmakers including Kenneth Anger, Andy Warhol, Stan Brakhage, and Jack Smith.</p>
+            </div>`,
+            size: 'medium'
+        },
+        {
+            id: 'plastic-mekas',
+            name: 'Jonas Mekas - Terror and Desperation',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 500, height: 440 },
+            content: `<div class="panel-text">
+                <h3>The Terror and Desperation of Chelsea Girls Is a Holy Terror</h3>
+                <p class="byline">by Jonas Mekas</p>
+                <p>Film critic and avant-garde filmmaker Mekas defends Warhol's controversial "Chelsea Girls" as a groundbreaking work of underground cinema.</p>
+            </div>`,
+            size: 'medium'
+        },
+        {
+            id: 'plastic-evo-slum',
+            name: 'East Village Other - Slum Goddess',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 400 },
+            content: `<div class="panel-text">
+                <h3>Slum Goddess</h3>
+                <p class="byline">from East Village Other</p>
+                <p>A feature from the underground newspaper documenting the counterculture scene in New York's Lower East Side.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'plastic-malanga',
+            name: 'Gerard Malanga - Hustling for Army',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 500, height: 440 },
+            content: `<div class="panel-text">
+                <h3>Hustling for Army Health Razor Blades & Bomb Drop Yuk Yuk</h3>
+                <p class="byline">by Gerard Malanga</p>
+                <p>Warhol's assistant and Factory regular surveys modern American poetry from 1945 onward, discussing the Black Mountain School, San Francisco poets, and the New York School.</p>
+            </div>`,
+            size: 'medium'
+        },
+        {
+            id: 'plastic-ginsberg',
+            name: 'Allen Ginsberg - Political Action',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 400 },
+            content: `<div class="panel-text">
+                <h3>Allen Ginsberg on Political Action</h3>
+                <p class="byline">from East Village Other</p>
+                <p>The Beat poet's thoughts on activism, poetry, and the role of art in social change.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'plastic-oberhaus',
+            name: 'Patricia Oberhaus - Bobby, Barbie and Ken',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 500, height: 440 },
+            content: `<div class="panel-text">
+                <h3>Bobby, and Barbie and Ken in the Cat's Pink Mouth</h3>
+                <p class="byline">by Patricia Oberhaus</p>
+                <p>A surrealist prose piece exploring consumer culture and American identity through iconic toy figures.</p>
+            </div>`,
+            size: 'medium'
+        },
+        {
+            id: 'plastic-wilcock',
+            name: 'John Wilcock - EVO Freakout',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 400 },
+            content: `<div class="panel-text">
+                <h3>EVO Freakout</h3>
+                <p class="byline">by John Wilcock</p>
+                <p>A report on the East Village Other's counterculture happenings and the underground press movement.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'plastic-joint-art',
+            name: 'LA Free Press - What Is Joint Art?',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 400 },
+            content: `<div class="panel-text">
+                <h3>What Is Joint Art?</h3>
+                <p class="byline">from LA Free Press</p>
+                <p>A manifesto on collaborative artistic creation from the Los Angeles underground press.</p>
+            </div>`,
+            size: 'small'
         }
     ],
     '3-12': [
@@ -3016,7 +3792,7 @@ const issueDescriptions = {
         label: 'Issue 3',
         title: 'The Pop Art Issue',
         date: 'December 1966',
-        description: 'Eleven items plus loose advertisements. Designed by Andy Warhol and David Dalton. A hinged box resembling a detergent box, containing sections on rock and roll, visual art, psychedelic culture, and underground film.'
+        description: 'Eleven items, all but two of them numbered (items 9 and 10 unnumbered in the original), plus loose advertisements. Designed by Andy Warhol and David Dalton. Published December 1966 by Roaring Fork Press, NYC.'
     },
     4: {
         label: 'Issue 4',

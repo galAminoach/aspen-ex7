@@ -1,0 +1,148 @@
+/* ========================================
+   ARTWORK PANEL - Clean Framed Image Style
+   White padding frame around image, black border
+   Similar to description panel but for artwork/images
+   ======================================== */
+
+/* === BASE PANEL STRUCTURE === */
+.file-panel.artwork-panel {
+    background: #FFFFFF;
+    border: 2px solid #1a1a1a;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* === PANEL HEADER - Minimal with X button === */
+.file-panel.artwork-panel .panel-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: transparent;
+    border-bottom: none;
+    padding: 12px 14px;
+    z-index: 10;
+    pointer-events: none;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+/* Only the close button is clickable */
+.file-panel.artwork-panel .panel-header .panel-controls {
+    pointer-events: auto;
+}
+
+/* Hide any title in artwork panels */
+.file-panel.artwork-panel .panel-header .panel-title,
+.file-panel.artwork-panel .panel-header .panel-header-name {
+    display: none;
+}
+
+/* === CLOSE BUTTON - Circular X === */
+.file-panel.artwork-panel .panel-control-btn.close {
+    width: 18px;
+    height: 18px;
+    background: transparent;
+    border: 1.5px solid #1a1a1a;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.file-panel.artwork-panel .panel-control-btn.close::before,
+.file-panel.artwork-panel .panel-control-btn.close::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 1.5px;
+    background: #1a1a1a;
+}
+
+.file-panel.artwork-panel .panel-control-btn.close::before {
+    transform: rotate(45deg);
+}
+
+.file-panel.artwork-panel .panel-control-btn.close::after {
+    transform: rotate(-45deg);
+}
+
+.file-panel.artwork-panel .panel-control-btn.close:hover {
+    background: #1a1a1a;
+}
+
+.file-panel.artwork-panel .panel-control-btn.close:hover::before,
+.file-panel.artwork-panel .panel-control-btn.close:hover::after {
+    background: #FFFFFF;
+}
+
+/* === PANEL CONTENT - White padding frame === */
+.file-panel.artwork-panel .panel-content {
+    padding: 40px 20px 20px 20px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* === IMAGE - Contained within white frame === */
+.file-panel.artwork-panel .panel-image {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+/* Hide caption in artwork panels */
+.file-panel.artwork-panel .panel-image-caption {
+    display: none;
+}
+
+/* === RESIZE HANDLES - Match border color === */
+.file-panel.artwork-panel .resize-handle {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.file-panel.artwork-panel:hover .resize-handle {
+    opacity: 1;
+}
+
+.file-panel.artwork-panel .resize-grip-svg {
+    color: #1a1a1a;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+    .file-panel.artwork-panel .panel-header {
+        padding: 10px 12px;
+    }
+
+    .file-panel.artwork-panel .panel-control-btn.close {
+        width: 16px;
+        height: 16px;
+    }
+
+    .file-panel.artwork-panel .panel-content {
+        padding: 35px 15px 15px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .file-panel.artwork-panel .panel-content {
+        padding: 30px 12px 12px 12px;
+    }
+
+    .file-panel.artwork-panel .panel-control-btn.close {
+        width: 14px;
+        height: 14px;
+    }
+}
