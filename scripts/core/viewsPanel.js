@@ -18,37 +18,31 @@ function createViewsPanel() {
 
     panel.innerHTML = `
         <button class="view-icon-btn" data-mode="gallery" title="Gallery">
-            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                <rect height="11" rx="1.5" width="16" x="4" y="4"></rect>
-                <circle cx="7" cy="19" r="1"></circle>
-                <circle cx="11" cy="19" r="1"></circle>
-                <circle cx="15" cy="19" r="1"></circle>
-                <circle cx="19" cy="19" r="1"></circle>
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="4" y="4" width="16" height="16" rx="0"></rect>
             </svg>
         </button>
         <button class="view-icon-btn" data-mode="columns" title="Columns">
-            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                <rect height="14" rx="1" width="4.5" x="4" y="5"></rect>
-                <rect height="14" rx="1" width="4.5" x="9.75" y="5"></rect>
-                <rect height="14" rx="1" width="4.5" x="15.5" y="5"></rect>
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="4" y="4" width="7" height="7" rx="0"></rect>
+                <rect x="13" y="4" width="7" height="7" rx="0"></rect>
+                <rect x="4" y="13" width="7" height="7" rx="0"></rect>
+                <rect x="13" y="13" width="7" height="7" rx="0"></rect>
             </svg>
         </button>
         <button class="view-icon-btn" data-mode="list" title="List">
-            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                <line x1="10" x2="20" y1="7" y2="7"></line>
-                <line x1="10" x2="20" y1="12" y2="12"></line>
-                <line x1="10" x2="20" y1="17" y2="17"></line>
-                <circle cx="5.5" cy="7" fill="currentColor" r="1.25"></circle>
-                <circle cx="5.5" cy="12" fill="currentColor" r="1.25"></circle>
-                <circle cx="5.5" cy="17" fill="currentColor" r="1.25"></circle>
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <line x1="4" x2="20" y1="7" y2="7"></line>
+                <line x1="4" x2="20" y1="12" y2="12"></line>
+                <line x1="4" x2="20" y1="17" y2="17"></line>
             </svg>
         </button>
         <button class="view-icon-btn active" data-mode="icons" title="Icons">
-            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                <rect height="6" rx="1" width="6" x="5" y="5"></rect>
-                <rect height="6" rx="1" width="6" x="13" y="5"></rect>
-                <rect height="6" rx="1" width="6" x="5" y="13"></rect>
-                <rect height="6" rx="1" width="6" x="13" y="13"></rect>
+            <svg fill="currentColor" stroke="none" viewBox="0 0 24 24">
+                <rect x="5" y="5" width="5" height="5" rx="0"></rect>
+                <rect x="14" y="5" width="5" height="5" rx="0"></rect>
+                <rect x="5" y="14" width="5" height="5" rx="0"></rect>
+                <rect x="14" y="14" width="5" height="5" rx="0"></rect>
             </svg>
         </button>
     `;

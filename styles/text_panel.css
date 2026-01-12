@@ -141,10 +141,11 @@ body.issue-3-active .file-panel:has(.panel-text) .panel-control-btn.close {
 
 /* === BYLINE === */
 .byline {
-    font-size: 1.2rem;
-    font-weight: 700;
+    font-size: 0.7rem;
+    font-weight: 500;
     text-align: right;
     margin-top: 40px;
+    margin-bottom: 20px;
     font-style: italic;
 }
 
@@ -443,4 +444,166 @@ body.issue-3-active .file-panel:has(.panel-text) .panel-control-btn.close {
     border: 0.5px solid rgba(26, 26, 26, 0.15);
     border-radius: 2px;
     box-shadow: 0 1px 2px rgba(26, 26, 26, 0.06);
+}
+
+/* ========================================
+   AUDIO TEXT PANEL - Issue 3 Style
+   Matching the original Aspen magazine layout
+   ======================================== */
+
+.audio-text-panel {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #000000;
+    background: #ffffff;
+    padding: 24px;
+}
+
+.audio-text-panel .audio-intro-text {
+    font-size: 15px;
+    line-height: 1.55;
+    color: #333;
+    margin: 0 0 24px 0;
+    max-width: 400px;
+}
+
+.audio-text-panel .audio-intro-text em {
+    font-style: italic;
+}
+
+.audio-text-panel .audio-content-row {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.audio-text-panel .vinyl-image {
+    flex-shrink: 0;
+    width: 120px;
+    height: 120px;
+}
+
+.audio-text-panel .vinyl-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.audio-text-panel .audio-details {
+    flex: 1;
+}
+
+.audio-text-panel .audio-artist {
+    font-size: 15px;
+    font-weight: normal;
+    margin: 0 0 2px 0;
+    color: #000;
+}
+
+.audio-text-panel .audio-track-title {
+    font-size: 15px;
+    margin: 0 0 4px 0;
+    color: #000;
+}
+
+.audio-text-panel .audio-track-title strong {
+    font-weight: bold;
+}
+
+.audio-text-panel .audio-credits {
+    font-size: 14px;
+    line-height: 1.4;
+    color: #000;
+    margin: 0 0 4px 0;
+}
+
+.audio-text-panel .audio-duration {
+    font-size: 14px;
+    color: #000;
+    margin: 0 0 8px 0;
+}
+
+.audio-text-panel .audio-download {
+    font-size: 14px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.audio-text-panel .audio-download .play-icon {
+    color: #0066cc;
+    font-size: 12px;
+}
+
+.audio-text-panel .audio-download a {
+    color: #0066cc;
+    text-decoration: underline;
+}
+
+.audio-text-panel .audio-download a:hover {
+    color: #004499;
+}
+
+.audio-text-panel .audio-download .file-info {
+    color: #000;
+    margin-left: 24px;
+}
+
+.audio-text-panel .audio-note {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #666;
+    margin: 16px 0 0 0;
+    padding-top: 12px;
+    border-top: 1px solid #ddd;
+}
+
+.audio-text-panel .audio-note em {
+    font-style: italic;
+}
+
+/* === AUDIO TEXT PANEL FRAME === */
+.file-panel:has(.audio-text-panel) {
+    --panel-border-color: #222222 !important;
+    --theme-primary: #222222 !important;
+    border-color: #222222 !important;
+    background: #ffffff !important;
+}
+
+.file-panel:has(.audio-text-panel) .panel-header {
+    background: #ffffff !important;
+    border-bottom-color: #222222 !important;
+}
+
+.file-panel:has(.audio-text-panel) .panel-content {
+    background: #ffffff !important;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 480px) {
+    .audio-text-panel {
+        padding: 16px;
+    }
+
+    .audio-text-panel .audio-content-row {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .audio-text-panel .vinyl-image {
+        width: 100px;
+        height: 100px;
+    }
+
+    .audio-text-panel .audio-download .file-info {
+        margin-left: 0;
+        display: block;
+        width: 100%;
+    }
 }

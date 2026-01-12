@@ -7,7 +7,7 @@
 /* === BACKGROUND & BASE === */
 body.issue-3-active,
 .issue-pane.issue-3-active {
-    background: #ff0088 !important;
+    background: #ff00aa !important; /* More fluorescent hot pink */
 }
 
 /* Halftone dot pattern overlay - always visible */
@@ -25,7 +25,7 @@ body.issue-3-active::before,
 }
 
 body.issue-3-active .status-bar {
-    background: #FF1493 !important;
+    background: #ff00aa !important;
 }
 
 /* === BORDERS === */
@@ -36,11 +36,16 @@ body.issue-3-active .list-header {
 }
 
 /* === TEXT COLORS === */
-body.issue-3-active .folder-label,
+body.issue-3-active .folder-label {
+    color: #FFFF00 !important; /* Yellow folder labels */
+    text-shadow: 1px 1px 0 #000000;
+}
+
 body.issue-3-active .pane-title,
 body.issue-3-active .issue-date-display,
 body.issue-3-active .status-bar > div {
-    color: rgb(0, 85, 255) !important;
+    color: #FFFF00 !important;
+    text-shadow: 1px 1px 0 #000000;
 }
 
 body.issue-3-active .pane-title {
@@ -208,7 +213,7 @@ body.issue-3-active .folder-item:not(.file-item):hover .folder-icon::after,
 /* Issue-specific theming for hover/selected states only */
 body.issue-3-active .pane-folders-container.mode-list .folder-item:hover,
 body.issue-3-active .pane-folders-container.mode-columns .folder-item:hover {
-    background: rgba(0, 85, 255, 0.15) !important;
+    background: rgba(255, 255, 0, 0.25) !important;
 }
 
 body.issue-3-active .pane-folders-container.mode-list .folder-item.selected,
@@ -225,9 +230,10 @@ body.issue-3-active .folder-item.selected .folder-icon {
                 inset 0 2px 0 rgba(255, 255, 255, 0.1) !important;
 }
 
-/* Issue list items in first column - use blue color */
+/* Issue list items in first column - use yellow color */
 body.issue-3-active .column-issue-item {
-    color: rgb(0, 85, 255) !important;
+    color: #FFFF00 !important;
+    text-shadow: 1px 1px 0 #000000;
 }
 
 /* === GALLERY THUMBNAILS === */
@@ -426,7 +432,7 @@ body.issue-3-active .pane-control-btn.close:hover {
 /* === SCREENSAVER === */
 /* Issue 3: Pop Art - FLASHY, loud, comic book POW! energy */
 .screensaver-issue-3 {
-    background: #ff0088 !important;
+    background: #FF00AA !important; /* More fluorescent hot pink */
 }
 
 /* Bold CMYK color split on ALL folders constantly */

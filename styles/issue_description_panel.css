@@ -477,29 +477,30 @@ body.issue-2-active .issue-description-panel .panel-title {
 
 /* === ISSUE 3: Pop Art === */
 body.issue-3-active .issue-description-panel {
-    background: #ff0088;
-    border: 3px solid #000000;
+    background: #FF00AA; /* More fluorescent hot pink */
+    border: 3px solid #000000; /* Blue border */
 }
 body.issue-3-active .issue-description-panel .panel-header {
     background: transparent;
 }
 body.issue-3-active .issue-description-panel .panel-body {
     background: transparent;
-    color: #0055FF;
+    color: #FFFF00;
+    text-shadow: 1px 1px 0 #000000;
 }
 body.issue-3-active .issue-description-panel .panel-toggle-btn {
-    border-color: #0055FF;
-    color: #0055FF;
+    border-color:#FFFF00; /* Yellow */
+    color: #FFFF00;
 }
 body.issue-3-active .issue-description-panel .panel-toggle-btn:hover {
-    background: #0055FF;
-    color: #ff0088;
+    background: #FFFF00;
+    color: #ff00aa;
 }
 body.issue-3-active .issue-description-panel .resize-grip-svg {
-    color: #0055FF;
+    color: #FFFF00;
 }
 body.issue-3-active .issue-description-panel .panel-title {
-    color: #0055FF;
+    color: #FFFF00;
 }
 
 /* === ISSUE 4: McLuhan === */
