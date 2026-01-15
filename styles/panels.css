@@ -28,7 +28,7 @@
     /* Ensure panel respects its container */
     max-width: calc(100vw - 40px);
     max-height: calc(100vh - 80px);
-    height: auto !important;
+    height: auto;
     box-sizing: border-box;
 }
 
@@ -71,6 +71,7 @@
 .file-panel.resizing {
     z-index: 1000;
     transition: none; /* Disable transitions during resize for smooth feedback */
+    max-height: none; /* Allow explicit height from JS during resize */
 }
 
 /* === PANEL HEADER === */
