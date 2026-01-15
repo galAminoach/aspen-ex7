@@ -172,8 +172,15 @@ body.issue-9-active .image-folder-item:hover {
 
 /* === AMBIENT FOLDER MOVEMENT === */
 /* Issue 9: Psychedelic - Flowing, swimming, hypnotic wave motion */
+/* Movement animation on folder-item (no hue-rotate to preserve label colors) */
 body.issue-9-active .folder-item {
     animation: issue9LiquidSwim 6s ease-in-out infinite;
+}
+
+/* Hue-rotate animation only on folder-icon to preserve label colors */
+body.issue-9-active .folder-item .folder-icon {
+    animation: psychedelicGlow 3s ease-in-out infinite,
+               issue9IconHueShift 6s ease-in-out infinite;
 }
 
 /* Each folder swims at a different phase - creates wave effect */
@@ -188,32 +195,48 @@ body.issue-9-active .folder-item:nth-child(10n+8) { animation-delay: 3.5s; }
 body.issue-9-active .folder-item:nth-child(10n+9) { animation-delay: 4s; }
 body.issue-9-active .folder-item:nth-child(10n+10) { animation-delay: 4.5s; }
 
+/* Icon hue-shift delays to match parent folder timing */
+body.issue-9-active .folder-item:nth-child(10n+1) .folder-icon { animation-delay: 0s, 0s; }
+body.issue-9-active .folder-item:nth-child(10n+2) .folder-icon { animation-delay: 0s, 0.5s; }
+body.issue-9-active .folder-item:nth-child(10n+3) .folder-icon { animation-delay: 0s, 1s; }
+body.issue-9-active .folder-item:nth-child(10n+4) .folder-icon { animation-delay: 0s, 1.5s; }
+body.issue-9-active .folder-item:nth-child(10n+5) .folder-icon { animation-delay: 0s, 2s; }
+body.issue-9-active .folder-item:nth-child(10n+6) .folder-icon { animation-delay: 0s, 2.5s; }
+body.issue-9-active .folder-item:nth-child(10n+7) .folder-icon { animation-delay: 0s, 3s; }
+body.issue-9-active .folder-item:nth-child(10n+8) .folder-icon { animation-delay: 0s, 3.5s; }
+body.issue-9-active .folder-item:nth-child(10n+9) .folder-icon { animation-delay: 0s, 4s; }
+body.issue-9-active .folder-item:nth-child(10n+10) .folder-icon { animation-delay: 0s, 4.5s; }
+
 @keyframes issue9LiquidSwim {
     0%, 100% {
         transform: translate(0, 0) scale(1) rotate(0deg);
-        filter: hue-rotate(0deg);
     }
     25% {
         transform: translate(15px, -10px) scale(1.05) rotate(2deg);
-        filter: hue-rotate(30deg);
     }
     50% {
         transform: translate(-10px, 15px) scale(0.98) rotate(-3deg);
-        filter: hue-rotate(60deg);
     }
     75% {
         transform: translate(8px, 5px) scale(1.03) rotate(1deg);
-        filter: hue-rotate(30deg);
     }
 }
 
-/* Extra trippy effect on some folders */
-body.issue-9-active .folder-item:nth-child(3n) {
-    animation: issue9LiquidSwim 6s ease-in-out infinite,
-               issue9HueShift 3s linear infinite;
+/* Hue shift animation for icons only */
+@keyframes issue9IconHueShift {
+    0%, 100% { filter: hue-rotate(0deg); }
+    25% { filter: hue-rotate(30deg); }
+    50% { filter: hue-rotate(60deg); }
+    75% { filter: hue-rotate(30deg); }
 }
 
-@keyframes issue9HueShift {
+/* Extra trippy effect on some folder icons */
+body.issue-9-active .folder-item:nth-child(3n) .folder-icon {
+    animation: psychedelicGlow 3s ease-in-out infinite,
+               issue9HueShiftIntense 3s linear infinite !important;
+}
+
+@keyframes issue9HueShiftIntense {
     0% { filter: hue-rotate(0deg); }
     100% { filter: hue-rotate(360deg); }
 }

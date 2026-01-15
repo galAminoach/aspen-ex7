@@ -11419,44 +11419,46 @@ const ISSUE_BEHAVIORS = {
     // ════════════════════════════════════════════════════════════
     3: {
         name: 'Pop Art',
-        description: 'Comic energy - static display (ambient effects disabled)',
+        description: 'Comic energy - snappy, explosive, attention-grabbing',
 
         breathing: {
-            enabled: false,
-            amplitude: 6.0,
-            frequency: 0.4,
+            enabled: true,
+            amplitude: 6.0,      // EXAGGERATED breathing - very visible
+            frequency: 0.4,      // FAST pulsing
             phaseOffset: true
         },
 
         drift: {
-            enabled: false,
-            maxOffset: 15,
-            speed: 0.3,
-            returnForce: 0.1
+            enabled: true,
+            maxOffset: 15,       // BIG drift
+            speed: 0.3,          // FAST movement
+            returnForce: 0.1     // Snappy bounce back
         },
 
         microMovement: {
-            enabled: false,
-            jitter: 3.0,
-            frequency: 0.9
+            enabled: true,
+            jitter: 3.0,         // LOTS of jitter - energetic
+            frequency: 0.9       // Very frequent
         },
 
+        // UNIQUE: Random "pop" moments - sudden scale burst - POW!
         popBurst: {
-            enabled: false,
-            probability: 0.025,
-            scale: 1.2,
+            enabled: true,
+            probability: 0.025,   // More frequent pops
+            scale: 1.2,           // 20% bigger burst
             duration: 200,
             easing: 'cubic-bezier(0.68, -0.55, 0.265, 1.55)'
         },
 
+        // UNIQUE: Color saturation pulses
         saturationPulse: {
-            enabled: false,
+            enabled: true,
             frequency: 0.5,
-            range: [1.0, 1.5]
+            range: [1.0, 1.5]     // More saturated
         },
 
         glowPulse: {
-            enabled: false,
+            enabled: true,
             intensity: 0.6,
             frequency: 0.6,
             color: 'rgba(255, 0, 110, 0.7)'
