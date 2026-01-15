@@ -974,6 +974,7 @@ function createFloatingPanelAtPosition(file, itemNumber, position) {
             contentHTML = `
                 <img src="${file.url}" class="panel-image" alt="${file.name}">
                 ${file.caption ? `<div class="panel-image-caption">${file.caption}</div>` : ''}
+                ${file.content ? file.content : ''}
             `;
         }
     } else if (file.type === 'text' || (file.name && file.name.match(/\.(txt|md|text)$/i))) {
@@ -1248,6 +1249,7 @@ function createFloatingPanel(file, itemNumber) {
             contentHTML = `
                 <img src="${file.url}" class="panel-image" alt="${file.name}">
                 ${file.caption ? `<div class="panel-image-caption">${file.caption}</div>` : ''}
+                ${file.content ? file.content : ''}
             `;
         }
     } else if (file.type === 'text' || (file.name && file.name.match(/\.(txt|md|text)$/i))) {

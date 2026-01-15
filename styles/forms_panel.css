@@ -1,38 +1,61 @@
 /* ========================================
-   FORMS PANEL - Bold Typewriter Style
-   Strong hierarchy, visual punch
+   FORMS PANEL - Computer Form / Collector's Edition
+   Classic computer form aesthetic meets archival elegance
+   Generous whitespace, clean lines, museum quality
    ======================================== */
+
+/* === CSS CUSTOM PROPERTIES === */
+.form-panel {
+    --form-ink: #1a1a1a;
+    --form-ink-light: #4a4a4a;
+    --form-ink-muted: #888888;
+    --form-ink-faint: #bbbbbb;
+    --form-paper: #ffffff;
+    --form-paper-cream: #fdfcf9;
+    --form-field-bg: #fafafa;
+    --form-accent: #2563eb;
+    --form-accent-muted: rgba(37, 99, 235, 0.1);
+    --form-border: 1px;
+    --form-border-field: 1px;
+    --form-transition: 0.2s ease;
+}
 
 /* === FILE PANEL FRAME === */
 .file-panel.long-form-panel {
-    border: 3px solid #1a1a1a !important;
-    background: #ffffff !important;
-    box-shadow: 5px 5px 0 #1a1a1a;
+    border: 1px solid #d0d0d0 !important;
+    background: var(--form-paper) !important;
+    box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.08),
+        0 4px 12px rgba(0, 0, 0, 0.04);
 }
 
+/* === PANEL HEADER - Classic computer window === */
 .file-panel.long-form-panel > .panel-header {
-    background: #1a1a1a !important;
+    background: linear-gradient(180deg, #f8f8f8 0%, #e8e8e8 100%) !important;
     border: none !important;
-    padding: 8px 14px;
+    border-bottom: 1px solid #c0c0c0 !important;
+    padding: 10px 14px;
 }
 
 .file-panel.long-form-panel .panel-title-left,
 .file-panel.long-form-panel .panel-title-right {
-    font-family: 'Courier New', Courier, monospace;
+    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
     font-size: 11px;
-    font-weight: 400;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #ffffff;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: var(--form-ink);
 }
 
 .file-panel.long-form-panel .panel-title-right {
-    opacity: 0.6;
+    color: var(--form-ink-muted);
+    font-weight: 400;
 }
 
-/* Close button */
+/* Close button - classic style */
 .file-panel.long-form-panel .panel-control-btn.close {
-    border-color: #666 !important;
+    border-color: #999 !important;
+    background: #fff;
 }
 
 .file-panel.long-form-panel .panel-control-btn.close::before,
@@ -41,17 +64,18 @@
 }
 
 .file-panel.long-form-panel .panel-control-btn.close:hover {
-    border-color: #fff !important;
+    border-color: #666 !important;
+    background: #f0f0f0;
 }
 
 .file-panel.long-form-panel .panel-control-btn.close:hover::before,
 .file-panel.long-form-panel .panel-control-btn.close:hover::after {
-    background: #fff !important;
+    background: #333 !important;
 }
 
 /* Panel content */
 .file-panel.long-form-panel > .panel-content {
-    background: #ffffff !important;
+    background: var(--form-paper) !important;
     padding: 0;
 }
 
@@ -61,9 +85,9 @@
     flex-direction: column;
     width: 100%;
     height: 100%;
-    background: #ffffff;
+    background: var(--form-paper);
     box-sizing: border-box;
-    font-family: 'Courier New', Courier, monospace;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 }
 
 .panel-content:has(.form-panel) {
@@ -76,89 +100,114 @@
 .form-panel * {
     max-width: 100%;
     box-sizing: border-box;
-    font-family: 'Courier New', Courier, monospace;
 }
 
-/* === FORM BODY === */
+/* === FORM BODY - Generous whitespace === */
 .form-body {
-    padding: 28px 32px 36px;
+    padding: 56px 56px 72px;
     width: 100%;
     box-sizing: border-box;
+    max-width: 600px;
+    margin: 0 auto;
 }
 
 /* === TITLE BLOCK === */
 .form-title-block {
     text-align: center;
-    margin-bottom: 32px;
-    padding-bottom: 24px;
+    margin-bottom: 64px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* Remove decorative ::after */
+.form-title-block::after {
+    display: none;
 }
 
 .form-logo-stack {
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 28px;
+    font-family: 'Helvetica Neue', 'Arial', sans-serif;
+    font-size: 20px;
     font-weight: 700;
-    line-height: 0.85;
-    letter-spacing: -0.03em;
-    margin-bottom: 20px;
-    color: #1a1a1a;
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-bottom: 32px;
+    color: var(--form-ink);
 }
 
 .form-title {
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 14px;
-    font-weight: 700;
+    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+    font-size: 11px;
+    font-weight: 500;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    margin-top: 16px;
-    color: #1a1a1a;
+    margin-top: 0;
+    color: var(--form-ink-muted);
 }
 
-/* === LABELS - Small, caps, bold === */
+/* === LABELS === */
 .form-field .form-field-label,
 .form-field-label {
     display: block;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 9px;
-    font-weight: 700;
+    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+    font-size: 10px;
+    font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    margin-bottom: 6px;
-    color: #1a1a1a;
+    margin-bottom: 10px;
+    color: var(--form-ink-light);
 }
 
-/* === INPUT FIELDS === */
+/* === INPUT FIELDS - Clean boxed style === */
 .form-fill-input {
     display: block;
     width: 100%;
-    border: none;
-    border-bottom: 2px solid #1a1a1a;
-    background: transparent;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 14px;
+    border: var(--form-border-field) solid #d0d0d0;
+    background: var(--form-field-bg);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 15px;
     font-weight: 400;
-    padding: 6px 0;
-    color: #1a1a1a;
+    padding: 14px 16px;
+    color: var(--form-ink);
     outline: none;
+    transition: all var(--form-transition);
+}
+
+.form-fill-input:hover {
+    border-color: #b0b0b0;
 }
 
 .form-fill-input:focus {
-    border-bottom-color: #C41E3A;
+    border-color: var(--form-accent);
+    background: #fff;
+    box-shadow: 0 0 0 3px var(--form-accent-muted);
 }
 
 .form-fill-input::placeholder {
-    color: #bbb;
+    color: var(--form-ink-faint);
+    font-style: italic;
+}
+
+/* Inline inputs (medium size) */
+.form-fill-input.medium {
+    display: inline-block;
+    width: auto;
+    min-width: 140px;
+    margin: 0 6px;
+    padding: 10px 14px;
+    font-size: 14px;
+    vertical-align: baseline;
 }
 
 /* === FORM FIELD === */
 .form-field {
-    margin-bottom: 22px;
+    margin-bottom: 36px;
 }
 
 /* === FORM ROW === */
 .form-row {
     display: flex;
     gap: 24px;
-    margin-bottom: 22px;
+    margin-bottom: 36px;
 }
 
 .form-row .form-field {
@@ -171,74 +220,122 @@
 
 /* === FORM SECTION === */
 .form-section {
-    margin-bottom: 28px;
+    margin-bottom: 48px;
+    padding-top: 8px;
 }
 
 .form-section-title {
-    font-family: 'Courier New', Courier, monospace;
+    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    margin-bottom: 16px;
-    padding-bottom: 8px;
-    border-bottom: 2px solid #1a1a1a;
-    color: #1a1a1a;
+    margin-bottom: 28px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e0e0e0;
+    color: var(--form-ink);
 }
 
-/* === BOXED SECTIONS === */
+/* Remove decorative dot */
+.form-section-title::after {
+    display: none;
+}
+
+/* === BOXED SECTIONS - Minimal, refined === */
 .form-intro-box {
-    margin-bottom: 28px;
-    padding: 18px 22px;
-    border: 3px solid #1a1a1a;
-    background: #f8f8f8;
+    margin-bottom: 40px;
+    padding: 28px 32px;
+    border: 1px solid #e0e0e0;
+    background: var(--form-paper-cream);
+}
+
+/* Remove corner accent */
+.form-intro-box::before {
+    display: none;
 }
 
 .form-intro-box.form-border-red {
-    border-color: #C41E3A !important;
+    border-color: #dc2626 !important;
+    border-left-width: 3px;
 }
 
 .form-intro-box.form-bg-red {
-    background: #fff5f5 !important;
+    background: #fef2f2 !important;
 }
 
 .form-intro-box .form-intro-label {
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    margin-bottom: 14px;
-    color: #1a1a1a;
+    margin-bottom: 16px;
+    color: var(--form-ink);
 }
 
 .form-intro-box .form-intro-label.form-text-red {
-    color: #C41E3A !important;
+    color: #dc2626 !important;
 }
 
 /* === CHECKBOX GRID === */
 .form-checkbox-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px 28px;
+    gap: 20px 40px;
 }
 
 .form-checkbox-grid label {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 14px;
     cursor: pointer;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 12px;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 14px;
     font-weight: 400;
-    color: #1a1a1a;
+    color: var(--form-ink);
+    transition: color var(--form-transition);
+    padding: 4px 0;
 }
 
 .form-checkbox-grid label:hover {
-    color: #C41E3A;
+    color: var(--form-accent);
 }
 
-/* === CHECKBOX/RADIO === */
+/* === CHECKBOX OPTION (single line with text) === */
+.form-checkbox-option {
+    margin-bottom: 20px;
+}
+
+.form-checkbox-option label {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    cursor: pointer;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--form-ink);
+    padding: 20px 24px;
+    background: var(--form-field-bg);
+    border: 1px solid #e8e8e8;
+    transition: all var(--form-transition);
+}
+
+.form-checkbox-option label:hover {
+    background: #fff;
+    border-color: #d0d0d0;
+}
+
+.form-checkbox-option label span {
+    flex: 1;
+}
+
+.form-checkbox-option label strong {
+    font-weight: 600;
+    color: var(--form-ink);
+}
+
+/* === CHECKBOX/RADIO STYLING - Classic computer style === */
 .form-checkbox-grid input[type="checkbox"],
 .form-checkbox-grid input[type="radio"],
 .form-checkbox-option input[type="checkbox"],
@@ -250,58 +347,90 @@
     width: 16px;
     height: 16px;
     margin: 0;
+    margin-top: 3px;
     flex-shrink: 0;
     cursor: pointer;
-    background: #ffffff;
-    border: 2px solid #1a1a1a;
-    border-radius: 0;
+    background: #fff;
+    border: 1px solid #999;
     position: relative;
+    transition: all var(--form-transition);
 }
 
+/* Checkboxes are square */
+.form-checkbox-grid input[type="checkbox"],
+.form-checkbox-option input[type="checkbox"] {
+    border-radius: 2px;
+}
+
+/* Radio buttons are circular */
+.form-checkbox-grid input[type="radio"],
+.form-checkbox-option input[type="radio"],
+.form-rates-table input[type="radio"] {
+    border-radius: 50%;
+}
+
+/* Hover state */
 .form-checkbox-grid input:hover,
+.form-checkbox-option input:hover,
 .form-rates-table input:hover {
-    border-color: #C41E3A;
+    border-color: var(--form-accent);
 }
 
+/* Checked state */
 .form-checkbox-grid input[type="checkbox"]:checked,
-.form-checkbox-option input[type="checkbox"]:checked,
+.form-checkbox-option input[type="checkbox"]:checked {
+    background: var(--form-accent);
+    border-color: var(--form-accent);
+}
+
 .form-checkbox-grid input[type="radio"]:checked,
+.form-checkbox-option input[type="radio"]:checked,
 .form-rates-table input[type="radio"]:checked {
-    background: #1a1a1a;
-    border-color: #1a1a1a;
+    border-color: var(--form-accent);
+    border-width: 5px;
 }
 
+/* Checkmark for checkboxes */
 .form-checkbox-grid input[type="checkbox"]:checked::after,
-.form-checkbox-option input[type="checkbox"]:checked::after,
-.form-checkbox-grid input[type="radio"]:checked::after,
-.form-rates-table input[type="radio"]:checked::after {
-    content: '×';
+.form-checkbox-option input[type="checkbox"]:checked::after {
+    content: '';
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1;
+    top: 1px;
+    left: 4px;
+    width: 5px;
+    height: 9px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
 }
 
-/* Red accent */
-.form-accent-red input[type="checkbox"]:checked,
+/* No ::after for radio - using border trick */
+.form-checkbox-grid input[type="radio"]:checked::after,
+.form-checkbox-option input[type="radio"]:checked::after,
+.form-rates-table input[type="radio"]:checked::after {
+    display: none;
+}
+
+/* Red accent variant */
+.form-accent-red input[type="checkbox"]:checked {
+    background: #dc2626 !important;
+    border-color: #dc2626 !important;
+}
+
 .form-accent-red input[type="radio"]:checked {
-    background: #C41E3A !important;
-    border-color: #C41E3A !important;
+    border-color: #dc2626 !important;
 }
 
 /* === RATES TABLE === */
 .form-rates-table {
     width: 100%;
-    border-collapse: collapse;
-    font-family: 'Courier New', Courier, monospace;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: 'Georgia', 'Times New Roman', serif;
 }
 
 .form-rates-table tr {
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid #e8e8e8;
 }
 
 .form-rates-table tr:last-child {
@@ -309,68 +438,81 @@
 }
 
 .form-rates-table td {
-    padding: 12px 0;
-    font-size: 13px;
+    padding: 20px 0;
+    font-size: 14px;
     font-weight: 400;
-    color: #1a1a1a;
+    color: var(--form-ink);
     vertical-align: middle;
 }
 
 .form-rates-table td:first-child {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 16px;
 }
 
 .form-rates-table td:last-child {
     text-align: right;
-    font-weight: 700;
+    font-weight: 500;
     font-size: 14px;
+    font-family: 'SF Mono', 'Monaco', monospace;
 }
 
 /* === WARNING BOX === */
 .form-warning-box {
-    margin: 28px 0;
-    padding: 18px 22px;
-    background: #FFED00;
-    border: 3px solid #1a1a1a;
+    margin: 48px 0;
+    padding: 28px 32px;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-left-width: 4px;
+    border-left-color: #f59e0b;
+}
+
+/* Remove decorative stripe */
+.form-warning-box::before {
+    display: none;
 }
 
 .form-warning-box .form-warning-title {
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    margin-bottom: 10px;
-    color: #1a1a1a;
+    margin-bottom: 14px;
+    color: #92400e;
 }
 
 .form-warning-box p {
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 12px;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 14px;
     font-weight: 400;
-    line-height: 1.5;
+    line-height: 1.7;
     margin: 0;
-    color: #1a1a1a;
+    color: var(--form-ink);
 }
 
 /* === GIFT BOX === */
 .form-gift-box {
-    margin: 28px 0;
-    padding: 18px 22px;
-    background: #f8f8f8;
-    border: 3px dashed #1a1a1a;
+    margin: 48px 0;
+    padding: 32px 36px;
+    background: var(--form-paper-cream);
+    border: 1px dashed #c0c0c0;
+}
+
+/* Remove emoji */
+.form-gift-box::before {
+    display: none;
 }
 
 .form-gift-box .form-gift-label {
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    margin-bottom: 16px;
-    color: #1a1a1a;
+    margin-bottom: 24px;
+    color: var(--form-ink);
 }
 
 .form-gift-box .form-field {
@@ -380,51 +522,62 @@
 /* === FOOTER === */
 .form-footer {
     text-align: center;
-    margin-top: 32px;
-    padding-top: 24px;
-    border-top: 3px solid #1a1a1a;
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* Remove scissors */
+.form-footer::before {
+    display: none;
 }
 
 .form-footer .form-mail-label {
-    font-family: 'Courier New', Courier, monospace;
+    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
     font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    font-weight: 500;
+    letter-spacing: 0.15em;
     text-transform: uppercase;
-    margin-bottom: 10px;
-    color: #666;
+    margin-bottom: 16px;
+    color: var(--form-ink-muted);
 }
 
 .form-footer .form-address {
-    font-family: 'Courier New', Courier, monospace;
+    font-family: 'Georgia', 'Times New Roman', serif;
     font-size: 13px;
-    font-weight: 700;
-    color: #1a1a1a;
-    line-height: 1.4;
+    font-weight: 400;
+    color: var(--form-ink);
+    line-height: 1.6;
 }
 
 .form-footer .form-tagline {
-    font-family: 'Courier New', Courier, monospace;
+    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
     font-size: 10px;
     font-weight: 400;
-    letter-spacing: 0.04em;
-    margin-top: 14px;
-    color: #888;
+    letter-spacing: 0.05em;
+    margin-top: 20px;
+    color: var(--form-ink-faint);
 }
 
 /* === UTILITIES === */
 .form-text-red {
-    color: #C41E3A !important;
+    color: #dc2626 !important;
+    font-weight: 500;
 }
 
 /* === RESPONSIVE === */
 @media (max-width: 600px) {
     .form-body {
-        padding: 22px 20px 30px;
+        padding: 40px 28px 56px;
+    }
+
+    .form-title-block {
+        margin-bottom: 48px;
+        padding-bottom: 32px;
     }
 
     .form-logo-stack {
-        font-size: 24px;
+        font-size: 18px;
     }
 
     .form-row {
@@ -433,7 +586,11 @@
     }
 
     .form-row .form-field {
-        margin-bottom: 22px;
+        margin-bottom: 32px;
+    }
+
+    .form-row .form-field:last-child {
+        margin-bottom: 0;
     }
 
     .form-row .form-field.flex-1,
@@ -445,7 +602,17 @@
 
     .form-checkbox-grid {
         grid-template-columns: 1fr;
-        gap: 8px;
+        gap: 16px;
+    }
+
+    .form-intro-box,
+    .form-warning-box,
+    .form-gift-box {
+        padding: 24px 28px;
+    }
+
+    .form-checkbox-option label {
+        padding: 18px 20px;
     }
 }
 
@@ -453,4 +620,36 @@
 body.issue-7-active .file-panel.long-form-panel,
 .issue-7-view .file-panel.long-form-panel {
     border-style: dashed !important;
+}
+
+/* === FOCUS VISIBLE FOR ACCESSIBILITY === */
+.form-fill-input:focus-visible {
+    outline: none;
+    border-color: var(--form-accent);
+    box-shadow: 0 0 0 3px var(--form-accent-muted);
+}
+
+.form-checkbox-grid input:focus-visible,
+.form-checkbox-option input:focus-visible,
+.form-rates-table input:focus-visible {
+    outline: 2px solid var(--form-accent);
+    outline-offset: 2px;
+}
+
+/* === PRINT STYLES === */
+@media print {
+    .file-panel.long-form-panel {
+        box-shadow: none !important;
+        border: 1px solid #000 !important;
+    }
+
+    .form-fill-input {
+        border: 1px solid #ccc;
+        background: #fff;
+    }
+
+    .form-warning-box {
+        background: #fff !important;
+        border: 1px solid #000;
+    }
 }

@@ -968,11 +968,11 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersRosenquist.jpg',
-            panelSize: { width: 400, height: 480 },
+            panelSize: { width: 400, height: 580 },
             content: `<div class="panel-text small">
                 <h3>James Rosenquist</h3>
                 <p><strong>Lanai</strong></p>
-                <p>Rosenquist's billboard-scale technique applied to domestic imagery, fragmenting and recombining consumer culture.</p>
+                <p>An 18' × 5' painting featuring peaches, a spoon, an upside-down car, wallpaper, a nude figure, and a pencil. Rosenquist discusses using objects to explore space and color rather than create representational imagery. The work invites viewer participation through layers of personal interpretation, contrasting warm peaches with cold, metallic figures.</p>
             </div>`
         },
         {
@@ -981,11 +981,11 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersRiley.gif',
-            panelSize: { width: 400, height: 480 },
+            panelSize: { width: 400, height: 580 },
             content: `<div class="panel-text small">
                 <h3>Bridget Riley</h3>
                 <p><strong>Intake</strong></p>
-                <p>Op Art masterwork creating visual vibration and movement through precise geometric patterns.</p>
+                <p>A black and white optical art piece employing geometric lines to create visual movement. Riley creates effects through eye parallax and retinal stimulation. The large-scale work remains visually engaging on a wall, with constant motion that fascinates rather than disorients viewers.</p>
             </div>`
         },
         {
@@ -994,11 +994,11 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersLaing.jpg',
-            panelSize: { width: 400, height: 480 },
+            panelSize: { width: 400, height: 580 },
             content: `<div class="panel-text small">
                 <h3>Gerald Laing</h3>
                 <p><strong>AA-D</strong></p>
-                <p>British Pop artist exploring mass media imagery through painting.</p>
+                <p>A formal figurative painting of a drag racing car, created 1962-65 and inspired by Renaissance painter Paolo Uccello. Laing hand-draws Benday dots in varying sizes to convey speed and action. The work reflects European fascination with American popular culture and mechanical imagery.</p>
             </div>`
         },
         {
@@ -1007,11 +1007,11 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersLichtenstein.gif',
-            panelSize: { width: 400, height: 480 },
+            panelSize: { width: 400, height: 580 },
             content: `<div class="panel-text small">
                 <h3>Roy Lichtenstein</h3>
                 <p><strong>Varoom</strong></p>
-                <p>Comic-book imagery elevated to fine art, with Ben-Day dots and bold outlines capturing explosive action.</p>
+                <p>A composition using uniform Benday dots as static background against explosive action created through radiating straight lines, curved forms, and the word "Varoom!" Lichtenstein contrasts the static dotted background with dynamic central imagery to produce visual impact and sense of sudden violence.</p>
             </div>`
         },
         {
@@ -1020,11 +1020,11 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersNoland.jpg',
-            panelSize: { width: 400, height: 480 },
+            panelSize: { width: 400, height: 580 },
             content: `<div class="panel-text small">
                 <h3>Kenneth Noland</h3>
                 <p><strong>Mach II</strong></p>
-                <p>Color Field painting exploring pure chromatic relationships through geometric form.</p>
+                <p>A monumental triangle-shaped canvas (17' × 9') emphasizing color and form relationships. Noland, a colorist associated with Morris Louis, creates exciting arrangements through color tone, shade, and quantity variations.</p>
             </div>`
         },
         {
@@ -1033,11 +1033,11 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersWarhol.gif',
-            panelSize: { width: 400, height: 480 },
+            panelSize: { width: 400, height: 600 },
             content: `<div class="panel-text small">
                 <h3>Andy Warhol</h3>
                 <p><strong>200 Campbell Soup Cans</strong></p>
-                <p>Iconic Pop Art work transforming commercial products into fine art through repetition.</p>
+                <p>A 100" × 72" work featuring repeated Campbell Soup can imagery. Warhol discusses automation and avoiding problem-solving. The work's rhythmic repetition creates continuity impossible at smaller scales, functioning as modern landscape painting with contemporary subject matter.</p>
             </div>`
         },
         {
@@ -1046,11 +1046,11 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersOldenburg.jpg',
-            panelSize: { width: 400, height: 480 },
+            panelSize: { width: 400, height: 600 },
             content: `<div class="panel-text small">
                 <h3>Claes Oldenburg</h3>
                 <p><strong>Ghost Telephone</strong></p>
-                <p>Soft sculpture transforming everyday objects into uncanny, drooping forms.</p>
+                <p>Canvas sketch of a white telephone, created as preliminary work for a vinyl sculpture. Oldenburg describes "ghost" objects as representing invisible labor behind manufactured goods. The worn white form carries nostalgic qualities and suggests societal obsolescence while maintaining sculptural plasticity and abstract qualities.</p>
             </div>`
         },
         {
@@ -1059,11 +1059,11 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersPoons.gif',
-            panelSize: { width: 400, height: 480 },
+            panelSize: { width: 400, height: 620 },
             content: `<div class="panel-text small">
                 <h3>Larry Poons</h3>
                 <p><strong>Reuben (As the Mississippi Flows Down to the Sea)</strong></p>
-                <p>Op Art exploration of color and pattern creating visual movement.</p>
+                <p>A monumental optical painting (13' × 8') featuring numbered ellipses and ovals on colored backgrounds. The work employed detailed graph-paper planning and involved two months of rearrangement. Visual movement results from background-to-oval color relationships and irregular patterning that prevents simultaneous perception.</p>
             </div>`
         },
         {
@@ -1072,11 +1072,11 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powers09.jpg',
-            panelSize: { width: 400, height: 480 },
+            panelSize: { width: 400, height: 600 },
             content: `<div class="panel-text small">
                 <h3>Jasper Johns</h3>
                 <p><strong>Black Map</strong></p>
-                <p>Neo-Dada transformation of familiar American imagery into painterly abstraction.</p>
+                <p>A 44" × 70" charcoal map with southeastern states rendered in black oil. Johns varies lettering styles and includes a faint hand form in the western section. The work displays Oriental aesthetic sensibilities through graduated black shades reminiscent of traditional Chinese and Japanese ink techniques.</p>
             </div>`
         },
         {
@@ -1084,12 +1084,12 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             name: '10. Willem de Kooning - Woman',
             type: 'image',
             extension: 'jpg',
-            url: 'https://ubu.com/aspen/aspen3/images/powers10.jpg',
-            panelSize: { width: 400, height: 480 },
+            url: 'https://ubu.com/aspen/aspen3/images/powersDekooning.jpg',
+            panelSize: { width: 400, height: 620 },
             content: `<div class="panel-text small">
                 <h3>Willem de Kooning</h3>
                 <p><strong>Woman</strong></p>
-                <p>Abstract Expressionist masterwork combining gestural brushwork with figurative imagery.</p>
+                <p>A work reflecting de Kooning's multi-year exploration of female imagery through sensuous abstraction. Created on newspaper, the painting incorporates visible text including headlines alongside civil rights coverage, merchandise pricing, and births/deaths columns, suggesting violence, commerce, and mortality.</p>
             </div>`
         },
         {
@@ -1097,12 +1097,12 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             name: '11. Charles Hinman - Vertical Waves',
             type: 'image',
             extension: 'jpg',
-            url: 'https://ubu.com/aspen/aspen3/images/powers11.jpg',
-            panelSize: { width: 400, height: 480 },
+            url: 'https://ubu.com/aspen/aspen3/images/powersHinman.jpg',
+            panelSize: { width: 400, height: 620 },
             content: `<div class="panel-text small">
                 <h3>Charles Hinman</h3>
                 <p><strong>Vertical Waves</strong></p>
-                <p>Shaped canvas work extending painting into three-dimensional space.</p>
+                <p>A shaped canvas approximately 7 feet tall with an angular hinged section. Hinman combines two color systems—acidic green/violet/red on one side, stable red/yellow/blue on the other. The work relates to colorist traditions while exploring three-dimensional painted sculpture emphasizing shifting spatial perception.</p>
             </div>`
         },
         {
@@ -1110,12 +1110,12 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             name: '12. Ernest Trova - Wheel Men',
             type: 'image',
             extension: 'jpg',
-            url: 'https://ubu.com/aspen/aspen3/images/powers12.jpg',
-            panelSize: { width: 400, height: 480 },
+            url: 'https://ubu.com/aspen/aspen3/images/powersTrova.jpg',
+            panelSize: { width: 400, height: 620 },
             content: `<div class="panel-text small">
                 <h3>Ernest Trova</h3>
                 <p><strong>Wheel Men</strong></p>
-                <p>Sculptural exploration of the human figure in mechanized, dehumanized form.</p>
+                <p>Polished, faceless figures integrated with mechanical wheel forms, reflecting technological age aesthetics. Trova's smooth, streamlined figures contrast with earlier sculptural traditions. Reflecting surfaces incorporate environmental context and viewers into the composition, creating psychological associations between human anatomy and mechanical extensions.</p>
             </div>`
         }
     ],
