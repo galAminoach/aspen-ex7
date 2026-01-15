@@ -24,10 +24,9 @@ function createViewsPanel() {
         </button>
         <button class="view-icon-btn" data-mode="columns" title="Columns">
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="4" y="4" width="7" height="7" rx="0"></rect>
-                <rect x="13" y="4" width="7" height="7" rx="0"></rect>
-                <rect x="4" y="13" width="7" height="7" rx="0"></rect>
-                <rect x="13" y="13" width="7" height="7" rx="0"></rect>
+                <line x1="7" x2="7" y1="4" y2="20"></line>
+                <line x1="12" x2="12" y1="4" y2="20"></line>
+                <line x1="17" x2="17" y1="4" y2="20"></line>
             </svg>
         </button>
         <button class="view-icon-btn" data-mode="list" title="List">
