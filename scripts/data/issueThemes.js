@@ -325,7 +325,7 @@ const issueThemes = {
     3: {
         name: 'Pop Art',
         // Visual Identity
-        primaryColor: '#FF006E',
+        primaryColor: '#FFED00',
         secondaryColor: '#00D9FF',
         accentColor: '#FFED00',
         backgroundColor: '#FF1493',

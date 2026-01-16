@@ -5333,11 +5333,11 @@ const issueThemes = {
     3: {
         name: 'Pop Art',
         // Visual Identity
-        primaryColor: '#FF006E',
+        primaryColor: '#FFED00',
         secondaryColor: '#00D9FF',
         accentColor: '#FFED00',
         backgroundColor: '#FF1493',
-        statusBarBg: 'rgba(255, 20, 147, 0.95)',
+        statusBarBg: 'rgba(22, 10, 16, 0.95)',
         hoverGlow: 'rgba(255, 0, 110, 0.9)',
         selectedGlow: 'rgba(255, 237, 0, 0.9)',
         particleColors: ['rgba(0, 217, 255, 0.2)', 'rgba(255, 0, 110, 0.2)', 'rgba(255, 237, 0, 0.18)'],
@@ -7181,10 +7181,13 @@ function reorganizeAsColumns(container) {
 
         const filesPlaceholder = document.createElement('div');
         filesPlaceholder.className = 'column-placeholder';
+        const initialTheme = issueThemes[currentIssueNumber] || issueThemes[1];
+        const initialThemeColor = initialTheme?.primaryColor || '#333333';
         filesPlaceholder.style.cssText = `
             padding: 12px;
             font-size: 0.8rem;
-            color: rgba(0, 0, 0, 0.4);
+            color: ${initialThemeColor};
+            opacity: 0.6;
             text-align: center;
         `;
         filesPlaceholder.textContent = 'Select an item to view files';
@@ -7204,10 +7207,13 @@ function reorganizeAsColumns(container) {
             // Add files placeholder back
             const newFilesPlaceholder = document.createElement('div');
             newFilesPlaceholder.className = 'column-placeholder';
+            const placeholderTheme = issueThemes[issueNum] || issueThemes[1];
+            const placeholderColor = placeholderTheme?.primaryColor || '#333333';
             newFilesPlaceholder.style.cssText = `
                 padding: 12px;
                 font-size: 0.8rem;
-                color: rgba(0, 0, 0, 0.4);
+                color: ${placeholderColor};
+                opacity: 0.6;
                 text-align: center;
             `;
             newFilesPlaceholder.textContent = 'Select an item to view files';
@@ -7569,7 +7575,7 @@ function reorganizeAsColumns(container) {
     // Get theme for current issue
     const currentTheme = currentIssue && issueThemes[currentIssue] ? issueThemes[currentIssue] : null;
     const themeColor = currentTheme ? currentTheme.primaryColor : '#FF8C00';
-    const themeFadedColor = currentTheme ? currentTheme.hoverGlow.replace(/[\d.]+\)/, '0.6)') : 'rgba(255, 140, 0, 0.6)';
+    const themeFadedColor = currentTheme ? currentTheme.primaryColor : '#FF8C00';
 
     // Track selected item
     let selectedItemNum = null;
@@ -7918,10 +7924,13 @@ function reorganizeAsColumns(container) {
     // Add placeholder for files column
     const filesPlaceholder = document.createElement('div');
     filesPlaceholder.className = 'column-placeholder';
+    const paneTheme = issueThemes[currentIssueNumber] || issueThemes[1];
+    const paneThemeColor = paneTheme?.primaryColor || '#FFFFFF';
     filesPlaceholder.style.cssText = `
         padding: 12px;
         font-size: 0.8rem;
-        color: rgba(255, 255, 255, 0.4);
+        color: ${paneThemeColor};
+        opacity: 0.6;
         text-align: center;
         font-style: italic;
     `;
