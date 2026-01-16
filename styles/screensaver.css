@@ -26,6 +26,20 @@
     transition: filter 0.1s;
 }
 
+/* Hide labels in screensaver to match desktop icons view */
+.screensaver .folder-item .folder-label {
+    display: none !important;
+}
+
+/* Show labels only for about files (doc1, doc2, doc3) */
+.screensaver .folder-item[data-number="doc1"] .folder-label,
+.screensaver .folder-item[data-number="doc2"] .folder-label,
+.screensaver .folder-item[data-number="doc3"] .folder-label {
+    display: flex !important;
+    color: #222222 !important;
+    background: transparent !important;
+}
+
 /* === TRAIL EFFECT === */
 .screensaver-folder.trail {
     opacity: 0.4;

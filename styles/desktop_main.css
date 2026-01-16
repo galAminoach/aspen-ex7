@@ -40,6 +40,13 @@ body:not([class*="issue-"]) .folder-item.selected .folder-label {
     background: rgba(135, 135, 135, 0.15);
 }
 
+/* Keep about file labels dark on hover - don't change to white background */
+body:not([class*="issue-"]) .folder-item[data-number="doc1"] .folder-label,
+body:not([class*="issue-"]) .folder-item[data-number="doc2"] .folder-label,
+body:not([class*="issue-"]) .folder-item[data-number="doc3"] .folder-label {
+    color: #222222 !important;
+}
+
 /* === FILE GRID === */
 body:not([class*="issue-"]) .file-grid-view {
     animation: slideInFromRight 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -126,17 +133,36 @@ body:not([class*="issue-"]) .pane-title {
     text-shadow: none;
 }
 
-/* === LIST & COLUMN VIEW === */
-body:not([class*="issue-"]) .list-header {
+/* === LIST & COLUMN VIEW (Issue Pane - no issue active) === */
+body:not([class*="issue-"]) .pane-content .list-header {
     border-bottom: 2px solid rgba(255, 255, 255, 0.15);
     color: var(--theme-primary, rgba(255, 140, 0, 0.8));
     animation: listHeaderGlitch 5s ease-in-out infinite;
 }
 
-body:not([class*="issue-"]) .column-panel {
+body:not([class*="issue-"]) .pane-content .column-panel {
     border-right: 2px solid rgba(255, 255, 255, 0.15);
     background: transparent;
     animation: none;
+}
+
+/* === LIST & COLUMN VIEW (Desktop - light background) === */
+.desktop .list-header {
+    border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+    color: #333333;
+    animation: none;
+}
+
+.desktop .column-panel {
+    border-right: 1px solid rgba(0, 0, 0, 0.1);
+    background: transparent;
+}
+
+/* Desktop view modes need top padding for header */
+.desktop .folders-container.pane-folders-container.mode-list,
+.desktop .folders-container.pane-folders-container.mode-columns,
+.desktop .folders-container.pane-folders-container.mode-gallery {
+    padding-top: 60px;
 }
 
 body:not([class*="issue-"]) .pane-content .folder-icon {

@@ -495,6 +495,15 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
 
             container.appendChild(folderItem);
         });
+
+        // If we're in a view mode other than icons, apply that view mode
+        // This ensures switching issues in column/list/gallery view works correctly
+        if (currentViewMode && currentViewMode !== 'icons') {
+            // Use a small delay to ensure DOM is ready
+            setTimeout(() => {
+                switchViewMode(currentViewMode);
+            }, 50);
+        }
     }, 100);
 }
 

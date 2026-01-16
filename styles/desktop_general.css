@@ -166,12 +166,16 @@
     filter: brightness(1.02);
 }
 
-.desktop .folder-item .folder-label {
-    color: #222222 !important;
+/* Hide labels on desktop in icons view only (default state before mode class is applied) */
+/* But show labels for about files (doc1, doc2, doc3) */
+.desktop .folders-container:not(.pane-folders-container) .folder-item .folder-label {
+    display: none !important;
 }
 
-.desktop .folder-item:hover .folder-label {
-    color: #222222 !important;
+.desktop .folders-container:not(.pane-folders-container) .folder-item[data-number="doc1"] .folder-label,
+.desktop .folders-container:not(.pane-folders-container) .folder-item[data-number="doc2"] .folder-label,
+.desktop .folders-container:not(.pane-folders-container) .folder-item[data-number="doc3"] .folder-label {
+    display: flex !important;
 }
 
 /* === ANIMATIONS === */

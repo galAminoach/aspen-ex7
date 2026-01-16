@@ -51,7 +51,40 @@ body.views-panel-active .view-mode-container {
     cursor: grabbing;
 }
 
-/* Views panel icon buttons - always gray styling */
+/* Views panel icon buttons on desktop - always dark/gray styling */
+.desktop-views-panel .view-icon-btn {
+    width: 32px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.8) !important;
+    border: 1.5px solid rgba(0, 0, 0, 0.2) !important;
+    border-radius: 4px;
+    color: #333333 !important;
+    opacity: 0.8;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: none !important;
+}
+
+.desktop-views-panel .view-icon-btn:hover {
+    background: rgba(255, 255, 255, 1) !important;
+    border-color: rgba(0, 0, 0, 0.4) !important;
+    color: #1a1a1a !important;
+    opacity: 1;
+    box-shadow: none !important;
+}
+
+.desktop-views-panel .view-icon-btn.active {
+    background: #1a1a1a !important;
+    border-color: #1a1a1a !important;
+    color: #FFFFFF !important;
+    opacity: 1;
+    box-shadow: none !important;
+}
+
+/* Views panel icon buttons - default styling for issue panes */
 .views-panel .view-icon-btn {
     width: 32px;
     height: 30px;
@@ -172,6 +205,11 @@ body.views-panel-active .view-mode-container {
     position: absolute;
 }
 
+/* Hide labels in icons view */
+.pane-folders-container.mode-icons .folder-label {
+    display: none !important;
+}
+
 .pane-folders-container.mode-icons .folder-item:hover {
     z-index: 100;
 }
@@ -205,15 +243,19 @@ body.views-panel-active .view-mode-container {
     flex-direction: row !important;
     align-items: center !important;
     gap: 12px !important;
-    padding: 8px 12px !important;
+    padding: 12px 12px !important;
     margin-bottom: 2px !important;
     border-radius: 6px !important;
     background: transparent !important;
+    /* Disable ambient animations in list mode - ensure consistent row heights */
+    animation: none !important;
+    transform: none !important;
     /* Remove transform:none to allow hover effects on children */
-    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    transition: background 0.3s ease !important;
 }
 
-.pane-folders-container.mode-list .folder-item:nth-child(odd) {
+/* Animations disabled for consistent row heights - transform causes alignment issues */
+/* .pane-folders-container.mode-list .folder-item:nth-child(odd) {
     animation: listCollisionOdd 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
 }
 
@@ -223,7 +265,7 @@ body.views-panel-active .view-mode-container {
 
 .pane-folders-container.mode-list .folder-item:nth-child(3n) {
     animation: listCollisionThird 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
-}
+} */
 
 
 /* Folder-icon sizing in list mode - preserve issue-specific decorative styles */
@@ -232,10 +274,12 @@ body.views-panel-active .view-mode-container {
     width: 48px !important;
     height: 48px !important;
     min-width: 48px !important;
+    max-height: 48px !important;
     flex-shrink: 0 !important;
     /* Ensure hover transitions work */
     transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1) !important;
 }
+
 
 .pane-folders-container.mode-list .folder-label {
     position: relative !important;
@@ -309,16 +353,18 @@ body.views-panel-active .view-mode-container {
     flex-direction: row !important;
     align-items: center !important;
     gap: 12px !important;
-    padding: 8px !important;
+    padding: 10px 8px !important;
     margin-bottom: 2px !important;
     border-radius: 6px !important;
     background: transparent !important;
-    /* Remove transform:none to allow hover effects on children */
-    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    animation: dropInColumns 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    /* Disable ambient animations in columns mode - ensure consistent row heights */
+    animation: none !important;
+    transform: none !important;
+    transition: background 0.3s ease !important;
 }
 
-.pane-folders-container.mode-columns .folder-item:nth-child(odd) {
+/* Animations disabled for consistent row heights - transform causes alignment issues */
+/* .pane-folders-container.mode-columns .folder-item:nth-child(odd) {
     animation: dropInColumns 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
                columnWiggleOdd 2s ease-in-out infinite 0.5s;
 }
@@ -331,7 +377,7 @@ body.views-panel-active .view-mode-container {
 .pane-folders-container.mode-columns .folder-item:nth-child(3n) {
     animation: dropInColumns 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
                columnWiggleThird 3s ease-in-out infinite 0.5s;
-}
+} */
 
 
 /* Folder-icon sizing in columns mode - preserve issue-specific decorative styles */
@@ -340,10 +386,12 @@ body.views-panel-active .view-mode-container {
     width: 32px !important;
     height: 32px !important;
     min-width: 32px !important;
+    max-height: 32px !important;
     flex-shrink: 0 !important;
     /* Ensure hover transitions work */
     transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1) !important;
 }
+
 
 .pane-folders-container.mode-columns .folder-label {
     position: relative !important;
@@ -434,14 +482,24 @@ body.views-panel-active .view-mode-container {
     display: none !important;
 }
 
-/* Gallery thumbnails - preserve issue-specific decorative styles */
+/* Gallery thumbnails - preserve issue-specific decorative styles, disable swim animation */
 .gallery-thumbnails .folder-item {
     position: relative !important;
     left: auto !important;
     top: auto !important;
     transform: none !important;
     background: transparent !important;
+    animation: none !important;
 }
+
+/* Gallery preview item - preserve issue-specific styles, disable swim animation */
+.gallery-preview .folder-item {
+    animation: none !important;
+}
+.gallery-preview .folder-item .folder-label {
+    display: none !important;
+}
+
 
 /* === PANE CONTENT FOLDER ITEMS === */
 .pane-content .folder-item {
@@ -686,6 +744,97 @@ body.views-panel-active .view-mode-container {
         box-shadow: 0 0 35px rgba(0, 255, 255, 1);
         filter: brightness(1.7) saturate(2.5) hue-rotate(120deg);
     }
+}
+
+/* === DESKTOP COLUMNS VIEW (Three-column browser) === */
+.folders-container.mode-columns {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 0 !important;
+    height: calc(100vh - 60px) !important;
+    overflow-x: auto !important;
+    padding: 60px 0 0 0 !important;
+}
+
+.folders-container.mode-columns .column-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 280px !important;
+    max-width: 400px !important;
+    border-right: 1px solid rgba(0, 0, 0, 0.1) !important;
+    padding: 12px !important;
+    overflow-y: auto !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+}
+
+.folders-container.mode-columns .column-panel:nth-child(2) {
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.folders-container.mode-columns .column-panel:nth-child(3) {
+    flex: 1 !important;
+    max-width: none !important;
+    background: rgba(255, 255, 255, 0.02) !important;
+}
+
+.folders-container.mode-columns .column-panel:last-child {
+    border-right: none !important;
+}
+
+/* Desktop column scrollbars - darker for light background */
+.folders-container.mode-columns .column-panel::-webkit-scrollbar {
+    width: 8px;
+}
+
+.folders-container.mode-columns .column-panel::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.folders-container.mode-columns .column-panel::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+.folders-container.mode-columns .column-panel::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* Desktop column items */
+.desktop-column-issue,
+.desktop-column-item {
+    animation: dropInColumns 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.desktop-column-issue:nth-child(odd),
+.desktop-column-item:nth-child(odd) {
+    animation-delay: 0.02s;
+}
+
+.desktop-column-issue:nth-child(even),
+.desktop-column-item:nth-child(even) {
+    animation-delay: 0.04s;
+}
+
+/* Desktop column file items */
+.desktop-column-file {
+    animation: fadeInUp 0.3s ease forwards;
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Column placeholder text */
+.column-placeholder {
+    font-style: italic;
+    opacity: 0.6;
 }
 
 /* === GALLERY VIEW === */

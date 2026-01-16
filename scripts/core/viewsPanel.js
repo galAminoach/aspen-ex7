@@ -13,7 +13,9 @@ function createViewsPanel() {
     }
 
     const panel = document.createElement('div');
-    panel.className = 'views-panel';
+    // Add desktop-views-panel class if we're on the main desktop (not in an issue pane)
+    const isOnDesktop = !document.getElementById('paneFoldersContainer');
+    panel.className = isOnDesktop ? 'views-panel desktop-views-panel' : 'views-panel';
     panel.id = 'views-panel';
 
     panel.innerHTML = `
