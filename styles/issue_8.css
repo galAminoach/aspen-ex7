@@ -272,3 +272,23 @@ body.issue-8-active .pane-folders-container.mode-list .folder-item.selected,
 body.issue-8-active .pane-folders-container.mode-columns .folder-item.selected {
     background: rgba(217, 48, 37, 0.2) !important;
 }
+
+/* === LIST MODE - Scale the folder tab === */
+body.issue-8-active .pane-folders-container.mode-list .folder-icon::before {
+    /* Scale down proportionally for 48px icon */
+    width: 40px;
+    height: 12px;
+    top: -10px;
+    left: 6px;
+    border-radius: 4px 4px 0 0;
+}
+
+/* === COLUMNS MODE - Scale the folder tab smaller === */
+body.issue-8-active .pane-folders-container.mode-columns .folder-icon::before {
+    /* Scale down for 32px icon */
+    width: 26px;
+    height: 8px;
+    top: -7px;
+    left: 4px;
+    border-radius: 3px 3px 0 0;
+}
