@@ -29,11 +29,11 @@ body.issue-7-active .folder-icon,
     border-radius: 4px !important;
     border: 3px solid rgba(0, 0, 0, 0.15) !important;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12) !important;
-    /* Dramatic dog-ear fold */
+    /* Dramatic dog-ear fold - using percentages to scale with icon size */
     clip-path: polygon(
         0 0,
-        calc(100% - 36px) 0,
-        100% 36px,
+        60% 0,
+        100% 40%,
         100% 100%,
         0 100%
     ) !important;
@@ -49,8 +49,8 @@ body.issue-7-active .folder-icon::after,
     position: absolute;
     top: 0;
     right: 0;
-    width: 36px;
-    height: 36px;
+    width: 25%;
+    height: 25%;
     background: linear-gradient(135deg,
         rgba(0, 0, 0, 0.25) 0%,
         rgba(0, 0, 0, 0.12) 100%);
@@ -79,7 +79,7 @@ body.issue-7-active .folder-icon::after,
 } */
 
 /* === GALLERY THUMBNAILS === */
-/* body.issue-7-active .gallery-thumbnail-item,
+body.issue-7-active .gallery-thumbnail-item,
 body.issue-7-active .gallery-thumbnail-item > div,
 .issue-7-view .gallery-thumbnail-item,
 .issue-7-view .gallery-thumbnail-item > div {
@@ -87,11 +87,14 @@ body.issue-7-active .gallery-thumbnail-item > div,
     border: 2px solid rgba(0, 0, 0, 0.15) !important;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12) !important;
     clip-path: polygon(
-        0 0, calc(100% - 24px) 0, 100% 24px,
-        100% 100%, 0 100%
+        0 0,
+        60% 0,
+        100% 40%,
+        100% 100%,
+        0 100%
     ) !important;
     position: relative;
-} */
+}
 
 /* body.issue-7-active .gallery-thumbnail-item::after,
 .issue-7-view .gallery-thumbnail-item::after {

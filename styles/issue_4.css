@@ -41,15 +41,15 @@ body.issue-4-active .folder-icon,
     box-shadow: 0 4px 12px rgba(0, 71, 171, 0.4),
                 inset 0 0 0 2px rgba(0, 255, 65, 0.3),
                 inset 0 0 20px rgba(0, 255, 65, 0.1) !important;
-    /* Circuit board chip with notches */
+    /* Circuit board chip with notches - using percentages to scale with icon size */
     clip-path: polygon(
         0 0,
-        calc(100% - 28px) 0,
-        100% 28px,
-        100% calc(100% - 28px),
-        calc(100% - 28px) 100%,
-        28px 100%,
-        0 calc(100% - 28px)
+        80% 0,
+        100% 20%,
+        100% 80%,
+        80% 100%,
+        20% 100%,
+        0 80%
     ) !important;
 }
 

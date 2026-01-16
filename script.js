@@ -5337,7 +5337,7 @@ const issueThemes = {
         secondaryColor: '#00D9FF',
         accentColor: '#FFED00',
         backgroundColor: '#FF1493',
-        statusBarBg: 'rgba(22, 10, 16, 0.95)',
+        statusBarBg: 'rgba(255, 20, 147, 0.95)',
         hoverGlow: 'rgba(255, 0, 110, 0.9)',
         selectedGlow: 'rgba(255, 237, 0, 0.9)',
         particleColors: ['rgba(0, 217, 255, 0.2)', 'rgba(255, 0, 110, 0.2)', 'rgba(255, 237, 0, 0.18)'],
