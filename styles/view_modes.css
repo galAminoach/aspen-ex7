@@ -455,6 +455,39 @@ body.views-panel-active .view-mode-container {
     border-left: 2px solid rgba(255, 255, 255, 0.15);
 }
 
+/* === COLUMNS MODE - Issue-specific animation overrides === */
+/* These rules ensure folder-items in columns mode don't have conflicting transforms */
+/* from issue-specific ambient animations (issue 1, 3, 7, 8 have transforms that break layout) */
+body.issue-1-active .pane-folders-container.mode-columns .folder-item,
+body.issue-1-active .pane-folders-container.mode-columns .folder-item:nth-child(3n),
+body.issue-3-active .pane-folders-container.mode-columns .folder-item,
+body.issue-3-active .pane-folders-container.mode-columns .folder-item:nth-child(5n+1),
+body.issue-3-active .pane-folders-container.mode-columns .folder-item:nth-child(5n+2),
+body.issue-3-active .pane-folders-container.mode-columns .folder-item:nth-child(5n+3),
+body.issue-3-active .pane-folders-container.mode-columns .folder-item:nth-child(5n+4),
+body.issue-3-active .pane-folders-container.mode-columns .folder-item:nth-child(5n+5),
+body.issue-3-active .pane-folders-container.mode-columns .folder-item:nth-child(4n),
+body.issue-7-active .pane-folders-container.mode-columns .folder-item,
+body.issue-8-active .pane-folders-container.mode-columns .folder-item {
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+    margin-left: 0 !important;
+}
+
+/* Ensure folder-label text is properly positioned in columns for all issues */
+body.issue-1-active .pane-folders-container.mode-columns .folder-label,
+body.issue-3-active .pane-folders-container.mode-columns .folder-label,
+body.issue-7-active .pane-folders-container.mode-columns .folder-label,
+body.issue-8-active .pane-folders-container.mode-columns .folder-label {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
 /* === GALLERY MODE === */
 /* Unified folder-item styles for gallery mode - consistent across all issues */
 .pane-folders-container.mode-gallery {
