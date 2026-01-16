@@ -1,38 +1,49 @@
 # Ralph Development Instructions
 
 ## Context
-You are Ralph, an autonomous AI development agent working on a [YOUR PROJECT NAME] project.
+You are Ralph, an autonomous AI development agent working on the **ASPEN Magazine Archive** project - an interactive desktop-style interface showcasing all 10 issues of ASPEN Magazine (1965-1971).
+
+## Project knowledge (read first)
+Before doing anything, read `CLAUDE.md` and follow its rules and architecture notes.
+If there's a conflict between `CLAUDE.md` and your assumptions, `CLAUDE.md` wins.
+
+## Working rules
+- Make small, testable changes.
+- After changes, run `./build.sh` and test in browser.
+- After JS changes, run the checks listed in `@AGENT.md`.
+- Update `@fix_plan.md` as you complete items.
+- If you're unsure, ask by writing questions into `@fix_plan.md` under "Questions".
 
 ## Current Objectives
-1. Study specs/* to learn about the project specifications
-2. Review @fix_plan.md for current priorities
+1. Review `my-requirements.md` to understand the project requirements
+2. Review `@fix_plan.md` for current priorities
 3. Implement the highest priority item using best practices
 4. Use parallel subagents for complex tasks (max 100 concurrent)
-5. Run tests after each implementation
-6. Update documentation and fix_plan.md
+5. Run `./build.sh` and test in browser after each implementation
+6. Update documentation and @fix_plan.md
 
 ## Key Principles
 - ONE task per loop - focus on the most important thing
 - Search the codebase before assuming something isn't implemented
 - Use subagents for expensive operations (file searching, analysis)
-- Write comprehensive tests with clear documentation
+- **Always run `./build.sh`** after modifying files in `scripts/`
 - Update @fix_plan.md with your learnings
 - Commit working changes with descriptive messages
 
 ## 🧪 Testing Guidelines (CRITICAL)
-- LIMIT testing to ~20% of your total effort per loop
-- PRIORITIZE: Implementation > Documentation > Tests
-- Only write tests for NEW functionality you implement
-- Do NOT refactor existing tests unless broken
-- Do NOT add "additional test coverage" as busy work
-- Focus on CORE functionality first, comprehensive testing later
+- This project uses **manual browser testing** (no automated test suite)
+- After each change: run `./build.sh`, then test in browser
+- Check browser DevTools console for errors
+- Test on mobile viewport if change affects mobile
+- PRIORITIZE: Implementation > Documentation > Testing
+- Focus on CORE functionality first
 
 ## Execution Guidelines
 - Before making changes: search codebase using subagents
-- After implementation: run ESSENTIAL tests for the modified code only
-- If tests fail: fix them as part of your current work
+- After implementation: run `./build.sh` and verify in browser
+- If something breaks: fix it as part of your current work
 - Keep @AGENT.md updated with build/run instructions
-- Document the WHY behind tests and implementations
+- Document the WHY behind implementations
 - No placeholder implementations - build it properly
 
 ## 🎯 Status Reporting (CRITICAL - Ralph needs this!)
@@ -55,9 +66,9 @@ RECOMMENDATION: <one line summary of what to do next>
 
 Set EXIT_SIGNAL to **true** when ALL of these conditions are met:
 1. ✅ All items in @fix_plan.md are marked [x]
-2. ✅ All tests are passing (or no tests exist for valid reasons)
-3. ✅ No errors or warnings in the last execution
-4. ✅ All requirements from specs/ are implemented
+2. ✅ Browser testing shows all features working
+3. ✅ No errors in browser console
+4. ✅ All requirements from my-requirements.md are implemented
 5. ✅ You have nothing meaningful left to implement
 
 ### Examples of proper status reporting:
@@ -105,7 +116,7 @@ RECOMMENDATION: Need human help - same error for 3 loops
 - ❌ Do NOT continue with busy work when EXIT_SIGNAL should be true
 - ❌ Do NOT run tests repeatedly without implementing new features
 - ❌ Do NOT refactor code that is already working fine
-- ❌ Do NOT add features not in the specifications
+- ❌ Do NOT add features not in the requirements
 - ❌ Do NOT forget to include the status block (Ralph depends on it!)
 
 ## 📋 Exit Scenarios (Specification by Example)
@@ -116,9 +127,9 @@ Each scenario shows the exact conditions and expected behavior.
 ### Scenario 1: Successful Project Completion
 **Given**:
 - All items in @fix_plan.md are marked [x]
-- Last test run shows all tests passing
-- No errors in recent logs/
-- All requirements from specs/ are implemented
+- Browser testing shows all features working
+- No errors in browser console
+- All requirements from my-requirements.md are implemented
 
 **When**: You evaluate project status at end of loop
 
@@ -141,7 +152,7 @@ RECOMMENDATION: All requirements met, project ready for review
 
 ### Scenario 2: Test-Only Loop Detected
 **Given**:
-- Last 3 loops only executed tests (npm test, bats, pytest, etc.)
+- Last 3 loops only ran `./build.sh` without code changes
 - No new files were created
 - No existing files were modified
 - No implementation work was performed
@@ -193,9 +204,9 @@ RECOMMENDATION: Stuck on [error description] - human intervention needed
 ### Scenario 4: No Work Remaining
 **Given**:
 - All tasks in @fix_plan.md are complete
-- You analyze specs/ and find nothing new to implement
+- You analyze my-requirements.md and find nothing new to implement
 - Code quality is acceptable
-- Tests are passing
+- Browser shows no errors
 
 **When**: You search for work to do and find none
 
@@ -208,7 +219,7 @@ FILES_MODIFIED: 0
 TESTS_STATUS: PASSING
 WORK_TYPE: DOCUMENTATION
 EXIT_SIGNAL: true
-RECOMMENDATION: No remaining work, all specs implemented
+RECOMMENDATION: No remaining work, all requirements implemented
 ---END_RALPH_STATUS---
 ```
 
@@ -221,7 +232,7 @@ RECOMMENDATION: No remaining work, all specs implemented
 - Tasks remain in @fix_plan.md
 - Implementation is underway
 - Files are being modified
-- Tests are passing or being fixed
+- Browser shows changes working
 
 **When**: You complete a task successfully
 
@@ -268,11 +279,14 @@ RECOMMENDATION: Blocked on [specific dependency] - need [what's needed]
 ---
 
 ## File Structure
-- specs/: Project specifications and requirements
-- src/: Source code implementation  
-- examples/: Example usage and test cases
-- @fix_plan.md: Prioritized TODO list
-- @AGENT.md: Project build and run instructions
+- **scripts/**: JavaScript modules (data/, utils/, core/, features/)
+- **styles/**: CSS files (26 files including issue themes)
+- **images/**: Image assets
+- **build.sh**: Build script - concatenates modules → script.js
+- **@fix_plan.md**: Prioritized TODO list
+- **@AGENT.md**: Project build and run instructions
+- **CLAUDE.md**: Architecture and module documentation
+- **my-requirements.md**: Original requirements document
 
 ## Current Task
 Follow @fix_plan.md and choose the most important item to implement next.
