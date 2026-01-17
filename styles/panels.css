@@ -763,9 +763,9 @@
         right: auto !important;
         bottom: auto !important;
         flex: 0 0 auto;
-        width: calc(50% - 10px) !important;
+        width: calc(50% - 7.5px) !important;
         min-width: 140px !important;
-        max-width: calc(50% - 10px) !important;
+        max-width: calc(50% - 7.5px) !important;
         min-height: 150px;
         height: auto !important;
         max-height: none;
@@ -901,7 +901,7 @@
 /* === SMALL MOBILE (480px and below) === */
 @media (max-width: 480px) {
     .floating-panels-container {
-        padding: 60px 6px 90px;
+        padding: 60px 12px 90px;
         gap: 14px;
         /* Center panels on mobile */
         justify-content: center;

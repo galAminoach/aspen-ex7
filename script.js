@@ -12885,13 +12885,31 @@ function activateScreensaver() {
     }
 
     // Clone folder elements from current context (issue pane or desktop)
+    // IMPORTANT: Always use icons view layout for consistent screensaver appearance
     let foldersToClone;
     if (currentIssueNumber && document.querySelector('.issue-pane.active')) {
-        // If we're in an issue, clone folders from the active issue pane
-        foldersToClone = document.querySelectorAll('.issue-pane.active .folder-item');
+        // If we're in an issue, try to get the original icons view HTML
+        const paneFoldersContainer = document.getElementById('paneFoldersContainer');
+        if (paneFoldersContainer && paneFoldersContainer.dataset.originalHtml) {
+            // Create a temporary container to parse the original icons view HTML
+            const tempContainer = document.createElement('div');
+            tempContainer.innerHTML = paneFoldersContainer.dataset.originalHtml;
+            foldersToClone = tempContainer.querySelectorAll('.folder-item');
+        } else {
+            // Fallback to current view if no original HTML stored
+            foldersToClone = document.querySelectorAll('.issue-pane.active .folder-item');
+        }
     } else {
-        // Otherwise clone from main desktop
-        foldersToClone = document.querySelectorAll('.folders-container .folder-item');
+        // On desktop, try to get original HTML if view mode changed
+        const foldersContainer = document.getElementById('foldersContainer');
+        if (foldersContainer && foldersContainer.dataset.originalHtml) {
+            const tempContainer = document.createElement('div');
+            tempContainer.innerHTML = foldersContainer.dataset.originalHtml;
+            foldersToClone = tempContainer.querySelectorAll('.folder-item');
+        } else {
+            // Otherwise clone from main desktop
+            foldersToClone = document.querySelectorAll('.folders-container .folder-item');
+        }
     }
 
     screensaverFolders = [];

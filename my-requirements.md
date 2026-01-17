@@ -9,3 +9,4 @@
 9. the views buttons gets broken (unusable) once clicked ones and then after wards without refreshing the user preforms `go back` on the site, clicking the view mode button again won't change the view.
 10. make the icon's in the `icon-view` show their label on hover \ selected.
 
+
