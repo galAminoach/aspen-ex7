@@ -99,6 +99,20 @@ function setViewModeManual(mode) {
 
 function switchViewMode(mode) {
     console.log('Switching to mode:', mode);
+
+    // Check if we are in item deep-dive view
+    const paneContent = document.getElementById('paneContent');
+    if (paneContent && paneContent.classList.contains('item-view-active')) {
+        // Exit item view first (which re-renders the issue pane)
+        // We set the NEW mode first so openIssuePane renders correctly
+        currentViewMode = mode;
+        if (window.exitItemView) {
+            exitItemView();
+            // exitItemView calls openIssuePane, which will render using currentViewMode
+            // Update UI buttons below
+        }
+    }
+
     currentViewMode = mode;
 
     // Update view button icon
@@ -1958,6 +1972,10 @@ function reorganizeAsGallery(container, isMainDesktop) {
                     selectFolder(itemData.number);
                 }
 
+                // If double clicked (we need to track this manually since we're inside click)
+                // actually, let's keep click for selection/preview and use dblclick event for navigation
+
+
                 // Update preview-use proper folder-item structure
                 preview.innerHTML = '';
                 const newPreviewContainer = document.createElement('div');
@@ -2018,10 +2036,14 @@ function reorganizeAsGallery(container, isMainDesktop) {
                 thumbContainer.style.borderColor = 'rgba(0, 0, 0, 0.3)';
             });
 
+            // Double-click to open item view (deep dive)
             // Double-click to open issue
             thumbContainer.addEventListener('dblclick', (e) => {
                 e.stopPropagation();
-                if (window.openItem) {
+                if (window.openIssuePane) {
+                    openIssuePane(itemData.number);
+                } else if (window.openItem) {
+                    // Fallback if openItem handles issues on desktop
                     openItem(itemData.number);
                 }
             });
@@ -2245,15 +2267,13 @@ function reorganizeAsGallery(container, isMainDesktop) {
             thumbContainer.style.background = 'rgba(255, 255, 255, 0.15)';
         });
 
-        // Double-click handler-open item (on mobile, handled via click)
+        // Double-click to open item view (deep dive)
         thumbContainer.addEventListener('dblclick', (e) => {
             e.stopPropagation();
-            if (isMobile() || isTouchDevice) return;
-
-            // Check if this item has files
-            const key = `${currentIssueNumber}-${itemData.number} `;
-            if (itemFiles[key]) {
-                openAllFilePanes(itemData.number);
+            if (window.navigateToItem) {
+                navigateToItem(itemData.number);
+            } else {
+                console.error('navigateToItem function not found');
             }
         });
 

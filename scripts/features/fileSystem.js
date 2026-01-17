@@ -72,7 +72,7 @@ function createFileElement(file, itemNumber) {
     const fileName = file.name.replace(/\.[^/.]+$/, "");
     label.textContent = fileName;
     fileEl.appendChild(label);
-    
+
     // Single-click to select
     fileEl.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -81,13 +81,13 @@ function createFileElement(file, itemNumber) {
         });
         fileEl.classList.add('selected');
     });
-    
+
     // Double-click to open
     fileEl.addEventListener('dblclick', (e) => {
         e.stopPropagation();
         openFileWithSize(itemNumber, file.id, file.size);
     });
-    
+
     return fileEl;
 }
 
@@ -96,29 +96,48 @@ function navigateToItem(itemNumber) {
     const currentMode = currentViewMode;
 
     // Update breadcrumb with current issue theme colors
+    // Update breadcrumb with current issue theme colors
     const paneTitle = document.getElementById('paneTitle');
-    const theme = issueThemes[currentIssueNumber];
-    const primaryColor = theme ? theme.primaryColor : '#FF8C00';
-    const primaryColorFaded = theme ? theme.primaryColor.replace(')', ', 0.7)').replace('rgb', 'rgba').replace('#', 'rgba(') : 'rgba(255, 140, 0, 0.7)';
-    const primaryColorMoreFaded = theme ? theme.primaryColor.replace(')', ', 0.4)').replace('rgb', 'rgba').replace('#', 'rgba(') : 'rgba(255, 140, 0, 0.4)';
+    const item = items.find(i => i.number === currentIssueNumber);
+    const issueTitle = item ? item.title.toUpperCase() : `ISSUE ${currentIssueNumber}`;
 
-    paneTitle.innerHTML = `<span style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease;" id="navBreadcrumb">
-        <span style="color: var(--theme-primary, ${primaryColor}); opacity: 0.7;">ISSUE ${currentIssueNumber}</span>
-        <span style="color: var(--theme-primary, ${primaryColor}); opacity: 0.4;">›</span>
-        <span style="color: var(--theme-primary, ${primaryColor});">ITEM ${itemNumber}</span>
-    </span>`;
+    // Add marker class to pane content
+    const paneContent = document.getElementById('paneContent');
+    if (paneContent) paneContent.classList.add('item-view-active');
 
-    const breadcrumb = document.getElementById('navBreadcrumb');
-    breadcrumb.addEventListener('click', () => {
-        exitItemView();
-    });
-    breadcrumb.addEventListener('mouseover', () => {
-        breadcrumb.style.filter = `drop-shadow(0 0 12px ${theme ? theme.hoverGlow : 'rgba(255, 140, 0, 0.6)'})`;
-    });
-    breadcrumb.addEventListener('mouseout', () => {
-        breadcrumb.style.filter = 'none';
-    });
-    
+    paneTitle.innerHTML = `
+        <span class="pane-breadcrumb">
+            <span class="pane-breadcrumb-item pane-breadcrumb-aspen" title="Return to Desktop">ASPEN</span>
+            <span class="pane-breadcrumb-separator">›</span>
+            <span class="pane-breadcrumb-item pane-breadcrumb-issue" id="navBreadcrumbIssue" title="Return to Issue">ISSUE ${currentIssueNumber} — ${issueTitle}</span>
+            <span class="pane-breadcrumb-separator">›</span>
+            <span class="pane-breadcrumb-item active">ITEM ${itemNumber}</span>
+        </span>
+    `;
+
+    // Re-attach ASPEN listener
+    const aspenBreadcrumb = paneTitle.querySelector('.pane-breadcrumb-aspen');
+    if (aspenBreadcrumb) {
+        aspenBreadcrumb.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeIssuePane();
+        });
+    }
+
+    // Attach ISSUE listener
+    const breadcrumbIssue = document.getElementById('navBreadcrumbIssue');
+    if (breadcrumbIssue) {
+        breadcrumbIssue.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (window.exitItemView) {
+                exitItemView();
+            } else {
+                // Fallback if function not found
+                openIssuePane(currentIssueNumber);
+            }
+        });
+    }
+
     // Display files in current view mode
     const container = document.getElementById('paneFoldersContainer');
     const key = `${currentIssueNumber}-${itemNumber}`;
@@ -128,11 +147,11 @@ function navigateToItem(itemNumber) {
         container.innerHTML = '<div style="padding: 20px; text-align: center; color: rgba(255,255,255,0.5);">No files in this item</div>';
         return;
     }
-    
+
     // Clear and display based on view mode
     container.innerHTML = '';
-    
-    switch(currentMode) {
+
+    switch (currentMode) {
         case 'icons':
             displayFilesAsIcons(itemNumber, files, container);
             break;
@@ -146,7 +165,7 @@ function navigateToItem(itemNumber) {
             displayFilesAsGallery(itemNumber, files, container);
             break;
     }
-    
+
     // Mark that we're in item view
     currentItemFolder = itemNumber;
 }
@@ -155,10 +174,10 @@ function navigateToItem(itemNumber) {
 function exitItemView() {
     const paneTitle = document.getElementById('paneTitle');
     paneTitle.textContent = 'ISSUE CONTENTS';
-    
+
     const container = document.getElementById('paneFoldersContainer');
     container.innerHTML = '';
-    
+
     // Re-display issues in current view mode
     displayIssueContents(currentViewMode);
     currentItemFolder = null;
@@ -184,7 +203,7 @@ function escapeHtml(text) {
 // Display files as icons grid
 function displayFilesAsIcons(itemNumber, files, container) {
     container.classList.add('mode-icons');
-    
+
     const grid = document.createElement('div');
     grid.style.cssText = `
         display: grid;
@@ -195,12 +214,12 @@ function displayFilesAsIcons(itemNumber, files, container) {
         overflow-y: auto;
         flex: 1;
     `;
-    
+
     files.forEach(file => {
         const fileEl = createFileElement(file, itemNumber);
         grid.appendChild(fileEl);
     });
-    
+
     container.appendChild(grid);
 }
 
@@ -431,7 +450,7 @@ function displayFilesAsColumns(itemNumber, files, container) {
     container.appendChild(columnsView);
 }
 
-// Display files as gallery (carousel)
+// Display files as gallery (Issue -> Item Level View)
 function displayFilesAsGallery(itemNumber, files, container) {
     // Get current issue theme
     const paneTitle = document.getElementById('paneTitle');
@@ -439,44 +458,77 @@ function displayFilesAsGallery(itemNumber, files, container) {
     const currentIssueNumber = issueMatch ? parseInt(issueMatch[1]) : null;
     const theme = currentIssueNumber && issueThemes[currentIssueNumber] ? issueThemes[currentIssueNumber] : null;
     const themeColor = theme ? theme.primaryColor : '#FF8C00';
-    const themeFaded08 = theme ? theme.hoverGlow.replace(/[\d.]+\)/, '0.08)') : 'rgba(255, 140, 0, 0.08)';
     const themeFaded20 = theme ? theme.hoverGlow.replace(/[\d.]+\)/, '0.2)') : 'rgba(255, 140, 0, 0.2)';
-    const themeFaded30 = theme ? theme.hoverGlow.replace(/[\d.]+\)/, '0.3)') : 'rgba(255, 140, 0, 0.3)';
     const themeFaded40 = theme ? theme.hoverGlow.replace(/[\d.]+\)/, '0.4)') : 'rgba(255, 140, 0, 0.4)';
-    const themeFaded80 = theme ? theme.hoverGlow.replace(/[\d.]+\)/, '0.8)') : 'rgba(255, 140, 0, 0.8)';
 
     container.classList.add('mode-gallery');
 
-    let currentIndex = 0;
+    // Clear container
+    container.innerHTML = '';
 
-    const gallery = document.createElement('div');
-    gallery.style.cssText = `
+    // Layout Container (Flex Column)
+    const galleryView = document.createElement('div');
+    galleryView.style.cssText = `
         display: flex;
         flex-direction: column;
-        align-items: center;
-        justify-content: center;
         height: 100%;
-        gap: 16px;
-    `;
-
-    // Main preview
-    const preview = document.createElement('div');
-    preview.style.cssText = `
-        width: 300px;
-        height: 300px;
-        background: ${themeFaded08};
-        border: 2px solid ${themeFaded30};
-        border-radius: 8px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        width: 100%;
         overflow: hidden;
     `;
 
-    function updatePreview() {
-        const file = files[currentIndex];
-        preview.innerHTML = '';
+    // 1. Preview Area (Top, Flex Grow)
+    const previewArea = document.createElement('div');
+    previewArea.className = 'gallery-item-preview';
+    previewArea.style.cssText = `
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        overflow: hidden;
+        position: relative;
+    `;
 
+    // 2. Info Bar (Middle, Small)
+    const infoBar = document.createElement('div');
+    infoBar.style.cssText = `
+        padding: 8px 16px;
+        text-align: center;
+        color: ${themeColor};
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+        background: rgba(0,0,0,0.1);
+        border-top: 1px solid rgba(255,255,255,0.1);
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    `;
+
+    // 3. Thumbnails Strip (Bottom, Fixed Height)
+    const thumbnailsStrip = document.createElement('div');
+    thumbnailsStrip.className = 'gallery-thumbnails-strip';
+    thumbnailsStrip.style.cssText = `
+        height: 120px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 20px;
+        overflow-x: auto;
+        background: rgba(0,0,0,0.2);
+    `;
+
+    // State
+    let currentIndex = 0;
+
+    // Helper to render preview
+    function renderPreview(index) {
+        currentIndex = index;
+        const file = files[index];
+        previewArea.innerHTML = '';
+
+        // Update Info Bar
+        infoBar.textContent = `${file.name} (${index + 1} of ${files.length})`;
+
+        // Render Content based on type
         if (file.type === 'image') {
             const img = document.createElement('img');
             img.src = file.url;
@@ -484,75 +536,128 @@ function displayFilesAsGallery(itemNumber, files, container) {
                 max-width: 100%;
                 max-height: 100%;
                 object-fit: contain;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.3);
             `;
-            preview.appendChild(img);
+            previewArea.appendChild(img);
         } else if (file.type === 'text') {
-            preview.innerHTML = `<div style="font-size: 3rem;">📄</div>`;
+            const textContainer = document.createElement('div');
+            textContainer.className = 'preview-text-content';
+            textContainer.style.cssText = `
+                max-width: 800px;
+                width: 100%;
+                height: 100%;
+                overflow-y: auto;
+                background: rgba(255,255,255,0.9);
+                color: #000;
+                padding: 40px;
+                border-radius: 4px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+                font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                line-height: 1.6;
+            `;
+            // If content is HTML string, set innerHTML, otherwise textContent
+            // Assuming file.content is the HTML content from itemFiles.js
+            if (file.content) {
+                textContainer.innerHTML = file.content;
+            } else {
+                textContainer.textContent = "No content available.";
+            }
+            previewArea.appendChild(textContainer);
+        } else {
+            // Fallback for generic/other types
+            const genericIcon = document.createElement('div');
+            genericIcon.style.cssText = `
+                font-size: 5rem;
+                color: ${themeColor};
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 16px;
+             `;
+            let iconChar = '📄';
+            if (file.type === 'audio') iconChar = '🔊';
+            if (file.type === 'video') iconChar = '▶';
+
+            genericIcon.innerHTML = `<div>${iconChar}</div><div style="font-size: 1rem; opacity: 0.7;">${file.type.toUpperCase()}</div>`;
+            previewArea.appendChild(genericIcon);
         }
+
+        // Highlight active thumbnail
+        Array.from(thumbnailsStrip.children).forEach((thumb, idx) => {
+            if (idx === currentIndex) {
+                thumb.style.borderColor = themeColor;
+                thumb.style.transform = 'scale(1.05)';
+                thumb.style.opacity = '1';
+            } else {
+                thumb.style.borderColor = 'transparent';
+                thumb.style.transform = 'scale(1)';
+                thumb.style.opacity = '0.7';
+            }
+        });
     }
 
-    updatePreview();
+    // Generate Thumbnails
+    files.forEach((file, idx) => {
+        const thumb = document.createElement('div');
+        thumb.style.cssText = `
+            min-width: 80px;
+            width: 80px;
+            height: 80px;
+            border: 2px solid transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.1);
+            overflow: hidden;
+            flex-shrink: 0;
+        `;
 
-    // File info
-    const info = document.createElement('div');
-    info.style.cssText = `
-        text-align: center;
-        color: ${themeFaded80};
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-    `;
-    info.textContent = `${files[currentIndex].name} (${currentIndex + 1} of ${files.length})`;
+        if (file.type === 'image') {
+            thumb.style.backgroundImage = `url('${file.url}')`;
+            thumb.style.backgroundSize = 'cover';
+            thumb.style.backgroundPosition = 'center';
+        } else {
+            // Text/Other icons
+            let iconChar = '📄';
+            if (file.type === 'audio') iconChar = '🔊';
+            if (file.type === 'video') iconChar = '▶';
+            if (file.type === 'text') iconChar = 'txt';
 
-    // Navigation
-    const nav = document.createElement('div');
-    nav.style.cssText = `
-        display: flex;
-        gap: 16px;
-    `;
+            thumb.textContent = iconChar;
+            thumb.style.color = '#fff';
+            thumb.style.fontSize = '1.5rem';
+        }
 
-    const prevBtn = document.createElement('button');
-    prevBtn.textContent = '←';
-    prevBtn.style.cssText = `
-        background: ${themeFaded20};
-        border: 1px solid ${themeFaded40};
-        color: ${themeColor};
-        padding: 8px 16px;
-        border-radius: 4px;
-        cursor: pointer;
-        transition: all 0.2s ease;
-    `;
-    prevBtn.addEventListener('click', () => {
-        currentIndex = (currentIndex - 1 + files.length) % files.length;
-        updatePreview();
-        info.textContent = `${files[currentIndex].name} (${currentIndex + 1} of ${files.length})`;
+        thumb.addEventListener('click', () => {
+            renderPreview(idx);
+        });
+
+        thumbnailsStrip.appendChild(thumb);
     });
 
-    const nextBtn = document.createElement('button');
-    nextBtn.textContent = '→';
-    nextBtn.style.cssText = `
-        background: ${themeFaded20};
-        border: 1px solid ${themeFaded40};
-        color: ${themeColor};
-        padding: 8px 16px;
-        border-radius: 4px;
-        cursor: pointer;
-        transition: all 0.2s ease;
-    `;
-    nextBtn.addEventListener('click', () => {
-        currentIndex = (currentIndex + 1) % files.length;
-        updatePreview();
-        info.textContent = `${files[currentIndex].name} (${currentIndex + 1} of ${files.length})`;
-    });
+    // Initial render
+    renderPreview(0);
 
-    nav.appendChild(prevBtn);
-    nav.appendChild(nextBtn);
+    // Assemble View
+    galleryView.appendChild(previewArea);
+    galleryView.appendChild(infoBar);
+    galleryView.appendChild(thumbnailsStrip);
+    container.appendChild(galleryView);
+}
 
-    gallery.appendChild(preview);
-    gallery.appendChild(info);
-    gallery.appendChild(nav);
-
-    container.appendChild(gallery);
+// Exit item view and return to issue view
+function exitItemView() {
+    const paneContent = document.getElementById('paneContent');
+    if (paneContent) {
+        paneContent.classList.remove('item-view-active');
+    }
+    // Re-open issue pane to reset view
+    if (window.openIssuePane && typeof currentIssueNumber !== 'undefined') {
+        openIssuePane(currentIssueNumber, true);
+    }
 }
 
 // Display files in columns view (third column) as image folders
@@ -832,7 +937,7 @@ function createFloatingPanelAtPosition(file, itemNumber, position) {
         console.error('Floating panels container not found!');
         return;
     }
-    
+
     // Determine file type for color coding
     let fileType = 'document';
     if (file.type === 'image') {
@@ -846,10 +951,10 @@ function createFloatingPanelAtPosition(file, itemNumber, position) {
     } else if (file.name && file.name.match(/\.(mp4|avi|mov|mkv|webm)$/i)) {
         fileType = 'video';
     }
-    
+
     // Get colors based on current issue theme
     const colors = getPanelColorsForIssue(currentIssueNumber);
-    
+
     // Determine size based on file.panelSize or defaults
     let baseSize;
     if (file.panelSize) {
@@ -919,15 +1024,15 @@ function createFloatingPanelAtPosition(file, itemNumber, position) {
             }
         }
     }
-    
+
     // File type determination and content generation
     let contentHTML = '';
-    
+
     if (file.type === 'image') {
         if (file.url) {
             // Create image element to measure dimensions for auto-sizing
             const img = new Image();
-            img.onload = function() {
+            img.onload = function () {
                 // Calculate panel size based on image aspect ratio
                 const imgAspectRatio = this.width / this.height;
 
@@ -985,7 +1090,7 @@ function createFloatingPanelAtPosition(file, itemNumber, position) {
     } else if (file.name && file.name.match(/\.pdf$/i)) {
         contentHTML = `<div class="panel-pdf">📄 PDF</div>`;
     } else if (file.name && file.name.match(/\.(mp3|wav|aac|flac|ogg)$/i)) {
-        const bars = Array(8).fill(0).map((_, i) => 
+        const bars = Array(8).fill(0).map((_, i) =>
             `<div class="audio-bar" style="animation-delay: ${i * 0.05}s;"></div>`
         ).join('');
         contentHTML = `
@@ -994,7 +1099,7 @@ function createFloatingPanelAtPosition(file, itemNumber, position) {
     } else if (file.name && file.name.match(/\.(mp4|avi|mov|mkv|webm)$/i)) {
         contentHTML = `<div class="panel-video">▶</div>`;
     }
-    
+
     // Check if this is a small text panel (has .panel-text.small content)
     const isSmallTextPanel = file.size === 'small' || (file.content && file.content.includes('panel-text small'));
     if (isSmallTextPanel) {
@@ -1211,13 +1316,13 @@ function createFloatingPanel(file, itemNumber) {
     // File type determination and content generation
     let fileType = 'document';
     let contentHTML = '';
-    
+
     if (file.type === 'image') {
         fileType = 'image';
         if (file.url) {
             // Create image element to measure dimensions
             const img = new Image();
-            img.onload = function() {
+            img.onload = function () {
                 // Calculate minimum panel size based on image aspect ratio
                 const imgAspectRatio = this.width / this.height;
                 // Base on a reasonable minimum but respect aspect ratio - with responsive scaling
@@ -1263,7 +1368,7 @@ function createFloatingPanel(file, itemNumber) {
         contentHTML = `<div class="panel-pdf">📄 PDF</div>`;
     } else if (file.name && file.name.match(/\.(mp3|wav|aac|flac|ogg)$/i)) {
         fileType = 'audio';
-        const bars = Array(8).fill(0).map((_, i) => 
+        const bars = Array(8).fill(0).map((_, i) =>
             `<div class="audio-bar" style="animation-delay: ${i * 0.05}s;"></div>`
         ).join('');
         contentHTML = `
@@ -1377,7 +1482,7 @@ function attachTrackItemListeners(panel) {
             });
         }
     });
-        }
+}
 
 // Make track items draggable - creates floating player when dropped outside panel
 function makeTrackItemDraggable(trackItem, title, duration, audioUrl) {
@@ -1439,7 +1544,7 @@ function makeTrackItemDraggable(trackItem, title, duration, audioUrl) {
                 if (parentPanel) {
                     const rect = parentPanel.getBoundingClientRect();
                     const isOutside = dropX < rect.left || dropX > rect.right ||
-                                    dropY < rect.top || dropY > rect.bottom;
+                        dropY < rect.top || dropY > rect.bottom;
 
                     if (isOutside) {
                         // Open audio player at drop position
@@ -1508,7 +1613,7 @@ function openAudioPlayerPanelAtPosition(title, duration, audioUrl, x, y) {
     const audioId = `audio-${Date.now()}`;
 
     // Generate waveform bars - fewer, smaller bars for subtle look
-    const waveformBars = Array.from({length: 35}, (_, i) => {
+    const waveformBars = Array.from({ length: 35 }, (_, i) => {
         const baseHeight = 4 + Math.random() * 16;
         const delay = (i * 0.015).toFixed(3);
         return `<div class="waveform-bar" style="height: ${baseHeight}px; animation-delay: ${delay}s"></div>`;
@@ -1979,7 +2084,7 @@ function resizeElement(e) {
 
     const deltaX = e.clientX - resizeStartX;
     const deltaY = e.clientY - resizeStartY;
-    
+
     let newWidth = resizeStartWidth;
     let newHeight = resizeStartHeight;
 
@@ -2002,9 +2107,9 @@ function resizeElement(e) {
 
     // Apply height change
     if (resizeMode === 'bottom' || resizeMode === 'corner') {
-                        newHeight = Math.min(maxHeight, Math.max(minHeight, resizeStartHeight + deltaY));
+        newHeight = Math.min(maxHeight, Math.max(minHeight, resizeStartHeight + deltaY));
 
-        
+
         // // Calculate content height at current width (text has reflowed)
         // const panelHeader = draggedElement.querySelector('.panel-header');
         // const panelContent = draggedElement.querySelector('.panel-content');
