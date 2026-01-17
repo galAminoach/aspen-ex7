@@ -94,20 +94,20 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
         const container = document.getElementById('paneFoldersContainer');
         const containerWidth = container.offsetWidth;
         const containerHeight = container.offsetHeight;
-        
+
         // Calculate responsive scale factor (same as desktop)
         const baseWidth = 1920;
         const currentWidth = window.innerWidth;
         let scaleFactor = currentWidth / baseWidth;
         scaleFactor = Math.max(0.4, Math.min(scaleFactor, 1.2));
-        
+
         if (currentWidth <= 768) {
             scaleFactor = Math.max(0.5, currentWidth / 1200);
         }
         if (currentWidth <= 480) {
             scaleFactor = Math.max(0.35, currentWidth / 1400);
         }
-        
+
         // Generate positions for content folders
         // Use percentage-based padding like the main desktop
         const paddingLeft = containerWidth * 0.08;
@@ -373,18 +373,89 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             // Add staggered animation delay
             folderItem.style.animationDelay = `${i * 0.05}s`;
 
-            // Touch handlers for mobile
+            // Touch handlers for mobile with long-press drag support
             let paneTouchMoved = false;
+            let longPressTimer = null;
+            let isBeingDragged = false;
+            let touchStartX, touchStartY, touchStartLeft, touchStartTop;
 
-            folderItem.addEventListener('touchstart', () => {
+            folderItem.addEventListener('touchstart', (e) => {
                 paneTouchMoved = false;
+                isBeingDragged = false;
+                const touch = e.touches[0];
+                touchStartX = touch.clientX;
+                touchStartY = touch.clientY;
+                touchStartLeft = folderItem.offsetLeft;
+                touchStartTop = folderItem.offsetTop;
+
+                // If already in drag mode, can drag immediately
+                if (isGlobalDragMode) {
+                    isBeingDragged = true;
+                    folderItem.classList.add('dragging');
+
+                    // Initialize sorting drag
+                    if (window.startMobileDrag) {
+                        startMobileDrag(folderItem, touchStartX, touchStartY);
+                    }
+
+                    // Bring folder to top when starting drag
+                    maxZIndex += 10;
+                    folderItem.style.zIndex = maxZIndex;
+                } else {
+                    // Start long press timer to enter global drag mode
+                    longPressTimer = setTimeout(() => {
+                        enterGlobalDragMode();
+                        // Bring folder to top when entering drag mode
+                        maxZIndex += 10;
+                        folderItem.style.zIndex = maxZIndex;
+                    }, GLOBAL_LONG_PRESS_DURATION);
+                }
             }, { passive: true });
 
-            folderItem.addEventListener('touchmove', () => {
-                paneTouchMoved = true;
-            }, { passive: true });
+            folderItem.addEventListener('touchmove', (e) => {
+                const touch = e.touches[0];
+                const dx = touch.clientX - touchStartX;
+                const dy = touch.clientY - touchStartY;
+
+                // If moved before long press, cancel it
+                if (!isGlobalDragMode && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+                    clearTimeout(longPressTimer);
+                    paneTouchMoved = true;
+                }
+
+                // If in drag mode and dragging this item, move it
+                if (isGlobalDragMode && isBeingDragged) {
+                    e.preventDefault();
+
+                    // Use mobile sorting logic if available
+                    if (window.handleMobileDragMove && mobileGridState.isActive) {
+                        handleMobileDragMove(folderItem, dx, dy, touch.clientX, touch.clientY);
+                    } else {
+                        // Fallback
+                        folderItem.style.left = (touchStartLeft + dx) + 'px';
+                        folderItem.style.top = (touchStartTop + dy) + 'px';
+                    }
+                }
+            }, { passive: false });
 
             folderItem.addEventListener('touchend', (e) => {
+                clearTimeout(longPressTimer);
+
+                if (isBeingDragged) {
+                    isBeingDragged = false;
+                    folderItem.classList.remove('dragging');
+
+                    if (window.endMobileDrag) {
+                        endMobileDrag(folderItem);
+                    }
+
+                    // Save position (not implemented for issue pane yet, but keeps consistency)
+                    // const folderId = ...
+                    return;
+                }
+
+                if (isGlobalDragMode) return;
+
                 if (paneTouchMoved) return;
 
                 e.preventDefault();
@@ -398,6 +469,15 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                     setTimeout(() => {
                         openAllFilePanes(itemNumber);
                     }, 100);
+                }
+            });
+
+            folderItem.addEventListener('touchcancel', () => {
+                clearTimeout(longPressTimer);
+                isBeingDragged = false;
+                folderItem.classList.remove('dragging');
+                if (window.endMobileDrag) {
+                    endMobileDrag(folderItem);
                 }
             });
 

@@ -303,7 +303,7 @@ function initDesktop() {
     if (currentWidth <= 480) {
         scaleFactor = Math.max(0.35, currentWidth / 1400);
     }
-    
+
     // Generate random positions for folders on each page load
     // Rules:
     // 1. About files (doc1, doc2, doc3) are placed relatively in the center
@@ -329,8 +329,8 @@ function initDesktop() {
         const iconWidth = size;
         const iconHeight = size * aspectRatio;
 
-        
-        
+
+
 
         const pos = positions[i];
         const left = pos.x * containerWidth - iconWidth / 2;
@@ -350,7 +350,7 @@ function initDesktop() {
         //         --item-index: ${i};
         //     `;
         // } else {
-            folderItem.style.cssText = `
+        folderItem.style.cssText = `
                 left: ${left}px;
                 top: ${top}px;
                 --item-index: ${i};
@@ -381,7 +381,7 @@ function initDesktop() {
                 background-image: url('${item.imageUrl}');
                 background-color: #666;
             `;
-            
+
             // Add image preloading to ensure it displays
             const img = new Image();
             img.onload = () => {
@@ -398,7 +398,7 @@ function initDesktop() {
         folderLabel.className = 'folder-label';
         // Position label below the folder accounting for rotation
         folderLabel.style.top = `${iconHeight + 12}px`;
-        
+
         // Calculate responsive font sizes
         const baseFontSize = scaleFactor;
 
@@ -411,7 +411,7 @@ function initDesktop() {
         } else {
             // Wrap each part between <br> tags in a span to prevent unwanted line breaks
             const titleParts = item.title.split('<br>').map(part => `<span>${part}</span>`).join('<br>');
-            
+
             folderLabel.innerHTML = `
                 <span class="folder-number" style="font-size: ${0.8 * baseFontSize}rem;">ISSUE ${item.number}</span>
                 <span class="folder-title" style="font-size: ${1.0 * baseFontSize}rem;">${titleParts}</span>
@@ -442,6 +442,12 @@ function initDesktop() {
             if (isGlobalDragMode) {
                 isBeingDragged = true;
                 folderItem.classList.add('dragging');
+
+                // Initialize sorting drag
+                if (window.startMobileDrag) {
+                    startMobileDrag(folderItem, touchStartX, touchStartY);
+                }
+
                 // Bring folder to top when starting drag
                 maxZIndex += 10;
                 folderItem.style.zIndex = maxZIndex;
@@ -470,8 +476,14 @@ function initDesktop() {
             // If in drag mode and dragging this item, move it
             if (isGlobalDragMode && isBeingDragged) {
                 e.preventDefault();
-                folderItem.style.left = (touchStartLeft + dx) + 'px';
-                folderItem.style.top = (touchStartTop + dy) + 'px';
+
+                // Use mobile sorting logic if available
+                if (window.handleMobileDragMove && mobileGridState.isActive) {
+                    handleMobileDragMove(folderItem, dx, dy, touch.clientX, touch.clientY);
+                } else {
+                    folderItem.style.left = (touchStartLeft + dx) + 'px';
+                    folderItem.style.top = (touchStartTop + dy) + 'px';
+                }
             }
         }, { passive: false });
 
@@ -481,7 +493,15 @@ function initDesktop() {
             if (isBeingDragged) {
                 isBeingDragged = false;
                 folderItem.classList.remove('dragging');
+
+                // End sorting drag
+                if (window.endMobileDrag) {
+                    endMobileDrag(folderItem);
+                }
+
                 // Save folder position after drag (use 'desktop' for main page folders)
+                // Note: With grid sorting, we might want to save the new order instead of coordinates.
+                // But for now, we keep existing logic (though mobileSorting snaps to grid).
                 const folderId = `folder-desktop-${item.number}`;
                 savePosition('folder', folderId, folderItem.style.left, folderItem.style.top);
                 return;
@@ -506,6 +526,9 @@ function initDesktop() {
             clearTimeout(longPressTimer);
             isBeingDragged = false;
             folderItem.classList.remove('dragging');
+            if (window.endMobileDrag) {
+                endMobileDrag(folderItem);
+            }
         });
 
         folderItem.addEventListener('click', (e) => {
@@ -626,7 +649,7 @@ document.addEventListener('click', (e) => {
     const issuePane = document.getElementById('issuePane');
     const viewButton = document.querySelector('.view-mode-button');
     const dropdown = document.querySelector('.view-options');
-    
+
     // Close dropdown if clicking outside it
     if (dropdown && !dropdown.contains(e.target) && !viewButton.contains(e.target)) {
         dropdown.remove();

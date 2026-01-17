@@ -440,6 +440,12 @@ function reattachItemEventListeners(container) {
             if (isGlobalDragMode) {
                 itemIsBeingDragged = true;
                 item.classList.add('dragging');
+
+                // Initialize sorting drag
+                if (window.startMobileDrag) {
+                    startMobileDrag(item, itemTouchStartX, itemTouchStartY);
+                }
+
                 // Bring item to top when starting drag
                 maxZIndex += 10;
                 item.style.zIndex = maxZIndex;
@@ -447,6 +453,11 @@ function reattachItemEventListeners(container) {
                 // Start long press timer to enter global drag mode
                 itemLongPressTimer = setTimeout(() => {
                     enterGlobalDragMode();
+
+                    // Automatically start dragging if still holding? 
+                    // Usually user lifts finger after wiggle starts, then grabs again.
+                    // But if they hold, we could start drag. For now, let's just enter mode.
+
                     // Bring item to top when entering drag mode
                     maxZIndex += 10;
                     item.style.zIndex = maxZIndex;
@@ -468,8 +479,18 @@ function reattachItemEventListeners(container) {
             // If in drag mode and dragging this item, move it
             if (isGlobalDragMode && itemIsBeingDragged) {
                 e.preventDefault();
-                item.style.left = (itemTouchStartLeft + dx) + 'px';
-                item.style.top = (itemTouchStartTop + dy) + 'px';
+
+                // Use mobile sorting logic if available
+                if (window.handleMobileDragMove && mobileGridState.isActive) {
+                    // We pass absolute client coordinates to internal logic if needed, 
+                    // or just delta. mobileSorting uses delta from original position.
+                    // But wait, mobileSorting.js handleMobileDragMove takes: (item, deltaX, deltaY)
+                    handleMobileDragMove(item, dx, dy, touch.clientX, touch.clientY);
+                } else {
+                    // Fallback to simple free drag
+                    item.style.left = (itemTouchStartLeft + dx) + 'px';
+                    item.style.top = (itemTouchStartTop + dy) + 'px';
+                }
             }
         }, { passive: false });
 
@@ -479,6 +500,12 @@ function reattachItemEventListeners(container) {
             if (itemIsBeingDragged) {
                 itemIsBeingDragged = false;
                 item.classList.remove('dragging');
+
+                // End sorting drag
+                if (window.endMobileDrag) {
+                    endMobileDrag(item);
+                }
+
                 if (isMainDesktop) {
                     // Save position logic for desktop could be added here if needed
                 }
@@ -518,6 +545,9 @@ function reattachItemEventListeners(container) {
             clearTimeout(itemLongPressTimer);
             itemIsBeingDragged = false;
             item.classList.remove('dragging');
+            if (window.endMobileDrag) {
+                endMobileDrag(item);
+            }
         });
 
         // Click handler-mobile: single tap opens, desktop: click selects

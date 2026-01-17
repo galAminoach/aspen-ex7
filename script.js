@@ -30,6 +30,92 @@ if (isTouchDevice) {
     document.body.classList.add('touch-device');
 }
 
+let mobileGridState = {
+    isActive: false,
+    draggedItem: null,
+    startX: 0,
+    startY: 0,
+    originalLeft: 0,
+    originalTop: 0
+};
+
+// Initialize Dragging System (called when entering drag mode)
+function initMobileGrid(container) {
+    if (!container) return;
+
+    // Get all folder items
+    const items = Array.from(container.querySelectorAll('.folder-item'));
+    if (items.length === 0) return;
+
+    mobileGridState.isActive = true;
+
+    // We must ensure every item has absolute positioning locked in
+    // so they don't jump when we start moving one.
+    items.forEach((item) => {
+        // Read current visual position
+        const x = item.offsetLeft;
+        const y = item.offsetTop;
+
+        // Enforce absolute positioning
+        item.style.position = 'absolute';
+        item.style.left = `${x}px`;
+        item.style.top = `${y}px`;
+
+        // Add transition for smooth movement (optional, maybe remove for raw feel)
+        // For free dragging, usually we want 1:1 movement, so no transition on left/top during drag
+        item.style.transition = 'transform 0.2s';
+    });
+}
+
+
+// Called when a drag starts
+function startMobileDrag(item, x, y) {
+    if (!mobileGridState.isActive) return;
+
+    mobileGridState.draggedItem = item;
+    mobileGridState.startX = x;
+    mobileGridState.startY = y;
+    mobileGridState.originalLeft = item.offsetLeft;
+    mobileGridState.originalTop = item.offsetTop;
+
+    item.classList.add('sorting-drag');
+    item.style.zIndex = 9999;
+
+    // Disable transition for direct 1:1 follow
+    item.style.transition = 'none';
+}
+
+// Called during drag move
+function handleMobileDragMove(item, deltaX, deltaY, absoluteX, absoluteY) {
+    if (!mobileGridState.isActive || !mobileGridState.draggedItem) return;
+
+    // Simple free move
+    const newLeft = mobileGridState.originalLeft + deltaX;
+    const newTop = mobileGridState.originalTop + deltaY;
+
+    item.style.left = `${newLeft}px`;
+    item.style.top = `${newTop}px`;
+}
+
+// Placeholder to match API calling expectation (no-op for free drag)
+function swapGridItems(fromIndex, toIndex) {
+    // No-op
+}
+
+// Called when drag ends
+function endMobileDrag(item) {
+    if (!mobileGridState.isActive || !mobileGridState.draggedItem) return;
+
+    item.classList.remove('sorting-drag');
+    item.style.zIndex = '';
+
+    // Re-enable smooth transitions for other interactions (like hover)
+    // but we leave it at the new position
+    item.style.transition = 'left 0.3s cubic-bezier(0.2, 1, 0.3, 1), top 0.3s cubic-bezier(0.2, 1, 0.3, 1), transform 0.2s';
+
+    mobileGridState.draggedItem = null;
+}
+
 
 // ========================================
 // GLOBAL DRAG MODE for mobile
@@ -42,6 +128,19 @@ function enterGlobalDragMode() {
     if (isGlobalDragMode) return;
     isGlobalDragMode = true;
     document.body.classList.add('drag-mode');
+
+    // Initialize grid for sorting
+    // Determine active container (desktop or issue pane)
+    const desktopContainer = document.getElementById('foldersContainer');
+    const paneContainer = document.getElementById('paneFoldersContainer');
+    const issuePane = document.getElementById('issuePane');
+
+    // Check if issue pane is active
+    if (issuePane && issuePane.classList.contains('active') && paneContainer) {
+        initMobileGrid(paneContainer);
+    } else if (desktopContainer) {
+        initMobileGrid(desktopContainer);
+    }
 
     // Add wiggle to ALL draggable items
     document.querySelectorAll('.folder-item').forEach(item => {
@@ -62,11 +161,15 @@ function exitGlobalDragMode() {
 
     // Remove wiggle from ALL items
     document.querySelectorAll('.folder-item').forEach(item => {
-        item.classList.remove('wiggle', 'dragging');
+        item.classList.remove('wiggle', 'dragging', 'sorting-drag');
+        // Reset z-index from potential drag
+        item.style.zIndex = '';
     });
     document.querySelectorAll('.file-panel').forEach(panel => {
         panel.classList.remove('wiggle', 'dragging');
     });
+
+    mobileGridState.isActive = false;
 }
 
 // Exit drag mode when tapping on empty space
@@ -74,6 +177,7 @@ document.addEventListener('touchstart', (e) => {
     if (!isGlobalDragMode) return;
 
     const target = e.target;
+    // Check if tapping on a folder or something inside it
     const isOnDraggable = target.closest('.folder-item') || target.closest('.file-panel');
 
     if (!isOnDraggable) {
@@ -82,7 +186,7 @@ document.addEventListener('touchstart', (e) => {
     }
 }, { passive: true });
 
-// Also exit on click for desktop testing
+// Also exit on click for desktop testing (if simulation triggers it)
 document.addEventListener('click', (e) => {
     if (!isGlobalDragMode) return;
 
@@ -94,6 +198,7 @@ document.addEventListener('click', (e) => {
     }
 });
 
+// mobileSorting.js
 
 // ========================================
 // POSITION SAVING/LOADING (localStorage)
@@ -4679,7 +4784,7 @@ function initDesktop() {
     if (currentWidth <= 480) {
         scaleFactor = Math.max(0.35, currentWidth / 1400);
     }
-    
+
     // Generate random positions for folders on each page load
     // Rules:
     // 1. About files (doc1, doc2, doc3) are placed relatively in the center
@@ -4705,8 +4810,8 @@ function initDesktop() {
         const iconWidth = size;
         const iconHeight = size * aspectRatio;
 
-        
-        
+
+
 
         const pos = positions[i];
         const left = pos.x * containerWidth - iconWidth / 2;
@@ -4726,7 +4831,7 @@ function initDesktop() {
         //         --item-index: ${i};
         //     `;
         // } else {
-            folderItem.style.cssText = `
+        folderItem.style.cssText = `
                 left: ${left}px;
                 top: ${top}px;
                 --item-index: ${i};
@@ -4757,7 +4862,7 @@ function initDesktop() {
                 background-image: url('${item.imageUrl}');
                 background-color: #666;
             `;
-            
+
             // Add image preloading to ensure it displays
             const img = new Image();
             img.onload = () => {
@@ -4774,7 +4879,7 @@ function initDesktop() {
         folderLabel.className = 'folder-label';
         // Position label below the folder accounting for rotation
         folderLabel.style.top = `${iconHeight + 12}px`;
-        
+
         // Calculate responsive font sizes
         const baseFontSize = scaleFactor;
 
@@ -4787,7 +4892,7 @@ function initDesktop() {
         } else {
             // Wrap each part between <br> tags in a span to prevent unwanted line breaks
             const titleParts = item.title.split('<br>').map(part => `<span>${part}</span>`).join('<br>');
-            
+
             folderLabel.innerHTML = `
                 <span class="folder-number" style="font-size: ${0.8 * baseFontSize}rem;">ISSUE ${item.number}</span>
                 <span class="folder-title" style="font-size: ${1.0 * baseFontSize}rem;">${titleParts}</span>
@@ -4818,6 +4923,12 @@ function initDesktop() {
             if (isGlobalDragMode) {
                 isBeingDragged = true;
                 folderItem.classList.add('dragging');
+
+                // Initialize sorting drag
+                if (window.startMobileDrag) {
+                    startMobileDrag(folderItem, touchStartX, touchStartY);
+                }
+
                 // Bring folder to top when starting drag
                 maxZIndex += 10;
                 folderItem.style.zIndex = maxZIndex;
@@ -4846,8 +4957,14 @@ function initDesktop() {
             // If in drag mode and dragging this item, move it
             if (isGlobalDragMode && isBeingDragged) {
                 e.preventDefault();
-                folderItem.style.left = (touchStartLeft + dx) + 'px';
-                folderItem.style.top = (touchStartTop + dy) + 'px';
+
+                // Use mobile sorting logic if available
+                if (window.handleMobileDragMove && mobileGridState.isActive) {
+                    handleMobileDragMove(folderItem, dx, dy, touch.clientX, touch.clientY);
+                } else {
+                    folderItem.style.left = (touchStartLeft + dx) + 'px';
+                    folderItem.style.top = (touchStartTop + dy) + 'px';
+                }
             }
         }, { passive: false });
 
@@ -4857,7 +4974,15 @@ function initDesktop() {
             if (isBeingDragged) {
                 isBeingDragged = false;
                 folderItem.classList.remove('dragging');
+
+                // End sorting drag
+                if (window.endMobileDrag) {
+                    endMobileDrag(folderItem);
+                }
+
                 // Save folder position after drag (use 'desktop' for main page folders)
+                // Note: With grid sorting, we might want to save the new order instead of coordinates.
+                // But for now, we keep existing logic (though mobileSorting snaps to grid).
                 const folderId = `folder-desktop-${item.number}`;
                 savePosition('folder', folderId, folderItem.style.left, folderItem.style.top);
                 return;
@@ -4882,6 +5007,9 @@ function initDesktop() {
             clearTimeout(longPressTimer);
             isBeingDragged = false;
             folderItem.classList.remove('dragging');
+            if (window.endMobileDrag) {
+                endMobileDrag(folderItem);
+            }
         });
 
         folderItem.addEventListener('click', (e) => {
@@ -5002,7 +5130,7 @@ document.addEventListener('click', (e) => {
     const issuePane = document.getElementById('issuePane');
     const viewButton = document.querySelector('.view-mode-button');
     const dropdown = document.querySelector('.view-options');
-    
+
     // Close dropdown if clicking outside it
     if (dropdown && !dropdown.contains(e.target) && !viewButton.contains(e.target)) {
         dropdown.remove();
@@ -5783,20 +5911,20 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
         const container = document.getElementById('paneFoldersContainer');
         const containerWidth = container.offsetWidth;
         const containerHeight = container.offsetHeight;
-        
+
         // Calculate responsive scale factor (same as desktop)
         const baseWidth = 1920;
         const currentWidth = window.innerWidth;
         let scaleFactor = currentWidth / baseWidth;
         scaleFactor = Math.max(0.4, Math.min(scaleFactor, 1.2));
-        
+
         if (currentWidth <= 768) {
             scaleFactor = Math.max(0.5, currentWidth / 1200);
         }
         if (currentWidth <= 480) {
             scaleFactor = Math.max(0.35, currentWidth / 1400);
         }
-        
+
         // Generate positions for content folders
         // Use percentage-based padding like the main desktop
         const paddingLeft = containerWidth * 0.08;
@@ -6062,18 +6190,89 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             // Add staggered animation delay
             folderItem.style.animationDelay = `${i * 0.05}s`;
 
-            // Touch handlers for mobile
+            // Touch handlers for mobile with long-press drag support
             let paneTouchMoved = false;
+            let longPressTimer = null;
+            let isBeingDragged = false;
+            let touchStartX, touchStartY, touchStartLeft, touchStartTop;
 
-            folderItem.addEventListener('touchstart', () => {
+            folderItem.addEventListener('touchstart', (e) => {
                 paneTouchMoved = false;
+                isBeingDragged = false;
+                const touch = e.touches[0];
+                touchStartX = touch.clientX;
+                touchStartY = touch.clientY;
+                touchStartLeft = folderItem.offsetLeft;
+                touchStartTop = folderItem.offsetTop;
+
+                // If already in drag mode, can drag immediately
+                if (isGlobalDragMode) {
+                    isBeingDragged = true;
+                    folderItem.classList.add('dragging');
+
+                    // Initialize sorting drag
+                    if (window.startMobileDrag) {
+                        startMobileDrag(folderItem, touchStartX, touchStartY);
+                    }
+
+                    // Bring folder to top when starting drag
+                    maxZIndex += 10;
+                    folderItem.style.zIndex = maxZIndex;
+                } else {
+                    // Start long press timer to enter global drag mode
+                    longPressTimer = setTimeout(() => {
+                        enterGlobalDragMode();
+                        // Bring folder to top when entering drag mode
+                        maxZIndex += 10;
+                        folderItem.style.zIndex = maxZIndex;
+                    }, GLOBAL_LONG_PRESS_DURATION);
+                }
             }, { passive: true });
 
-            folderItem.addEventListener('touchmove', () => {
-                paneTouchMoved = true;
-            }, { passive: true });
+            folderItem.addEventListener('touchmove', (e) => {
+                const touch = e.touches[0];
+                const dx = touch.clientX - touchStartX;
+                const dy = touch.clientY - touchStartY;
+
+                // If moved before long press, cancel it
+                if (!isGlobalDragMode && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+                    clearTimeout(longPressTimer);
+                    paneTouchMoved = true;
+                }
+
+                // If in drag mode and dragging this item, move it
+                if (isGlobalDragMode && isBeingDragged) {
+                    e.preventDefault();
+
+                    // Use mobile sorting logic if available
+                    if (window.handleMobileDragMove && mobileGridState.isActive) {
+                        handleMobileDragMove(folderItem, dx, dy, touch.clientX, touch.clientY);
+                    } else {
+                        // Fallback
+                        folderItem.style.left = (touchStartLeft + dx) + 'px';
+                        folderItem.style.top = (touchStartTop + dy) + 'px';
+                    }
+                }
+            }, { passive: false });
 
             folderItem.addEventListener('touchend', (e) => {
+                clearTimeout(longPressTimer);
+
+                if (isBeingDragged) {
+                    isBeingDragged = false;
+                    folderItem.classList.remove('dragging');
+
+                    if (window.endMobileDrag) {
+                        endMobileDrag(folderItem);
+                    }
+
+                    // Save position (not implemented for issue pane yet, but keeps consistency)
+                    // const folderId = ...
+                    return;
+                }
+
+                if (isGlobalDragMode) return;
+
                 if (paneTouchMoved) return;
 
                 e.preventDefault();
@@ -6087,6 +6286,15 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                     setTimeout(() => {
                         openAllFilePanes(itemNumber);
                     }, 100);
+                }
+            });
+
+            folderItem.addEventListener('touchcancel', () => {
+                clearTimeout(longPressTimer);
+                isBeingDragged = false;
+                folderItem.classList.remove('dragging');
+                if (window.endMobileDrag) {
+                    endMobileDrag(folderItem);
                 }
             });
 
@@ -6633,6 +6841,12 @@ function reattachItemEventListeners(container) {
             if (isGlobalDragMode) {
                 itemIsBeingDragged = true;
                 item.classList.add('dragging');
+
+                // Initialize sorting drag
+                if (window.startMobileDrag) {
+                    startMobileDrag(item, itemTouchStartX, itemTouchStartY);
+                }
+
                 // Bring item to top when starting drag
                 maxZIndex += 10;
                 item.style.zIndex = maxZIndex;
@@ -6640,6 +6854,11 @@ function reattachItemEventListeners(container) {
                 // Start long press timer to enter global drag mode
                 itemLongPressTimer = setTimeout(() => {
                     enterGlobalDragMode();
+
+                    // Automatically start dragging if still holding? 
+                    // Usually user lifts finger after wiggle starts, then grabs again.
+                    // But if they hold, we could start drag. For now, let's just enter mode.
+
                     // Bring item to top when entering drag mode
                     maxZIndex += 10;
                     item.style.zIndex = maxZIndex;
@@ -6661,8 +6880,18 @@ function reattachItemEventListeners(container) {
             // If in drag mode and dragging this item, move it
             if (isGlobalDragMode && itemIsBeingDragged) {
                 e.preventDefault();
-                item.style.left = (itemTouchStartLeft + dx) + 'px';
-                item.style.top = (itemTouchStartTop + dy) + 'px';
+
+                // Use mobile sorting logic if available
+                if (window.handleMobileDragMove && mobileGridState.isActive) {
+                    // We pass absolute client coordinates to internal logic if needed, 
+                    // or just delta. mobileSorting uses delta from original position.
+                    // But wait, mobileSorting.js handleMobileDragMove takes: (item, deltaX, deltaY)
+                    handleMobileDragMove(item, dx, dy, touch.clientX, touch.clientY);
+                } else {
+                    // Fallback to simple free drag
+                    item.style.left = (itemTouchStartLeft + dx) + 'px';
+                    item.style.top = (itemTouchStartTop + dy) + 'px';
+                }
             }
         }, { passive: false });
 
@@ -6672,6 +6901,12 @@ function reattachItemEventListeners(container) {
             if (itemIsBeingDragged) {
                 itemIsBeingDragged = false;
                 item.classList.remove('dragging');
+
+                // End sorting drag
+                if (window.endMobileDrag) {
+                    endMobileDrag(item);
+                }
+
                 if (isMainDesktop) {
                     // Save position logic for desktop could be added here if needed
                 }
@@ -6711,6 +6946,9 @@ function reattachItemEventListeners(container) {
             clearTimeout(itemLongPressTimer);
             itemIsBeingDragged = false;
             item.classList.remove('dragging');
+            if (window.endMobileDrag) {
+                endMobileDrag(item);
+            }
         });
 
         // Click handler-mobile: single tap opens, desktop: click selects

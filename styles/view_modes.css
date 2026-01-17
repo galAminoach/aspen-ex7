@@ -4,6 +4,38 @@
    ======================================== */
 
 /* === ICON VIEW === */
+@keyframes wiggle {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-2deg);
+    }
+
+    50% {
+        transform: rotate(2deg);
+    }
+
+    75% {
+        transform: rotate(-1deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+.wiggle {
+    animation: wiggle 0.3s ease-in-out infinite !important;
+}
+
+.sorting-drag {
+    transform: scale(1.1) !important;
+    opacity: 0.9;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
 .icon-folder-view.active {
     display: flex;
 }

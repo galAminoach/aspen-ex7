@@ -29,6 +29,7 @@ rm -f "$OUTPUT_FILE"
 # Module order (MUST match original script-old.js order)
 MODULES=(
     "$SCRIPTS_DIR/utils/deviceDetection.js"
+    "$SCRIPTS_DIR/core/mobileSorting.js"
     "$SCRIPTS_DIR/core/dragMode.js"
     "$SCRIPTS_DIR/utils/storage.js"
     "$SCRIPTS_DIR/data/issueContents.js"

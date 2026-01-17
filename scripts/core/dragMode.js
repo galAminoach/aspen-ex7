@@ -17,6 +17,19 @@ function enterGlobalDragMode() {
     isGlobalDragMode = true;
     document.body.classList.add('drag-mode');
 
+    // Initialize grid for sorting
+    // Determine active container (desktop or issue pane)
+    const desktopContainer = document.getElementById('foldersContainer');
+    const paneContainer = document.getElementById('paneFoldersContainer');
+    const issuePane = document.getElementById('issuePane');
+
+    // Check if issue pane is active
+    if (issuePane && issuePane.classList.contains('active') && paneContainer) {
+        initMobileGrid(paneContainer);
+    } else if (desktopContainer) {
+        initMobileGrid(desktopContainer);
+    }
+
     // Add wiggle to ALL draggable items
     document.querySelectorAll('.folder-item').forEach(item => {
         item.classList.add('wiggle');
@@ -36,11 +49,15 @@ function exitGlobalDragMode() {
 
     // Remove wiggle from ALL items
     document.querySelectorAll('.folder-item').forEach(item => {
-        item.classList.remove('wiggle', 'dragging');
+        item.classList.remove('wiggle', 'dragging', 'sorting-drag');
+        // Reset z-index from potential drag
+        item.style.zIndex = '';
     });
     document.querySelectorAll('.file-panel').forEach(panel => {
         panel.classList.remove('wiggle', 'dragging');
     });
+
+    mobileGridState.isActive = false;
 }
 
 // Exit drag mode when tapping on empty space
@@ -48,6 +65,7 @@ document.addEventListener('touchstart', (e) => {
     if (!isGlobalDragMode) return;
 
     const target = e.target;
+    // Check if tapping on a folder or something inside it
     const isOnDraggable = target.closest('.folder-item') || target.closest('.file-panel');
 
     if (!isOnDraggable) {
@@ -56,7 +74,7 @@ document.addEventListener('touchstart', (e) => {
     }
 }, { passive: true });
 
-// Also exit on click for desktop testing
+// Also exit on click for desktop testing (if simulation triggers it)
 document.addEventListener('click', (e) => {
     if (!isGlobalDragMode) return;
 
@@ -68,3 +86,4 @@ document.addEventListener('click', (e) => {
     }
 });
 
+// mobileSorting.js
