@@ -1883,19 +1883,15 @@ function makeElementDraggable(element) {
         element.classList.remove('dragging');
     }
 
-    // Add touch listeners to both header AND entire panel for long-press drag
+    // Add touch listeners to header only for long-press drag
+    // Note: We only add to header (not entire panel) to avoid interfering with
+    // native scroll behavior in mobile view where panels are in a scrollable container
     if (header) {
         header.addEventListener('touchstart', handlePanelTouchStart, { passive: true });
         header.addEventListener('touchmove', handlePanelTouchMove, { passive: false });
         header.addEventListener('touchend', handlePanelTouchEnd);
         header.addEventListener('touchcancel', handlePanelTouchCancel);
     }
-
-    // Also add to entire panel for long-press anywhere
-    element.addEventListener('touchstart', handlePanelTouchStart, { passive: true });
-    element.addEventListener('touchmove', handlePanelTouchMove, { passive: false });
-    element.addEventListener('touchend', handlePanelTouchEnd);
-    element.addEventListener('touchcancel', handlePanelTouchCancel);
 
     // Dragging from header (mouse for desktop)
     if (header) {
