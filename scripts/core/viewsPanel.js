@@ -5,11 +5,16 @@
 // ------------------------------------------------------------
 
 // Views Panel Functions - Small floating panel for view mode selection
-function createViewsPanel() {
-    // Remove existing panel if any
+function createViewsPanel() {    // Remove existing panel if any
     const existingPanel = document.querySelector('.views-panel');
     if (existingPanel) {
         existingPanel.remove();
+    }
+    document.body.classList.remove('views-panel-active');
+
+    // On mobile, do not create the views panel
+    if (isMobile()) {
+        return null;
     }
 
     const panel = document.createElement('div');

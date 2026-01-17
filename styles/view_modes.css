@@ -205,9 +205,21 @@ body.views-panel-active .view-mode-container {
     position: absolute;
 }
 
-/* Hide labels in icons view */
+/* Hide labels in icons view (except on mobile) */
 .pane-folders-container.mode-icons .folder-label {
     display: none !important;
+}
+
+@media (max-width: 768px) {
+    .pane-folders-container.mode-icons .folder-label {
+        display: flex !important;
+        /* Revert to default flex display */
+    }
+
+    /* Hide view mode controls in issue pane header on mobile */
+    .view-mode-container {
+        display: none !important;
+    }
 }
 
 .pane-folders-container.mode-icons .folder-item:hover {

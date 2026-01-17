@@ -10,7 +10,8 @@
     box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
     width: 100%;
     height: 100%;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -39,7 +40,7 @@ html, body {
     font-weight: 500;
 }
 
-.status-bar > div:last-child {
+.status-bar>div:last-child {
     font-size: 11.2px;
     font-weight: 600;
     letter-spacing: 1.12px;
@@ -113,9 +114,11 @@ html, body {
         transform: scale(0.3);
         filter: blur(10px);
     }
+
     50% {
         transform: scale(1.1);
     }
+
     100% {
         opacity: 1;
         transform: scale(1);
@@ -124,15 +127,20 @@ html, body {
 }
 
 @keyframes folderFloat {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: translateY(0px) translateX(0px);
     }
+
     25% {
         transform: translateY(-8px) translateX(4px);
     }
+
     50% {
         transform: translateY(-4px) translateX(-4px);
     }
+
     75% {
         transform: translateY(-12px) translateX(2px);
     }
@@ -174,8 +182,8 @@ html, body {
     --frame-stroke-width: 2px;
     --frame-stroke-color: rgba(11, 11, 13, 0.06);
     --frame-shadow: 0 2px 8px rgba(0, 0, 0, 0.08),
-                    0 1px 3px rgba(0, 0, 0, 0.06),
-                    inset 0 -1px 0 rgba(0, 0, 0, 0.04);
+        0 1px 3px rgba(0, 0, 0, 0.06),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.04);
     --frame-elevation: 0;
     --frame-bg: #e8e9eb;
     --frame-border-color: rgba(11, 11, 13, 0.06);
@@ -209,7 +217,7 @@ html, body {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
     pointer-events: none;
 }
 
@@ -440,6 +448,31 @@ html, body {
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    flex-wrap: wrap;
+    /* Allow wrapping */
+}
+
+/* Mobile Breadcrumb Adjustments */
+@media (max-width: 768px) {
+    .pane-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        height: auto;
+        padding: 12px 16px;
+    }
+
+    .pane-breadcrumb {
+        font-size: 0.65rem;
+        /* Smaller font */
+        line-height: 1.4;
+    }
+
+    .pane-title {
+        font-size: 0.65rem;
+        white-space: normal;
+        /* Allow title itself to wrap if needed */
+    }
 }
 
 .pane-breadcrumb-item {
@@ -787,16 +820,40 @@ html, body {
 
 /* === BASE ANIMATIONS === */
 @keyframes logoGlitch {
-    0% { transform: translate(0, 0) skew(0deg); }
-    20% { transform: translate(-5px, 2px) skew(-5deg); color: #00D4FF; }
-    40% { transform: translate(5px, -2px) skew(5deg); color: #FF00FF; }
-    60% { transform: translate(-3px, -3px) skew(-3deg); color: var(--theme-primary, #FF8C00); }
-    80% { transform: translate(3px, 3px) skew(3deg); color: #FF8C00; }
-    100% { transform: translate(0, 0) skew(0deg); color: #FF8C00; }
+    0% {
+        transform: translate(0, 0) skew(0deg);
+    }
+
+    20% {
+        transform: translate(-5px, 2px) skew(-5deg);
+        color: #00D4FF;
+    }
+
+    40% {
+        transform: translate(5px, -2px) skew(5deg);
+        color: #FF00FF;
+    }
+
+    60% {
+        transform: translate(-3px, -3px) skew(-3deg);
+        color: var(--theme-primary, #FF8C00);
+    }
+
+    80% {
+        transform: translate(3px, 3px) skew(3deg);
+        color: #FF8C00;
+    }
+
+    100% {
+        transform: translate(0, 0) skew(0deg);
+        color: #FF8C00;
+    }
 }
 
 @keyframes textGlitch {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: translate(0, 0);
         text-shadow:
             0 0 8px var(--theme-hover-glow, rgba(255, 140, 0, 0.5)),
@@ -804,6 +861,7 @@ html, body {
             2px 0 #00FFFF;
         color: var(--theme-primary, #FF8C00);
     }
+
     20% {
         transform: translate(-3px, 2px);
         text-shadow:
@@ -811,6 +869,7 @@ html, body {
             -3px 0 #00D4FF,
             3px 0 #FF00FF;
     }
+
     40% {
         transform: translate(2px, -2px);
         text-shadow:
@@ -818,6 +877,7 @@ html, body {
             -2px 0 #FF00FF,
             2px 0 var(--theme-primary, #FF8C00);
     }
+
     60% {
         transform: translate(-2px, -1px);
         text-shadow:
@@ -825,6 +885,7 @@ html, body {
             -3px 0 var(--theme-primary, #FF8C00),
             3px 0 #FF8C00;
     }
+
     80% {
         transform: translate(3px, 1px);
         text-shadow:
@@ -839,6 +900,7 @@ html, body {
         opacity: 0;
         transform: scale(0.9) translateY(40px);
     }
+
     to {
         opacity: 1;
         transform: scale(1) translateY(0);
@@ -850,6 +912,7 @@ html, body {
         opacity: 0;
         transform: translateX(50px);
     }
+
     to {
         opacity: 1;
         transform: translateX(0);
@@ -861,6 +924,7 @@ html, body {
         opacity: 0;
         transform: translateX(-50px);
     }
+
     to {
         opacity: 1;
         transform: translateX(0);
@@ -872,6 +936,7 @@ html, body {
         opacity: 0;
         transform: translateY(-50px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -882,10 +947,12 @@ html, body {
     0% {
         transform: scale(1);
     }
+
     50% {
         transform: scale(0.8);
         opacity: 0.5;
     }
+
     100% {
         transform: scale(1);
         opacity: 1;
@@ -906,6 +973,7 @@ html, body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .folder-icon,
     .folder-icon::before,
     .folder-icon::after,
@@ -1017,7 +1085,7 @@ html, body {
         font-size: 0.7rem;
     }
 
-    .status-bar > div:last-child {
+    .status-bar>div:last-child {
         font-size: 10px;
     }
 
@@ -1079,7 +1147,7 @@ html, body {
         font-size: 0.75rem;
     }
 
-    .status-bar > div:last-child {
+    .status-bar>div:last-child {
         font-size: 11px;
         letter-spacing: 0.8px;
     }
@@ -1136,7 +1204,7 @@ html, body {
         font-size: 0.7rem;
     }
 
-    .status-bar > div:last-child {
+    .status-bar>div:last-child {
         font-size: 10px;
         letter-spacing: 0.5px;
     }
@@ -1186,8 +1254,15 @@ html, body {
 
 /* Wiggle animation for long-press drag mode (like iOS) */
 @keyframes wiggle {
-    0%, 100% { transform: rotate(-1deg); }
-    50% { transform: rotate(1deg); }
+
+    0%,
+    100% {
+        transform: rotate(-1deg);
+    }
+
+    50% {
+        transform: rotate(1deg);
+    }
 }
 
 .folder-item.wiggle {

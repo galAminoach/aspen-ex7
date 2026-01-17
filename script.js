@@ -4229,11 +4229,16 @@ function closeMainDescriptionPanel() {
 
 
 // Views Panel Functions - Small floating panel for view mode selection
-function createViewsPanel() {
-    // Remove existing panel if any
+function createViewsPanel() {    // Remove existing panel if any
     const existingPanel = document.querySelector('.views-panel');
     if (existingPanel) {
         existingPanel.remove();
+    }
+    document.body.classList.remove('views-panel-active');
+
+    // On mobile, do not create the views panel
+    if (isMobile()) {
+        return null;
     }
 
     const panel = document.createElement('div');
@@ -13558,7 +13563,7 @@ function initIssuePage(issueNumber) {
         const cellHeight = containerHeight / rows;
 
         // Shuffle items for variety (if issue layout allows)
-        const shuffledIndices = Array.from({length: numItems}, (_, i) => i);
+        const shuffledIndices = Array.from({ length: numItems }, (_, i) => i);
         if (layout.shuffle) {
             for (let i = shuffledIndices.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -13749,19 +13754,40 @@ let resizeTimeout;
 window.addEventListener('resize', () => {
     clearTimeout(resizeTimeout);
     resizeTimeout = setTimeout(() => {
+        // Force icons mode on mobile
+        if (isMobile()) {
+            if (currentViewMode !== 'icons') {
+                switchViewMode('icons');
+            }
+            if (typeof closeViewsPanel === 'function') {
+                closeViewsPanel();
+            }
+        } else {
+            // Ensure views panel exists on desktop
+            if (typeof createViewsPanel === 'function') {
+                createViewsPanel();
+            }
+        }
+
         // Reinitialize desktop folders with new responsive sizes
         const desktopContainer = document.getElementById('foldersContainer');
         if (desktopContainer) {
             desktopContainer.innerHTML = '';
             initDesktop();
         }
-        
+
         // Reinitialize pane folders if pane is open
         const paneContainer = document.getElementById('paneFoldersContainer');
-        if (paneContainer && currentViewMode === 'icons') {
-            // Reapply responsive scaling to existing folders
-            reorganizeAsIcons(paneContainer);
+        if (paneContainer) {
+            if (currentViewMode === 'icons') {
+                // Reapply responsive scaling to existing folders
+                reorganizeAsIcons(paneContainer);
+            } else {
+                // Refresh current view layout
+                switchViewMode(currentViewMode);
+            }
         }
+
     }, 250); // Debounce resize events
 });
 
@@ -13770,7 +13796,7 @@ window.addEventListener('resize', () => {
 // ========================================
 
 // Handle browser back/forward navigation
-window.addEventListener('popstate', function() {
+window.addEventListener('popstate', function () {
     const hash = window.location.hash;
     const issueMatch = hash.match(/^#issue\/(\d+)$/);
 
