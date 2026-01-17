@@ -2161,7 +2161,7 @@ function reorganizeAsGallery(container, isMainDesktop) {
         // Calculate proportional size with aspect ratio-different sizes
         const baseSize = itemData.size || 100;
         const aspectRatio = itemData.aspectRatio || 1;
-        const scaledSize = Math.max(baseSize / 2.5, 25); // Scale down but keep proportions
+        const scaledSize = baseSize * 1.4; // Significantly larger to compensate for smaller base sizes
         const scaledWidth = scaledSize;
         const scaledHeight = scaledSize * aspectRatio;
 
