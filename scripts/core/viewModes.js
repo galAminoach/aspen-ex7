@@ -109,10 +109,15 @@ function switchViewMode(mode) {
         btn.classList.toggle('active', btn.dataset.mode === mode);
     });
 
-    // Check if we're in an issue or on main desktop
-    let container = document.getElementById('paneFoldersContainer');
+    // Check if limits of issue or on main desktop
+    const issuePane = document.getElementById('issuePane');
+    const isIssuePaneActive = issuePane && issuePane.classList.contains('active');
+
+    // If main desktop (issue pane not active)
+    const isMainDesktop = !isIssuePaneActive;
+
+    let container;
     const paneWindow = document.querySelector('.pane-window');
-    const isMainDesktop = !container;
 
     // If on main desktop, use the foldersContainer
     if (isMainDesktop) {
@@ -123,6 +128,9 @@ function switchViewMode(mode) {
         }
         // Add pane-folders-container class so the existing CSS works
         container.classList.add('pane-folders-container');
+    } else {
+        // In an issue
+        container = document.getElementById('paneFoldersContainer');
     }
 
     console.log('Container found, switching mode, isMainDesktop:', isMainDesktop);
@@ -209,11 +217,11 @@ function switchViewMode(mode) {
             reattachItemEventListeners(container);
         }
     } else if (mode === 'list') {
-        reorganizeAsList(container);
+        reorganizeAsList(container, isMainDesktop);
     } else if (mode === 'columns') {
-        reorganizeAsColumns(container);
+        reorganizeAsColumns(container, isMainDesktop);
     } else if (mode === 'gallery') {
-        reorganizeAsGallery(container);
+        reorganizeAsGallery(container, isMainDesktop);
     }
 
     console.log('Mode switch complete');
