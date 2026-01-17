@@ -6217,23 +6217,23 @@ document.addEventListener('click', (e) => {
     const paneWindow = document.querySelector('.pane-window');
     const viewContainer = document.querySelector('.view-mode-container');
     const viewDropdown = document.getElementById('viewDropdown');
-    
+
     // Check if we're in the active pane
     if (!pane || !pane.classList.contains('active')) return;
-    
+
     // Check if click is on the pane window but not on specific elements
     if (paneWindow && paneWindow.contains(e.target)) {
         // Check if click is on folder
         const clickedFolder = e.target.closest('.folder-item');
-        
+
         // Check if click is on view button/dropdown
         const clickedView = viewContainer && viewContainer.contains(e.target);
-        
+
         // If clicked on blue background (paneContent/paneWindow but not folder or view)
         if (!clickedFolder && !clickedView && paneContent && paneContent.contains(e.target)) {
             // Deselect all folders
             selectPaneFolder(null);
-            
+
             // Close dropdown if open
             if (viewDropdown && viewDropdown.classList.contains('active')) {
                 viewDropdown.classList.remove('active');
@@ -6243,13 +6243,13 @@ document.addEventListener('click', (e) => {
 });
 
 // Also add direct handler to pane-folders-container for icon mode
-document.addEventListener('click', function(e) {
+document.addEventListener('click', function (e) {
     const pane = document.getElementById('issuePane');
     if (!pane || !pane.classList.contains('active')) return;
-    
+
     const paneFoldersContainer = document.getElementById('paneFoldersContainer');
     if (!paneFoldersContainer) return;
-    
+
     // Check if clicking directly on the container background (not on a folder)
     if (e.target === paneFoldersContainer) {
         selectPaneFolder(null);
@@ -6268,9 +6268,9 @@ let currentViewModePerContext = {}; // Remember view mode per context
 
 function setViewModeManual(mode) {
     console.log('=== setViewModeManual called with mode:', mode);
-    
+
     switchViewMode(mode);
-    
+
     // Update active state on icon buttons
     const viewButtons = document.querySelectorAll('.view-icon-btn');
     console.log('Found view icon buttons:', viewButtons.length);
@@ -6320,7 +6320,7 @@ function switchViewMode(mode) {
         let animationName = '';
         let duration = 0.3;
 
-        switch(currentIssueNumber) {
+        switch (currentIssueNumber) {
             case 1: // Black Box - Sharp cut
                 animationName = 'issue1ViewTransition';
                 duration = 0.2;
@@ -6499,20 +6499,20 @@ function createItemIcon(itemData, issueNum, scaledWidth, scaledHeight) {
 
 function reorganizeAsIcons(container) {
     console.log('reorganizeAsIcons called - restoring original free-form layout');
-    
+
     // Calculate responsive scale factor (same as desktop)
     const baseWidth = 1920;
     const currentWidth = window.innerWidth;
     let scaleFactor = currentWidth / baseWidth;
     scaleFactor = Math.max(0.4, Math.min(scaleFactor, 1.2));
-    
+
     if (currentWidth <= 768) {
         scaleFactor = Math.max(0.5, currentWidth / 1200);
     }
     if (currentWidth <= 480) {
         scaleFactor = Math.max(0.35, currentWidth / 1400);
     }
-    
+
     // Restore images on all icons
     const items = container.querySelectorAll('.folder-item');
     items.forEach((item, i) => {
@@ -6525,7 +6525,7 @@ function reorganizeAsIcons(container) {
             // Apply responsive scaling
             const iconWidth = baseSize * scaleFactor;
             const iconHeight = iconWidth * aspectRatio;
-            
+
             // Reset to scaled size with aspect ratio
             icon.style.width = iconWidth + 'px';
             icon.style.height = iconHeight + 'px';
@@ -6536,7 +6536,7 @@ function reorganizeAsIcons(container) {
             icon.style.backgroundPosition = 'center';
             icon.style.backgroundColor = '#ccc';
             icon.style.flex = 'none';
-            
+
             // Update label position and font sizes
             const label = item.querySelector('.folder-label');
             if (label) {
@@ -6557,7 +6557,8 @@ function reorganizeAsIcons(container) {
 // Reattach event listeners to folder items (for drag, select, etc.)
 function reattachItemEventListeners(container) {
     const items = container.querySelectorAll('.folder-item');
-    
+    const isMainDesktop = container.id === 'foldersContainer';
+
     items.forEach(item => {
         // Issue-specific hover effects are now handled by CSS classes
         // (issue-1-hover through issue-10-hover)
@@ -6644,6 +6645,9 @@ function reattachItemEventListeners(container) {
             if (itemIsBeingDragged) {
                 itemIsBeingDragged = false;
                 item.classList.remove('dragging');
+                if (isMainDesktop) {
+                    // Save position logic for desktop could be added here if needed
+                }
                 return;
             }
 
@@ -6655,14 +6659,24 @@ function reattachItemEventListeners(container) {
             e.preventDefault();
             e.stopPropagation();
 
-            const itemNumber = parseInt(item.dataset.number);
-            const key = `${currentIssueNumber}-${itemNumber}`;
+            const itemNumber = isNaN(parseInt(item.dataset.number)) ? item.dataset.number : parseInt(item.dataset.number);
 
-            item.classList.add('selected');
-            if (itemFiles[key]) {
+            if (isMainDesktop) {
+                // Main Desktop Logic
+                item.classList.add('selected');
                 setTimeout(() => {
-                    openAllFilePanes(itemNumber);
+                    openItem(itemNumber);
                 }, 100);
+            } else {
+                // Issue Pane Logic
+                const key = `${currentIssueNumber}-${itemNumber}`;
+
+                item.classList.add('selected');
+                if (itemFiles[key]) {
+                    setTimeout(() => {
+                        openAllFilePanes(itemNumber);
+                    }, 100);
+                }
             }
         });
 
@@ -6679,40 +6693,63 @@ function reattachItemEventListeners(container) {
             // If in drag mode, don't open
             if (isGlobalDragMode) return;
 
-            const itemNumber = parseInt(item.dataset.number);
+            const itemNumber = isNaN(parseInt(item.dataset.number)) ? item.dataset.number : parseInt(item.dataset.number);
 
             // FLASH EFFECT on click - Issue-specific animation
-            item.style.animation = `issue${currentIssueNumber}ClickFlash 0.3s ease-out`;
-            setTimeout(() => {
-                item.style.animation = '';
-            }, 300);
+            if (currentIssueNumber) {
+                item.style.animation = `issue${currentIssueNumber}ClickFlash 0.3s ease-out`;
+                setTimeout(() => {
+                    item.style.animation = '';
+                }, 300);
+            }
 
             if (isMobile() || isTouchDevice) {
-                // On mobile: single tap opens directly (if has files)
-                const key = `${currentIssueNumber}-${itemNumber}`;
-                item.classList.add('selected');
-                if (itemFiles[key]) {
+                // On mobile: single tap opens directly 
+                if (isMainDesktop) {
+                    item.classList.add('selected');
                     setTimeout(() => {
-                        openAllFilePanes(itemNumber);
+                        openItem(itemNumber);
                     }, 150);
+                } else {
+                    const key = `${currentIssueNumber}-${itemNumber}`;
+                    item.classList.add('selected');
+                    if (itemFiles[key]) {
+                        setTimeout(() => {
+                            openAllFilePanes(itemNumber);
+                        }, 150);
+                    }
                 }
             } else {
-                selectPaneFolder(itemNumber);
+                if (isMainDesktop) {
+                    if (window.selectFolder) {
+                        selectFolder(itemNumber);
+                    } else {
+                        // Fallback if selectFolder not found (though it should be)
+                        document.querySelectorAll('.folder-item').forEach(i => i.classList.remove('selected'));
+                        item.classList.add('selected');
+                    }
+                } else {
+                    selectPaneFolder(itemNumber);
+                }
             }
         });
 
-        // Double-click to open files (desktop only)
+        // Double-click to open (desktop only)
         item.addEventListener('dblclick', (e) => {
             e.stopPropagation();
             if (isMobile() || isTouchDevice) return;
 
-            const itemNumber = parseInt(item.dataset.number);
+            const itemNumber = isNaN(parseInt(item.dataset.number)) ? item.dataset.number : parseInt(item.dataset.number);
 
-            // Check if this item has files
-            const key = `${currentIssueNumber}-${itemNumber}`;
-            if (itemFiles[key]) {
-                // Open ALL file panes at once
-                openAllFilePanes(itemNumber);
+            if (isMainDesktop) {
+                openItem(itemNumber);
+            } else {
+                // Check if this item has files
+                const key = `${currentIssueNumber}-${itemNumber}`;
+                if (itemFiles[key]) {
+                    // Open ALL file panes at once
+                    openAllFilePanes(itemNumber);
+                }
             }
         });
 
@@ -6793,34 +6830,34 @@ function reattachItemEventListeners(container) {
 function makeNearbyFoldersScared(draggedItem) {
     const container = document.getElementById('paneFoldersContainer');
     if (!container) return;
-    
+
     const draggedRect = draggedItem.getBoundingClientRect();
     const draggedCenterX = draggedRect.left + draggedRect.width / 2;
     const draggedCenterY = draggedRect.top + draggedRect.height / 2;
-    
+
     const scareRadius = 200; // Pixels radius to scare folders
-    
+
     container.querySelectorAll('.folder-item').forEach(folder => {
         if (folder === draggedItem) return;
-        
+
         const folderRect = folder.getBoundingClientRect();
         const folderCenterX = folderRect.left + folderRect.width / 2;
         const folderCenterY = folderRect.top + folderRect.height / 2;
-        
+
         const distance = Math.sqrt(
-            Math.pow(folderCenterX - draggedCenterX, 2) + 
+            Math.pow(folderCenterX - draggedCenterX, 2) +
             Math.pow(folderCenterY - draggedCenterY, 2)
         );
-        
+
         if (distance < scareRadius) {
             // Calculate direction to run away
             const angle = Math.atan2(folderCenterY - draggedCenterY, folderCenterX - draggedCenterX);
             const pushDistance = (scareRadius - distance) / 3;
-            
+
             const scareX = Math.cos(angle) * pushDistance;
             const scareY = Math.sin(angle) * pushDistance;
             const scareRotate = (Math.random() - 0.5) * 10;
-            
+
             folder.style.setProperty('--scare-x', `${scareX}px`);
             folder.style.setProperty('--scare-y', `${scareY}px`);
             folder.style.setProperty('--scare-rotate', `${scareRotate}deg`);
@@ -7804,7 +7841,7 @@ function reorganizeAsColumns(container) {
             fileRow._itemNum = itemNum;
 
             // Single click to open file
-            fileRow.addEventListener('click', function(e) {
+            fileRow.addEventListener('click', function (e) {
                 e.stopPropagation();
                 e.preventDefault();
                 console.log('File clicked:', this._fileData.name);
@@ -8183,21 +8220,21 @@ function reorganizeAsGallery(container) {
 
     // Clear container
     container.innerHTML = '';
-    
+
     // Create main content area (for preview + thumbnails)
     const mainContent = document.createElement('div');
     mainContent.className = 'gallery-main-content';
-    
+
     // Create gallery structure
     const preview = document.createElement('div');
     preview.className = 'gallery-preview';
-    
+
     const info = document.createElement('div');
     info.className = 'gallery-info';
-    
+
     const thumbnails = document.createElement('div');
     thumbnails.className = 'gallery-thumbnails';
-    
+
     // Add first item to preview (large display like Finder)
     const previewItem = document.createElement('div');
     previewItem.className = 'gallery-preview-icon-only';
@@ -8208,15 +8245,15 @@ function reorganizeAsGallery(container) {
         width: 100%;
         height: 100%;
     `;
-    
+
     const previewIcon = document.createElement('div');
     const firstImageUrl = currentIssueItems[0]?.imageUrl;
     const firstAspectRatio = currentIssueItems[0]?.aspectRatio || 1;
-    
+
     // Make preview large - calculate size to fit container
     const previewWidth = Math.min(600, window.innerWidth * 0.5);
     const previewHeight = previewWidth * firstAspectRatio;
-    
+
     previewIcon.style.cssText = `
         width: ${previewWidth}px;
         height: ${previewHeight}px;
@@ -8231,7 +8268,7 @@ function reorganizeAsGallery(container) {
     `;
     previewItem.appendChild(previewIcon);
     preview.appendChild(previewItem);
-    
+
     // Add info for first item
     const firstItemData = currentIssueItems[0];
     if (firstItemData) {
@@ -8251,21 +8288,21 @@ function reorganizeAsGallery(container) {
             </div>
         `;
     }
-    
+
     // Add all items to thumbnails with proportional sizing
     currentIssueItems.forEach((itemData, index) => {
         if (!itemData) return;
-        
+
         // Get image URL from currentIssueItems
         const imageUrl = itemData.imageUrl;
-        
+
         // Calculate proportional size with aspect ratio - different sizes
         const baseSize = itemData.size || 100;
         const aspectRatio = itemData.aspectRatio || 1;
         const scaledSize = Math.max(baseSize / 2.5, 25); // Scale down but keep proportions
         const scaledWidth = scaledSize;
         const scaledHeight = scaledSize * aspectRatio;
-        
+
         // Create thumbnail container
         const thumbContainer = document.createElement('div');
         thumbContainer.className = 'gallery-thumbnail-item';
@@ -8284,13 +8321,13 @@ function reorganizeAsGallery(container) {
             background: rgba(0, 0, 0, 0.3);
             overflow: hidden;
         `;
-        
+
         if (index === 0) {
             thumbContainer.classList.add('active');
             thumbContainer.style.borderColor = 'rgba(255, 255, 255, 0.4)';
             thumbContainer.style.background = 'rgba(255, 255, 255, 0.15)';
         }
-        
+
         // Create icon with image
         const thumbIcon = document.createElement('div');
         thumbIcon.style.cssText = `
@@ -8303,12 +8340,12 @@ function reorganizeAsGallery(container) {
             background-color: #666;
         `;
         thumbContainer.appendChild(thumbIcon);
-        
+
         // Click handler - preview only
         thumbContainer.addEventListener('click', () => {
             // Update preview with image URL and proper sizing
             preview.innerHTML = '';
-            
+
             const newPreviewContainer = document.createElement('div');
             newPreviewContainer.style.cssText = `
                 display: flex;
@@ -8317,12 +8354,12 @@ function reorganizeAsGallery(container) {
                 width: 100%;
                 height: 100%;
             `;
-            
+
             const newPreviewIcon = document.createElement('div');
             const clickedAspectRatio = itemData.aspectRatio || 1;
             const previewWidth = Math.min(600, window.innerWidth * 0.5);
             const previewHeight = previewWidth * clickedAspectRatio;
-            
+
             newPreviewIcon.style.cssText = `
                 width: ${previewWidth}px;
                 height: ${previewHeight}px;
@@ -8337,7 +8374,7 @@ function reorganizeAsGallery(container) {
             `;
             newPreviewContainer.appendChild(newPreviewIcon);
             preview.appendChild(newPreviewContainer);
-            
+
             // Update info
             if (itemData) {
                 info.innerHTML = `
@@ -8356,7 +8393,7 @@ function reorganizeAsGallery(container) {
                     </div>
                 `;
             }
-            
+
             // Update active thumbnail
             thumbnails.querySelectorAll('.gallery-thumbnail-item').forEach(t => {
                 t.classList.remove('active');
@@ -8367,7 +8404,7 @@ function reorganizeAsGallery(container) {
             thumbContainer.style.borderColor = 'rgba(255, 255, 255, 0.4)';
             thumbContainer.style.background = 'rgba(255, 255, 255, 0.15)';
         });
-        
+
         // Double-click handler - open item (on mobile, handled via click)
         thumbContainer.addEventListener('dblclick', (e) => {
             e.stopPropagation();
@@ -8402,29 +8439,29 @@ function reorganizeAsGallery(container) {
                 }
             }
         });
-        
+
         // Hover effect
         thumbContainer.addEventListener('mouseover', () => {
             if (!thumbContainer.classList.contains('active')) {
                 thumbContainer.style.borderColor = 'rgba(255, 255, 255, 0.3)';
             }
         });
-        
+
         thumbContainer.addEventListener('mouseout', () => {
             if (!thumbContainer.classList.contains('active')) {
                 thumbContainer.style.borderColor = 'transparent';
             }
         });
-        
+
         thumbnails.appendChild(thumbContainer);
     });
-    
+
     // Append all sections
     mainContent.appendChild(preview);
     mainContent.appendChild(thumbnails);
     container.appendChild(mainContent);
     container.appendChild(info);
-    
+
     console.log('Gallery reorganization complete');
 }
 
