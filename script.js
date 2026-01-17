@@ -8355,7 +8355,7 @@ function reorganizeAsGallery(container, isMainDesktop) {
 
         // Create thumbnail container
         const thumbContainer = document.createElement('div');
-        thumbContainer.className = 'gallery-thumbnail-item';
+        thumbContainer.className = `gallery-thumbnail-item folder-item issue-${currentIssueNumber}-hover`;
         thumbContainer.style.cssText = `
         width: ${scaledWidth}px;
         height: ${scaledHeight}px;
@@ -8380,6 +8380,7 @@ function reorganizeAsGallery(container, isMainDesktop) {
 
         // Create icon with image
         const thumbIcon = document.createElement('div');
+        thumbIcon.className = 'folder-icon';
         thumbIcon.style.cssText = `
         width: 100%;
         height: 100%;

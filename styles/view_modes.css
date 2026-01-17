@@ -148,7 +148,7 @@ body.views-panel-active .view-mode-container {
     color: var(--theme-primary, #000000);
     opacity: 1;
     box-shadow: 0 0 12px var(--theme-primary, rgba(0, 0, 0, 0.6)),
-                inset 0 0 8px var(--theme-primary, rgba(0, 0, 0, 0.2));
+        inset 0 0 8px var(--theme-primary, rgba(0, 0, 0, 0.2));
 }
 
 .view-icon-btn svg {
@@ -528,6 +528,7 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
 .gallery-preview .folder-item {
     animation: none !important;
 }
+
 .gallery-preview .folder-item .folder-label {
     display: none !important;
 }
@@ -631,12 +632,15 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
         transform: translateX(-100px);
         opacity: 0;
     }
+
     60% {
         transform: translateX(20px);
     }
+
     80% {
         transform: translateX(-10px);
     }
+
     100% {
         transform: translateX(0);
         opacity: 1;
@@ -648,12 +652,15 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
         transform: translateX(100px);
         opacity: 0;
     }
+
     60% {
         transform: translateX(-15px);
     }
+
     80% {
         transform: translateX(8px);
     }
+
     100% {
         transform: translateX(0);
         opacity: 1;
@@ -665,9 +672,11 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
         transform: translateY(-50px) scale(1.3);
         opacity: 0;
     }
+
     70% {
         transform: translateY(10px) scale(0.95);
     }
+
     100% {
         transform: translateY(0) scale(1);
         opacity: 1;
@@ -675,20 +684,26 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
 }
 
 @keyframes listHeaderGlitch {
-    0%, 90%, 100% {
+
+    0%,
+    90%,
+    100% {
         transform: translateX(0);
         text-shadow: none;
         filter: none;
     }
+
     91% {
         transform: translateX(-3px);
         text-shadow: 3px 0 rgba(255, 0, 0, 0.8), -3px 0 rgba(0, 255, 255, 0.8);
         filter: hue-rotate(180deg);
     }
+
     92% {
         transform: translateX(3px);
         text-shadow: -3px 0 rgba(255, 0, 0, 0.8), 3px 0 rgba(0, 255, 255, 0.8);
     }
+
     93% {
         transform: translateX(0);
         text-shadow: none;
@@ -719,40 +734,81 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
 }
 
 @keyframes columnWiggleOdd {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-3px); }
-    50% { transform: translateX(2px); }
-    75% { transform: translateX(-1px); }
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-3px);
+    }
+
+    50% {
+        transform: translateX(2px);
+    }
+
+    75% {
+        transform: translateX(-1px);
+    }
 }
 
 @keyframes columnWiggleEven {
-    0%, 100% { transform: translateX(0); }
-    30% { transform: translateX(3px); }
-    60% { transform: translateX(-2px); }
-    80% { transform: translateX(1px); }
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    30% {
+        transform: translateX(3px);
+    }
+
+    60% {
+        transform: translateX(-2px);
+    }
+
+    80% {
+        transform: translateX(1px);
+    }
 }
 
 @keyframes columnWiggleThird {
-    0%, 100% { transform: translateY(0) scale(1); }
-    33% { transform: translateY(-2px) scale(1.01); }
-    66% { transform: translateY(2px) scale(0.99); }
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    33% {
+        transform: translateY(-2px) scale(1.01);
+    }
+
+    66% {
+        transform: translateY(2px) scale(0.99);
+    }
 }
 
 @keyframes columnsHoverFlash {
-    0%, 100% {
+
+    0%,
+    100% {
         background: rgba(255, 255, 255, 0.08);
         transform: translateX(0) scale(1);
     }
+
     25% {
         background: rgba(255, 0, 255, 0.15);
         transform: translateX(-3px) scale(1.02);
         filter: brightness(1.3);
     }
+
     50% {
         background: rgba(0, 255, 255, 0.15);
         transform: translateX(3px) scale(1.05);
         filter: brightness(1.5) hue-rotate(90deg);
     }
+
     75% {
         background: var(--theme-hover-glow, rgba(255, 140, 0, 0.15));
         transform: translateX(-2px) scale(1.03);
@@ -761,16 +817,20 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
 }
 
 @keyframes columnsSelectedGlow {
-    0%, 100% {
+
+    0%,
+    100% {
         background: var(--theme-selected-glow, rgba(255, 140, 0, 0.2));
         box-shadow: 0 0 25px var(--theme-hover-glow, rgba(255, 140, 0, 0.8));
         filter: brightness(1);
     }
+
     33% {
         background: rgba(255, 0, 255, 0.25);
         box-shadow: 0 0 35px rgba(255, 0, 255, 1);
         filter: brightness(1.5) saturate(2);
     }
+
     66% {
         background: rgba(0, 255, 255, 0.25);
         box-shadow: 0 0 35px rgba(0, 255, 255, 1);
@@ -857,6 +917,7 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
         opacity: 0;
         transform: translateY(10px);
     }
+
     100% {
         opacity: 1;
         transform: translateY(0);
@@ -907,10 +968,7 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
 }
 
 .gallery-thumbnail-item:hover {
-    transform: scale(1.05);
     border-color: rgba(255, 255, 255, 0.3) !important;
-    animation: thumbnailGlitch 0.3s ease-in-out infinite;
-    filter: drop-shadow(0 0 15px var(--theme-hover-glow, rgba(255, 140, 0, 0.8))) brightness(1.3);
 }
 
 .gallery-thumbnail-item.active {
@@ -921,14 +979,18 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
 }
 
 @keyframes galleryItemFloat {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: translateY(0) scale(1);
         filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.4));
     }
+
     33% {
         transform: translateY(-10px) scale(1.02);
         filter: drop-shadow(0 15px 40px rgba(255, 0, 255, 0.3)) brightness(1.1);
     }
+
     66% {
         transform: translateY(-5px) scale(1.05);
         filter: drop-shadow(0 20px 50px rgba(0, 255, 255, 0.3)) brightness(1.2);
@@ -936,29 +998,38 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
 }
 
 @keyframes galleryBackgroundPulse {
-    0%, 100% {
+
+    0%,
+    100% {
         background: rgba(0, 0, 0, 0.2);
     }
+
     25% {
         background: rgba(255, 0, 255, 0.05);
     }
+
     50% {
         background: rgba(0, 255, 255, 0.05);
     }
+
     75% {
         background: var(--theme-hover-glow, rgba(255, 140, 0, 0.05));
     }
 }
 
 @keyframes thumbnailGlitch {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: scale(1.05) translate(0, 0);
         filter: drop-shadow(0 0 15px var(--theme-hover-glow, rgba(255, 140, 0, 0.8))) brightness(1.3);
     }
+
     33% {
         transform: scale(1.08) translate(-2px, 2px);
         filter: drop-shadow(0 0 20px rgba(255, 0, 255, 1)) brightness(1.5) hue-rotate(120deg);
     }
+
     66% {
         transform: scale(1.1) translate(2px, -2px);
         filter: drop-shadow(0 0 20px rgba(0, 255, 255, 1)) brightness(1.7) hue-rotate(240deg);
@@ -966,10 +1037,13 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
 }
 
 @keyframes thumbnailActivePulse {
-    0%, 100% {
+
+    0%,
+    100% {
         filter: brightness(1) saturate(1);
         box-shadow: 0 0 25px var(--theme-hover-glow, rgba(255, 140, 0, 1));
     }
+
     50% {
         filter: brightness(1.6) saturate(2.5) hue-rotate(180deg);
         box-shadow: 0 0 35px rgba(255, 0, 255, 1.5), inset 0 0 25px rgba(0, 255, 255, 0.5);
@@ -1013,14 +1087,18 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
 
 /* === ICONS VIEW ANIMATIONS === */
 @keyframes iconsSelectedPulse {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: scale(1);
         filter: drop-shadow(0 0 20px var(--theme-hover-glow, rgba(255, 140, 0, 1))) brightness(1);
     }
+
     33% {
         transform: scale(1.08);
         filter: drop-shadow(0 0 25px rgba(255, 0, 255, 1)) brightness(1.4) hue-rotate(120deg);
     }
+
     66% {
         transform: scale(0.95);
         filter: drop-shadow(0 0 25px rgba(0, 255, 255, 1)) brightness(1.6) hue-rotate(240deg);
@@ -1028,15 +1106,33 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
 }
 
 @keyframes scaredFolderJump {
-    0% { transform: translate(0, 0) scale(1); }
-    30% { transform: translate(var(--scare-x, 15px), var(--scare-y, -15px)) scale(0.95); }
-    100% { transform: translate(var(--scare-x, 15px), var(--scare-y, -15px)) scale(1); }
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    30% {
+        transform: translate(var(--scare-x, 15px), var(--scare-y, -15px)) scale(0.95);
+    }
+
+    100% {
+        transform: translate(var(--scare-x, 15px), var(--scare-y, -15px)) scale(1);
+    }
 }
 
 @keyframes draggingShake {
-    0%, 100% { transform: scale(1); }
-    25% { transform: scale(1.05); }
-    75% { transform: scale(1.05); }
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(1.05);
+    }
+
+    75% {
+        transform: scale(1.05);
+    }
 }
 
 @keyframes itemClickFlash {
@@ -1044,11 +1140,13 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
         transform: scale(1);
         filter: brightness(1);
     }
+
     50% {
         transform: scale(1.15);
         filter: brightness(2.5) saturate(3) hue-rotate(180deg);
         box-shadow: 0 0 40px var(--theme-hover-glow, rgba(255, 140, 0, 1));
     }
+
     100% {
         transform: scale(1);
         filter: brightness(1);
@@ -1066,8 +1164,15 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
 }
 
 @keyframes audioBar {
-    0%, 100% { height: 5px; }
-    50% { height: 40px; }
+
+    0%,
+    100% {
+        height: 5px;
+    }
+
+    50% {
+        height: 40px;
+    }
 }
 
 /* ========================================
@@ -1080,33 +1185,35 @@ body.issue-1-active .views-panel {
     background: #000000;
     border: 3px solid rgba(255, 255, 255, 0.2);
     box-shadow: 0 4px 0 rgba(0, 0, 0, 1),
-                0 4px 12px rgba(0, 0, 0, 0.8),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    clip-path: polygon(
-        0 8px, 8px 0, calc(100% - 8px) 0, 100% 8px,
-        100% calc(100% - 8px), calc(100% - 8px) 100%,
-        8px 100%, 0 calc(100% - 8px)
-    );
+        0 4px 12px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    clip-path: polygon(0 8px, 8px 0, calc(100% - 8px) 0, 100% 8px,
+            100% calc(100% - 8px), calc(100% - 8px) 100%,
+            8px 100%, 0 calc(100% - 8px));
     padding: 12px 14px;
 }
+
 body.issue-1-active .views-panel .view-icon-btn {
     background: rgba(255, 255, 255, 0.1);
     border-color: rgba(255, 255, 255, 0.3);
     color: #FFFFFF;
 }
+
 body.issue-1-active .views-panel .view-icon-btn:hover {
     background: rgba(255, 255, 255, 0.2);
     border-color: rgba(255, 255, 255, 0.5);
 }
+
 body.issue-1-active .views-panel .view-icon-btn.active {
     background: #FFFFFF;
     border-color: #FFFFFF;
     color: #000000;
 }
+
 body.issue-1-active .views-panel:hover {
     transform: scale(1.02);
     box-shadow: 0 6px 0 rgba(0, 0, 0, 1),
-                0 6px 16px rgba(0, 0, 0, 0.9);
+        0 6px 16px rgba(0, 0, 0, 0.9);
 }
 
 /* === ISSUE 2: White Box - Soft rounded === */
@@ -1115,24 +1222,28 @@ body.issue-2-active .views-panel {
     border: 1px solid rgba(0, 0, 0, 0.08);
     border-radius: 10px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04),
-                0 2px 6px rgba(0, 0, 0, 0.02),
-                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        0 2px 6px rgba(0, 0, 0, 0.02),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
+
 body.issue-2-active .views-panel .view-icon-btn {
     background: rgba(0, 0, 0, 0.05);
     border-color: rgba(0, 0, 0, 0.1);
     color: #666666;
 }
+
 body.issue-2-active .views-panel .view-icon-btn:hover {
     background: rgba(0, 0, 0, 0.1);
     border-color: rgba(0, 0, 0, 0.2);
     color: #333333;
 }
+
 body.issue-2-active .views-panel .view-icon-btn.active {
     background: #666666;
     border-color: #666666;
     color: #FFFFFF;
 }
+
 body.issue-2-active .views-panel:hover {
     transform: scale(1.015) translateY(-1px);
 }
@@ -1142,39 +1253,41 @@ body.issue-3-active .views-panel {
     background: #ff0088;
     border: 4px solid #000000;
     box-shadow: 0 6px 0 #DC143C,
-                0 6px 16px rgba(0, 0, 0, 0.4);
-    clip-path: polygon(
-        50% 0%, 58% 8%, 70% 3%, 78% 12%,
-        92% 8%, 95% 22%, 100% 35%, 95% 50%,
-        100% 65%, 95% 78%, 92% 92%, 78% 88%,
-        70% 97%, 58% 92%, 50% 100%, 42% 92%,
-        30% 97%, 22% 88%, 8% 92%, 5% 78%,
-        0% 65%, 5% 50%, 0% 35%, 5% 22%,
-        8% 8%, 22% 12%, 30% 3%, 42% 8%
-    );
+        0 6px 16px rgba(0, 0, 0, 0.4);
+    clip-path: polygon(50% 0%, 58% 8%, 70% 3%, 78% 12%,
+            92% 8%, 95% 22%, 100% 35%, 95% 50%,
+            100% 65%, 95% 78%, 92% 92%, 78% 88%,
+            70% 97%, 58% 92%, 50% 100%, 42% 92%,
+            30% 97%, 22% 88%, 8% 92%, 5% 78%,
+            0% 65%, 5% 50%, 0% 35%, 5% 22%,
+            8% 8%, 22% 12%, 30% 3%, 42% 8%);
     padding: 16px 20px;
 }
+
 body.issue-3-active .views-panel .view-icon-btn {
     background: #FFFF00;
     border: 3px solid #000000;
     color: #000000;
     border-radius: 0;
 }
+
 body.issue-3-active .views-panel .view-icon-btn:hover {
     background: #00FFFF;
     border-color: #000000;
     transform: scale(1.1);
 }
+
 body.issue-3-active .views-panel .view-icon-btn.active {
     background: #000000;
     border: 3px solid #FFFF00;
     color: #FFFF00;
     box-shadow: 4px 4px 0 #0055FF;
 }
+
 body.issue-3-active .views-panel:hover {
     transform: scale(1.03) rotate(2deg);
     box-shadow: 0 10px 0 #DC143C,
-                0 10px 24px rgba(0, 0, 0, 0.5);
+        0 10px 24px rgba(0, 0, 0, 0.5);
 }
 
 /* === ISSUE 4: McLuhan - Circuit chip with notches === */
@@ -1182,34 +1295,36 @@ body.issue-4-active .views-panel {
     background: #ff5900;
     border: 2px solid rgba(0, 255, 65, 0.6);
     box-shadow: 0 3px 10px rgba(0, 71, 171, 0.4),
-                inset 0 0 0 1px rgba(0, 255, 65, 0.3),
-                inset 0 0 15px rgba(0, 255, 65, 0.1);
-    clip-path: polygon(
-        0 0, calc(100% - 16px) 0, 100% 16px,
-        100% calc(100% - 16px), calc(100% - 16px) 100%,
-        16px 100%, 0 calc(100% - 16px)
-    );
+        inset 0 0 0 1px rgba(0, 255, 65, 0.3),
+        inset 0 0 15px rgba(0, 255, 65, 0.1);
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px,
+            100% calc(100% - 16px), calc(100% - 16px) 100%,
+            16px 100%, 0 calc(100% - 16px));
     padding: 12px 16px;
 }
+
 body.issue-4-active .views-panel .view-icon-btn {
     background: rgba(0, 0, 0, 0.15);
     border-color: #000000;
     color: #000000;
 }
+
 body.issue-4-active .views-panel .view-icon-btn:hover {
     background: rgba(0, 0, 0, 0.25);
     box-shadow: 0 0 8px rgba(0, 255, 65, 0.4);
 }
+
 body.issue-4-active .views-panel .view-icon-btn.active {
     background: #000000;
     border-color: #000000;
     color: #ff5900;
 }
+
 body.issue-4-active .views-panel:hover {
     transform: scale(1.02);
     box-shadow: 0 5px 14px rgba(0, 71, 171, 0.5),
-                inset 0 0 0 1px rgba(0, 255, 65, 0.5),
-                inset 0 0 25px rgba(0, 255, 65, 0.15);
+        inset 0 0 0 1px rgba(0, 255, 65, 0.5),
+        inset 0 0 25px rgba(0, 255, 65, 0.15);
 }
 
 /* === ISSUE 5: Minimalism - Strict square, 1px hairline === */
@@ -1219,21 +1334,25 @@ body.issue-5-active .views-panel {
     box-shadow: none;
     border-radius: 0;
 }
+
 body.issue-5-active .views-panel .view-icon-btn {
     background: transparent;
     border: 1px solid rgba(0, 0, 0, 0.3);
     border-radius: 0;
     color: #000000;
 }
+
 body.issue-5-active .views-panel .view-icon-btn:hover {
     background: rgba(0, 0, 0, 0.05);
     border-color: rgba(0, 0, 0, 0.6);
 }
+
 body.issue-5-active .views-panel .view-icon-btn.active {
     background: #000000;
     border-color: #000000;
     color: #FFFFFF;
 }
+
 body.issue-5-active .views-panel:hover {
     transform: none;
 }
@@ -1243,14 +1362,17 @@ body.issue-6-active .views-panel {
     background: #F5F2E8;
     border: 2px solid #1a1a1a;
 }
+
 body.issue-6-active .views-panel .view-icon-btn {
     background: rgba(26, 26, 26, 0.1);
     border-color: #1a1a1a;
     color: #1a1a1a;
 }
+
 body.issue-6-active .views-panel .view-icon-btn:hover {
     background: rgba(26, 26, 26, 0.2);
 }
+
 body.issue-6-active .views-panel .view-icon-btn.active {
     background: #1a1a1a;
     border-color: #1a1a1a;
@@ -1262,14 +1384,17 @@ body.issue-7-active .views-panel {
     background: #F0EDE5;
     border: 2px solid #1a1a1a;
 }
+
 body.issue-7-active .views-panel .view-icon-btn {
     background: rgba(26, 26, 26, 0.1);
     border-color: #1a1a1a;
     color: #1a1a1a;
 }
+
 body.issue-7-active .views-panel .view-icon-btn:hover {
     background: rgba(26, 26, 26, 0.2);
 }
+
 body.issue-7-active .views-panel .view-icon-btn.active {
     background: #1a1a1a;
     border-color: #1a1a1a;
@@ -1281,14 +1406,17 @@ body.issue-8-active .views-panel {
     background: #E8D5B7;
     border: 2px solid #000000;
 }
+
 body.issue-8-active .views-panel .view-icon-btn {
     background: rgba(0, 0, 0, 0.1);
     border-color: #000000;
     color: #000000;
 }
+
 body.issue-8-active .views-panel .view-icon-btn:hover {
     background: rgba(0, 0, 0, 0.2);
 }
+
 body.issue-8-active .views-panel .view-icon-btn.active {
     background: #000000;
     border-color: #000000;
@@ -1301,43 +1429,51 @@ body.issue-9-active .views-panel {
     border: 3px solid rgba(255, 0, 255, 0.8);
     border-radius: 60% 40% 50% 50% / 50% 55% 45% 50%;
     box-shadow: 0 0 20px rgba(255, 0, 255, 0.5),
-                0 0 40px rgba(0, 255, 255, 0.3),
-                0 0 60px rgba(255, 255, 0, 0.2),
-                inset 0 0 20px rgba(255, 0, 255, 0.15);
+        0 0 40px rgba(0, 255, 255, 0.3),
+        0 0 60px rgba(255, 255, 0, 0.2),
+        inset 0 0 20px rgba(255, 0, 255, 0.15);
     animation: viewsPanelPsychedelicMorph 3s ease-in-out infinite;
     padding: 14px 18px;
 }
+
 @keyframes viewsPanelPsychedelicMorph {
-    0%, 100% {
+
+    0%,
+    100% {
         border-radius: 60% 40% 50% 50% / 50% 55% 45% 50%;
         box-shadow: 0 0 15px rgba(255, 0, 255, 0.4),
-                    0 0 30px rgba(0, 255, 255, 0.25),
-                    inset 0 0 15px rgba(255, 255, 0, 0.08);
+            0 0 30px rgba(0, 255, 255, 0.25),
+            inset 0 0 15px rgba(255, 255, 0, 0.08);
     }
+
     33% {
         border-radius: 40% 60% 55% 45% / 55% 45% 55% 45%;
         box-shadow: 0 0 18px rgba(0, 255, 255, 0.45),
-                    0 0 35px rgba(255, 255, 0, 0.3),
-                    inset 0 0 18px rgba(255, 0, 255, 0.1);
+            0 0 35px rgba(255, 255, 0, 0.3),
+            inset 0 0 18px rgba(255, 0, 255, 0.1);
     }
+
     66% {
         border-radius: 50% 50% 40% 60% / 45% 50% 50% 55%;
         box-shadow: 0 0 22px rgba(255, 255, 0, 0.4),
-                    0 0 40px rgba(255, 0, 255, 0.3),
-                    inset 0 0 22px rgba(0, 255, 255, 0.1);
+            0 0 40px rgba(255, 0, 255, 0.3),
+            inset 0 0 22px rgba(0, 255, 255, 0.1);
     }
 }
+
 body.issue-9-active .views-panel .view-icon-btn {
     background: rgba(255, 255, 255, 0.15);
     border-color: rgba(255, 255, 255, 0.5);
     color: #FFFFFF;
     border-radius: 50%;
 }
+
 body.issue-9-active .views-panel .view-icon-btn:hover {
     background: rgba(255, 255, 255, 0.3);
     border-color: rgba(255, 255, 255, 0.8);
     box-shadow: 0 0 12px rgba(255, 0, 255, 0.6);
 }
+
 body.issue-9-active .views-panel .view-icon-btn.active {
     background: #FFFFFF;
     border-color: #FFFFFF;
@@ -1349,14 +1485,17 @@ body.issue-10-active .views-panel {
     background: #E8DCC8;
     border: 2px solid #1a1a1a;
 }
+
 body.issue-10-active .views-panel .view-icon-btn {
     background: rgba(26, 26, 26, 0.1);
     border-color: #1a1a1a;
     color: #1a1a1a;
 }
+
 body.issue-10-active .views-panel .view-icon-btn:hover {
     background: rgba(26, 26, 26, 0.2);
 }
+
 body.issue-10-active .views-panel .view-icon-btn.active {
     background: #1a1a1a;
     border-color: #1a1a1a;
