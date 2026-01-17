@@ -69,6 +69,17 @@ function closeIssuePane(skipHistoryUpdate = false) {
     if (!skipHistoryUpdate && window.location.hash) {
         history.pushState({ issue: null }, '', window.location.pathname);
     }
+
+    // CRITICAL FIX: Refresh the desktop view mode
+    // When returning to desktop, we need to re-apply the current view mode
+    // to ensure the desktop items are shown (not the issue items from the pane)
+    // and that they are in the correct mode (Gallery, List, etc.)
+    setTimeout(() => {
+        // Force a refresh of the view mode on the desktop container
+        if (typeof switchViewMode === 'function') {
+            switchViewMode(currentViewMode);
+        }
+    }, 50); // Small delay to allow pane to hide first
 }
 
 // Restore neutral desktop theme
@@ -91,7 +102,7 @@ function restoreNeutralTheme() {
 
     // Restore neutral desktop background
     if (body) {
-        body.style.background = 'linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%)';
+        body.style.background = '#F2F3F5';
         body.style.transition = 'background 0.5s ease';
     }
 
@@ -108,11 +119,11 @@ function restoreNeutralTheme() {
     }
 
     // Reset CSS variables to neutral desktop colors
-    document.documentElement.style.setProperty('--theme-primary', '#0055FF');
-    document.documentElement.style.setProperty('--theme-secondary', 'rgba(200, 200, 200, 0.8)');
+    document.documentElement.style.setProperty('--theme-primary', '#222222');
+    document.documentElement.style.setProperty('--theme-secondary', 'rgba(100, 100, 100, 0.8)');
     document.documentElement.style.setProperty('--theme-accent', 'rgba(255, 140, 0, 0.6)');
-    document.documentElement.style.setProperty('--theme-hover-glow', 'rgba(255, 140, 0, 0.5)');
-    document.documentElement.style.setProperty('--theme-selected-glow', 'rgba(255, 140, 0, 0.8)');
+    document.documentElement.style.setProperty('--theme-hover-glow', 'rgba(255, 140, 0, 0.3)');
+    document.documentElement.style.setProperty('--theme-selected-glow', 'rgba(255, 140, 0, 0.5)');
 
     // Restore neutral particles
     const particles = document.querySelectorAll('.particle');
@@ -126,13 +137,13 @@ function restoreNeutralTheme() {
 document.addEventListener('DOMContentLoaded', () => {
     const pane = document.getElementById('issuePane');
     const paneWindow = document.querySelector('.pane-window');
-    
+
     pane.addEventListener('click', (e) => {
         if (e.target === pane) {
             closeIssuePane();
         }
     });
-    
+
     if (paneWindow) {
         paneWindow.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -171,17 +182,17 @@ document.addEventListener('keydown', (e) => {
             closeIssuePane();
         }
     }
-    
+
     // View mode keyboard shortcuts (only when pane is open)
     const pane = document.getElementById('issuePane');
     if (pane.classList.contains('active')) {
         const modes = ['icons', 'list', 'columns', 'gallery'];
         const key = parseInt(e.key);
-        
+
         if (key >= 1 && key <= 4) {
             const mode = modes[key - 1];
             switchViewMode(mode);
-            
+
             // Update active state in icon buttons
             const viewButtons = document.querySelectorAll('.view-icon-btn');
             viewButtons.forEach(btn => {
@@ -1034,7 +1045,7 @@ function attachListeners(contentSection) {
     scrollContainer.addEventListener('scroll', () => {
         const canvas = document.getElementById('contentCanvas');
         scrollProgress = scrollContainer.scrollTop / (canvas.offsetHeight - scrollContainer.clientHeight);
-        
+
         // Update color based on scroll progress
         const colorIndex = Math.floor(scrollProgress * colorSequence.length);
         if (colorIndex < colorSequence.length) {
@@ -1059,7 +1070,7 @@ function triggerColorShift(e) {
     const newIndex = Math.floor(Math.random() * colorSequence.length);
     currentColorIndex = newIndex;
     updateVisuals();
-    
+
     // Create color burst at click
     createBurst(e.clientX, e.clientY);
 }

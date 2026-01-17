@@ -785,7 +785,7 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
     gap: 0 !important;
     height: calc(100vh - 60px) !important;
     overflow-x: auto !important;
-    padding: 60px 0 0 0 !important;
+    padding-top: 60px !important;
 }
 
 .folders-container.mode-columns .column-panel {
