@@ -229,7 +229,34 @@ body.views-panel-active .view-mode-container {
 .pane-folders-container.mode-columns,
 .pane-folders-container.mode-gallery {
     height: 100%;
-    min-height: auto;
+    min-height: 0;
+    /* Override min-height: 600px to allow flex/scroll to work */
+    overflow: hidden;
+    /* Base state, override per mode */
+}
+
+/* Force scroll for list mode */
+.pane-folders-container.mode-list {
+    overflow-y: auto !important;
+}
+
+/* Scrollbar styling for list mode */
+.pane-folders-container.mode-list::-webkit-scrollbar {
+    width: 8px;
+    display: block !important;
+}
+
+.pane-folders-container.mode-list::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.pane-folders-container.mode-list::-webkit-scrollbar-thumb {
+    background: rgba(128, 128, 128, 0.4);
+    border-radius: 4px;
+}
+
+.pane-folders-container.mode-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(128, 128, 128, 0.6);
 }
 
 /* === ICONS MODE === */
@@ -310,6 +337,32 @@ body.views-panel-active .view-mode-container {
 .pane-folders-container.mode-list .folder-item:nth-child(3n) {
     animation: listCollisionThird 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
 } */
+
+/* === TREE VIEW STYLES === */
+.pane-folders-container.mode-list .folder-item.expanded .folder-arrow {
+    transform: rotate(90deg);
+}
+
+.pane-folders-container.mode-list .folder-item.expanded {
+    background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.file-list-tree {
+    position: relative !important;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+    flex-shrink: 0;
+    margin-bottom: 4px;
+    /* Space after tree */
+    transform-origin: top;
+}
+
+.file-list-tree::-webkit-scrollbar {
+    display: none;
+}
+
 
 
 /* Folder-icon sizing in list mode - preserve issue-specific decorative styles */

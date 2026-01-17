@@ -6631,11 +6631,30 @@ function switchViewMode(mode) {
             // Re-attach event listeners to restored items
             reattachItemEventListeners(container);
         }
+        // Enable ambient behaviors for icons
+        if (window.startAmbientBehaviors && !isMainDesktop) {
+            startAmbientBehaviors(currentIssueNumber || 'general');
+        }
     } else if (mode === 'list') {
+        // Disable ambient behaviors for list (strict layout)
+        if (window.stopAmbientBehaviors) {
+            stopAmbientBehaviors();
+        }
         reorganizeAsList(container, isMainDesktop);
     } else if (mode === 'columns') {
+        // Disable ambient behaviors for columns (strict layout)
+        if (window.stopAmbientBehaviors) {
+            stopAmbientBehaviors();
+        }
         reorganizeAsColumns(container, isMainDesktop);
     } else if (mode === 'gallery') {
+        // Ensure ambient behaviors are handled correctly (maybe disabled or specific)
+        if (window.startAmbientBehaviors && !isMainDesktop) {
+            // For gallery, we might want to keep it or use a specific mode, 
+            // but usually gallery items are fixed. Let's disable for safety or test.
+            // Actually gallery has its own "swim" animation in CSS, so JS ambient might interfere.
+            if (window.stopAmbientBehaviors) stopAmbientBehaviors();
+        }
         reorganizeAsGallery(container, isMainDesktop);
     }
 
@@ -7142,6 +7161,10 @@ function reorganizeAsList(container, isMainDesktop) {
     // Clear container
     container.innerHTML = '';
 
+    // Explicitly clean classes to avoid mode-icons remaining
+    container.classList.remove('mode-icons', 'mode-columns', 'mode-gallery');
+    container.classList.add('mode-list');
+
     // Set container style for list layout
     container.style.cssText = `
         display: flex;
@@ -7149,6 +7172,8 @@ function reorganizeAsList(container, isMainDesktop) {
         gap: 4px;
         padding: ${isMainDesktop ? '50px 100px 20px' : '20px 40px'};
         overflow-y: auto;
+        height: 100%;
+        box-sizing: border-box;
     `;
 
     // Add list header
@@ -7176,6 +7201,8 @@ function reorganizeAsList(container, isMainDesktop) {
 
     // Build items from activeItems array
     activeItems.forEach((itemData, i) => {
+        // Wrapper for the item and its potential expanded list
+        // We will insert the list item, and the file list will be inserted after it
         const listItem = document.createElement('div');
         listItem.className = 'folder-item';
         listItem.dataset.number = itemData.number;
@@ -7199,6 +7226,7 @@ function reorganizeAsList(container, isMainDesktop) {
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.1);
             cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
         `;
 
         // Context-specific styling
@@ -7213,6 +7241,23 @@ function reorganizeAsList(container, isMainDesktop) {
                 listItem.style.color = theme.primaryColor;
                 listItem.style.borderColor = theme.primaryColor + '33'; // Faded border
             }
+        }
+
+        // Create arrow for tree view (only in Issue Pane)
+        if (!isMainDesktop) {
+            const arrow = document.createElement('div');
+            arrow.className = 'folder-arrow';
+            arrow.innerHTML = '▶'; // Will be styled/replaced by CSS
+            arrow.style.cssText = `
+                font-size: 0.8rem;
+                width: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: transform 0.2s ease;
+                opacity: 0.7;
+            `;
+            listItem.appendChild(arrow);
         }
 
         // Create icon
@@ -7238,10 +7283,10 @@ function reorganizeAsList(container, isMainDesktop) {
             // For issues
             if (imageUrl) {
                 icon.style.cssText = `
-                    width: 50px;
-                    height: 50px;
-                    min-width: 50px;
-                    min-height: 50px;
+                    width: 40px;
+                    height: 40px;
+                    min-width: 40px;
+                    min-height: 40px;
                     background-image: url('${imageUrl}');
                     background-size: cover;
                     background-position: center;
@@ -7249,7 +7294,7 @@ function reorganizeAsList(container, isMainDesktop) {
                     flex: 0 0 auto;
                  `;
             } else {
-                icon.style.cssText = `width: 50px; height: 50px; background: #ccc; border-radius: 4px; flex: 0 0 auto;`;
+                icon.style.cssText = `width: 40px; height: 40px; background: #ccc; border-radius: 4px; flex: 0 0 auto;`;
             }
         }
 
@@ -7298,12 +7343,6 @@ function reorganizeAsList(container, isMainDesktop) {
         listItem.addEventListener('click', (e) => {
             e.stopPropagation();
 
-            // Flash effect
-            listItem.style.animation = `issue${currentIssueNumber}ClickFlash 0.3s ease-out`;
-            setTimeout(() => {
-                listItem.style.animation = '';
-            }, 300);
-
             if (isMainDesktop) {
                 // Desktop: single click selects the folder
                 // Remove selection from all items
@@ -7322,11 +7361,19 @@ function reorganizeAsList(container, isMainDesktop) {
                     selectFolder(itemData.number);
                 }
             } else {
-                if (isMobile() || isTouchDevice) {
-                    const key = `${currentIssueNumber}-${itemData.number}`;
-                    if (itemFiles[key]) setTimeout(() => openAllFilePanes(itemData.number), 150);
+                // Issue Pane: TREE VIEW TOGGLE
+                // Check if files exist for this item
+                const key = `${currentIssueNumber}-${itemData.number}`;
+                const files = itemFiles[key];
+
+                if (files && files.length > 0) {
+                    toggleListExpansion(listItem, itemData.number, currentIssueNumber);
                 } else {
-                    selectPaneFolder(itemData.number);
+                    // Flash effect if no files
+                    listItem.style.animation = `issue${currentIssueNumber}ClickFlash 0.3s ease-out`;
+                    setTimeout(() => {
+                        listItem.style.animation = '';
+                    }, 300);
                 }
             }
         });
@@ -7342,11 +7389,10 @@ function reorganizeAsList(container, isMainDesktop) {
                     openItem(itemData.number);
                 }
             } else {
-                // Issue pane: double-click opens all file panes
-                const itemNumber = parseInt(listItem.dataset.number);
-                const key = `${currentIssueNumber}-${itemNumber}`;
+                // Issue pane: double-click behaves like click -> toggle
+                const key = `${currentIssueNumber}-${itemData.number}`;
                 if (itemFiles[key]) {
-                    openAllFilePanes(itemNumber);
+                    toggleListExpansion(listItem, itemData.number, currentIssueNumber);
                 }
             }
         });
@@ -7355,6 +7401,144 @@ function reorganizeAsList(container, isMainDesktop) {
     });
     console.log('List reorganization complete');
 }
+
+// Tree View Toggle Function
+function toggleListExpansion(itemRow, itemNumber, issueNumber) {
+    const container = itemRow.parentNode;
+    const nextSibling = itemRow.nextElementSibling;
+    const isExpanded = itemRow.classList.contains('expanded');
+
+    const theme = issueThemes[issueNumber];
+    const themeColor = theme ? theme.primaryColor : '#FF8C00';
+
+    if (isExpanded) {
+        // Collapse
+        itemRow.classList.remove('expanded');
+        if (nextSibling && nextSibling.classList.contains('file-list-tree')) {
+            // Animate close
+            nextSibling.style.maxHeight = '0px';
+            nextSibling.style.opacity = '0';
+            setTimeout(() => {
+                if (nextSibling.parentNode) nextSibling.parentNode.removeChild(nextSibling);
+            }, 300); // Match CSS transition
+        }
+    } else {
+        // Expand
+        // Close other open trees if desired? For now, let's allow multiple open.
+
+        itemRow.classList.add('expanded');
+
+        // Create file list container
+        const fileList = document.createElement('div');
+        fileList.className = 'file-list-tree';
+        fileList.style.cssText = `
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, opacity 0.3s ease;
+            margin-left: 36px; /* Indent under arrow/icon */
+            padding-left: 10px;
+            border-left: 2px solid ${themeColor}44; /* Tree line vertical */
+        `;
+
+        const key = `${issueNumber}-${itemNumber}`;
+        const files = itemFiles[key] || [];
+
+        files.forEach((file, index) => {
+            const fileRow = document.createElement('div');
+            fileRow.className = 'tree-file-item';
+            fileRow.style.cssText = `
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 8px 12px;
+                cursor: pointer;
+                position: relative;
+                color: ${themeColor};
+                font-size: 0.8rem;
+                border-radius: 4px;
+                transition: background 0.2s;
+            `;
+
+            // Horizontal tree line connector
+            const connector = document.createElement('div');
+            connector.className = 'tree-connector';
+            connector.style.cssText = `
+                position: absolute;
+                left: -12px;
+                top: 50%;
+                width: 10px;
+                height: 2px;
+                background: ${themeColor}44;
+            `;
+            fileRow.appendChild(connector);
+
+            // File Icon
+            const iconChar = getFileIconChar(file.type);
+            const iconEl = document.createElement('div');
+            iconEl.textContent = iconChar;
+            iconEl.style.width = '20px';
+            iconEl.style.textAlign = 'center';
+            iconEl.style.opacity = '0.7';
+            fileRow.appendChild(iconEl);
+
+            // File Name
+            const nameEl = document.createElement('div');
+            nameEl.textContent = file.name;
+            nameEl.style.flex = '1';
+            fileRow.appendChild(nameEl);
+
+            // Events
+            fileRow.addEventListener('mouseover', () => {
+                fileRow.style.background = 'rgba(255, 255, 255, 0.1)';
+            });
+            fileRow.addEventListener('mouseout', () => {
+                fileRow.style.background = 'transparent';
+            });
+            fileRow.addEventListener('click', (e) => {
+                e.stopPropagation();
+                console.log('File clicked:', file.name, itemNumber, file.id);
+                // Open file logic
+                if (typeof openFileWithSize === 'function') {
+                    openFileWithSize(itemNumber, file.id, file.size);
+                } else {
+                    console.error('openFileWithSize is not defined');
+                }
+            });
+
+            fileList.appendChild(fileRow);
+        });
+
+        // Insert after itemRow
+        if (nextSibling) {
+            container.insertBefore(fileList, nextSibling);
+        } else {
+            container.appendChild(fileList);
+        }
+
+        // Trigger animation
+        // Trigger animation
+        requestAnimationFrame(() => {
+            // Use scrollHeight for accurate height calculation instead of estimation
+            fileList.style.maxHeight = fileList.scrollHeight + 'px';
+            fileList.style.opacity = '1';
+
+            // If height changes dynamically (e.g. images loading), we might need to update this,
+            // but for now scrollHeight is much better than a fixed estimate.
+            // Also ensure parent doesn't constrain it
+            fileList.style.position = 'relative';
+        });
+    }
+}
+
+function getFileIconChar(type) {
+    if (type === 'image') return '🖼';
+    if (type === 'audio') return '🔊';
+    if (type === 'video') return '▶';
+    if (type === 'text') return '📄';
+    return '📋';
+}
+
 
 function reorganizeAsColumns(container, isMainDesktop) {
     console.log('reorganizeAsColumns called, isMainDesktop:', isMainDesktop);
@@ -8826,7 +9010,6 @@ function openIssueFromLink(event, issueNumber) {
     // Open the issue pane
     openIssuePane(issueNumber);
 }
-
 
 // Expose to global scope for inline onclick handlers
 window.openIssueFromLink = openIssueFromLink;
@@ -11234,8 +11417,8 @@ function createFloatingPanel(file, itemNumber) {
     // Add panelType class if specified (e.g., long-form-panel, audio-panel, letterprint-panel)
     const panelTypeClass = file.panelType ? ` ${file.panelType}` : '';
     panel.className = `file-panel${panelTypeClass}`;
-    // Use consistent ID based on issue, item, and file index for position saving
-    panel.id = `panel-issue${currentIssueNumber}-item${itemNumber}-file${fileIndex}`;
+    // Use consistent ID based on issue, item, and file ID for position saving
+    panel.id = `panel-issue${currentIssueNumber}-item${itemNumber}-file${file.id}`;
     panel.style.zIndex = zIndex;
     // Use file's panelSize if specified, otherwise use random size
     const baseSize = file.panelSize || randomSize;

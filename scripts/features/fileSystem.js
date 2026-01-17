@@ -1275,8 +1275,8 @@ function createFloatingPanel(file, itemNumber) {
     // Add panelType class if specified (e.g., long-form-panel, audio-panel, letterprint-panel)
     const panelTypeClass = file.panelType ? ` ${file.panelType}` : '';
     panel.className = `file-panel${panelTypeClass}`;
-    // Use consistent ID based on issue, item, and file index for position saving
-    panel.id = `panel-issue${currentIssueNumber}-item${itemNumber}-file${fileIndex}`;
+    // Use consistent ID based on issue, item, and file ID for position saving
+    panel.id = `panel-issue${currentIssueNumber}-item${itemNumber}-file${file.id}`;
     panel.style.zIndex = zIndex;
     // Use file's panelSize if specified, otherwise use random size
     const baseSize = file.panelSize || randomSize;
