@@ -7815,7 +7815,7 @@ function reorganizeAsColumns(container, isMainDesktop) {
     filesHeader.textContent = 'FILES';
     filesColumn.appendChild(filesHeader);
 
-    // Function to populate files column
+    // Function to populate files column with CONTENT (Issue Pane)
     function populateFilesColumn(itemNum) {
         // Clear files column (keep header)
         while (filesColumn.children.length > 1) {
@@ -7841,52 +7841,102 @@ function reorganizeAsColumns(container, isMainDesktop) {
         }
 
         files.forEach((file, idx) => {
-            const fileRow = document.createElement('div');
-            fileRow.className = 'pane-column-file folder-label';
-            fileRow.dataset.fileId = file.id;
-            fileRow.dataset.itemNum = itemNum;
-            fileRow.style.cssText = `
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 8px 12px;
-        margin-bottom: 4px;
-        border-radius: 6px;
-        cursor: pointer;
-        transition: all 0.15s ease;
-        font-size: 0.85rem;
-        `;
+            const fileContainer = document.createElement('div');
+            fileContainer.className = 'file-content-preview';
+            fileContainer.style.cssText = `
+                margin-bottom: 24px;
+                padding-bottom: 24px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            `;
 
-            // File name only-no icon
-            const fileName = document.createElement('span');
-            fileName.style.cssText = `
-        flex: 1;
-        font-weight: 500;
-        `;
-            fileName.textContent = file.name;
-            fileRow.appendChild(fileName);
+            // Add file name header
+            const nameHeader = document.createElement('div');
+            nameHeader.style.cssText = `
+                font-size: 0.8rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                color: ${themeFadedColor};
+                margin-bottom: 12px;
+                opacity: 0.9;
+            `;
+            nameHeader.textContent = file.name;
+            fileContainer.appendChild(nameHeader);
 
-            // Hover effect
-            fileRow.addEventListener('mouseenter', () => {
-                fileRow.style.background = 'rgba(255, 255, 255, 0.1)';
-            });
-            fileRow.addEventListener('mouseleave', () => {
-                fileRow.style.background = 'transparent';
-            });
+            // Render Content
+            const contentDiv = document.createElement('div');
+            contentDiv.style.cssText = `
+                font-size: 0.9rem;
+                line-height: 1.5;
+                color: rgba(255, 255, 255, 0.85);
+            `;
 
-            // Store file reference for click handler
-            fileRow._fileData = file;
-            fileRow._itemNum = itemNum;
+            if (file.content) {
+                const wrapper = document.createElement('div');
+                wrapper.innerHTML = file.content;
 
-            // Single click to open file
-            fileRow.addEventListener('click', function (e) {
+                // Ensure readability on dark background by forcing color inheritance
+                const texts = wrapper.querySelectorAll('.panel-text, h1, h2, h3, h4, p, li, blockquote, span');
+                texts.forEach(el => {
+                    el.style.color = 'inherit';
+                });
+
+                // Style headings to stand out but fit hierarchy
+                const headings = wrapper.querySelectorAll('h1, h2, h3');
+                headings.forEach(h => {
+                    h.style.color = themeColor;
+                    h.style.marginTop = '0';
+                    h.style.marginBottom = '8px';
+                });
+
+                // Fix images width
+                const images = wrapper.querySelectorAll('img');
+                images.forEach(img => {
+                    img.style.maxWidth = '100%';
+                    img.style.height = 'auto';
+                    img.style.borderRadius = '4px';
+                    img.style.marginTop = '8px';
+                });
+
+                // Handle bylines specifically
+                const bylines = wrapper.querySelectorAll('.byline');
+                bylines.forEach(b => {
+                    b.style.color = 'rgba(255,255,255,0.6)';
+                    b.style.fontStyle = 'italic';
+                });
+
+                contentDiv.appendChild(wrapper);
+
+            } else if (file.type === 'image' && file.url) {
+                const img = document.createElement('img');
+                img.src = file.url;
+                img.style.cssText = `
+                    max-width: 100%;
+                    height: auto;
+                    border-radius: 4px;
+                    display: block;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                `;
+                contentDiv.appendChild(img);
+            } else {
+                // Fallback for other types
+                const fallback = document.createElement('div');
+                fallback.innerHTML = `<em>${file.type.toUpperCase()} file available. Double-click to open full view.</em>`;
+                fallback.style.opacity = '0.6';
+                contentDiv.appendChild(fallback);
+            }
+
+            // Click handler to open full file
+            fileContainer.addEventListener('dblclick', function (e) {
                 e.stopPropagation();
-                e.preventDefault();
-                console.log('File clicked:', this._fileData.name);
-                createFloatingPanel(this._fileData, this._itemNum);
+                createFloatingPanel(file, itemNum);
             });
 
-            filesColumn.appendChild(fileRow);
+            // Single click just selects? Or maybe show "click to expand" hint?
+            // For now, let's leave it as display-only. Content is already visible.
+
+            fileContainer.appendChild(contentDiv);
+            filesColumn.appendChild(fileContainer);
         });
     }
 
