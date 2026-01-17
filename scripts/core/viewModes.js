@@ -2161,7 +2161,12 @@ function reorganizeAsGallery(container, isMainDesktop) {
         // Calculate proportional size with aspect ratio-different sizes
         const baseSize = itemData.size || 100;
         const aspectRatio = itemData.aspectRatio || 1;
-        const scaledSize = baseSize * 1.4; // Significantly larger to compensate for smaller base sizes
+        let sizeMultiplier = 1.4;
+        // Reduce size by 20% for Issues 3 and 4
+        if (currentIssueNumber === 3 || currentIssueNumber === 4) {
+            sizeMultiplier = 1;
+        }
+        const scaledSize = baseSize * sizeMultiplier; // Significantly larger to compensate for smaller base sizes
         const scaledWidth = scaledSize;
         const scaledHeight = scaledSize * aspectRatio;
 
