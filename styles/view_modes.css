@@ -1028,6 +1028,51 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
 }
 
 /* === GALLERY VIEW === */
+
+/* Gallery panels area - displays open file panels neatly at top */
+/* .gallery-panels-area {
+    display: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    max-height: 50vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+} */
+/* 
+.gallery-panels-area:empty {
+    display: none !important;
+} */
+
+/* Style file panels when inside gallery area */
+/* .gallery-panels-area .file-panel {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+    max-width: 380px !important;
+    max-height: 320px !important;
+    min-width: 200px;
+    flex-shrink: 0; */
+    /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.gallery-panels-area .file-panel .panel-content {
+    max-height: 160px;
+    overflow: auto;
+}
+
+.gallery-panels-area .file-panel img {
+    max-height: 150px;
+    width: auto;
+    object-fit: contain;
+} */
+
 .gallery-main-content {
     flex: 1;
     display: flex;

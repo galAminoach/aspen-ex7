@@ -1,0 +1,498 @@
+/* ========================================
+   PANEL ANIMATIONS - Issue-specific entry animations
+   Each animation matches the issue's unique vibe
+   ======================================== */
+
+/* === RESET DEFAULT ANIMATION === */
+/* Remove default animation - we apply issue-specific ones via JS */
+.file-panel.panel-animated {
+    animation: none;
+}
+
+/* Ensure panel header/toggle button stays above any animation overlays */
+.file-panel.panel-animated .panel-header,
+.issue-description-panel.panel-animated .panel-header {
+    position: relative;
+    z-index: 200;
+}
+
+.file-panel.panel-animated .panel-controls,
+.issue-description-panel.panel-animated .panel-toggle-btn {
+    position: relative;
+    z-index: 201;
+}
+
+/* ════════════════════════════════════════════════════════════
+   ISSUE 1: BLACK BOX - Mechanical precision
+   Sharp, deliberate, like a machine powering on
+   ════════════════════════════════════════════════════════════ */
+@keyframes panelOpen-issue1 {
+    0% {
+        opacity: 0;
+        transform: scale(1) translateY(0);
+        clip-path: inset(50% 50% 50% 50%);
+    }
+    50% {
+        opacity: 1;
+        clip-path: inset(0% 50% 0% 50%);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        clip-path: inset(0% 0% 0% 0%);
+    }
+}
+
+body.issue-1-active .file-panel.panel-animated,
+body.issue-1-active .issue-description-panel.panel-animated .panel-body {
+    animation: panelOpen-issue1 0.4s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+/* Flash effect on open */
+body.issue-1-active .file-panel.panel-animated::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: white;
+    animation: flashFade-issue1 0.5s ease-out forwards;
+    pointer-events: none;
+    z-index: 100;
+}
+
+@keyframes flashFade-issue1 {
+    0% { opacity: 0.8; }
+    100% { opacity: 0; }
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   ISSUE 2: WHITE BOX - Scholarly stillness
+   Gentle, like pages settling, paper-like quiet
+   ════════════════════════════════════════════════════════════ */
+@keyframes panelOpen-issue2 {
+    0% {
+        opacity: 0;
+        transform: translateY(-30px) rotateX(10deg);
+        transform-origin: top center;
+    }
+    60% {
+        opacity: 1;
+        transform: translateY(5px) rotateX(-2deg);
+    }
+    80% {
+        transform: translateY(-2px) rotateX(1deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg);
+    }
+}
+
+body.issue-2-active .file-panel.panel-animated,
+body.issue-2-active .issue-description-panel.panel-animated .panel-body {
+    animation: panelOpen-issue2 0.6s cubic-bezier(0.34, 1.2, 0.64, 1) forwards;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   ISSUE 3: POP ART - Comic energy
+   Snappy, explosive, POW! BAM!, attention-grabbing
+   ════════════════════════════════════════════════════════════ */
+@keyframes panelOpen-issue3 {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) rotate(-8deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.15) rotate(3deg);
+    }
+    70% {
+        transform: scale(0.95) rotate(-1deg);
+    }
+    85% {
+        transform: scale(1.02) rotate(0.5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* Color burst effect */
+@keyframes colorBurst-issue3 {
+    0% {
+        box-shadow:
+            0 0 0 0 rgba(255, 237, 0, 0.8),
+            0 0 0 0 rgba(0, 217, 255, 0.6),
+            0 0 0 0 rgba(255, 0, 110, 0.4);
+    }
+    50% {
+        box-shadow:
+            0 0 0 20px rgba(255, 237, 0, 0),
+            0 0 0 35px rgba(0, 217, 255, 0),
+            0 0 0 50px rgba(255, 0, 110, 0);
+    }
+    100% {
+        box-shadow:
+            0 0 0 0 rgba(255, 237, 0, 0),
+            0 0 0 0 rgba(0, 217, 255, 0),
+            0 0 0 0 rgba(255, 0, 110, 0);
+    }
+}
+
+body.issue-3-active .file-panel.panel-animated,
+body.issue-3-active .issue-description-panel.panel-animated .panel-body {
+    animation: panelOpen-issue3 0.45s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards,
+               colorBurst-issue3 0.6s ease-out forwards;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   ISSUE 4: McLUHAN - Digital glitch
+   Terminal aesthetics, scan lines, CRT monitor effect
+   ════════════════════════════════════════════════════════════ */
+@keyframes panelOpen-issue4 {
+    0% {
+        opacity: 0;
+        transform: scaleY(0.01) scaleX(1);
+        filter: brightness(3) saturate(0);
+    }
+    15% {
+        opacity: 1;
+        transform: scaleY(0.1) scaleX(1);
+        filter: brightness(2) saturate(0.5);
+    }
+    30% {
+        transform: scaleY(0.5) scaleX(0.98);
+        filter: brightness(1.5) saturate(0.8);
+    }
+    45% {
+        transform: scaleY(0.8) scaleX(1.02);
+    }
+    60% {
+        transform: scaleY(1.02) scaleX(0.99);
+        filter: brightness(1.1) saturate(1);
+    }
+    75% {
+        transform: scaleY(0.99) scaleX(1.01);
+    }
+    100% {
+        opacity: 1;
+        transform: scaleY(1) scaleX(1);
+        filter: brightness(1) saturate(1);
+    }
+}
+
+/* Scanline overlay during open */
+@keyframes scanlineFlicker-issue4 {
+    0%, 100% { opacity: 0; }
+    10%, 90% { opacity: 0.15; }
+    50% { opacity: 0.08; }
+}
+
+body.issue-4-active .file-panel.panel-animated,
+body.issue-4-active .issue-description-panel.panel-animated .panel-body {
+    animation: panelOpen-issue4 0.5s steps(8) forwards;
+    transform-origin: center center;
+}
+
+body.issue-4-active .file-panel.panel-animated::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 255, 65, 0.03) 0px,
+        rgba(0, 255, 65, 0.03) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    animation: scanlineFlicker-issue4 0.8s ease-out forwards;
+    pointer-events: none;
+    z-index: 100;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   ISSUE 5: MINIMALISM - Grid precision
+   Mathematical, aligned, measured, intentional
+   ════════════════════════════════════════════════════════════ */
+@keyframes panelOpen-issue5 {
+    0% {
+        opacity: 0;
+        transform: scale(1);
+        clip-path: polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+}
+
+body.issue-5-active .file-panel.panel-animated,
+body.issue-5-active .issue-description-panel.panel-animated .panel-body {
+    animation: panelOpen-issue5 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   ISSUE 6: PERFORMANCE ART - Theatrical presence
+   Dramatic, expressive, spotlight moments
+   ════════════════════════════════════════════════════════════ */
+@keyframes panelOpen-issue6 {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(40px);
+        filter: blur(10px);
+    }
+    40% {
+        opacity: 0.7;
+        transform: scale(1.02) translateY(-5px);
+        filter: blur(2px);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(0.99) translateY(2px);
+        filter: blur(0px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0px);
+    }
+}
+
+/* Spotlight glow effect */
+@keyframes spotlightGlow-issue6 {
+    0% {
+        box-shadow: 0 0 80px 40px rgba(217, 48, 37, 0.3);
+    }
+    100% {
+        box-shadow: none;
+    }
+}
+
+body.issue-6-active .file-panel.panel-animated,
+body.issue-6-active .issue-description-panel.panel-animated .panel-body {
+    animation: panelOpen-issue6 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+               spotlightGlow-issue6 0.8s ease-out forwards;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   ISSUE 7: BRITISH - Refined floating
+   Elegant, dignified, effortless lift, like paper in wind
+   ════════════════════════════════════════════════════════════ */
+@keyframes panelOpen-issue7 {
+    0% {
+        opacity: 0;
+        transform: translateY(50px) rotate(-2deg);
+    }
+    30% {
+        opacity: 0.6;
+        transform: translateY(-10px) rotate(1deg);
+    }
+    50% {
+        transform: translateY(5px) rotate(-0.5deg);
+    }
+    70% {
+        transform: translateY(-3px) rotate(0.3deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+body.issue-7-active .file-panel.panel-animated,
+body.issue-7-active .issue-description-panel.panel-animated .panel-body {
+    animation: panelOpen-issue7 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   ISSUE 8: FLUXUS - Playful chaos
+   Random, wobbling, xerox machine gone wild
+   ════════════════════════════════════════════════════════════ */
+@keyframes panelOpen-issue8 {
+    0% {
+        opacity: 0;
+        transform: scale(0.9) rotate(5deg) translate(-10px, 20px);
+    }
+    20% {
+        opacity: 0.8;
+        transform: scale(1.05) rotate(-3deg) translate(5px, -5px);
+    }
+    40% {
+        transform: scale(0.97) rotate(2deg) translate(-3px, 3px);
+    }
+    60% {
+        transform: scale(1.02) rotate(-1deg) translate(2px, -2px);
+    }
+    80% {
+        transform: scale(0.99) rotate(0.5deg) translate(-1px, 1px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg) translate(0, 0);
+    }
+}
+
+/* Stamp/splat effect */
+@keyframes stampEffect-issue8 {
+    0% {
+        filter: blur(3px) contrast(0.8);
+    }
+    30% {
+        filter: blur(0) contrast(1.3);
+    }
+    100% {
+        filter: blur(0) contrast(1);
+    }
+}
+
+body.issue-8-active .file-panel.panel-animated,
+body.issue-8-active .issue-description-panel.panel-animated .panel-body {
+    animation: panelOpen-issue8 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards,
+               stampEffect-issue8 0.3s ease-out forwards;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   ISSUE 9: PSYCHEDELIC - Liquid flow
+   Swimming, morphing, pulsing, hypnotic waves
+   ════════════════════════════════════════════════════════════ */
+@keyframes panelOpen-issue9 {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(0deg);
+        border-radius: 50%;
+        filter: hue-rotate(0deg) blur(10px);
+    }
+    30% {
+        opacity: 0.8;
+        transform: scale(1.1) rotate(3deg);
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        filter: hue-rotate(60deg) blur(3px);
+    }
+    60% {
+        transform: scale(0.95) rotate(-2deg);
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        filter: hue-rotate(120deg) blur(1px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+        border-radius: 0;
+        filter: hue-rotate(0deg) blur(0px);
+    }
+}
+
+/* Rainbow glow pulse */
+@keyframes rainbowGlow-issue9 {
+    0% {
+        box-shadow:
+            0 0 30px rgba(0, 255, 0, 0.6),
+            0 0 60px rgba(255, 0, 255, 0.4),
+            0 0 90px rgba(0, 255, 255, 0.3);
+    }
+    50% {
+        box-shadow:
+            0 0 50px rgba(255, 0, 255, 0.6),
+            0 0 80px rgba(0, 255, 255, 0.4),
+            0 0 110px rgba(0, 255, 0, 0.3);
+    }
+    100% {
+        box-shadow: none;
+    }
+}
+
+body.issue-9-active .file-panel.panel-animated,
+body.issue-9-active .issue-description-panel.panel-animated .panel-body {
+    animation: panelOpen-issue9 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+               rainbowGlow-issue9 1s ease-out forwards;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   ISSUE 10: JAPANESE / ZEN - Zen balance
+   Meditative, gentle, purposeful, like leaves on water
+   ════════════════════════════════════════════════════════════ */
+@keyframes panelOpen-issue10 {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.98);
+        clip-path: circle(0% at 50% 50%);
+    }
+   
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        clip-path: circle(100% at 50% 50%);
+    }
+}
+
+/* Subtle ink brush stroke effect */
+@keyframes inkBrush-issue10 {
+    0% {
+        filter: blur(5px) opacity(0.5);
+    }
+    100% {
+        filter: blur(0) opacity(1);
+    }
+}
+
+body.issue-10-active .file-panel.panel-animated,
+body.issue-10-active .issue-description-panel.panel-animated .panel-body {
+    animation: panelOpen-issue10 0.8s cubic-bezier(0.25, 0.1, 0.25, 1) forwards,
+               inkBrush-issue10 0.6s ease-out forwards;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   DESCRIPTION PANEL ITEM CONTENT ANIMATION
+   Special animation when showing item in description panel
+   ════════════════════════════════════════════════════════════ */
+.issue-description-panel.showing-item-content.panel-animated .panel-body {
+    animation-delay: 0.05s;
+}
+
+/* Ensure animations work on the item description text */
+.issue-description-panel .item-description-text {
+    animation: inherit;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   MOBILE ADJUSTMENTS
+   Simpler animations for better performance on mobile
+   ════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+    body[class*="issue-"][class*="-active"] .file-panel.panel-animated,
+    body[class*="issue-"][class*="-active"] .issue-description-panel.panel-animated .panel-body {
+        animation-duration: 0.3s !important;
+    }
+
+    /* Disable complex effects on mobile */
+    body[class*="issue-"][class*="-active"] .file-panel.panel-animated::after {
+        display: none !important;
+    }
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   REDUCED MOTION PREFERENCE
+   Respect user's motion preferences
+   ════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+    body[class*="issue-"][class*="-active"] .file-panel.panel-animated,
+    body[class*="issue-"][class*="-active"] .issue-description-panel.panel-animated .panel-body {
+        animation: panelFadeIn 0.2s ease-out forwards !important;
+    }
+
+    body[class*="issue-"][class*="-active"] .file-panel.panel-animated::after {
+        display: none !important;
+    }
+}

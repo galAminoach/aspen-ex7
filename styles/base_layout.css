@@ -413,10 +413,10 @@ body {
     height: 100vh;
     display: flex;
     flex-direction: column;
-    transform: scale(0.95) translateY(20px);
+    transform: none;
     overflow: hidden;
     pointer-events: all;
-    opacity: 0;
+    opacity: 1;
 }
 
 .pane-header {

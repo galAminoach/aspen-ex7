@@ -170,7 +170,8 @@ function createFloatingPanelForDocument(doc, docId) {
     files.forEach((file, index) => {
         setTimeout(() => {
             const panel = document.createElement('div');
-            panel.className = 'file-panel';
+            // Add panel-animated class for issue-specific opening animations
+            panel.className = 'file-panel panel-animated';
             panel.id = `panel-${docId}-${index}`;
             panel.dataset.groupId = docId;
 
@@ -623,7 +624,8 @@ function applyIssueTheme(issueNumber) {
     // Add current issue class to body and issue pane
     if (body) {
         body.classList.add(`issue-${issueNumber}-active`);
-        body.style.transition = 'background 0.5s ease';
+        // No transition - instant theme change
+        body.style.transition = 'none';
     }
 
     // Apply theme to issue pane

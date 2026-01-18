@@ -983,7 +983,8 @@ function createFloatingPanelAtPosition(file, itemNumber, position) {
     const panel = document.createElement('div');
     // Add panelType class if specified (e.g., long-form-panel, audio-panel, letterprint-panel)
     const panelTypeClass = file.panelType ? ` ${file.panelType}` : '';
-    panel.className = `file-panel${panelTypeClass}`;
+    // Add panel-animated class for issue-specific opening animations
+    panel.className = `file-panel${panelTypeClass} panel-animated`;
     // Use consistent ID based on issue, item, and file index for position saving
     const fileIndex = position.z % 1000; // Use z-index as proxy for file order
     panel.id = `panel-issue${currentIssueNumber}-item${itemNumber}-${fileIndex}`;
@@ -1274,7 +1275,8 @@ function createFloatingPanel(file, itemNumber) {
     const panel = document.createElement('div');
     // Add panelType class if specified (e.g., long-form-panel, audio-panel, letterprint-panel)
     const panelTypeClass = file.panelType ? ` ${file.panelType}` : '';
-    panel.className = `file-panel${panelTypeClass}`;
+    // Add panel-animated class for issue-specific opening animations
+    panel.className = `file-panel${panelTypeClass} panel-animated`;
     // Use consistent ID based on issue, item, and file ID for position saving
     panel.id = `panel-issue${currentIssueNumber}-item${itemNumber}-file${file.id}`;
     panel.style.zIndex = zIndex;
