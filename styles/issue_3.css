@@ -256,20 +256,9 @@ body.issue-3-active .gallery-thumbnail-item,
     ) !important;
 }
 
-body.issue-3-active .gallery-thumbnail-item::before,
-.issue-3-view .gallery-thumbnail-item::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at center,
-        rgba(255, 255, 255, 0.7) 0%,
-        rgba(255, 255, 255, 0.4) 30%,
-        rgba(220, 20, 60, 0.4) 70%,
-        rgba(196, 18, 48, 0.5) 100%);
-    mix-blend-mode: normal;
-    pointer-events: none;
-    z-index: 1;
-}
+
+
+/* Gallery thumbnails - no overlay, show actual icon content */
 
 body.issue-3-active .gallery-thumbnail-item:hover,
 .issue-3-view .gallery-thumbnail-item:hover {
