@@ -1129,12 +1129,70 @@ body.issue-3-active .file-panel.letterprint-image-panel:nth-child(8n) .panel-con
     transform: translate(-50%, -50%) rotate(-45deg) !important;
 }
 
-/* Paper-style content for letterprint image panels - override pop art shadows */
+/* Paper-style content for letterprint image panels - notebook texture with padding */
 body.issue-3-active .file-panel.letterprint-image-panel > .panel-content,
 .issue-3-view .file-panel.letterprint-image-panel > .panel-content {
     border: none;
-    background: #FFFEF5 !important;
+    background:
+        /* Red margin line */
+        linear-gradient(
+            to right,
+            transparent 28px,
+            rgba(220, 20, 60, 0.6) 28px,
+            rgba(220, 20, 60, 0.6) 30px,
+            transparent 30px
+        ),
+        /* Paper grain texture */
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0,0,0,0.01) 2px,
+            rgba(0,0,0,0.01) 4px
+        ),
+        /* Slight cream paper color */
+        linear-gradient(180deg, #FFFEF5 0%, #FFF9E6 100%) !important;
     box-shadow: 2px 4px 12px rgba(0,0,0,0.15) !important;
     border-radius: 0 0 2px 2px;
+    padding: 4px 4px !important;
+}
+
+/* Ensure images inside letterprint image panels have proper spacing */
+body.issue-3-active .file-panel.letterprint-image-panel > .panel-content img,
+.issue-3-view .file-panel.letterprint-image-panel > .panel-content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* ========================================
+   GALLERY VIEW - Letterprint Panel Styling
+   Apply notebook texture in gallery mode
+   ======================================== */
+
+/* Gallery view letterprint panels - notebook paper texture */
+body.issue-3-active .gallery-letterprint-panel,
+.issue-3-view .gallery-letterprint-panel {
+    background:
+        /* Red margin line */
+        linear-gradient(
+            to right,
+            transparent 28px,
+            rgba(220, 20, 60, 0.6) 28px,
+            rgba(220, 20, 60, 0.6) 30px,
+            transparent 30px
+        ),
+        /* Paper grain texture */
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0,0,0,0.01) 2px,
+            rgba(0,0,0,0.01) 4px
+        ),
+        /* Slight cream paper color */
+        linear-gradient(180deg, #FFFEF5 0%, #FFF9E6 100%) !important;
+    border-radius: 2px !important;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.15) !important;
 }
 

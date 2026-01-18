@@ -9002,7 +9002,9 @@ function showFilesInGalleryPreview(preview, info, files, itemData, issueNumber) 
 
         // Create panel-like display for the file
         const panelDisplay = document.createElement('div');
-        panelDisplay.className = 'gallery-panel-display';
+        // Add letterprint class if file has letterprint panelType
+        const isLetterprint = file.panelType && file.panelType.includes('letterprint');
+        panelDisplay.className = 'gallery-panel-display' + (isLetterprint ? ' gallery-letterprint-panel' : '');
         panelDisplay.style.cssText = `
             background: rgba(255,255,255,0.95);
             border-radius: 8px;
@@ -9012,26 +9014,10 @@ function showFilesInGalleryPreview(preview, info, files, itemData, issueNumber) 
             box-shadow: 0 8px 32px rgba(0,0,0,0.4);
         `;
 
-        // Panel header
-        const panelHeader = document.createElement('div');
-        panelHeader.style.cssText = `
-            padding: 12px 16px;
-            background: rgba(0,0,0,0.05);
-            border-bottom: 1px solid rgba(0,0,0,0.1);
-            font-weight: 600;
-            font-size: 13px;
-            color: #333;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        `;
-        panelHeader.textContent = file.name || `File ${index + 1}`;
-        panelDisplay.appendChild(panelHeader);
-
         // Panel body
         const panelBody = document.createElement('div');
         panelBody.style.cssText = `
-            padding: 16px;
+            padding: 32px 36px;
             max-height: 400px;
             overflow: auto;
         `;
