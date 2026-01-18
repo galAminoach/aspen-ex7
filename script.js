@@ -8891,7 +8891,7 @@ function reorganizeAsGallery(container, isMainDesktop) {
     console.log('Gallery reorganization complete');
 }
 
-// Show item files in the gallery preview area with navigation between panels
+// Show item files in the gallery preview area with swipe carousel navigation
 function showFilesInGalleryPreview(preview, info, files, itemData, issueNumber) {
     // Clear preview
     preview.innerHTML = '';
@@ -8922,105 +8922,35 @@ function showFilesInGalleryPreview(preview, info, files, itemData, issueNumber) 
         return;
     }
 
-    // Track current file index for navigation
+    // Track current file index
     let currentFileIndex = 0;
 
-    // Create preview container with navigation
-    const previewWrapper = document.createElement('div');
-    previewWrapper.className = 'gallery-file-preview-wrapper';
-    previewWrapper.style.cssText = `
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        height: 100%;
-        position: relative;
-    `;
+    // Carousel layout constants
+    const itemWidthPercent = 70; // Center panel takes 70%, leaving 15% peek on each side
 
-    // File content area
-    const fileContent = document.createElement('div');
-    fileContent.className = 'gallery-file-content';
-    fileContent.style.cssText = `
-        flex: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        overflow: auto;
-        padding: 20px;
-    `;
+    // Create carousel container
+    const carousel = document.createElement('div');
+    carousel.className = 'gallery-carousel';
 
-    // Navigation controls (only if multiple files)
-    const navContainer = document.createElement('div');
-    navContainer.className = 'gallery-file-nav';
-    navContainer.style.cssText = `
-        display: ${files.length > 1 ? 'flex' : 'none'};
-        align-items: center;
-        justify-content: center;
-        gap: 16px;
-        padding: 12px;
-        border-radius: 8px;
-        margin-top: 12px;
-    `;
+    // Create track that holds all items
+    const track = document.createElement('div');
+    track.className = 'gallery-carousel-track';
 
-    // Previous button
-    const prevBtn = document.createElement('button');
-    prevBtn.innerHTML = '←';
-    prevBtn.style.cssText = `
-        color: ${themeColor};
-        padding: 8px 16px;
-        border-radius: 4px;
-        cursor: pointer;
-        font-size: 16px;
-        transition: all 0.2s;
-    `;
-    prevBtn.onmouseover = () => prevBtn.style.background = 'rgba(255,255,255,0.2)';
-    prevBtn.onmouseout = () => prevBtn.style.background = 'rgba(255,255,255,0.1)';
+    // Create all file panels upfront
+    const carouselItems = [];
+    files.forEach((file, index) => {
+        const item = document.createElement('div');
+        item.className = 'gallery-carousel-item' + (index === 0 ? ' active' : '');
+        item.dataset.index = index;
 
-    // File counter
-    const fileCounter = document.createElement('span');
-    fileCounter.style.cssText = `
-        color: ${themeColor};
-        font-size: 14px;
-        min-width: 60px;
-        text-align: center;
-    `;
-
-    // Next button
-    const nextBtn = document.createElement('button');
-    nextBtn.innerHTML = '→';
-    nextBtn.style.cssText = prevBtn.style.cssText;
-    nextBtn.onmouseover = () => nextBtn.style.background = 'rgba(255,255,255,0.2)';
-    nextBtn.onmouseout = () => nextBtn.style.background = 'rgba(255,255,255,0.1)';
-
-    // Function to render current file
-    function renderFile(index) {
-        const file = files[index];
-        fileContent.innerHTML = '';
-        fileCounter.textContent = `${index + 1} / ${files.length}`;
-
-        // Create panel-like display for the file
+        // Create panel display for the file
         const panelDisplay = document.createElement('div');
-        // Add letterprint class if file has letterprint panelType
         const isLetterprint = file.panelType && file.panelType.includes('letterprint');
         panelDisplay.className = 'gallery-panel-display' + (isLetterprint ? ' gallery-letterprint-panel' : '');
-        panelDisplay.style.cssText = `
-            background: rgba(255,255,255,0.95);
-            border-radius: 8px;
-            max-width: 90%;
-            max-height: 90%;
-            overflow: auto;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-        `;
 
         // Panel body
         const panelBody = document.createElement('div');
-        panelBody.style.cssText = `
-            padding: 32px 36px;
-            max-height: 400px;
-            overflow: auto;
-        `;
+        panelBody.className = 'panel-body';
 
         // Render content based on file type
         if (file.type === 'image' && file.url) {
@@ -9033,6 +8963,7 @@ function showFilesInGalleryPreview(preview, info, files, itemData, issueNumber) 
                 display: block;
                 margin: 0 auto;
             `;
+            img.draggable = false;
             panelBody.appendChild(img);
         } else if (file.content) {
             const textDiv = document.createElement('div');
@@ -9044,7 +8975,6 @@ function showFilesInGalleryPreview(preview, info, files, itemData, issueNumber) 
             `;
             panelBody.appendChild(textDiv);
         } else if (file.url) {
-            // For other URL types (audio, video, etc)
             const link = document.createElement('a');
             link.href = file.url;
             link.textContent = `View ${file.name || 'file'}`;
@@ -9058,35 +8988,157 @@ function showFilesInGalleryPreview(preview, info, files, itemData, issueNumber) 
         }
 
         panelDisplay.appendChild(panelBody);
-        fileContent.appendChild(panelDisplay);
+        item.appendChild(panelDisplay);
+        track.appendChild(item);
+        carouselItems.push(item);
+    });
 
-        // Update info panel
-        updateGalleryInfo(info, itemData, index + 1, files.length, themeColor, file.name);
+    // Create dot indicators
+    const dotsContainer = document.createElement('div');
+    dotsContainer.className = 'gallery-dots' + (files.length <= 1 ? ' single-file' : '');
+
+    const dots = [];
+    files.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.className = 'gallery-dot' + (index === 0 ? ' active' : '');
+        dot.style.setProperty('--theme-primary', themeColor);
+        dot.onclick = () => goToSlide(index);
+        dotsContainer.appendChild(dot);
+        dots.push(dot);
+    });
+
+    // Function to update track position
+    function updateTrackPosition(offset = 0) {
+        const containerWidth = carousel.offsetWidth;
+        const itemWidth = containerWidth * (itemWidthPercent / 100);
+        const centerOffset = (containerWidth - itemWidth) / 2;
+        const translateX = -currentFileIndex * itemWidth + centerOffset + offset;
+        track.style.transform = `translateX(${translateX}px)`;
     }
 
-    // Navigation handlers
-    prevBtn.onclick = () => {
-        currentFileIndex = (currentFileIndex - 1 + files.length) % files.length;
-        renderFile(currentFileIndex);
+    // Function to go to specific slide
+    function goToSlide(index) {
+        // Update active states
+        carouselItems[currentFileIndex].classList.remove('active');
+        dots[currentFileIndex].classList.remove('active');
+
+        currentFileIndex = index;
+
+        carouselItems[currentFileIndex].classList.add('active');
+        dots[currentFileIndex].classList.add('active');
+
+        updateTrackPosition();
+
+        // Update info panel
+        const file = files[currentFileIndex];
+        updateGalleryInfo(info, itemData, currentFileIndex + 1, files.length, themeColor, file.name);
+    }
+
+    // Swipe/drag handling
+    let isDragging = false;
+    let startX = 0;
+    let currentOffset = 0;
+    const dragThreshold = 50; // Minimum drag to change slide
+
+    function onDragStart(e) {
+        if (files.length <= 1) return;
+        isDragging = true;
+        startX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+        track.classList.add('dragging');
+    }
+
+    function onDragMove(e) {
+        if (!isDragging) return;
+        e.preventDefault();
+        const currentX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+        currentOffset = currentX - startX;
+        updateTrackPosition(currentOffset);
+    }
+
+    function onDragEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+        track.classList.remove('dragging');
+
+        // Determine if we should change slide
+        if (Math.abs(currentOffset) > dragThreshold) {
+            if (currentOffset > 0 && currentFileIndex > 0) {
+                // Swiped right - go to previous
+                goToSlide(currentFileIndex - 1);
+            } else if (currentOffset < 0 && currentFileIndex < files.length - 1) {
+                // Swiped left - go to next
+                goToSlide(currentFileIndex + 1);
+            } else {
+                // At boundary, snap back
+                updateTrackPosition();
+            }
+        } else {
+            // Not enough drag, snap back
+            updateTrackPosition();
+        }
+
+        currentOffset = 0;
+    }
+
+    // Mouse events
+    track.addEventListener('mousedown', onDragStart);
+    document.addEventListener('mousemove', onDragMove);
+    document.addEventListener('mouseup', onDragEnd);
+
+    // Touch events
+    track.addEventListener('touchstart', onDragStart, { passive: true });
+    track.addEventListener('touchmove', onDragMove, { passive: false });
+    track.addEventListener('touchend', onDragEnd);
+
+    // Trackpad/wheel scroll support (two-finger swipe on Mac)
+    let isScrolling = false;
+
+    carousel.addEventListener('wheel', (e) => {
+        if (files.length <= 1 || isScrolling) return;
+        e.preventDefault();
+
+        // Use deltaX for horizontal scroll, fallback to deltaY
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+
+        if (Math.abs(delta) > 20) {
+            isScrolling = true;
+            if (delta > 0 && currentFileIndex < files.length - 1) {
+                goToSlide(currentFileIndex + 1);
+            } else if (delta < 0 && currentFileIndex > 0) {
+                goToSlide(currentFileIndex - 1);
+            }
+            // Brief cooldown to prevent skipping slides
+            setTimeout(() => { isScrolling = false; }, 250);
+        }
+    }, { passive: false });
+
+    // Click on side items to navigate
+    carouselItems.forEach((item, index) => {
+        item.addEventListener('click', () => {
+            if (index !== currentFileIndex && !isDragging) {
+                goToSlide(index);
+            }
+        });
+    });
+
+    // Assemble carousel
+    carousel.appendChild(track);
+    carousel.appendChild(dotsContainer);
+    preview.appendChild(carousel);
+
+    // Initial position after DOM is ready
+    requestAnimationFrame(() => {
+        updateTrackPosition();
+    });
+
+    // Update info panel for first file
+    updateGalleryInfo(info, itemData, 1, files.length, themeColor, files[0].name);
+
+    // Cleanup function for event listeners when preview is replaced
+    preview._cleanupCarousel = () => {
+        document.removeEventListener('mousemove', onDragMove);
+        document.removeEventListener('mouseup', onDragEnd);
     };
-
-    nextBtn.onclick = () => {
-        currentFileIndex = (currentFileIndex + 1) % files.length;
-        renderFile(currentFileIndex);
-    };
-
-    // Assemble navigation
-    navContainer.appendChild(prevBtn);
-    navContainer.appendChild(fileCounter);
-    navContainer.appendChild(nextBtn);
-
-    // Assemble preview
-    previewWrapper.appendChild(fileContent);
-    previewWrapper.appendChild(navContainer);
-    preview.appendChild(previewWrapper);
-
-    // Render first file
-    renderFile(0);
 }
 
 // Update gallery info panel for file display
