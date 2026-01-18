@@ -101,7 +101,7 @@ body.issue-3-active .folder-item:not(.file-item) .folder-icon::before,
         rgba(255, 255, 255, 0.85) 0%,
         rgba(255, 255, 255, 0.6) 30%,
         rgba(220, 20, 60, 0.5) 70%,
-        rgba(196, 18, 48, 0.6) 100%);
+        rgba(196, 18, 48, 0.6) 80%);
     mix-blend-mode: normal;
     pointer-events: none;
     z-index: 1;
@@ -221,14 +221,24 @@ body.issue-3-active .pane-folders-container.mode-columns .folder-item.selected {
     background: rgba(255, 237, 0, 0.4) !important;
 }
 
-/* Selected folder-icon styling for Issue 3 - yellow accent */
-body.issue-3-active .folder-item.selected .folder-icon {
+/* Selected folder-icon styling for Issue 3 - yellow drop-shadow glow */
+body.issue-3-active .pane-folders-container.mode-icons .folder-item.selected .folder-icon {
+    filter: drop-shadow(0 0 4px #FFED00)
+            drop-shadow(0 0 8px #FFED00)
+            drop-shadow(0 0 12px rgba(255, 237, 0, 0.6)) !important;
+}
+
+/* List/Columns mode selected - use border/box-shadow since no clip-path */
+body.issue-3-active .pane-folders-container.mode-list .folder-item.selected .folder-icon,
+body.issue-3-active .pane-folders-container.mode-columns .folder-item.selected .folder-icon {
     border-color: #FFED00 !important;
     box-shadow: 0 6px 0 rgba(0, 0, 0, 1),
                 0 6px 20px rgba(0, 0, 0, 0.8),
                 0 0 0 3px #FFED00,
                 inset 0 2px 0 rgba(255, 255, 255, 0.1) !important;
 }
+
+
 
 /* Issue list items in first column - use yellow color */
 body.issue-3-active .column-issue-item {
@@ -267,6 +277,15 @@ body.issue-3-active .gallery-thumbnail-item:hover,
                 0 6px 18px rgba(0, 0, 0, 0.4) !important;
     border: 6px solid #000000 !important;
 }
+
+/* Gallery thumbnails selected - use drop-shadow to follow clip-path */
+body.issue-3-active .gallery-thumbnail-item.selected,
+body.issue-3-active .gallery-thumbnails .folder-item.selected .folder-icon {
+    filter: drop-shadow(0 0 4px #FFED00)
+            drop-shadow(0 0 8px #FFED00)
+            drop-shadow(0 0 12px rgba(255, 237, 0, 0.6)) !important;
+}
+
 
 /* === AMBIENT FOLDER MOVEMENT === */
 /* Issue 3: Pop Art - Energetic but controlled bouncy movement */
