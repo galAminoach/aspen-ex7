@@ -594,14 +594,6 @@ function reattachItemEventListeners(container) {
 
             const itemNumber = isNaN(parseInt(item.dataset.number)) ? item.dataset.number : parseInt(item.dataset.number);
 
-            // FLASH EFFECT on click - Issue-specific animation
-            if (currentIssueNumber) {
-                item.style.animation = `issue${currentIssueNumber}ClickFlash 0.3s ease-out`;
-                setTimeout(() => {
-                    item.style.animation = '';
-                }, 300);
-            }
-
             // Single click opens in non-icons views (list, columns, gallery) or on mobile
             const singleClickOpens = isMobile() || isTouchDevice || currentViewMode !== 'icons';
 
@@ -947,24 +939,27 @@ function reorganizeAsList(container, isMainDesktop) {
         listItem.appendChild(icon);
         listItem.appendChild(label);
 
-        // Events
+        // Events - use CSS classes for hover
         listItem.addEventListener('mouseover', () => {
             if (!listItem.classList.contains('selected')) {
-                listItem.style.background = isMainDesktop ? 'rgba(0, 0, 0, 0.08)' : 'rgba(255, 255, 255, 0.1)';
+                listItem.classList.add('hovered');
             }
         });
         listItem.addEventListener('mouseout', () => {
-            if (!listItem.classList.contains('selected')) {
-                listItem.style.background = isMainDesktop ? 'rgba(0, 0, 0, 0.05)' : 'rgba(255, 255, 255, 0.05)';
-            }
+            listItem.classList.remove('hovered');
         });
 
         listItem.addEventListener('click', (e) => {
             e.stopPropagation();
 
+            // Clear selection from all other items and add to this one
+            container.querySelectorAll('.folder-item').forEach(el => {
+                el.classList.remove('selected');
+            });
+            listItem.classList.add('selected');
+
             if (isMainDesktop) {
                 // Main desktop list view: single click opens the issue directly
-                listItem.classList.add('selected');
                 setTimeout(() => {
                     if (window.openItem) {
                         openItem(itemData.number);
@@ -978,12 +973,6 @@ function reorganizeAsList(container, isMainDesktop) {
 
                 if (files && files.length > 0) {
                     toggleListExpansion(listItem, itemData.number, currentIssueNumber);
-                } else {
-                    // Flash effect if no files
-                    listItem.style.animation = `issue${currentIssueNumber}ClickFlash 0.3s ease-out`;
-                    setTimeout(() => {
-                        listItem.style.animation = '';
-                    }, 300);
                 }
             }
         });
@@ -1389,29 +1378,25 @@ function reorganizeAsColumns(container, isMainDesktop) {
                 itemEl.appendChild(icon);
                 itemEl.appendChild(label);
 
-                // Hover effect
+                // Hover effect - use CSS class
                 itemEl.addEventListener('mouseover', () => {
-                    if (selectedItemNum !== itemData.number) {
-                        itemEl.style.background = 'rgba(0, 0, 0, 0.05)';
+                    if (!itemEl.classList.contains('selected')) {
+                        itemEl.classList.add('hovered');
                     }
                 });
                 itemEl.addEventListener('mouseout', () => {
-                    if (selectedItemNum !== itemData.number) {
-                        itemEl.style.background = 'transparent';
-                    }
+                    itemEl.classList.remove('hovered');
                 });
 
                 // Click handler-populate files column
                 itemEl.addEventListener('click', (e) => {
                     e.stopPropagation();
 
-                    // Update selection styling
+                    // Update selection styling - use class for CSS-based styling
                     itemsColumn.querySelectorAll('.desktop-column-item').forEach(el => {
-                        el.style.background = 'transparent';
-                        el.style.border = 'none';
+                        el.classList.remove('selected');
                     });
-                    itemEl.style.background = themeColor + '20';
-                    itemEl.style.border = `2px solid ${themeColor} 60`;
+                    itemEl.classList.add('selected');
 
                     selectedItemNum = itemData.number;
                     populateFilesColumn(issueNum, itemData.number, themeColor);
@@ -1612,16 +1597,14 @@ function reorganizeAsColumns(container, isMainDesktop) {
             issueItem.appendChild(icon);
             issueItem.appendChild(label);
 
-            // Hover effect
+            // Hover effect - use CSS class
             issueItem.addEventListener('mouseover', () => {
                 if (!issueItem.classList.contains('selected')) {
-                    issueItem.style.background = 'rgba(0, 0, 0, 0.05)';
+                    issueItem.classList.add('hovered');
                 }
             });
             issueItem.addEventListener('mouseout', () => {
-                if (!issueItem.classList.contains('selected')) {
-                    issueItem.style.background = 'transparent';
-                }
+                issueItem.classList.remove('hovered');
             });
 
             // Click handler - single click opens the issue pane directly
@@ -1630,8 +1613,6 @@ function reorganizeAsColumns(container, isMainDesktop) {
 
                 // Add selection styling to this issue
                 issueItem.classList.add('selected');
-                issueItem.style.background = 'rgba(0, 0, 0, 0.1)';
-                issueItem.style.border = '2px solid rgba(0, 0, 0, 0.2)';
 
                 // Update selected issue number
                 selectedIssueNum = itemData.number;
@@ -1709,7 +1690,7 @@ function reorganizeAsColumns(container, isMainDesktop) {
         const issueThemeColor = issueTheme?.primaryColor || '#FF8C00';
 
         const issueItem = document.createElement('div');
-        issueItem.className = 'folder-item pane-column-issue';
+        issueItem.className = 'folder-item pane-column-issue' + (isSelected ? ' selected' : '');
         issueItem.dataset.number = issueNum;
         issueItem.dataset.issue = issueNum;
         issueItem.style.cssText = `
@@ -1721,12 +1702,12 @@ function reorganizeAsColumns(container, isMainDesktop) {
         align-items: center;
         gap: 12px;
         padding: 8px;
+        padding-left: 12px;
         margin-bottom: 2px;
         border-radius: 6px;
         cursor: pointer;
         transition: all 0.2s ease;
-        background: ${isSelected ? issueThemeColor + '25' : 'transparent'};
-        border: ${isSelected ? `2px solid ${issueThemeColor}60` : 'none'};
+        border-left: 3px solid transparent;
         `;
 
         // Create folder icon (same as desktop, scaled)
@@ -1773,16 +1754,14 @@ function reorganizeAsColumns(container, isMainDesktop) {
         issueItem.appendChild(icon);
         issueItem.appendChild(label);
 
-        // Hover effect
+        // Hover effect - use CSS class
         issueItem.addEventListener('mouseover', () => {
-            if (issueNum !== currentIssue) {
-                issueItem.style.background = 'rgba(255, 255, 255, 0.08)';
+            if (!issueItem.classList.contains('selected')) {
+                issueItem.classList.add('hovered');
             }
         });
         issueItem.addEventListener('mouseout', () => {
-            if (issueNum !== currentIssue) {
-                issueItem.style.background = 'transparent';
-            }
+            issueItem.classList.remove('hovered');
         });
 
         // Click to navigate to different issue (stays in columns view)
@@ -2016,29 +1995,25 @@ function reorganizeAsColumns(container, isMainDesktop) {
         `;
         itemEl.appendChild(textWrapper);
 
-        // Hover effect
+        // Hover effect - use CSS class
         itemEl.addEventListener('mouseover', () => {
-            if (selectedItemNum !== itemData.number) {
-                itemEl.style.background = 'rgba(255, 255, 255, 0.08)';
+            if (!itemEl.classList.contains('selected')) {
+                itemEl.classList.add('hovered');
             }
         });
         itemEl.addEventListener('mouseout', () => {
-            if (selectedItemNum !== itemData.number) {
-                itemEl.style.background = 'transparent';
-            }
+            itemEl.classList.remove('hovered');
         });
 
         // Click handler-populate files column
         itemEl.addEventListener('click', (e) => {
             e.stopPropagation();
 
-            // Update selection styling
+            // Update selection styling - use class for CSS-based styling
             itemsColumn.querySelectorAll('.pane-column-item').forEach(el => {
-                el.style.background = 'transparent';
-                el.style.border = 'none';
+                el.classList.remove('selected');
             });
-            itemEl.style.background = themeColor + '20';
-            itemEl.style.border = `2px solid ${themeColor} 60`;
+            itemEl.classList.add('selected');
 
             selectedItemNum = itemData.number;
             populateFilesColumn(itemData.number);
@@ -2472,15 +2447,11 @@ function reorganizeAsGallery(container, isMainDesktop) {
         thumbContainer.addEventListener('click', (e) => {
             e.stopPropagation();
 
-            // Update active thumbnail styling
-            // thumbnails.querySelectorAll('.gallery-thumbnail-item').forEach(t => {
-            //     t.classList.remove('active');
-            //     t.style.borderColor = 'transparent';
-            //     t.style.background = 'rgba(0, 0, 0, 0.3)';
-            // });
-            // thumbContainer.classList.add('active');
-            // thumbContainer.style.borderColor = 'rgba(255, 255, 255, 0.4)';
-            // thumbContainer.style.background = 'rgba(255, 255, 255, 0.15)';
+            // Update active thumbnail styling - use CSS class
+            thumbnails.querySelectorAll('.gallery-thumbnail-item').forEach(t => {
+                t.classList.remove('selected');
+            });
+            thumbContainer.classList.add('selected');
 
             // Get files for this item
             const key = `${currentIssueNumber}-${itemData.number}`;
@@ -2490,18 +2461,16 @@ function reorganizeAsGallery(container, isMainDesktop) {
             showFilesInGalleryPreview(preview, info, files, itemData, currentIssueNumber);
         });
 
-        // Hover effect
-        // thumbContainer.addEventListener('mouseover', () => {
-        //     if (!thumbContainer.classList.contains('active')) {
-        //         thumbContainer.style.borderColor = 'rgba(255, 255, 255, 0.3)';
-        //     }
-        // });
+        // Hover effect - use CSS class
+        thumbContainer.addEventListener('mouseover', () => {
+            if (!thumbContainer.classList.contains('selected')) {
+                thumbContainer.classList.add('hovered');
+            }
+        });
 
-        // thumbContainer.addEventListener('mouseout', () => {
-        //     if (!thumbContainer.classList.contains('active')) {
-        //         thumbContainer.style.borderColor = 'transparent';
-        //     }
-        // });
+        thumbContainer.addEventListener('mouseout', () => {
+            thumbContainer.classList.remove('hovered');
+        });
 
         thumbnails.appendChild(thumbContainer);
     });

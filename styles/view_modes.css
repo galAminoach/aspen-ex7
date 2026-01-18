@@ -285,9 +285,16 @@ body.views-panel-active .view-mode-container {
     z-index: 100;
 }
 
-/* .pane-folders-container.mode-icons .folder-item.selected {
-    filter: drop-shadow(0 0 20px var(--theme-selected-glow));
-} */
+/* Selected state for icons mode - visible border indicator matching other views */
+.pane-folders-container.mode-icons .folder-item.selected {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px;
+}
+
+.pane-folders-container.mode-icons .folder-item.selected .folder-icon {
+    outline: 3px solid var(--theme-selected-glow, var(--theme-primary, rgba(255, 255, 255, 0.9))) !important;
+    outline-offset: 2px;
+}
 
 /* .pane-folders-container.mode-icons .folder-item.nearby-dragging {
     animation: scaredFolderJump 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
@@ -322,7 +329,29 @@ body.views-panel-active .view-mode-container {
     animation: none !important;
     transform: none !important;
     /* Remove transform:none to allow hover effects on children */
-    transition: background 0.3s ease !important;
+    transition: background 0.3s ease, border-left 0.2s ease !important;
+    border-left: 3px solid transparent !important;
+}
+
+/* Selected state for list mode - consistent visible indicator */
+.pane-folders-container.mode-list .folder-item.selected {
+    border-left: 3px solid var(--theme-selected-glow, var(--theme-primary, rgba(255, 255, 255, 0.9))) !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Hover state for list mode */
+.pane-folders-container.mode-list .folder-item.hovered {
+    background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Desktop list mode selected/hover */
+.folders-container.mode-list .folder-item.selected {
+    border-left: 3px solid var(--theme-primary, rgba(0, 0, 0, 0.6)) !important;
+    background: rgba(0, 0, 0, 0.12) !important;
+}
+
+.folders-container.mode-list .folder-item.hovered {
+    background: rgba(0, 0, 0, 0.08) !important;
 }
 
 /* Animations disabled for consistent row heights - transform causes alignment issues */
@@ -457,7 +486,49 @@ body.views-panel-active .view-mode-container {
     /* Disable ambient animations in columns mode - ensure consistent row heights */
     animation: none !important;
     transform: none !important;
-    transition: background 0.3s ease !important;
+    transition: background 0.3s ease, border-left 0.2s ease !important;
+    border-left: 3px solid transparent !important;
+}
+
+/* Selected state for columns mode - consistent visible indicator */
+.pane-folders-container.mode-columns .folder-item.selected {
+    border-left: 3px solid var(--theme-selected-glow, var(--theme-primary, rgba(255, 255, 255, 0.9))) !important;
+}
+
+/* Selected state for column items (pane and desktop) - visible left border */
+.pane-column-item.selected,
+.desktop-column-item.selected {
+    border-left: 3px solid var(--theme-selected-glow, var(--theme-primary, rgba(255, 255, 255, 0.9))) !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Hover state for column items */
+.pane-column-item.hovered {
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.desktop-column-item.hovered {
+    background: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Column issue items selected state */
+.desktop-column-issue.selected {
+    border-left: 3px solid var(--theme-primary, rgba(0, 0, 0, 0.6)) !important;
+    background: rgba(0, 0, 0, 0.1) !important;
+}
+
+.pane-column-issue.selected {
+    border-left: 3px solid var(--theme-selected-glow, var(--theme-primary, rgba(255, 255, 255, 0.9))) !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Column issue items hover state */
+.desktop-column-issue.hovered {
+    background: rgba(0, 0, 0, 0.05) !important;
+}
+
+.pane-column-issue.hovered {
+    background: rgba(255, 255, 255, 0.08) !important;
 }
 
 /* Animations disabled for consistent row heights - transform causes alignment issues */
@@ -619,6 +690,21 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
     transform: none !important;
     background: transparent !important;
     animation: none !important;
+    border: 2px solid transparent !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+/* Selected state for gallery thumbnails - visible border indicator */
+.gallery-thumbnails .folder-item.selected,
+.gallery-thumbnail-item.selected {
+    border: 2px solid var(--theme-selected-glow, var(--theme-primary, rgba(255, 255, 255, 0.9))) !important;
+    box-shadow: 0 0 12px var(--theme-selected-glow, var(--theme-primary, rgba(255, 255, 255, 0.5))) !important;
+}
+
+/* Hover state for gallery thumbnails */
+.gallery-thumbnails .folder-item.hovered,
+.gallery-thumbnail-item.hovered {
+    border: 2px solid rgba(255, 255, 255, 0.4) !important;
 }
 
 /* Gallery preview item - preserve issue-specific styles, disable swim animation */
