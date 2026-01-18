@@ -178,7 +178,7 @@
     padding: 16px 16px 12px;
     background: #1a1a1a;
     color: #FFFEF5;
-    flex: 1;
+    flex: 0 1 auto;
 }
 
 /* === ARTIST SECTION === */
@@ -737,9 +737,11 @@ body.issue-7-active .file-panel.audio-panel .panel-header {
     outline: none !important;
 }
 
-.file-panel.audio-panel .panel-content {
+.file-panel.audio-panel .panel-content,
+.file-panel:has(.audio-panel) .panel-content {
     background: #1a1a1a;
     padding: 0;
+    flex: 0 1 auto;
 }
 
 /* ========================================

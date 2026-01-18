@@ -28,7 +28,7 @@
     /* Ensure panel respects its container */
     max-width: calc(100vw - 40px);
     max-height: calc(100vh - 80px);
-    height: auto;
+    height: auto !important;
     box-sizing: border-box;
 }
 
@@ -215,14 +215,15 @@
     padding: 20px;
     overflow-y: auto;
     overflow-x: hidden;
-    flex: 1;
+    flex: 0 1 auto;
     display: flex;
     flex-direction: column;
     gap: 6px;
     align-items: stretch;
     justify-content: flex-start;
     min-height: 0;
-    /* Allow flex shrinking for proper overflow */
+    
+    /* Don't grow beyond content - shrink to fit */
 }
 
 /* Ensure nested content containers don't overflow */

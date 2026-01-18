@@ -880,24 +880,35 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             name: 'Peter Walker - White Wind',
             type: 'text',
             extension: 'txt',
-            panelType: 'audio-text-panel',
-            panelSize: { width: 480, height: 520 },
-            content: `<div class="audio-text-panel">
-                <p class="audio-intro-text"><em>Today, pop music is adventuring in all directions. Influenced by Indian raga music, the amplifiers are coming off some guitars and more strings are being put on — as in this record, where western instruments are used in an eastern manner, producing "American folk raga."</em></p>
-
-                <div class="audio-content-row">
-                    <div class="vinyl-image">
-                        <img src="https://ubu.com/aspen/aspen3/images/index3illo1.gif" alt="Vinyl Record">
-                    </div>
-                    <div class="audio-details">
-                        <p class="audio-artist">Peter Walker</p>
-                        <p class="audio-track-title"><strong>White Wind</strong></p>
-                        <p class="audio-credits">Peter Walker, Guitar; Monty Dunn, Drums; Bruce Longhorne, Bass Tambourine; Alex Lukeman, 12-String Drone</p>
-                        <p class="audio-duration">6 mins. 18 secs.</p>
-                        <p class="audio-download"><span class="play-icon">▶</span> <a href="https://ubu.com/aspen/aspen3/audio/walker.mp3" target="_blank">mp3</a> <span class="file-info">1.8 MB file, bitrate 40 Kbits/sec</span></p>
-                    </div>
-                </div>
-            </div>`,
+            panelType: 'audio-panel',
+            panelSize: { width: 400, height: 480 },
+            panelTitle: { left: '♫ Audio Walker', right: 'SIDE A' },
+            content: `<div class="audio-panel">
+<div class="audio-body">
+<section class="audio-artist-section">
+<div class="artist-header">
+<div class="album-art-container">
+<img src="https://ubu.com/aspen/aspen3/images/index3illo1.gif" alt="Vinyl Record" class="audio-album-art">
+<div class="audio-vinyl-deco"></div>
+</div>
+<div class="artist-info">
+<h2 class="artist-name">Peter Walker</h2>
+<p class="album-title"><strong>White Wind</strong></p>
+<p class="album-credits">Peter Walker, Guitar; Monty Dunn, Drums;<br>Bruce Longhorne, Bass Tambourine; Alex Lukeman, 12-String Drone</p>
+</div>
+</div>
+<div class="track-list">
+<div class="track-item" data-audio-url="https://ubu.com/aspen/aspen3/audio/walker.mp3" data-track-title="White Wind" data-track-duration="6:18">
+<div class="track-info">
+<span class="track-title"><strong>White Wind</strong></span>
+<span class="track-subtitle">6:18</span>
+</div>
+<span class="track-play-icon">▶</span>
+</div>
+</div>
+</section>
+</div>
+</div>`,
             size: 'medium'
         },
         {
@@ -905,26 +916,35 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             name: 'Velvet Underground - Loop',
             type: 'text',
             extension: 'txt',
-            panelType: 'audio-text-panel',
-            panelSize: { width: 480, height: 580 },
-            content: `<div class="audio-text-panel">
-                <p class="audio-intro-text"><em>On the electronic front, there's the free-wheeling manipulation of dials in control rooms; sub-sonic sounds that you feel, not hear; machine noises; feedback; tape echo; anything!</em></p>
-
-                <div class="audio-content-row">
-                    <div class="vinyl-image">
-                        <img src="https://ubu.com/aspen/aspen3/images/index3illo1.gif" alt="Vinyl Record">
-                    </div>
-                    <div class="audio-details">
-                        <p class="audio-artist">Velvet Underground</p>
-                        <p class="audio-track-title"><strong>Loop</strong></p>
-                        <p class="audio-credits">John Cale, Guitar and Feedback</p>
-                        <p class="audio-duration">7 mins. 14 secs.</p>
-                        <p class="audio-download"><span class="play-icon">▶</span> <a href="https://ubu.com/aspen/aspen3/audio/cale.mp3" target="_blank">mp3</a> <span class="file-info">2 MB file, bitrate 40 Kbits/sec</span></p>
-                    </div>
-                </div>
-
-                <p class="audio-note"><em>On the original flexi-disc, the last groove in this record is a "locked groove," repeating ad infinitum; for this web version, we let it loop for about 45 seconds.</em></p>
-            </div>`,
+            panelType: 'audio-panel',
+            panelSize: { width: 400, height: 480 },
+            panelTitle: { left: '♫ Audio Cale', right: 'SIDE B' },
+            content: `<div class="audio-panel">
+<div class="audio-body">
+<section class="audio-artist-section">
+<div class="artist-header">
+<div class="album-art-container">
+<img src="https://ubu.com/aspen/aspen3/images/index3illo1.gif" alt="Vinyl Record" class="audio-album-art">
+<div class="audio-vinyl-deco"></div>
+</div>
+<div class="artist-info">
+<h2 class="artist-name">Velvet Underground</h2>
+<p class="album-title"><strong>Loop</strong></p>
+<p class="album-credits">John Cale, Guitar and Feedback</p>
+</div>
+</div>
+<div class="track-list">
+<div class="track-item" data-audio-url="https://ubu.com/aspen/aspen3/audio/cale.mp3" data-track-title="Loop" data-track-duration="7:14">
+<div class="track-info">
+<span class="track-title"><strong>Loop</strong></span>
+<span class="track-subtitle">7:14</span>
+</div>
+<span class="track-play-icon">▶</span>
+</div>
+</div>
+</section>
+</div>
+</div>`,
             size: 'medium'
         }
     ],
