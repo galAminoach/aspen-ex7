@@ -7275,68 +7275,91 @@ function reorganizeAsList(container, isMainDesktop) {
         }
 
         // Create icon
-        const icon = document.createElement('div');
-        icon.className = 'folder-icon';
-
-        const imageUrl = itemData.imageUrl;
+        let icon;
+        let contentType = null;
 
         if (isMainDesktop) {
+            icon = document.createElement('div');
+            icon.className = 'folder-icon';
+            const imageUrl = itemData.imageUrl;
+            // Match column view icon sizing
+            const baseSize = itemData.size || 100;
+            const aspectRatio = itemData.aspectRatio || 1;
+            const scaledSize = Math.max(baseSize * 0.15, 28);
+            const scaledWidth = scaledSize;
+            const scaledHeight = scaledSize * aspectRatio;
             icon.style.cssText = `
-                width: 50px;
-                height: 50px;
-                min-width: 50px;
-                min-height: 50px;
+                width: ${scaledWidth}px;
+                height: ${scaledHeight}px;
+                min-width: ${scaledWidth}px;
+                min-height: ${scaledHeight}px;
                 background-image: url('${imageUrl}');
                 background-size: cover;
                 background-position: center;
-                background-color: #666;
-                border-radius: 6px;
+                background-color: #ccc;
+                border-radius: 4px;
                 flex: 0 0 auto;
             `;
         } else {
-            // For issues
-            if (imageUrl) {
-                icon.style.cssText = `
-                    width: 40px;
-                    height: 40px;
-                    min-width: 40px;
-                    min-height: 40px;
-                    background-image: url('${imageUrl}');
-                    background-size: cover;
-                    background-position: center;
-                    border-radius: 4px;
-                    flex: 0 0 auto;
-                 `;
-            } else {
-                icon.style.cssText = `width: 40px; height: 40px; background: #ccc; border-radius: 4px; flex: 0 0 auto;`;
+            // For issues - use same icon creation as columns view
+            const baseSize = itemData.size || 100;
+            const aspectRatio = itemData.aspectRatio || 1;
+            const scaledSize = Math.max(baseSize * 0.25, 24);
+            const scaledWidth = scaledSize;
+            const scaledHeight = scaledSize * aspectRatio;
+
+            // Use helper function to create icon with proper content type
+            const iconResult = createItemIcon(itemData, currentIssueNumber, scaledWidth, scaledHeight);
+            icon = iconResult.icon;
+            contentType = iconResult.contentType;
+
+            // Add content type classes to icon only (not list item) for CSS styling
+            // Adding file-item to listItem breaks the flex-row layout
+            if (contentType) {
+                icon.classList.add(contentType, `item-${itemData.number}`);
+                listItem.dataset.contentType = contentType;
             }
         }
 
         // Label
         const label = document.createElement('div');
         label.className = 'folder-label';
-        label.style.cssText = `
-            position: relative !important;
-            top: auto !important;
-            left: auto !important;
-            transform: none !important;
-            flex: 1;
-            max-width: none;
-            white-space: normal;
-            text-align: left;
-            background: none;
-            padding: 0;
-            color: inherit;
-        `;
 
         if (isMainDesktop) {
+            // Match column view label styling
+            label.style.cssText = `
+                position: relative !important;
+                top: auto !important;
+                left: auto !important;
+                transform: none !important;
+                text-align: left;
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+            `;
             label.innerHTML = `
-                <span class="folder-number" style="font-size: 0.7rem; display: block; opacity: 0.6;">ISSUE ${itemData.number}</span>
-                <span class="folder-title" style="font-size: 0.9rem;">${itemData.title}</span>
-                ${itemData.subtitle ? `<span class="folder-subtitle" style="font-size: 0.75rem; opacity: 0.7;">${itemData.subtitle}</span>` : ''}
+                <span class="folder-number" style="font-size: 0.65rem; opacity: 0.6;">ISSUE ${itemData.number}</span>
+                <span class="folder-title" style="font-size: 0.85rem; font-weight: 600;">${itemData.title}</span>
             `;
         } else {
-            label.innerHTML = `<span class="folder-title">${itemData.title || itemData.name || 'Unknown'}</span>`;
+            // Match column view styling exactly
+            label.style.cssText = `
+                position: relative !important;
+                top: auto !important;
+                left: auto !important;
+                transform: none !important;
+                text-align: left;
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+            `;
+            const titleText = (itemData.title || itemData.name || 'Unknown').replace(/<br>/g, ' ');
+            label.innerHTML = `
+                <span class="folder-number" style="font-size: 0.65rem; opacity: 0.6;">ITEM ${itemData.number}</span>
+                <span class="folder-title" style="font-size: 0.8rem; font-weight: 600;">${titleText}</span>
+            `;
         }
 
         listItem.appendChild(icon);
