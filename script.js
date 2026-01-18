@@ -5332,7 +5332,8 @@ function createFloatingPanelForDocument(doc, docId) {
         setTimeout(() => {
             const panel = document.createElement('div');
             // Add panel-animated class for issue-specific opening animations
-            panel.className = 'file-panel panel-animated';
+            // Add about-panel class for distinct styling (larger, bolder text)
+            panel.className = 'file-panel panel-animated about-panel';
             panel.id = `panel-${docId}-${index}`;
             panel.dataset.groupId = docId;
 
