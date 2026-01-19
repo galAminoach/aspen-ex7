@@ -2180,3 +2180,203 @@ function stopResizing() {
     document.removeEventListener('mouseup', stopResizing);
 }
 
+// ============================================
+// FORM SAVE/LOAD FUNCTIONALITY
+// Save form data to localStorage and restore on panel open
+// ============================================
+
+const FORM_STORAGE_KEY = 'aspen-form-data';
+
+// Get all saved form data
+function getFormData() {
+    try {
+        const data = localStorage.getItem(FORM_STORAGE_KEY);
+        return data ? JSON.parse(data) : {};
+    } catch (e) {
+        console.error('Error reading form data:', e);
+        return {};
+    }
+}
+
+// Save form data for a specific form
+function saveFormData(formId, data) {
+    try {
+        const allData = getFormData();
+        allData[formId] = {
+            ...data,
+            savedAt: new Date().toISOString()
+        };
+        localStorage.setItem(FORM_STORAGE_KEY, JSON.stringify(allData));
+        return true;
+    } catch (e) {
+        console.error('Error saving form data:', e);
+        return false;
+    }
+}
+
+// Clear form data for a specific form
+function clearFormData(formId) {
+    try {
+        const allData = getFormData();
+        delete allData[formId];
+        localStorage.setItem(FORM_STORAGE_KEY, JSON.stringify(allData));
+        return true;
+    } catch (e) {
+        console.error('Error clearing form data:', e);
+        return false;
+    }
+}
+
+// Initialize form functionality on a panel
+function initializeFormPanel(panel) {
+    const formPanel = panel.querySelector('.form-panel');
+    if (!formPanel) return;
+
+    // Get form ID from panel ID
+    const formId = panel.id || 'form-' + Date.now();
+
+    // Get all form inputs
+    const inputs = formPanel.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"]');
+    const checkboxes = formPanel.querySelectorAll('input[type="checkbox"], input[type="radio"]');
+
+    // Load saved data
+    const savedData = getFormData()[formId];
+    if (savedData) {
+        // Restore text inputs
+        inputs.forEach((input, index) => {
+            const key = input.name || `input-${index}`;
+            if (savedData[key] !== undefined) {
+                input.value = savedData[key];
+            }
+        });
+
+        // Restore checkboxes/radios
+        checkboxes.forEach((checkbox, index) => {
+            const key = checkbox.name || `checkbox-${index}`;
+            if (savedData[key] !== undefined) {
+                checkbox.checked = savedData[key];
+            }
+        });
+    }
+
+    // Auto-save on input change
+    function autoSave() {
+        const data = {};
+
+        inputs.forEach((input, index) => {
+            const key = input.name || `input-${index}`;
+            data[key] = input.value;
+        });
+
+        checkboxes.forEach((checkbox, index) => {
+            const key = checkbox.name || `checkbox-${index}`;
+            data[key] = checkbox.checked;
+        });
+
+        saveFormData(formId, data);
+
+        // Show save status if element exists
+        const statusEl = formPanel.querySelector('.form-save-status');
+        if (statusEl) {
+            statusEl.textContent = 'Saved';
+            statusEl.classList.add('visible', 'saved');
+            setTimeout(() => {
+                statusEl.classList.remove('visible');
+            }, 2000);
+        }
+    }
+
+    // Add change listeners to all inputs
+    inputs.forEach(input => {
+        input.addEventListener('input', debounce(autoSave, 500));
+    });
+
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', autoSave);
+    });
+
+    // Handle save button if exists
+    const saveBtn = formPanel.querySelector('.form-btn.primary, .form-btn-save');
+    if (saveBtn) {
+        saveBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            autoSave();
+        });
+    }
+
+    // Handle clear button if exists
+    const clearBtn = formPanel.querySelector('.form-btn-clear');
+    if (clearBtn) {
+        clearBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            // Clear all inputs
+            inputs.forEach(input => {
+                input.value = '';
+            });
+
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+
+            // Clear from storage
+            clearFormData(formId);
+
+            // Show status
+            const statusEl = formPanel.querySelector('.form-save-status');
+            if (statusEl) {
+                statusEl.textContent = 'Cleared';
+                statusEl.classList.add('visible');
+                statusEl.classList.remove('saved');
+                setTimeout(() => {
+                    statusEl.classList.remove('visible');
+                }, 2000);
+            }
+        });
+    }
+}
+
+// Simple debounce function for auto-save
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+// Hook into panel creation to initialize forms
+// This extends the existing createFloatingPanelAtPosition function
+const originalCreateFloatingPanelAtPosition = createFloatingPanelAtPosition;
+createFloatingPanelAtPosition = function(file, itemNumber, position) {
+    originalCreateFloatingPanelAtPosition(file, itemNumber, position);
+
+    // Find the newly created panel and initialize form if it has one
+    setTimeout(() => {
+        const panels = document.querySelectorAll('.file-panel');
+        const lastPanel = panels[panels.length - 1];
+        if (lastPanel && lastPanel.querySelector('.form-panel')) {
+            initializeFormPanel(lastPanel);
+        }
+    }, 100);
+};
+
+// Also extend createFloatingPanel
+const originalCreateFloatingPanel = createFloatingPanel;
+createFloatingPanel = function(file, itemNumber) {
+    originalCreateFloatingPanel(file, itemNumber);
+
+    // Find the newly created panel and initialize form if it has one
+    setTimeout(() => {
+        const panels = document.querySelectorAll('.file-panel');
+        const lastPanel = panels[panels.length - 1];
+        if (lastPanel && lastPanel.querySelector('.form-panel')) {
+            initializeFormPanel(lastPanel);
+        }
+    }, 100);
+};
+

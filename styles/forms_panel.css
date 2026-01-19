@@ -1,655 +1,568 @@
 /* ========================================
-   FORMS PANEL - Computer Form / Collector's Edition
-   Classic computer form aesthetic meets archival elegance
-   Generous whitespace, clean lines, museum quality
+   FORMS PANEL - Precise Typography
+   Careful attention to size, weight, spacing
    ======================================== */
 
-/* === CSS CUSTOM PROPERTIES === */
-.form-panel {
-    --form-ink: #1a1a1a;
-    --form-ink-light: #4a4a4a;
-    --form-ink-muted: #888888;
-    --form-ink-faint: #bbbbbb;
-    --form-paper: #ffffff;
-    --form-paper-cream: #fdfcf9;
-    --form-field-bg: #fafafa;
-    --form-accent: #2563eb;
-    --form-accent-muted: rgba(37, 99, 235, 0.1);
-    --form-border: 1px;
-    --form-border-field: 1px;
-    --form-transition: 0.2s ease;
+/* === FORM PANEL FRAME === */
+.file-panel.long-form-panel,
+.file-panel:has(.form-panel) {
+    max-width: 480px;
+    border: 2px solid #1a1a1a !important;
+    background: #FFFFFF !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
 }
 
-/* === FILE PANEL FRAME === */
-.file-panel.long-form-panel {
-    border: 1px solid #d0d0d0 !important;
-    background: var(--form-paper) !important;
-    box-shadow:
-        0 1px 3px rgba(0, 0, 0, 0.08),
-        0 4px 12px rgba(0, 0, 0, 0.04);
+/* === FORM PANEL HEADER === */
+.file-panel.long-form-panel .panel-header,
+.file-panel:has(.form-panel) .panel-header {
+    border-bottom: none !important;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FFFFFF !important;
 }
 
-/* === PANEL HEADER - Classic computer window === */
-.file-panel.long-form-panel > .panel-header {
-    background: linear-gradient(180deg, #f8f8f8 0%, #e8e8e8 100%) !important;
-    border: none !important;
-    border-bottom: 1px solid #c0c0c0 !important;
-    padding: 10px 14px;
-}
-
-.file-panel.long-form-panel .panel-title-left,
-.file-panel.long-form-panel .panel-title-right {
-    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    text-transform: none;
-    color: var(--form-ink);
-}
-
-.file-panel.long-form-panel .panel-title-right {
-    color: var(--form-ink-muted);
-    font-weight: 400;
-}
-
-/* Close button - classic style */
-.file-panel.long-form-panel .panel-control-btn.close {
-    border-color: #999 !important;
-    background: #fff;
+/* === CLOSE BUTTON === */
+.file-panel.long-form-panel .panel-control-btn.close,
+.file-panel:has(.form-panel) .panel-control-btn.close {
+    width: 16px !important;
+    height: 16px !important;
+    border: 1.5px solid #1a1a1a !important;
+    border-radius: 50% !important;
+    background: transparent !important;
 }
 
 .file-panel.long-form-panel .panel-control-btn.close::before,
-.file-panel.long-form-panel .panel-control-btn.close::after {
-    background: #666 !important;
+.file-panel.long-form-panel .panel-control-btn.close::after,
+.file-panel:has(.form-panel) .panel-control-btn.close::before,
+.file-panel:has(.form-panel) .panel-control-btn.close::after {
+    width: 7px !important;
+    height: 1.5px !important;
+    background: #1a1a1a !important;
 }
 
-.file-panel.long-form-panel .panel-control-btn.close:hover {
-    border-color: #666 !important;
-    background: #f0f0f0;
+/* === PANEL TITLE (in header) === */
+.file-panel.long-form-panel .panel-title,
+.file-panel:has(.form-panel) .panel-title {
+    flex: 1;
 }
 
-.file-panel.long-form-panel .panel-control-btn.close:hover::before,
-.file-panel.long-form-panel .panel-control-btn.close:hover::after {
-    background: #333 !important;
+.file-panel.long-form-panel .panel-title-left,
+.file-panel:has(.form-panel) .panel-title-left {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #1a1a1a;
 }
 
-/* Panel content */
-.file-panel.long-form-panel > .panel-content {
-    background: var(--form-paper) !important;
-    padding: 0;
+/* === FORM PANEL CONTENT === */
+.file-panel.long-form-panel > .panel-content,
+.file-panel:has(.form-panel) > .panel-content {
+    min-height: auto;
+    padding: 0 !important;
+    padding-top: 10px;
+    background: #FFFFFF;
+    overflow-x: hidden;
+    overflow-y: auto;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 /* === FORM CONTAINER === */
 .form-panel {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    height: 100%;
-    background: var(--form-paper);
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #FFFFFF;
     box-sizing: border-box;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 }
 
-.panel-content:has(.form-panel) {
-    padding: 0 !important;
-    gap: 0 !important;
-    overflow-x: hidden;
-    overflow-y: auto;
-}
-
-.form-panel * {
+.form-body {
+    padding: 0 24px 24px 24px;
+    width: 100%;
     max-width: 100%;
     box-sizing: border-box;
 }
 
-/* === FORM BODY - Generous whitespace === */
-.form-body {
-    padding: 56px 56px 72px;
-    width: 100%;
+/* Force all form children to respect width */
+.form-panel *,
+.form-body * {
     box-sizing: border-box;
-    max-width: 600px;
-    margin: 0 auto;
 }
 
-/* === TITLE BLOCK === */
-.form-title-block {
-    text-align: center;
-    margin-bottom: 64px;
-    padding-bottom: 40px;
-    border-bottom: 1px solid #e0e0e0;
+/* Prevent text from overflowing */
+.form-info-text,
+.form-note-row,
+.form-rates-section,
+.form-inline-check-row,
+.form-payment-row {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
 }
 
-/* Remove decorative ::after */
-.form-title-block::after {
-    display: none;
-}
-
+/* ========================================
+   LOGO STACK - Cascading "Aspen"
+   Large, light weight, tight leading
+   ======================================== */
 .form-logo-stack {
-    font-family: 'Helvetica Neue', 'Arial', sans-serif;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 0.9;
-    letter-spacing: 0.02em;
-    margin-bottom: 32px;
-    color: var(--form-ink);
-}
-
-.form-title {
-    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-top: 0;
-    color: var(--form-ink-muted);
-}
-
-/* === LABELS === */
-.form-field .form-field-label,
-.form-field-label {
-    display: block;
-    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-    color: var(--form-ink-light);
-}
-
-/* === INPUT FIELDS - Clean boxed style === */
-.form-fill-input {
-    display: block;
-    width: 100%;
-    border: var(--form-border-field) solid #d0d0d0;
-    background: var(--form-field-bg);
-    font-family: 'Georgia', 'Times New Roman', serif;
-    font-size: 15px;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 24px;
     font-weight: 400;
-    padding: 14px 16px;
-    color: var(--form-ink);
-    outline: none;
-    transition: all var(--form-transition);
-}
-
-.form-fill-input:hover {
-    border-color: #b0b0b0;
-}
-
-.form-fill-input:focus {
-    border-color: var(--form-accent);
-    background: #fff;
-    box-shadow: 0 0 0 3px var(--form-accent-muted);
-}
-
-.form-fill-input::placeholder {
-    color: var(--form-ink-faint);
-    font-style: italic;
-}
-
-/* Inline inputs (medium size) */
-.form-fill-input.medium {
-    display: inline-block;
-    width: auto;
-    min-width: 140px;
-    margin: 0 6px;
-    padding: 10px 14px;
-    font-size: 14px;
-    vertical-align: baseline;
-}
-
-/* === FORM FIELD === */
-.form-field {
-    margin-bottom: 36px;
-}
-
-/* === FORM ROW === */
-.form-row {
-    display: flex;
-    gap: 24px;
-    margin-bottom: 36px;
-}
-
-.form-row .form-field {
-    margin-bottom: 0;
-}
-
-.form-row .form-field.flex-1 { flex: 1; }
-.form-row .form-field.flex-2 { flex: 2; }
-.form-row .form-field.flex-3 { flex: 3; }
-
-/* === FORM SECTION === */
-.form-section {
-    margin-bottom: 48px;
-    padding-top: 8px;
-}
-
-.form-section-title {
-    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 28px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #e0e0e0;
-    color: var(--form-ink);
-}
-
-/* Remove decorative dot */
-.form-section-title::after {
-    display: none;
-}
-
-/* === BOXED SECTIONS - Minimal, refined === */
-.form-intro-box {
-    margin-bottom: 40px;
-    padding: 28px 32px;
-    border: 1px solid #e0e0e0;
-    background: var(--form-paper-cream);
-}
-
-/* Remove corner accent */
-.form-intro-box::before {
-    display: none;
-}
-
-.form-intro-box.form-border-red {
-    border-color: #dc2626 !important;
-    border-left-width: 3px;
-}
-
-.form-intro-box.form-bg-red {
-    background: #fef2f2 !important;
-}
-
-.form-intro-box .form-intro-label {
-    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-    color: var(--form-ink);
-}
-
-.form-intro-box .form-intro-label.form-text-red {
-    color: #dc2626 !important;
-}
-
-/* === CHECKBOX GRID === */
-.form-checkbox-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px 40px;
-}
-
-.form-checkbox-grid label {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    cursor: pointer;
-    font-family: 'Georgia', 'Times New Roman', serif;
-    font-size: 14px;
-    font-weight: 400;
-    color: var(--form-ink);
-    transition: color var(--form-transition);
-    padding: 4px 0;
-}
-
-.form-checkbox-grid label:hover {
-    color: var(--form-accent);
-}
-
-/* === CHECKBOX OPTION (single line with text) === */
-.form-checkbox-option {
+    line-height: 0.85;
+    letter-spacing: -0.01em;
+    color: #1a1a1a;
     margin-bottom: 20px;
 }
 
-.form-checkbox-option label {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    cursor: pointer;
-    font-family: 'Georgia', 'Times New Roman', serif;
-    font-size: 14px;
-    line-height: 1.7;
-    color: var(--form-ink);
-    padding: 20px 24px;
-    background: var(--form-field-bg);
-    border: 1px solid #e8e8e8;
-    transition: all var(--form-transition);
-}
-
-.form-checkbox-option label:hover {
-    background: #fff;
-    border-color: #d0d0d0;
-}
-
-.form-checkbox-option label span {
-    flex: 1;
-}
-
-.form-checkbox-option label strong {
-    font-weight: 600;
-    color: var(--form-ink);
-}
-
-/* === CHECKBOX/RADIO STYLING - Classic computer style === */
-.form-checkbox-grid input[type="checkbox"],
-.form-checkbox-grid input[type="radio"],
-.form-checkbox-option input[type="checkbox"],
-.form-checkbox-option input[type="radio"],
-.form-rates-table input[type="radio"] {
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    width: 16px;
-    height: 16px;
-    margin: 0;
-    margin-top: 3px;
-    flex-shrink: 0;
-    cursor: pointer;
-    background: #fff;
-    border: 1px solid #999;
-    position: relative;
-    transition: all var(--form-transition);
-}
-
-/* Checkboxes are square */
-.form-checkbox-grid input[type="checkbox"],
-.form-checkbox-option input[type="checkbox"] {
-    border-radius: 2px;
-}
-
-/* Radio buttons are circular */
-.form-checkbox-grid input[type="radio"],
-.form-checkbox-option input[type="radio"],
-.form-rates-table input[type="radio"] {
-    border-radius: 50%;
-}
-
-/* Hover state */
-.form-checkbox-grid input:hover,
-.form-checkbox-option input:hover,
-.form-rates-table input:hover {
-    border-color: var(--form-accent);
-}
-
-/* Checked state */
-.form-checkbox-grid input[type="checkbox"]:checked,
-.form-checkbox-option input[type="checkbox"]:checked {
-    background: var(--form-accent);
-    border-color: var(--form-accent);
-}
-
-.form-checkbox-grid input[type="radio"]:checked,
-.form-checkbox-option input[type="radio"]:checked,
-.form-rates-table input[type="radio"]:checked {
-    border-color: var(--form-accent);
-    border-width: 5px;
-}
-
-/* Checkmark for checkboxes */
-.form-checkbox-grid input[type="checkbox"]:checked::after,
-.form-checkbox-option input[type="checkbox"]:checked::after {
-    content: '';
-    position: absolute;
-    top: 1px;
-    left: 4px;
-    width: 5px;
-    height: 9px;
-    border: solid #fff;
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg);
-}
-
-/* No ::after for radio - using border trick */
-.form-checkbox-grid input[type="radio"]:checked::after,
-.form-checkbox-option input[type="radio"]:checked::after,
-.form-rates-table input[type="radio"]:checked::after {
-    display: none;
-}
-
-/* Red accent variant */
-.form-accent-red input[type="checkbox"]:checked {
-    background: #dc2626 !important;
-    border-color: #dc2626 !important;
-}
-
-.form-accent-red input[type="radio"]:checked {
-    border-color: #dc2626 !important;
-}
-
-/* === RATES TABLE === */
-.form-rates-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    font-family: 'Georgia', 'Times New Roman', serif;
-}
-
-.form-rates-table tr {
-    border-bottom: 1px solid #e8e8e8;
-}
-
-.form-rates-table tr:last-child {
-    border-bottom: none;
-}
-
-.form-rates-table td {
-    padding: 20px 0;
-    font-size: 14px;
-    font-weight: 400;
-    color: var(--form-ink);
-    vertical-align: middle;
-}
-
-.form-rates-table td:first-child {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-
-.form-rates-table td:last-child {
-    text-align: right;
-    font-weight: 500;
-    font-size: 14px;
-    font-family: 'SF Mono', 'Monaco', monospace;
-}
-
-/* === WARNING BOX === */
-.form-warning-box {
-    margin: 48px 0;
-    padding: 28px 32px;
-    background: #fffbeb;
-    border: 1px solid #fcd34d;
-    border-left-width: 4px;
-    border-left-color: #f59e0b;
-}
-
-/* Remove decorative stripe */
-.form-warning-box::before {
-    display: none;
-}
-
-.form-warning-box .form-warning-title {
-    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+/* ========================================
+   SECTION TITLE - "ORDER FORM"
+   Small caps, tracked, ruled
+   ======================================== */
+.form-inline-title {
+    font-family: 'EB Garamond', Georgia, serif;
     font-size: 10px;
     font-weight: 600;
-    letter-spacing: 0.1em;
     text-transform: uppercase;
-    margin-bottom: 14px;
-    color: #92400e;
-}
-
-.form-warning-box p {
-    font-family: 'Georgia', 'Times New Roman', serif;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 1.7;
-    margin: 0;
-    color: var(--form-ink);
-}
-
-/* === GIFT BOX === */
-.form-gift-box {
-    margin: 48px 0;
-    padding: 32px 36px;
-    background: var(--form-paper-cream);
-    border: 1px dashed #c0c0c0;
-}
-
-/* Remove emoji */
-.form-gift-box::before {
-    display: none;
-}
-
-.form-gift-box .form-gift-label {
-    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: #1a1a1a;
     margin-bottom: 24px;
-    color: var(--form-ink);
+    padding-bottom: 10px;
+    border-bottom: 1px solid #1a1a1a;
 }
 
-.form-gift-box .form-field {
-    margin-bottom: 0;
+/* ========================================
+   RATES SECTION
+   Two-column layout with precise alignment
+   ======================================== */
+.form-rates-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
 }
 
-/* === FOOTER === */
-.form-footer {
-    text-align: center;
-    margin-top: 56px;
-    padding-top: 40px;
-    border-top: 1px solid #e0e0e0;
-}
-
-/* Remove scissors */
-.form-footer::before {
-    display: none;
-}
-
-.form-footer .form-mail-label {
-    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
-    font-size: 9px;
-    font-weight: 500;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-    color: var(--form-ink-muted);
-}
-
-.form-footer .form-address {
-    font-family: 'Georgia', 'Times New Roman', serif;
+.form-rates-label {
+    font-family: 'EB Garamond', Georgia, serif;
     font-size: 13px;
     font-weight: 400;
-    color: var(--form-ink);
+    color: #1a1a1a;
+    letter-spacing: 0.01em;
+}
+
+.form-rates-grid {
+    text-align: right;
+}
+
+.form-rate-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 24px;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: #1a1a1a;
     line-height: 1.6;
 }
 
-.form-footer .form-tagline {
-    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+.form-rate-row span:last-child {
+    min-width: 48px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   NOTE ROW - Secondary info
+   ======================================== */
+.form-note-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: #1a1a1a;
+    margin-bottom: 14px;
+    line-height: 1.5;
+}
+
+.form-note-sub {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: #666666;
+    font-style: italic;
+    margin-top: 2px;
+}
+
+/* ========================================
+   INFO TEXT - Italic helper text
+   ======================================== */
+.form-info-text {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 12px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.55;
+    color: #555555;
+    margin: 0 0 24px 0;
+}
+
+/* ========================================
+   CHECKBOX ROW - Inline options
+   ======================================== */
+.form-inline-check-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: #1a1a1a;
+    margin: 14px 0;
+    flex-wrap: wrap;
+    line-height: 1.4;
+}
+
+.form-inline-check-row label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.form-inline-check-row input[type="checkbox"],
+.form-inline-check-row input[type="radio"] {
+    width: 12px;
+    height: 12px;
+    margin: 0;
+    accent-color: #1a1a1a;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.form-spacer {
+    flex: 1;
+    min-width: 12px;
+}
+
+/* ========================================
+   DIVIDER - Thin rule
+   ======================================== */
+.form-divider {
+    height: 1px;
+    background: #1a1a1a;
+    margin: 10px 0;
+}
+
+/* ========================================
+   FORM FIELDS GROUP - Groups related fields
+   ======================================== */
+.form-fields-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 8px 0 16px 0;
+}
+
+/* ========================================
+   FORM FIELDS - Label and input inline
+   ======================================== */
+.form-field {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.form-field-label {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: #1a1a1a;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-width: 54px;
+}
+
+/* ========================================
+   INPUT FIELDS
+   Clean, minimal, precise
+   ======================================== */
+.form-fill-input {
+    flex: 1;
+    padding: 2px 0;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #1a1a1a;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #1a1a1a;
+    border-radius: 0;
+    box-sizing: border-box;
+    line-height: 1.4;
+}
+
+.form-fill-input:focus {
+    outline: none;
+}
+
+.form-fill-input::placeholder {
+    color: #c0c0c0;
+    font-style: italic;
+    font-weight: 400;
+}
+
+.form-input-short {
+    width: 56px;
+    border-bottom: 1px solid #1a1a1a;
+    padding: 2px 0;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   2-COLUMN ROW - State/Zip
+   ======================================== */
+.form-row-2col {
+    display: flex;
+    gap: 16px;
+}
+
+.form-row-2col .form-field {
+    flex: 1;
+}
+
+/* ========================================
+   3-COLUMN ROW - City/State/Zip (legacy)
+   ======================================== */
+.form-row-3col {
+    display: flex;
+    gap: 16px;
+}
+
+.form-row-3col .form-field {
+    flex: 1;
+}
+
+.form-row-3col .form-field:first-child {
+    flex: 2;
+}
+
+/* ========================================
+   GIFT BOX - Bordered section
+   ======================================== */
+.form-gift-box {
+    margin: 16px 0;
+    padding: 14px 16px;
+    border: 1px solid #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-sizing: border-box;
+}
+
+.form-gift-label {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #1a1a1a;
+    letter-spacing: 0.01em;
+}
+
+.form-gift-box .form-row-3col {
+    gap: 12px;
+}
+
+.form-gift-box .form-inline-check-row {
+    margin: 6px 0 0 0;
+}
+
+/* ========================================
+   PAYMENT ROW
+   ======================================== */
+.form-payment-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: #1a1a1a;
+    margin: 20px 0 18px 0;
+}
+
+.form-note-italic {
+    font-size: 10px;
+    font-style: italic;
+    font-weight: 400;
+    color: #888888;
+    margin-left: auto;
+    letter-spacing: 0.01em;
+}
+
+/* ========================================
+   FOOTER - Mailing address
+   ======================================== */
+.form-footer {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #1a1a1a;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 11px;
+    font-weight: 400;
+    color: #1a1a1a;
+    text-align: center;
+    letter-spacing: 0.04em;
+}
+
+/* ========================================
+   FORM ACTIONS - Save/Clear buttons
+   ======================================== */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.form-btn {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 7px 14px;
+    border: 1px solid #1a1a1a;
+    background: transparent;
+    color: #1a1a1a;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.form-btn:hover {
+    background: #1a1a1a;
+    color: #FFFFFF;
+}
+
+.form-btn.primary {
+    background: #1a1a1a;
+    color: #FFFFFF;
+}
+
+.form-btn.primary:hover {
+    background: #333333;
+}
+
+/* ========================================
+   SAVE STATUS
+   ======================================== */
+.form-save-status {
+    font-family: 'EB Garamond', Georgia, serif;
     font-size: 10px;
     font-weight: 400;
-    letter-spacing: 0.05em;
-    margin-top: 20px;
-    color: var(--form-ink-faint);
+    font-style: italic;
+    color: #999999;
+    text-align: right;
+    margin-top: 6px;
+    height: 14px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
 }
 
-/* === UTILITIES === */
-.form-text-red {
-    color: #dc2626 !important;
-    font-weight: 500;
+.form-save-status.visible {
+    opacity: 1;
 }
 
-/* === RESPONSIVE === */
-@media (max-width: 600px) {
+.form-save-status.saved {
+    color: #3a7a3a;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 768px) {
     .form-body {
-        padding: 40px 28px 56px;
-    }
-
-    .form-title-block {
-        margin-bottom: 48px;
-        padding-bottom: 32px;
+        padding: 0 22px 22px 22px;
     }
 
     .form-logo-stack {
-        font-size: 18px;
+        font-size: 22px;
     }
 
-    .form-row {
+    .form-rates-section {
+        flex-direction: column;
+        gap: 6px;
+        align-items: flex-start;
+    }
+
+    .form-rates-grid {
+        text-align: left;
+    }
+
+    .form-rate-row {
+        justify-content: flex-start;
+    }
+
+    .form-note-row {
+        flex-direction: column;
+        gap: 2px;
+        align-items: flex-start;
+    }
+
+    .form-row-3col {
         flex-direction: column;
         gap: 0;
     }
 
-    .form-row .form-field {
-        margin-bottom: 32px;
-    }
-
-    .form-row .form-field:last-child {
-        margin-bottom: 0;
-    }
-
-    .form-row .form-field.flex-1,
-    .form-row .form-field.flex-2,
-    .form-row .form-field.flex-3 {
-        flex: none;
-        width: 100%;
-    }
-
-    .form-checkbox-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
-
-    .form-intro-box,
-    .form-warning-box,
-    .form-gift-box {
-        padding: 24px 28px;
-    }
-
-    .form-checkbox-option label {
-        padding: 18px 20px;
+    .form-inline-check-row {
+        gap: 8px;
     }
 }
 
-/* === ISSUE 7 DASHED BORDER === */
-body.issue-7-active .file-panel.long-form-panel,
-.issue-7-view .file-panel.long-form-panel {
-    border-style: dashed !important;
-}
+@media (max-width: 480px) {
+    .form-body {
+        padding: 0 18px 18px 18px;
+    }
 
-/* === FOCUS VISIBLE FOR ACCESSIBILITY === */
-.form-fill-input:focus-visible {
-    outline: none;
-    border-color: var(--form-accent);
-    box-shadow: 0 0 0 3px var(--form-accent-muted);
-}
+    .form-logo-stack {
+        font-size: 20px;
+    }
 
-.form-checkbox-grid input:focus-visible,
-.form-checkbox-option input:focus-visible,
-.form-rates-table input:focus-visible {
-    outline: 2px solid var(--form-accent);
-    outline-offset: 2px;
-}
+    .form-inline-title {
+        font-size: 9px;
+        letter-spacing: 0.16em;
+    }
 
-/* === PRINT STYLES === */
-@media print {
-    .file-panel.long-form-panel {
-        box-shadow: none !important;
-        border: 1px solid #000 !important;
+    .form-rates-label,
+    .form-rate-row,
+    .form-note-row,
+    .form-inline-check-row,
+    .form-payment-row {
+        font-size: 13px;
+    }
+
+    .form-info-text {
+        font-size: 12px;
     }
 
     .form-fill-input {
-        border: 1px solid #ccc;
-        background: #fff;
+        font-size: 16px; /* Prevent iOS zoom */
     }
 
-    .form-warning-box {
-        background: #fff !important;
-        border: 1px solid #000;
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-btn {
+        width: 100%;
+        text-align: center;
+        padding: 10px 14px;
     }
 }

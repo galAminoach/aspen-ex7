@@ -3130,125 +3130,132 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
     '7-3': [
         {
             id: 'order-form',
-            name: 'ASPEN Order Form',
+            name: 'Order Form',
             type: 'text',
             extension: 'txt',
             panelType: 'long-form-panel',
-            panelSize: { width: 460, height: 740 },
-            panelStyle: { border: '3px dashed #1a1a1a' },
-            panelTitle: { left: 'Subscription Order', right: 'FORM 7-A · 1970' },
+            panelSize: { width: 440, height: 720 },
+            panelTitle: { left: 'Order Form', right: '' },
             content: `<div class="form-panel">
 <div class="form-body">
 
-<!-- TITLE BLOCK -->
-<div class="form-title-block" style="border-bottom: 3px double #E53935;">
-<div class="form-logo-stack">ASPEN<br>SPEN<br>PEN<br>EN<br>N</div>
-<div class="form-title">SUBSCRIPTION ORDER</div>
+<!-- LOGO STACK -->
+<div class="form-logo-stack">Aspen<br>&nbsp;&nbsp;spen<br>&nbsp;&nbsp;&nbsp;&nbsp;pen<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;en<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n</div>
+
+<div class="form-inline-title">ORDER FORM</div>
+
+<!-- RATES SECTION -->
+<div class="form-rates-section">
+<div class="form-rates-label">U.S. Subscription rates:</div>
+<div class="form-rates-grid">
+<div class="form-rate-row">
+<span>1 year</span>
+<span>$12.95</span>
+</div>
+<div class="form-rate-row">
+<span>2 years</span>
+<span>$23.95</span>
+</div>
+</div>
 </div>
 
-<!-- SUBSCRIBER ID -->
-<div class="form-row">
-<div class="form-field flex-3">
-<div class="form-field-label">NAME</div>
-<input type="text" class="form-fill-input">
-</div>
-<div class="form-field flex-1">
-<div class="form-field-label">DATE</div>
-<input type="text" class="form-fill-input">
-</div>
+<div class="form-note-row">
+<span>Canadian and foreign orders<br><span class="form-note-sub">(Payable in U.S. funds)</span></span>
+<span>Add $2 to above</span>
 </div>
 
+<p class="form-info-text">Single copies and back issues are $4 each. All back issues are out of print, except for Issue 2 and 3.</p>
+
+<!-- SUBSCRIPTION DURATION -->
+<div class="form-inline-check-row">
+<span>Send ASPEN for</span>
+<label><input type="checkbox" name="duration-1yr"> one year</label>
+<label><input type="checkbox" name="duration-2yr"> two years to</label>
+</div>
+
+<!-- SUBSCRIBER INFO -->
+<div class="form-fields-group">
 <div class="form-field">
-<div class="form-field-label">ADDRESS</div>
-<input type="text" class="form-fill-input">
+<div class="form-field-label">Name</div>
+<input type="text" name="subscriber-name" class="form-fill-input">
 </div>
-
-<div class="form-row">
-<div class="form-field flex-2">
-<div class="form-field-label">CITY</div>
-<input type="text" class="form-fill-input">
+<div class="form-field">
+<div class="form-field-label">Address</div>
+<input type="text" name="subscriber-address" class="form-fill-input">
 </div>
-<div class="form-field flex-1">
-<div class="form-field-label">STATE</div>
-<input type="text" class="form-fill-input">
+<div class="form-field">
+<div class="form-field-label">City</div>
+<input type="text" name="subscriber-city" class="form-fill-input">
 </div>
-<div class="form-field flex-1">
-<div class="form-field-label">ZIP</div>
-<input type="text" class="form-fill-input">
+<div class="form-field">
+<div class="form-field-label">State</div>
+<input type="text" name="subscriber-state" class="form-fill-input">
 </div>
-</div>
-
-<!-- SUBSCRIBER TYPE -->
-<div class="form-intro-box form-border-red form-bg-red">
-<div class="form-intro-label form-text-red">I AM A:</div>
-<div class="form-checkbox-grid form-accent-red">
-<label><input type="checkbox"> New Subscriber</label>
-<label><input type="checkbox"> Returning Reader</label>
-<label><input type="checkbox"> Artist</label>
-<label><input type="checkbox"> Collector</label>
-<label><input type="checkbox"> Curious Person</label>
-<label><input type="checkbox"> Time Traveler</label>
+<div class="form-field">
+<div class="form-field-label">Zipcode</div>
+<input type="text" name="subscriber-zip" class="form-fill-input">
 </div>
 </div>
 
-<!-- RATES TABLE -->
-<div class="form-section">
-<div class="form-section-title">SUBSCRIPTION RATES:</div>
-<table class="form-rates-table">
-<tr>
-<td><input type="radio" name="sub">1 Year (4 Issues)</td>
-<td>$12.95</td>
-</tr>
-<tr>
-<td><input type="radio" name="sub">2 Years (8 Issues)</td>
-<td>$23.95</td>
-</tr>
-<tr>
-<td style="font-size: 11px; color: #666;">Canadian & Foreign Orders</td>
-<td style="font-size: 11px; color: #666;">Add $2.00</td>
-</tr>
-</table>
-</div>
-
-<!-- WARNING LABEL -->
-<div class="form-warning-box">
-<div class="form-warning-title">⚠ CONTENT WARNING</div>
-<p>This magazine contains experimental art, avant-garde music, conceptual ideas, and materials that may permanently alter your perception of reality. No refunds for expanded consciousness.</p>
-</div>
-
-<!-- SEND CARD -->
-<div class="form-field-label" style="margin-top: 10px;">SEND CARD:</div>
-<div class="form-checkbox-grid" style="margin-top: 6px;">
-<label><input type="checkbox"> Birthday</label>
-<label><input type="checkbox"> Holiday</label>
-<label><input type="checkbox"> No Occasion</label>
-<label><input type="checkbox"> Apology</label>
-</div>
-
-<!-- PAYMENT -->
-<div class="form-row" style="align-items: flex-end; margin-top: 16px;">
-<div class="form-field flex-2">
-<div class="form-field-label">AMOUNT ENCLOSED: $</div>
-<input type="text" class="form-fill-input">
-</div>
-<p style="font-family: 'EB Garamond', serif; font-size: 11px; font-style: italic; color: #666; margin: 0 0 8px 0;">(payable in advance)</p>
+<!-- SUBSCRIPTION TYPE -->
+<div class="form-inline-check-row">
+<span>Above is a new subscription</span>
+<label><input type="checkbox" name="type-new"></label>
+<span class="form-spacer"></span>
+<span>Renewal</span>
+<label><input type="checkbox" name="type-renewal"></label>
 </div>
 
 <!-- GIFT SECTION -->
 <div class="form-gift-box">
-<div class="form-gift-label">☐ THIS IS A GIFT FOR:</div>
+<div class="form-gift-label">If above is a GIFT, it is from:</div>
 <div class="form-field">
-<div class="form-field-label">RECIPIENT NAME</div>
-<input type="text" class="form-fill-input">
+<div class="form-field-label">Name</div>
+<input type="text" name="gift-name" class="form-fill-input">
 </div>
+<div class="form-field">
+<div class="form-field-label">Address</div>
+<input type="text" name="gift-address" class="form-fill-input">
+</div>
+<div class="form-field">
+<div class="form-field-label">City</div>
+<input type="text" name="gift-city" class="form-fill-input">
+</div>
+<div class="form-field">
+<div class="form-field-label">State</div>
+<input type="text" name="gift-state" class="form-fill-input">
+</div>
+<div class="form-field">
+<div class="form-field-label">Zipcode</div>
+<input type="text" name="gift-zip" class="form-fill-input">
+</div>
+<!-- CARD OPTIONS -->
+<div class="form-inline-check-row">
+<span>Please send card:</span>
+<label>Birthday <input type="checkbox" name="card-birthday"></label>
+<label>Gift <input type="checkbox" name="card-gift"></label>
+<label>Xmas <input type="checkbox" name="card-xmas"></label>
+</div>
+</div>
+
+<!-- PAYMENT -->
+<div class="form-payment-row">
+<span>I enclose $</span>
+<input type="text" name="payment-amount" class="form-fill-input form-input-short" placeholder="0.00">
+<span class="form-note-italic">(All orders payable in advance)</span>
 </div>
 
 <!-- FOOTER -->
 <div class="form-footer">
-<div class="form-mail-label">MAIL TO:</div>
-<div class="form-address">ASPEN Magazine · 333 Sixth Avenue · New York, N.Y. 10014</div>
-<div class="form-tagline">Single copies & back issues: $4 each · Issues 2 & 3 still available</div>
+Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
 </div>
+
+<!-- FORM ACTIONS -->
+<div class="form-actions">
+<button type="button" class="form-btn form-btn-clear">Clear</button>
+<button type="button" class="form-btn primary form-btn-save">Save</button>
+</div>
+<div class="form-save-status"></div>
 
 </div>
 </div>`,
