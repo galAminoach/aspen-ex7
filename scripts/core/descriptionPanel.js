@@ -122,7 +122,7 @@ function updatePaneTitleBreadcrumb(issueNumber, itemNumber, itemName) {
 
     const issueData = issueDescriptions[issueNumber];
     const issueTitle = issueData ? issueData.title.toUpperCase() : `ISSUE ${issueNumber}`;
-    const displayItemName = itemName || `Item ${itemNumber}`;
+    const displayItemName = itemName ? `${itemNumber}. ${itemName}` : `Item ${itemNumber}`;
 
     paneTitle.innerHTML = `
         <span class="pane-breadcrumb">

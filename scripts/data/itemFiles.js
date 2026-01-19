@@ -25,22 +25,192 @@ const itemFiles = {
     ],
     '1-2': [
         {
-            id: 'jazz-cool-duel',
+            id: 'jazz-cool-duel-intro',
             name: 'Jazz: A Cool Duel',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 540, height: 600 },
+            panelSize: { width: 560, height: 480 },
             content: `<div class="panel-text">
                 <h2>Jazz: A Cool Duel</h2>
-                <p class="byline">Three essays on jazz</p>
-                <p>A folder containing three perspectives on jazz music, exploring the tensions between traditional and contemporary approaches:</p>
-                <h3>Contributors:</h3>
-                <p><strong>Freddie Fisher</strong> — Defense of Dixieland jazz traditions</p>
-                <p><strong>Jon Hendricks</strong> — The evolution of vocal jazz and scat singing</p>
-                <p><strong>Chuck Israels</strong> — Contemporary jazz innovations and the future of the form</p>
-                <p>Together, these essays capture the debates animating jazz in the mid-1960s, as traditional and avant-garde approaches competed for cultural legitimacy.</p>
+                <p class="byline">A 20-page booklet with bound flexi-disc</p>
+                <p>For <a href="#" onclick="openItemByNumber(1, 3); return false;" style="color: var(--issue-accent, #9370DB);">accompanying audio</a>, listen to item 3</p>
+                <img src="https://www.ubu.com/aspen/aspen1/images/jazz1.jpg" alt="Jazz: A Cool Duel cover" style="width: 200px; margin: 15px 0;">
+                <p>Give me the happy <a href="#" onclick="document.querySelector('[data-file-id=jazz-fisher]')?.click(); return false;" style="color: var(--issue-accent, #9370DB);">sounds of Dixieland</a>,<br>
+                not those morbid laments<br>
+                and clichés of Progressive,<br>
+                says Freddie Fisher</p>
+                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
+                <p style="text-align: right;">Now wait a minute, Dad;<br>
+                <a href="#" onclick="document.querySelector('[data-file-id=jazz-hendricks]')?.click(); return false;" style="color: var(--issue-accent, #9370DB);">those young cats</a> ain't all bad,<br>
+                answers Jon Hendricks</p>
+                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
+                <p>Just <a href="#" onclick="document.querySelector('[data-file-id=jazz-israels]')?.click(); return false;" style="color: var(--issue-accent, #9370DB);">what is this thing</a><br>
+                called jazz?<br>
+                Note by note,<br>
+                Chuck Israels takes it apart</p>
             </div>`,
             size: 'medium'
+        },
+        {
+            id: 'jazz-fisher',
+            name: 'Freddie Fisher',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 680, height: 800 },
+            content: `<div class="panel-text" style="font-size: 0.92em; line-height: 1.65;">
+                <h2 style="font-size: 1.4em; font-weight: normal; font-style: italic; margin-bottom: 20px;">Give me the happy sounds of Dixieland,<br>not those morbid laments<br>and clichés of Progressive,<br>says Freddie Fisher</h2>
+
+                <div style="display: flex; gap: 20px;">
+                    <div style="flex: 1;">
+                        <p>I doubt if any word in the English language is more capable of saying less about as many different subjects than the word "jazz."</p>
+
+                        <p>The word seems to have been originally used in referring to the peccadillos of procreation. It was spelled "jass" at that time and one would think of it as an entirely different word, except that the first jazz band ever to record used it thusly on their first recordings: "The Dixieland Jass Band."</p>
+
+                        <p>The Victor Recording Company by using the language of love in identifying their product extended the usage of the word to denote peccadillos of music.</p>
+
+                        <p>After the first few records, the word was changed to jazz and since then it has been used indiscriminately in referring to anything and everything, no longer confining itself to the coverage of biology and music. The term "all that jazz," meaning something on the order of "stuff and nonsense," illustrates pretty well the latitude of potential involved.</p>
+                    </div>
+                    <div style="width: 180px; flex-shrink: 0;">
+                        <img src="https://www.ubu.com/aspen/aspen1/images/jazz2.jpg" alt="Jazz musician" style="width: 100%; margin-bottom: 10px;">
+                    </div>
+                </div>
+
+                <p>However, it must be granted that in its employ as pertains to music, usage of the word is stretched to its utter dimension.</p>
+
+                <p>Not so in music. Jazz is Jazz.</p>
+
+                <p>The happy sounds of Dixie and the morbid laments and cliches of progressive (?) jazz (?) are lumped as one.</p>
+
+                <p>Couldn't we at least have a north jazz and a south jazz?</p>
+
+                <p>It has always seemed to me that instinct should be the criterion of jazz, in its rendition, as well as in the listening.</p>
+
+                <p>Today, analysis, strategy and science have become everything. Two and two is four, man. Don't Juilliard and Berklee say so!</p>
+
+                <p>The old-time jazz man didn't know that two and two was four, this being true because he was instinctively aware of the fact that no two was ever equal to another two because no ones were ever alike.</p>
+
+                <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid #666;">
+                    <p style="font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.5px;"><strong>FREDDIE FISHER:</strong> The author has this to say about himself:</p>
+                    <p style="font-size: 0.85em;">"I was born in 1904. Heard my first jazz music on a Mississippi riverboat named the Capitol. Decided then and there that I had to have a clarinet and have been trying to learn to play it ever since.</p>
+                    <p style="font-size: 0.85em;">"Many bands later and smarter, I took up comedy and corn and wound up as Freddie "Schnickel-Fritz" Fisher and his band, making many records for Decca and quite a few movies. Got tired of the rat race known as Hollywood about 15 years ago and somehow found Aspen and stopped looking. Nowadays, I play mostly for kicks and manufacture jewelry. That's it."</p>
+                </div>
+            </div>`,
+            size: 'large'
+        },
+        {
+            id: 'jazz-hendricks',
+            name: 'Jon Hendricks',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 700, height: 850 },
+            content: `<div class="panel-text" style="font-size: 0.92em; line-height: 1.65;">
+                <h2 style="font-size: 1.4em; font-weight: normal; font-style: italic; margin-bottom: 20px;">Now wait a minute, Dad;<br>those young cats ain't all bad,<br>answers Jon Hendricks</h2>
+
+                <div style="display: flex; gap: 20px;">
+                    <div style="width: 180px; flex-shrink: 0;">
+                        <img src="https://www.ubu.com/aspen/aspen1/images/jazz3.jpg" alt="John Coltrane, Miles Davis, Horace Silver" style="width: 100%; margin-bottom: 8px;">
+                        <p style="font-size: 0.75em; text-align: right; margin: 0;">
+                            <strong>JOHN COLTRANE</strong> (top)<br>"If you can hear, this music will make you think of a lot of weird and wonderful things. You might even become one of them"—LeRoi Jones.<br><br>
+                            <strong>MILES DAVIS</strong> (center)<br>The most individual trumpet stylist in years and a great discoverer of talent.<br><br>
+                            <strong>HORACE SILVER</strong> (bottom)<br>The Duke Ellington of this generation. Virtually all the compositions his groups perform are his own.
+                        </p>
+                    </div>
+                    <div style="flex: 1;">
+                        <p>When Freddie Fisher says, "I doubt if any word in the English language is more capable of saying less about as many different subjects than the word 'jazz'", he speaks more intelligently on the subject than many a so-called "jazz critic" has. I don't know about you, but that's my view. I take the position that the only critic of music is the musician.</p>
+
+                        <p>Continues Freddie: "The word seems to have been originally used in referring to the peccadillos of procreation." This statement contains a great and important revelation and I would like to delve into it in more depth, by way of explanation. In a work called "Evolution of The Blues," in which I had my say, I said it this way:</p>
+
+                        <p>"Now, in New Orleans when the French flag was unfurled, the Crescent City was known as 'The Paris of The New World,' a city wherein right from the start there was plenty of culture music, and art.</p>
+
+                        <p>"And in the evenin' when the work was done, the French let the slaves have a little fun. They blew a castoff horn and played a broken drum and let the rhythm cut loose some. And they always sang. They sang in the fields in the heat of the day. They sang in the evenin' when the day went away. They sang of work and earth and sod. In a brand new language they sang the praises of God."</p>
+
+                        <p>Yet, the young cats are the spiritual children of the old cats, and if the old cats don't like what the young cats do they really can blame no one but themselves, and I sincerely believe this to be true.</p>
+
+                        <p>However, blanket condemnations of "modernists" are dangerous, 'cause you might overlook the contributions of the cats who have attained high position because they have carried forward an old and honorable tradition. I refer, in the main, to Miles Davis, Horace Silver and John Coltrane.</p>
+
+                        <p>About John Coltrane let me make myself clear. Like him or not, he is playing faster than most of us can hear. I have a theory, and some may call me a fool, but I think that inept and unartistic imitators trying to play like 'Trane started the whole avant-garde school.</p>
+
+                        <p>So, let's keep the best of the new ways and put it with the warmth and feeling of the old days and have a ball, 'cause I'd rather have bad music than no music at all.</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid #666;">
+                    <p style="font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.5px;"><strong>JON HENDRICKS:</strong> Singer, drummer, shortstory writer and poet, Jon Hendricks is one of the top jazz lyricists. Everything he writes (including this article) has a strong jazz beat—or as Jon says, "Take a little time and you'll find a little rhyme." As middleman in the trios of Lambert, Hendricks & Ross and Lambert, Hendricks & Pavan, he became sort of the James Joyce of Jive.</p>
+                </div>
+            </div>`,
+            size: 'large'
+        },
+        {
+            id: 'jazz-israels',
+            name: 'Chuck Israels',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 720, height: 900 },
+            content: `<div class="panel-text" style="font-size: 0.92em; line-height: 1.65;">
+                <h2 style="font-size: 1.4em; font-weight: normal; font-style: italic; margin-bottom: 20px;">Just what is this thing called jazz?<br>Note by note,<br>Chuck Israels takes it apart</h2>
+
+                <div style="display: flex; gap: 20px;">
+                    <div style="flex: 1;">
+                        <p>Freddie Fisher and Jon Hendricks have attempted some definition of what is apparently a confusing word. Mr. Fisher tries an etymological analysis of the word "jazz" and Mr. Hendricks tries to pin things down by some history and naming of names. Here is the most concise working definition of the word "jazz" that I can come up with (it is far from the most complete):</p>
+
+                        <p>Jazz is a method of making music. It is a method which produces a music with a characteristic highly syncopated rhythmic feeling. It usually has room for improvisation within the framework of the harmonic structure of the piece as laid down by the bass, piano, and/or guitar, which, together, provide a kind of contemporary basso-continuo foundation for the music.</p>
+
+                        <p>While this may seem to be a broad definition, at least it excludes what is not jazz. Anything contained within the boundaries of this description is jazz of one sort or another. This definition excludes evaluations. It does not tell you whether the music is good or bad.</p>
+
+                        <p>Dixieland and progressive jazz both fall within this definition, along with all the other myriad kinds of jazz music. Discussions of these particular musical differences are questions of style.</p>
+
+                        <p>The characteristics of any good music fall into two general categories: those which convey emotional qualities, and those which convey a sense of form, giving the emotional content a shape to ride on and helping to make the feelings understandable to someone besides the person who is playing.</p>
+                    </div>
+                    <div style="width: 150px; flex-shrink: 0;">
+                        <img src="https://www.ubu.com/aspen/aspen1/images/jazz5.jpg" alt="Louis Armstrong, Jack Teagarden, Barney Bigard, Dizzy Gillespie" style="width: 100%; margin-bottom: 8px;">
+                        <p style="font-size: 0.7em; text-align: right; margin: 0;">
+                            <strong>LOUIS ARMSTRONG</strong><br>What can you say about a man who is already a legend?<br><br>
+                            <strong>JACK TEAGARDEN</strong><br>A great singer and trombonist, a very warm, personal musician.<br><br>
+                            <strong>BARNEY BIGARD</strong><br>Important formative influence in the early Armstrong and Ellington bands.<br><br>
+                            <strong>DIZZY GILLESPIE</strong><br>Don't let his clowning obscure his tremendous musical ability. Dizzy like a fox, they call him.
+                        </p>
+                    </div>
+                </div>
+
+                <p>The most important thing about the emotional qualities is that they must be there. The artist must be in intimate contact with those spontaneous elements of his personality in order to give a creative and meaningful performance.</p>
+
+                <div style="display: flex; gap: 20px; margin-top: 15px;">
+                    <div style="flex: 1;">
+                        <p>The formal elements of music are the structure through which the artist makes his feelings understandable to other people. Form is not always necessary for expression. There is a great range of human feeling that can be expressed without language or any kind of intellectual knowledge.</p>
+
+                        <p>In the end, it is not the color of the socks that Lester Young wore at some historic record date, or the personal habits and problems of some troubled musicians, or the eccentric and sometimes anti-social behavior of one or another group of musicians, that make jazz history. Those are the things which require no expense of energy on the part of the listener to understand.</p>
+
+                        <p>It is the artistic content of the music, which requires dedicated digging on the part of the listener, which remains to make a permanent impression on the music of the world.</p>
+                    </div>
+                    <div style="width: 150px; flex-shrink: 0;">
+                        <img src="https://www.ubu.com/aspen/aspen1/images/jazz6.jpg" alt="Clifford Brown, Stan Getz, Duke Ellington, Bill Evans" style="width: 100%; margin-bottom: 8px;">
+                        <p style="font-size: 0.7em; text-align: right; margin: 0;">
+                            <strong>CLIFFORD BROWN</strong><br>Genius nipped in the bud in a car accident on the Pennsylvania Pike.<br><br>
+                            <strong>STAN GETZ</strong><br>Tremendous virility and range of expression. One of the Jazz Greats.<br><br>
+                            <strong>DUKE ELLINGTON</strong><br>Not only a great composer, but one of the great leaders of men.<br><br>
+                            <strong>BILL EVANS</strong><br>He should be the direction pointer for jazz—the avant-garde should be going ahead from here.
+                        </p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid #666;">
+                    <p style="font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.5px;"><strong>CHUCK ISRAELS:</strong> Born into a musical family (his parents run the Indian Hill Music Workshop at Stockbridge, Mass.), Chuck studied cello, guitar, sang in choral and madrigal groups before switching to the bass. While getting his bachelor of music at Brandeis University, he started composing and playing with jazz groups. Among them: Billie Holiday, George Russell, J. J. Johnson, Benny Goodman, John Coltrane, Stan Getz. Now he's part of the Bill Evans trio, thinking of starting his own group.</p>
+                </div>
+            </div>`,
+            size: 'large'
+        },
+        {
+            id: 'jazz-record-link',
+            name: 'Play the Record',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 400, height: 200 },
+            content: `<div class="panel-text" style="text-align: center;">
+                <h2>With whom do you agree?</h2>
+                <p><a href="#" onclick="openItemByNumber(1, 3); return false;" style="color: var(--issue-accent, #9370DB); font-size: 1.2em;">Play our record</a> and see.</p>
+                <p>One side is Dixieland;<br>The other is wayoutland.</p>
+            </div>`,
+            size: 'small'
         }
     ],
     '1-3': [
@@ -50,7 +220,7 @@ const itemFiles = {
             type: 'text',
             extension: 'txt',
             panelType: 'audio-panel',
-            panelSize: { width: 420, height: 480 },
+            panelSize: { width: 480, height: 580 },
             content: `<div class="audio-panel">
                 <div class="audio-body">
                     <section class="audio-artist-section">
@@ -61,19 +231,22 @@ const itemFiles = {
                             </div>
                             <div class="artist-info">
                                 <h2 class="artist-name">Two Sides of Jazz</h2>
-                                <p class="album-title"><strong>Phonograph Recording</strong></p>
-                                <p class="album-credits">Recorded at the 1964 Aspen Jazz Party</p>
+                                <p class="album-title"><strong>7¼" 33⅓ rpm Stereophonic Flexi-Disc</strong></p>
                             </div>
                         </div>
                         <div class="track-list">
                             <div class="track-item">
                                 <div class="track-info">
-                                    <span class="track-title"><strong>Side A:</strong> Aspen Jazz Party 1964</span>
+                                    <span class="track-title"><strong>Track 1:</strong> St. James Infirmary Blues</span>
+                                    <span class="track-subtitle">Yank Lawson (trumpet), Clancy Hayes (vocals), Peanuts Hucko (clarinet), Lou Stein (piano), Lou McGarrity (bass), Morey Field (drums)</span>
+                                    <span class="track-subtitle">From the 1964 Aspen Jazz Party • 6:10</span>
                                 </div>
                             </div>
                             <div class="track-item">
                                 <div class="track-info">
-                                    <span class="track-title"><strong>Side B:</strong> Bill Evans Trio</span>
+                                    <span class="track-title"><strong>Track 2:</strong> Israel</span>
+                                    <span class="track-subtitle">Bill Evans Trio — Bill Evans (piano), Chuck Israels (bass), Larry Bunker (drums)</span>
+                                    <span class="track-subtitle">From "Bill Evans Trio '65" (Verve 8613) • 4:47</span>
                                 </div>
                             </div>
                         </div>
@@ -89,15 +262,23 @@ const itemFiles = {
             name: 'Ski-Roaming',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 520, height: 560 },
+            panelSize: { width: 560, height: 780 },
             content: `<div class="panel-text">
                 <h2>Ski-Roaming, Lift-Shunning, Mountain-Touring</h2>
                 <p class="byline">by Denis Higgins and John Henry Auran</p>
-                <p>An exploration of cross-country skiing and ski touring as alternatives to the increasingly commercialized downhill skiing industry.</p>
-                <p>The authors celebrate the meditative qualities of backcountry skiing—the silence of untouched snow, the self-reliance of navigating without lifts, the connection to landscape achieved through effort.</p>
-                <p>This piece reflects Aspen's origins as a skiing community while questioning the direction of resort development.</p>
+                <p class="byline"><em>Originally a 12-page booklet with color photographs</em></p>
+
+                <p>Cross-country skiing is "like hiking, only with skis on," appealing to those seeking solitude in unpeopled mountain terrain rather than crowded ski slopes. The authors trace skiing's history in Aspen, noting that "a man skied the 70 miles from Aspen to Leadville in one day" during the 1880s—a record that long persisted.</p>
+
+                <p>Modern variations include helicopter access and snowcat transport, though purists prefer the slower approach of trekking in under their own power.</p>
+
+                <p>The authors categorize non-lift skiers into five types: competitive racers, philosophical tourers who deeply connect with landscapes, powder enthusiasts seeking untouched snow, dedicated ski-nuts combining all elements, and casual participants who provide comic relief while genuinely loving the experience most of all.</p>
+
+                <p>Specific locations mentioned include Montezuma Basin, Pearl Basin, Taylor Pass, and Independence Pass. The article emphasizes that cross-country skiing demands simple, lightweight equipment and matters little regarding fashion.</p>
+
+                <p>The final passage captures the exhilaration of off-trail deep-powder skiing accessed via snowcat, describing it as "the nearest thing to flying" once skiers master the technique.</p>
             </div>`,
-            size: 'medium'
+            size: 'large'
         }
     ],
     '1-5': [
@@ -106,15 +287,22 @@ const itemFiles = {
             name: 'A Sanctuary',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 520, height: 580 },
+            panelSize: { width: 560, height: 780 },
             content: `<div class="panel-text">
                 <h2>A Sanctuary for Deer, Peacocks, and People</h2>
                 <p class="byline">by Peggy Clifford</p>
-                <p>A profile of Stillwater ranch, designed by architect-planner Frederic Benedict. The ranch represents an approach to land use that harmonizes human habitation with wildlife conservation.</p>
-                <p>Clifford documents how Benedict created a living environment where deer roam freely, peacocks display on lawns, and human residents share space with nature rather than dominating it.</p>
-                <p>The piece anticipates environmental consciousness that would become central to 1970s culture.</p>
+
+                <p>A profile of the Benedict House at Stillwater Ranch, the innovative home of architect Fredric Benedict and his family. The house exemplifies sustainable design principles and integration with the natural landscape.</p>
+
+                <p>The Benedict residence showcases several groundbreaking architectural elements. Most notably, it features a living sod roof that extends the natural ground cover—as one visitor discovered when "an elk grazing peacefully on the sod roof" demonstrated its effectiveness. The structure uses native materials: Engleman spruce timber, granite from the excavation site, and reclaimed bricks.</p>
+
+                <p>Water features include a cascading waterfall from the roof into a stone-ringed pool, with water flowing in a channel around the house for cooling and irrigation. The home incorporates a two-story conservatory housing over 50 varieties of tropical flowers, positioned partially underground to capture winter sun heat.</p>
+
+                <p>Benedict, who studied under Frank Lloyd Wright, believes that "good architecture can only complement nature and need not destroy it." His approach to Aspen's development emphasizes cluster planning to preserve meadowlands.</p>
+
+                <p>The Benedict family—Fredric, Fabienne (daughter of Dadaist poet Mina Loy), and four children—maintain a self-sustained lifestyle. The article concludes with detailed recipes for a French pot-au-feu meal.</p>
             </div>`,
-            size: 'medium'
+            size: 'large'
         }
     ],
     '1-6': [
@@ -123,35 +311,210 @@ const itemFiles = {
             name: 'Hide-and-Seek Bird',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 520, height: 560 },
+            panelSize: { width: 560, height: 780 },
             content: `<div class="panel-text">
                 <h2>The Hide-and-Seek Bird of the Timberline</h2>
                 <p class="byline">by Timothy Thomas and Tony Gauba</p>
-                <p>A naturalist study of the white-tailed ptarmigan, a remarkable bird that changes its plumage to match seasonal snowfall.</p>
-                <p>The authors examine the ptarmigan's behavior, habitat, and remarkable camouflage abilities. Found above the timberline in the Colorado Rockies, this bird represents the delicate alpine ecosystem surrounding Aspen.</p>
-                <p>The piece combines scientific observation with appreciation for mountain wilderness.</p>
+
+                <p>A naturalist study of the white-tailed ptarmigan, a remarkable alpine grouse inhabiting Rocky Mountain peaks from New Mexico to Alaska. This bird represents nature's masterclass in survival through adaptation.</p>
+
+                <p>The ptarmigan demonstrates extraordinary camouflage abilities, shifting from pure white winter plumage to mottled brown-and-white summer coloring that renders it nearly invisible. As the authors note, "One naturalist spent nine seasons searching for a nesting hen and never saw one."</p>
+
+                <p>Standing roughly 12-13 inches long, this species possesses distinctive feathered legs extending to its claws—an adaptation providing snowshoe-like functionality across powdery snow.</p>
+
+                <p>The bird exhibits a "dual personality" tied to its protective coloration. When camouflaged, it remains remarkably tame; when vulnerable, it becomes skittish. Its hunting strategy involves remaining motionless until danger approaches, then advancing at minimal pace (sometimes just three steps per minute).</p>
+
+                <p>Inhabiting terrain up to 14,000 feet, ptarmigans survive on sparse vegetation: grass seeds, insects, berries, willow buds, and lichen. They nest in shallow ground depressions, with determined hens incubating eggs through severe weather.</p>
+
+                <p>The article concludes with a folk belief: Aspenites traditionally interpreted early white plumage molting as an indicator of harsh winters ahead.</p>
             </div>`,
-            size: 'medium'
+            size: 'large'
         }
     ],
     '1-7': [
         {
-            id: 'configurations',
-            name: 'Configurations',
+            id: 'configurations-intro',
+            name: 'Introduction',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 560, height: 680 },
+            panelSize: { width: 540, height: 480 },
             content: `<div class="panel-text">
                 <h2>Configurations of the New World</h2>
-                <p class="byline">13 excerpts from Aspen Design Conference papers</p>
-                <p>A collection of excerpts from presentations at the International Design Conference in Aspen (IDCA), featuring leading thinkers on technology, planning, and leadership.</p>
-                <h3>Notable Contributors:</h3>
-                <p><strong>Buckminster Fuller</strong> — On comprehensive anticipatory design science</p>
-                <p><strong>Richard Neutra</strong> — Architecture as environmental stewardship</p>
-                <p><strong>Herbert Bayer</strong> — Visual communication in the modern age</p>
-                <p>The conference brought together designers, architects, and futurists to envision human society's relationship with technology and environment.</p>
+                <p class="byline">13 excerpts from the 15th International Design Conference in Aspen</p>
+                <p>The 1965 conference investigated contradictions in the modern world, examining the tension between reality and fantasy, technique and content, and visual awareness versus man-made ugliness.</p>
+                <p>Featured speakers include Philip M. Hauser, Robert Theobald, Rev. William F. Lynch, Konrad Wachsmann, James W. Rouse, Jan C. Rowan, Stewart L. Udall, Arthur Drexler, Peter Blake, David Finn, Philip Rosenthal, George Nelson, and Martin Wohl.</p>
+                <p><em>Open individual excerpts below to read each contribution.</em></p>
             </div>`,
             size: 'medium'
+        },
+        {
+            id: 'configurations-hauser',
+            name: 'Philip M. Hauser',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 380 },
+            content: `<div class="panel-text">
+                <h3>Philip M. Hauser</h3>
+                <p class="byline">Sociology, University of Chicago — "Implications of Population Changes"</p>
+                <p>Discussed humanity's transition from small to mass society. "The problems of physical structure, of personal behavior...all may be observed as frictions" in this transformation.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'configurations-theobald',
+            name: 'Robert Theobald',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 380 },
+            content: `<div class="panel-text">
+                <h3>Robert G.W. Theobald</h3>
+                <p class="byline">British Socio-Economist — "New Technologies and Institutional Change"</p>
+                <p>Envisioned technology liberating individuals from toil, enabling people to pursue meaningful work rather than survival labor.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'configurations-lynch',
+            name: 'Rev. William F. Lynch',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 380 },
+            content: `<div class="panel-text">
+                <h3>Rev. William F. Lynch, S.J.</h3>
+                <p class="byline">Theologian, St. Peter's College — "The Human Imagination in the New Age"</p>
+                <p>Warned against sacrificing human-scale details to massive cultural enterprises, advocating preservation of smaller diversifying elements within larger systems.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'configurations-wachsmann',
+            name: 'Konrad Wachsmann',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 380 },
+            content: `<div class="panel-text">
+                <h3>Konrad Wachsmann</h3>
+                <p class="byline">Architect-Planner, USC — "To Build Is Everything or Nothing Is Built"</p>
+                <p>Emphasized that "the difference between the good and the bad is quite along the razor's edge" requiring collective effort and attention to detail.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'configurations-rouse',
+            name: 'James W. Rouse',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 380 },
+            content: `<div class="panel-text">
+                <h3>James W. Rouse</h3>
+                <p class="byline">Community Research & Development — "Columbia—A Garden to Grow People"</p>
+                <p>Detailed plans for a comprehensive 110,000-person city designed with input from behavioral scientists, respecting nature and human needs.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'configurations-rowan',
+            name: 'Jan C. Rowan',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 380 },
+            content: `<div class="panel-text">
+                <h3>Jan C. Rowan</h3>
+                <p class="byline">Architect, Progressive Architecture — "The Victory of Technique over Content"</p>
+                <p>Critiqued the 1964-65 New York World's Fair as exemplifying a civilization creating "ugly, inconvenient, depressing environment" lacking substance.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'configurations-udall',
+            name: 'Stewart L. Udall',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 380 },
+            content: `<div class="panel-text">
+                <h3>Stewart L. Udall</h3>
+                <p class="byline">Secretary of the Interior — "The New Conservation Can Succeed"</p>
+                <p>Advocated integrating natural beauty with human design: "in a world as complex...as ugly...we need all of the beauty and balance...we can get."</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'configurations-drexler',
+            name: 'Arthur Drexler',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 380 },
+            content: `<div class="panel-text">
+                <h3>Arthur Drexler</h3>
+                <p class="byline">MoMA Architecture Director — "The New Scale"</p>
+                <p>Brief philosophical statement: "Dreams are the true end of man...we externalize the dream."</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'configurations-blake',
+            name: 'Peter Blake',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 380 },
+            content: `<div class="panel-text">
+                <h3>Peter Blake</h3>
+                <p class="byline">Architect, Architectural Forum — "Lausanne 1964 Exposition"</p>
+                <p>Proposed treating cities as unified organisms rather than disconnected buildings, citing examples like Venice and Tokyo.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'configurations-finn',
+            name: 'David Finn',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 380 },
+            content: `<div class="panel-text">
+                <h3>David Finn</h3>
+                <p class="byline">Ruder & Finn Public Relations — "The New Motivations of Leadership"</p>
+                <p>Explored how successful businessmen increasingly seek meaning beyond profit, valuing cultural contribution and legacy.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'configurations-rosenthal',
+            name: 'Philip Rosenthal',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 380 },
+            content: `<div class="panel-text">
+                <h3>Philip Rosenthal</h3>
+                <p class="byline">Rosenthal China Corporation — "Ethics and Power in Design"</p>
+                <p>Advocated developing "a new type of snobbery" where industrial leaders achieve status through advancing beauty and fitness.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'configurations-nelson',
+            name: 'George Nelson',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 380 },
+            content: `<div class="panel-text">
+                <h3>George Nelson</h3>
+                <p class="byline">Architect, Conference Chairman — "U.S. — Us"</p>
+                <p>Presented a film excerpt declaring junk "the symbol of the dying years" representing civilization's ultimate landscape.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'configurations-wohl',
+            name: 'Martin Wohl',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 380 },
+            content: `<div class="panel-text">
+                <h3>Martin Wohl</h3>
+                <p class="byline">Harvard Transport Research Program — "Urban Transportation in Perspective"</p>
+                <p>Argued the automobile would remain superior to fixed-rail systems for American mobility and flexibility needs.</p>
+            </div>`,
+            size: 'small'
         }
     ],
     '1-8': [
@@ -161,7 +524,7 @@ const itemFiles = {
             type: 'text',
             extension: 'txt',
             panelType: 'letterprint-panel',
-            panelSize: { width: 500, height: 600 },
+            panelSize: { width: 520, height: 700 },
             content: `<div class="letterprint-panel">
                 <div class="panel-content">
                     <header class="letterprint-letterhead">
@@ -172,9 +535,11 @@ const itemFiles = {
                     </header>
                     <article class="letterprint-body">
                         <p>Dear Reader,</p>
-                        <p>ASPEN is an experiment in publishing—a magazine in a box. Each issue will contain articles, recordings, artworks, and objects that together create an experience no conventional magazine can offer.</p>
-                        <p>We believe the future of publishing lies in engaging multiple senses, in creating experiences rather than merely conveying information. The magazine you hold is not just something to read, but something to play, to assemble, to explore.</p>
-                        <p>From our mountain home in Aspen, Colorado, we send you this first collection. We hope it delights, provokes, and inspires.</p>
+                        <p>ASPEN is "the Magazine in a Box," drawing from the original meaning of "magazine" as a storehouse or cache of items.</p>
+                        <p>The box format liberates the publication from traditional stapled pages, allowing inclusion of diverse objects to complement articles. While this first issue uses a dignified format, future editions might feature illuminated manuscripts, Japanese scrolls, varied sizes and colors, or even items like "blueprints, a bit of rock, wildflower seeds, tea samples."</p>
+                        <p>This is "the first three-dimensional magazine," with advertisers participating by contributing samples, swatches, or actual products such as ski lipstick, salt spoons, and perfume.</p>
+                        <p>Content coverage spans nature, sports, and "the more esoteric subjects of art, humanistic studies, design, underground movies, music (always with a record), poetry, dance, architecture, gourmet dining."</p>
+                        <p>Aspen, Colorado embodies a "well-rounded, eclectic life of visual, physical and mental splendor" that the magazine celebrates.</p>
                         <div class="letterprint-signature">Phyllis Johnson<br>Publisher, ASPEN Magazine</div>
                     </article>
                     <footer class="letterprint-colophon">
@@ -223,25 +588,84 @@ const itemFiles = {
             name: 'Scriabin Essay',
             type: 'text',
             extension: 'txt',
-                                panelSize: { width: 520, height: 600 },
+            panelSize: { width: 560, height: 780 },
             content: `<div class="panel-text">
                 <h2>Scriabin: Again and Again</h2>
                 <p class="byline">by Faubion Bowers</p>
+
                 <p>Alexander Scriabin (1871-1915) was a Russian composer who lived in relative obscurity but made groundbreaking contributions to music. He introduced eroticism into classical composition, pioneered left-hand piano works, and explored synesthetic concepts linking music with color and light.</p>
-                <p>Scriabin created music incorporating "fire," "color," and "light" imagery, experimenting with modernistic harmonies that predated Schoenberg. His pieces carried titles like "Desire" and "Danced Caress," imbued with mystical and philosophical dimensions.</p>
-                <p>He maintained friendships with major figures including Rachmaninoff and Koussevitsky. Despite his elegant, polite demeanor, Scriabin was intensely ambitious about artistic matters.</p>
-                <p>Initially condemned as an "enemy of socialism" in Soviet Russia, Scriabin was eventually rehabilitated. By the mid-1960s, performers like Horowitz and Richter were championing his work, marking a significant cultural revival.</p>
+
+                <p>Scriabin created music incorporating "fire," "color," and "light" imagery, experimenting with modernistic harmonies that predated Schoenberg. His pieces carried titles like "Desire" and "Danced Caress," imbued with mystical and philosophical dimensions. Where other composers sought to represent the external world, Scriabin turned inward, mapping the landscape of consciousness itself.</p>
+
+                <p>He maintained friendships with major figures including Rachmaninoff and Koussevitsky. Despite his elegant, polite demeanor, Scriabin was intensely ambitious about artistic matters. He dreamed of a Mysterium—a multimedia work combining music, poetry, dance, light, and scent that would transform human consciousness and herald a new age.</p>
+
+                <p>Initially condemned as an "enemy of socialism" in Soviet Russia, Scriabin was eventually rehabilitated. His emphasis on the mystical and transcendent made him suspect to materialist ideologues, yet his technical innovations could not be ignored. By the mid-1960s, performers like Horowitz and Richter were championing his work, marking a significant cultural revival.</p>
+
+                <p>Bowers argues that Scriabin's time has finally come—that the counterculture's interest in consciousness expansion, synesthesia, and multimedia experience makes this forgotten composer suddenly relevant again.</p>
             </div>`,
-            size: 'medium'
+            size: 'large'
         }
     ],
     '2-3': [
         {
-            id: 'scriabin-recording',
-            name: 'Scriabin Recording',
+            id: 'scriabin-recording-side-a',
+            name: 'Side A: Preludes',
             type: 'text',
             extension: 'txt',
-                                panelSize: { width: 400, height: 450 },
+            panelType: 'audio-panel',
+            panelSize: { width: 460, height: 560 },
+            content: `<div class="audio-panel">
+                <div class="audio-body">
+                    <section class="audio-artist-section">
+                        <div class="artist-header">
+                            <div class="album-art-container">
+                                <img src="https://ubu.com/aspen/aspen2/images/index2illo1.gif" alt="Vinyl Record" class="audio-album-art">
+                                <div class="audio-vinyl-deco"></div>
+                            </div>
+                            <div class="artist-info">
+                                <h2 class="artist-name">Daniel Kunin</h2>
+                                <p class="album-title">performs <strong>Works by Alexander Scriabin</strong></p>
+                                <p class="album-credits">8" 33⅓ rpm Stereophonic Flexi-Disc<br>Recorded March 23, 1966 at Steinway Hall</p>
+                            </div>
+                        </div>
+                        <div class="track-list">
+                            <div class="track-item">
+                                <div class="track-info">
+                                    <span class="track-title">Introduction (narration by Faubion Bowers)</span>
+                                    <span class="track-subtitle">0:54</span>
+                                </div>
+                            </div>
+                            <div class="track-item">
+                                <div class="track-info">
+                                    <span class="track-title">Prelude E Major, Op. 11, No. 9</span>
+                                    <span class="track-subtitle">1:32</span>
+                                </div>
+                            </div>
+                            <div class="track-item">
+                                <div class="track-info">
+                                    <span class="track-title">Prelude G♭ Major, Op. 11, No. 13</span>
+                                    <span class="track-subtitle">1:10</span>
+                                </div>
+                            </div>
+                            <div class="track-item">
+                                <div class="track-info">
+                                    <span class="track-title">Prelude D♭ Major, Op. 11, No. 15</span>
+                                    <span class="track-subtitle">1:37</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>`,
+            size: 'medium'
+        },
+        {
+            id: 'scriabin-recording-side-b',
+            name: 'Side B: Tenth Sonata',
+            type: 'text',
+            extension: 'txt',
+            panelType: 'audio-panel',
+            panelSize: { width: 460, height: 480 },
             content: `<div class="audio-panel">
                 <div class="audio-body">
                     <section class="audio-artist-section">
@@ -259,12 +683,14 @@ const itemFiles = {
                         <div class="track-list">
                             <div class="track-item">
                                 <div class="track-info">
-                                    <span class="track-title"><strong>Side A:</strong> Preludes</span>
+                                    <span class="track-title">Introduction (narration by Faubion Bowers)</span>
+                                    <span class="track-subtitle">1:00</span>
                                 </div>
                             </div>
                             <div class="track-item">
                                 <div class="track-info">
-                                    <span class="track-title"><strong>Side B:</strong> Sonata</span>
+                                    <span class="track-title"><strong>Tenth Sonata, Op. 70</strong></span>
+                                    <span class="track-subtitle">12:35</span>
                                 </div>
                             </div>
                         </div>
@@ -280,17 +706,24 @@ const itemFiles = {
             name: 'Ski Racing',
             type: 'text',
             extension: 'txt',
-                                panelSize: { width: 520, height: 580 },
+            panelSize: { width: 560, height: 780 },
             content: `<div class="panel-text">
                 <h2>Ski Racing: Edging the Possible</h2>
                 <p class="byline">by Martin Luray</p>
+
                 <p>This piece explores the psychology and motivations behind competitive ski racing, examining why athletes pursue such a dangerous sport and what drives their obsessive dedication.</p>
-                <p>Ski racing centers on one concept: <em>challenge</em>. Athletes constantly pursue "staying on the edge of what is possible," pushing physical and mental boundaries to discover their own limits.</p>
-                <p>What it takes: Intense, solitary training over years. Absolute concentration during races. Mental dexterity as much as physical strength. Exceptional willpower and will to win.</p>
+
+                <p>Ski racing centers on one concept: <em>challenge</em>. Athletes constantly pursue "staying on the edge of what is possible," pushing physical and mental boundaries to discover their own limits. The margin between victory and disaster is measured in hundredths of a second, in centimeters of edge angle, in the split-second decision to commit fully to a turn.</p>
+
+                <p>What it takes: Intense, solitary training over years. Summers spent on glaciers in Chile and New Zealand, chasing snow while their peers vacation. Thousands of runs through the same gates, building muscle memory until technique becomes instinct. Absolute concentration during races. Mental dexterity as much as physical strength. Exceptional willpower and will to win.</p>
+
                 <blockquote>"The only moment I really love is during a race, and afterwards I fall into a sort of a hole." — Francois Bonlieu</blockquote>
-                <p>The article draws parallels between ski racing and mountain climbing, noting both demand total absorption and personal limit-testing.</p>
+
+                <p>Luray interviews several top racers about their motivations. They speak of addiction to speed, to the feeling of being completely present in the moment, to the strange peace that comes at the edge of control. They describe the anticlimax that follows competition—the emptiness that sets in when the adrenaline fades.</p>
+
+                <p>The article draws parallels between ski racing and mountain climbing, noting both demand total absorption and personal limit-testing. Both attract people for whom ordinary life feels insufficient.</p>
             </div>`,
-            size: 'medium'
+            size: 'large'
         }
     ],
     '2-5': [
@@ -299,51 +732,268 @@ const itemFiles = {
             name: 'The Robert Murrays',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 420, height: 240 },
-            content: `<div class="panel-text small">
-                <p><strong>The Robert Murrays.</strong> Peggy Clifford visits a mountain home and its residents in this profile piece exploring life in Aspen's artistic community.</p>
+            panelSize: { width: 560, height: 780 },
+            content: `<div class="panel-text">
+                <h2>The Robert Murrays: The Adaptable House</h2>
+                <p class="byline">by Peggy Clifford • Photos by John Macauley Smith</p>
+
+                <p>This article profiles the Aspen home of Robert and Erika Murray and their three children. The house serves as both residence and creative workspace for the playwright and designer-weaver couple.</p>
+
+                <p>The Murray residence exemplifies organic, livable architecture. Situated among sagebrush and aspen trees, it features rough board-and-batten exterior with angular design. Interiors blend contemporary and Victorian elements, prioritizing comfort and personality over formal arrangement. The home "adapts to the ebb and flow of living, instead of imposing itself on its inhabitants."</p>
+
+                <p>Key spaces include a studio filled with creative materials, a compact but functional kitchen, and a dining room doubling as playroom. A rear deck provides the most significant living area, oriented for winter sun.</p>
+
+                <p><strong>Robert Murray</strong> is a playwright-in-residence at Yale University. His philosophical approach emphasizes moral complexity in drama, exploring how "the bad guys" and "good guys" constantly exchange roles. He's developing a play about the Donner Party tragedy.</p>
+
+                <p><strong>Erika Murray</strong> is a skilled weaver and designer who creates everything from textiles to innovative mixed-media art. Her work balances practicality with inventiveness.</p>
+
+                <p>The article concludes with recipes for an elegant dinner party, featuring Cold Plum Soup, Boeuf Braise with Spätzle, and Mousse au Chocolat.</p>
             </div>`,
-            size: 'small'
+            size: 'large'
         }
     ],
     '2-6': [
         {
-            id: 'farewell-canyon',
-            name: 'Farewell to a Canyon',
+            id: 'farewell-canyon-intro',
+            name: 'Introduction',
             type: 'text',
             extension: 'txt',
-                                panelSize: { width: 520, height: 560 },
+            panelSize: { width: 520, height: 440 },
             content: `<div class="panel-text">
                 <h2>Farewell to a Canyon</h2>
                 <p class="byline">Anonymous</p>
                 <p>This article documents the planned destruction of Glenwood Canyon in Colorado to make way for an Interstate highway.</p>
-                <p>Glenwood Canyon is described as a spectacular twelve-mile gorge carved by the Colorado River near Glenwood Springs. Its beauty once inspired the state legislature to ban billboards there, and even inspired the Vista Dome train design.</p>
-                <p>Highway officials planned to convert the narrow, winding canyon road into a four-lane interstate expressway, requiring blasting through cliffs and removing riverside vegetation.</p>
-                <p>The author argues that the existing road's curves provide "surprise views at every curve," and that an interstate would destroy cottonwoods, Russian olives, and other native vegetation.</p>
-                <blockquote>"We'd rather ruin a beautiful canyon" for minor savings per motorist.</blockquote>
+                <p>Glenwood Canyon is a spectacular twelve-mile gorge carved by the Colorado River near Glenwood Springs. Its beauty once inspired the state legislature to ban billboards there, and even inspired the Vista Dome train design.</p>
+                <p><em>Open the sections below for the full argument.</em></p>
             </div>`,
             size: 'medium'
+        },
+        {
+            id: 'farewell-canyon-plan',
+            name: 'The Highway Plan',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 500, height: 400 },
+            content: `<div class="panel-text">
+                <h3>The Highway Plan</h3>
+                <p>Highway officials planned to convert the narrow, winding canyon road into a four-lane interstate expressway, requiring blasting through cliffs and removing riverside vegetation.</p>
+                <p>The project would require moving millions of cubic yards of rock, destroying cottonwoods, Russian olives, and other native vegetation that shade the river.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'farewell-canyon-beauty',
+            name: 'What Will Be Lost',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 500, height: 420 },
+            content: `<div class="panel-text">
+                <h3>What Will Be Lost</h3>
+                <p>The author argues that the existing road's curves provide "surprise views at every curve"—a journey of revelation as each bend opens new vistas of river, cliff, and sky.</p>
+                <blockquote>"We'd rather ruin a beautiful canyon" for minor savings per motorist.</blockquote>
+                <p>Progress measured in minutes saved cannot account for beauty destroyed.</p>
+            </div>`,
+            size: 'small'
         }
     ],
     '2-7': [
         {
-            id: 'young-outs',
-            name: 'Film Conference',
+            id: 'young-outs-intro',
+            name: 'Introduction',
             type: 'text',
             extension: 'txt',
-                                panelSize: { width: 560, height: 640 },
+            panelSize: { width: 540, height: 440 },
             content: `<div class="panel-text">
                 <h2>The Young Outs vs. The Establishment</h2>
                 <p class="byline">17 excerpts from Aspen Film Conference papers</p>
-                <p>This collection presents excerpts from the Aspen Film Conference, examining tensions between established Hollywood and emerging young filmmakers.</p>
-                <h3>Notable Contributors:</h3>
-                <p><strong>Lionel Trilling</strong> (Critic): Warns that cinema risks becoming merely fashionable rather than truly challenging.</p>
-                <p><strong>Norman Corwin</strong> (Dramatist): Contrasts the artistic security of young filmmakers with the cautious Establishment constrained by financial fears.</p>
-                <p><strong>Robert Blumofe</strong> (United Artists VP): Defends the Establishment's position, explaining financial constraints.</p>
-                <p><strong>Jean Renoir</strong> (Director): Emphasizes flexibility during production and respect for actors' psychological fragility.</p>
-                <p><strong>Arthur Knight</strong> (Critic): Discusses how artistic innovation naturally provokes resistance but eventually becomes accepted.</p>
+                <p>This collection presents 17 voices from a pivotal 1960s debate about cinema's future, examining tensions between established Hollywood and emerging young filmmakers.</p>
+                <p>Contributors include Lionel Trilling, Stanley Hirsin, Abby Mann, Norman Corwin, Robert Blumofe, James Blue, Arthur Knight, John Burchard, David T. Bazelon, Robert Osborn, Albert & David Maysles, Jean Renoir, Carroll Baker, Eva Marie Saint, Dr. Karl Menninger, Jack Garfein, and Richard Dyer MacCann.</p>
+                <p><em>Open individual contributor panels below to read each perspective.</em></p>
             </div>`,
             size: 'medium'
+        },
+        {
+            id: 'young-outs-trilling',
+            name: 'Lionel Trilling',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 360 },
+            content: `<div class="panel-text">
+                <h3>Lionel Trilling</h3>
+                <p class="byline">Author, Critic</p>
+                <p>Argues that cinema remains uniquely constrained despite technical advancement, comparing it to the mythological figure Andromeda—potentially great but in chains due to commercial pressures.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'young-outs-hirsin',
+            name: 'Stanley Hirsin',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 360 },
+            content: `<div class="panel-text">
+                <h3>Stanley Hirsin</h3>
+                <p class="byline">Filmmaker</p>
+                <p>"The only progress that's going to come is when the old film makers realize that the young film makers just want to make good films."</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'young-outs-mann',
+            name: 'Abby Mann',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 360 },
+            content: `<div class="panel-text">
+                <h3>Abby Mann</h3>
+                <p class="byline">Screenwriter</p>
+                <p>"Do the things that you feel most deeply, because I think that's the best chance of it being done."</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'young-outs-corwin',
+            name: 'Norman Corwin',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 360 },
+            content: `<div class="panel-text">
+                <h3>Norman Corwin</h3>
+                <p class="byline">Author, Dramatist</p>
+                <p>Contrasts the Establishment's financial security with creative timidity against young filmmakers' resourcefulness and willingness to experiment despite limited budgets.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'young-outs-blumofe',
+            name: 'Robert Blumofe',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 360 },
+            content: `<div class="panel-text">
+                <h3>Robert Blumofe</h3>
+                <p class="byline">United Artists VP</p>
+                <p>Defends industry practices, explaining banking constraints and fiduciary obligations while acknowledging the need for emerging talent.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'young-outs-blue',
+            name: 'James Blue',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 360 },
+            content: `<div class="panel-text">
+                <h3>James Blue</h3>
+                <p class="byline">Filmmaker</p>
+                <p>Emphasizes that emerging creators need "a growing awareness on the part of the audience of what is being done and what is possible to be done in the film."</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'young-outs-knight',
+            name: 'Arthur Knight',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 360 },
+            content: `<div class="panel-text">
+                <h3>Arthur Knight</h3>
+                <p class="byline">Hollywood Museum Curator</p>
+                <p>Traces artistic evolution across mediums, noting that film provokes passionate responses, suggesting vitality in the medium's development.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'young-outs-burchard',
+            name: 'John Burchard',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 360 },
+            content: `<div class="panel-text">
+                <h3>John Burchard</h3>
+                <p class="byline">MIT Dean</p>
+                <p>Stresses that "art is a dialogue, not a monologue" and warns against innovation pursued merely for novelty's sake.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'young-outs-maysles',
+            name: 'Albert & David Maysles',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 380 },
+            content: `<div class="panel-text">
+                <h3>Albert & David Maysles</h3>
+                <p class="byline">Producer-Filmmakers</p>
+                <p><strong>Albert:</strong> "Without this kind of independence, you might just as well be selling insurance."</p>
+                <p><strong>David:</strong> Champions "Direct Cinema" as superior to traditional documentary, allowing audiences to draw their own conclusions.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'young-outs-renoir',
+            name: 'Jean Renoir',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 360 },
+            content: `<div class="panel-text">
+                <h3>Jean Renoir</h3>
+                <p class="byline">Director</p>
+                <p>Emphasizes flexibility within structure, cautioning about the psychological fragility of actors who "must be loved or die."</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'young-outs-baker',
+            name: 'Carroll Baker',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 360 },
+            content: `<div class="panel-text">
+                <h3>Carroll Baker</h3>
+                <p class="byline">Actress</p>
+                <p>Challenges assumptions about stars, highlighting the intensive work female performers undertake despite shorter career spans.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'young-outs-menninger',
+            name: 'Dr. Karl Menninger',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 360 },
+            content: `<div class="panel-text">
+                <h3>Dr. Karl Menninger</h3>
+                <p class="byline">Psychiatrist</p>
+                <p>"I think movies educate people, inform people, enlighten people, correct people's prejudices."</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'young-outs-garfein',
+            name: 'Jack Garfein',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 360 },
+            content: `<div class="panel-text">
+                <h3>Jack Garfein</h3>
+                <p class="byline">Producer-Director</p>
+                <p>Argues that beyond documentary realism, cinema requires poetic expression to convey profound human experiences.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'young-outs-maccann',
+            name: 'Richard Dyer MacCann',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 360 },
+            content: `<div class="panel-text">
+                <h3>Richard Dyer MacCann</h3>
+                <p class="byline">Critic, Teacher</p>
+                <p>Suggests film's frontier lies in poetry and revelation rather than additional information, serving humanity's highest aspirations.</p>
+            </div>`,
+            size: 'small'
         }
     ],
 
@@ -950,20 +1600,45 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
     ],
     '3-7': [
         {
-            id: 'rand-house',
-            name: 'The Rand House',
+            id: 'rand-house-intro',
+            name: 'Introduction',
             type: 'text',
             extension: 'txt',
-                                panelSize: { width: 520, height: 580 },
+            panelSize: { width: 520, height: 400 },
             content: `<div class="panel-text">
                 <h2>Homeward Bound: The Rand House</h2>
                 <p class="byline">by Bob Chamberlain</p>
                 <p>An interview with Chuck (32) and his Parisian wife Lydia (26) about building their own home near Aspen, Colorado, at the junction of Conundrum and Castle Creeks.</p>
-                <p>They used lodge pole pine beams from nearby forests and stones from local rock slides. Their philosophy emphasized natural materials—wood, glass, and stone—while avoiding plaster, paint, and plywood.</p>
-                <p>Neither had prior building experience. They spent one summer on the foundation and stone walls (over 7 feet tall), and another getting the roof installed.</p>
-                <p>The house includes a redwood bathroom, an unplanned sun porch, and a circular stairway. They furnished it with artifacts collected during world travels—Indian statuary, Moroccan brass, Afghan rugs.</p>
+                <p>Neither had prior building experience when they began. What they built became a testament to the counterculture's back-to-the-land dreams.</p>
+                <p><em>Open the sections below for the full story.</em></p>
             </div>`,
             size: 'medium'
+        },
+        {
+            id: 'rand-house-construction',
+            name: 'The Building Process',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 500, height: 420 },
+            content: `<div class="panel-text">
+                <h3>The Building Process</h3>
+                <p>They used lodge pole pine beams from nearby forests and stones from local rock slides. Their philosophy emphasized natural materials—wood, glass, and stone—while avoiding plaster, paint, and plywood.</p>
+                <p>One summer for the foundation and stone walls (over 7 feet tall). Another getting the roof installed. Years of finishing work between.</p>
+            </div>`,
+            size: 'small'
+        },
+        {
+            id: 'rand-house-interior',
+            name: 'The Interior',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 500, height: 420 },
+            content: `<div class="panel-text">
+                <h3>The Interior</h3>
+                <p>The house includes a redwood bathroom, an unplanned sun porch, and a circular stairway. They furnished it with artifacts collected during world travels—Indian statuary, Moroccan brass, Afghan rugs.</p>
+                <p>Every object tells a story; together they create a home unlike any other in the valley.</p>
+            </div>`,
+            size: 'small'
         }
     ],
     '3-8': [
@@ -1234,195 +1909,334 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             name: 'Ten Trip Ticket Book',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 520, height: 480 },
-            content: `<div class="panel-text">
-                <h2>Ten Trip Ticket Book</h2>
-                <p class="byline">Excerpts from 14 papers at the Berkeley Conference on LSD</p>
-                <p>Resembling a book of tickets, this publication presents excerpts from fourteen papers presented at the Berkeley Conference on LSD.</p>
-                <p>The "ticket book" format frames discussions about psychedelic experiences from scientific, therapeutic, anthropological, and philosophical perspectives.</p>
-                <p><em>Open individual tickets below to read each presentation.</em></p>
+            panelType: 'ticket-panel-type',
+            panelSize: { width: 480, height: 420 },
+            content: `<div class="ticket-panel">
+                <div class="ticket-header">
+                    <span class="ticket-number">Admit One</span>
+                    <span class="ticket-series">Berkeley LSD Conference</span>
+                </div>
+                <div class="ticket-title-block">
+                    <h1 class="ticket-title">Ten Trip Ticket Book</h1>
+                    <p class="ticket-byline">14 papers on the psychedelic experience</p>
+                </div>
+                <div class="ticket-body">
+                    <p>Resembling a book of tickets, this publication presents excerpts from fourteen papers presented at the Berkeley Conference on LSD.</p>
+                    <p>The "ticket book" format frames discussions about psychedelic experiences from scientific, therapeutic, anthropological, and philosophical perspectives.</p>
+                    <p><em>Tear off individual tickets below to read each presentation.</em></p>
+                </div>
+                <div class="ticket-footer">
+                    <span>No. 001-014</span>
+                    <span>Non-transferable</span>
+                </div>
             </div>`,
             size: 'medium'
         },
         {
             id: 'trip-blum',
-            name: 'Richard Blum - Users and Abusers',
+            name: 'Ticket 01: Richard Blum',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 400 },
-            content: `<div class="panel-text">
-                <h3>Users and Abusers of LSD</h3>
-                <p class="byline">by Richard Blum</p>
-                <p>A sociological examination of LSD use patterns, distinguishing between therapeutic, spiritual, and recreational contexts.</p>
+            panelType: 'ticket-panel-type',
+            panelSize: { width: 420, height: 360 },
+            content: `<div class="ticket-panel">
+                <div class="ticket-header">
+                    <span class="ticket-number">Ticket 01</span>
+                    <span class="ticket-series">Sociology</span>
+                </div>
+                <div class="ticket-title-block">
+                    <h1 class="ticket-title">Users and Abusers of LSD</h1>
+                    <p class="ticket-byline">Richard Blum</p>
+                </div>
+                <div class="ticket-body">
+                    <p>A sociological examination of LSD use patterns, distinguishing between therapeutic, spiritual, and recreational contexts.</p>
+                </div>
             </div>`,
             size: 'small'
         },
         {
             id: 'trip-usco',
-            name: 'USCO - We Are All One',
+            name: 'Ticket 02: USCO',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 400 },
-            content: `<div class="panel-text">
-                <h3>We Are All One</h3>
-                <p class="byline">by USCO</p>
-                <p>The artist collective USCO presents their vision of psychedelic consciousness as a path to universal unity and expanded awareness.</p>
+            panelType: 'ticket-panel-type',
+            panelSize: { width: 420, height: 360 },
+            content: `<div class="ticket-panel">
+                <div class="ticket-header">
+                    <span class="ticket-number">Ticket 02</span>
+                    <span class="ticket-series">Art Collective</span>
+                </div>
+                <div class="ticket-title-block">
+                    <h1 class="ticket-title">We Are All One</h1>
+                    <p class="ticket-byline">USCO</p>
+                </div>
+                <div class="ticket-body">
+                    <p>The artist collective USCO presents their vision of psychedelic consciousness as a path to universal unity and expanded awareness.</p>
+                </div>
             </div>`,
             size: 'small'
         },
         {
             id: 'trip-frosch',
-            name: 'William Frosch - Adverse Reactions',
+            name: 'Ticket 03: William Frosch',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 400 },
-            content: `<div class="panel-text">
-                <h3>Adverse Reactions to LSD</h3>
-                <p class="byline">by William Frosch</p>
-                <p>Medical analysis of negative psychological responses to LSD, including anxiety reactions and prolonged psychotic episodes.</p>
+            panelType: 'ticket-panel-type',
+            panelSize: { width: 420, height: 360 },
+            content: `<div class="ticket-panel">
+                <div class="ticket-header">
+                    <span class="ticket-number">Ticket 03</span>
+                    <span class="ticket-series">Medicine</span>
+                </div>
+                <div class="ticket-title-block">
+                    <h1 class="ticket-title">Adverse Reactions to LSD</h1>
+                    <p class="ticket-byline">William Frosch</p>
+                </div>
+                <div class="ticket-body">
+                    <p>Medical analysis of negative psychological responses to LSD, including anxiety reactions and prolonged psychotic episodes.</p>
+                </div>
             </div>`,
             size: 'small'
         },
         {
             id: 'trip-eckartsberg',
-            name: 'Rolf von Eckartsberg - Descriptive Approach',
+            name: 'Ticket 04: Rolf von Eckartsberg',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 400 },
-            content: `<div class="panel-text">
-                <h3>A Descriptive Approach to the Psychedelic Experience</h3>
-                <p class="byline">by Rolf von Eckartsberg</p>
-                <p>Phenomenological methodology for documenting and understanding altered states of consciousness.</p>
+            panelType: 'ticket-panel-type',
+            panelSize: { width: 420, height: 360 },
+            content: `<div class="ticket-panel">
+                <div class="ticket-header">
+                    <span class="ticket-number">Ticket 04</span>
+                    <span class="ticket-series">Phenomenology</span>
+                </div>
+                <div class="ticket-title-block">
+                    <h1 class="ticket-title">A Descriptive Approach</h1>
+                    <p class="ticket-byline">Rolf von Eckartsberg</p>
+                </div>
+                <div class="ticket-body">
+                    <p>Phenomenological methodology for documenting and understanding altered states of consciousness.</p>
+                </div>
             </div>`,
             size: 'small'
         },
         {
             id: 'trip-barron',
-            name: 'Frank Barron - Stability and Change',
+            name: 'Ticket 05: Frank Barron',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 400 },
-            content: `<div class="panel-text">
-                <h3>Stability and Change in Human Intelligence and Consciousness</h3>
-                <p class="byline">by Frank Barron</p>
-                <p>Psychological research on how psychedelics might affect cognitive function and creative potential.</p>
+            panelType: 'ticket-panel-type',
+            panelSize: { width: 420, height: 360 },
+            content: `<div class="ticket-panel">
+                <div class="ticket-header">
+                    <span class="ticket-number">Ticket 05</span>
+                    <span class="ticket-series">Psychology</span>
+                </div>
+                <div class="ticket-title-block">
+                    <h1 class="ticket-title">Stability and Change</h1>
+                    <p class="ticket-byline">Frank Barron</p>
+                </div>
+                <div class="ticket-body">
+                    <p>Psychological research on how psychedelics might affect cognitive function and creative potential.</p>
+                </div>
             </div>`,
             size: 'small'
         },
         {
             id: 'trip-lohman',
-            name: 'Joseph Lohman - Law Enforcement',
+            name: 'Ticket 06: Joseph Lohman',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 400 },
-            content: `<div class="panel-text">
-                <h3>LSD: Implications for Law Enforcement</h3>
-                <p class="byline">by Joseph D. Lohman</p>
-                <p>Analysis of the legal and policing challenges posed by psychedelic substances.</p>
+            panelType: 'ticket-panel-type',
+            panelSize: { width: 420, height: 360 },
+            content: `<div class="ticket-panel">
+                <div class="ticket-header">
+                    <span class="ticket-number">Ticket 06</span>
+                    <span class="ticket-series">Law</span>
+                </div>
+                <div class="ticket-title-block">
+                    <h1 class="ticket-title">Implications for Law Enforcement</h1>
+                    <p class="ticket-byline">Joseph D. Lohman</p>
+                </div>
+                <div class="ticket-body">
+                    <p>Analysis of the legal and policing challenges posed by psychedelic substances.</p>
+                </div>
             </div>`,
             size: 'small'
         },
         {
             id: 'trip-harner',
-            name: 'Michael Harner - Shamanism',
+            name: 'Ticket 07: Michael Harner',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 400 },
-            content: `<div class="panel-text">
-                <h3>The Role of Psychedelics in Shamanism, Witchcraft, and the Vision Quest</h3>
-                <p class="byline">by Michael Harner</p>
-                <p>Anthropological perspective on traditional use of consciousness-altering substances in indigenous cultures.</p>
+            panelType: 'ticket-panel-type',
+            panelSize: { width: 420, height: 360 },
+            content: `<div class="ticket-panel">
+                <div class="ticket-header">
+                    <span class="ticket-number">Ticket 07</span>
+                    <span class="ticket-series">Anthropology</span>
+                </div>
+                <div class="ticket-title-block">
+                    <h1 class="ticket-title">Shamanism & Vision Quest</h1>
+                    <p class="ticket-byline">Michael Harner</p>
+                </div>
+                <div class="ticket-body">
+                    <p>Anthropological perspective on traditional use of consciousness-altering substances in indigenous cultures.</p>
+                </div>
             </div>`,
             size: 'small'
         },
         {
             id: 'trip-alpert',
-            name: 'Richard Alpert - Conscious Living',
+            name: 'Ticket 08: Richard Alpert',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 400 },
-            content: `<div class="panel-text">
-                <h3>LSD and the Art of Conscious Living</h3>
-                <p class="byline">by Richard Alpert</p>
-                <p>Alpert (later Ram Dass) on integrating psychedelic insights into everyday spiritual practice.</p>
+            panelType: 'ticket-panel-type',
+            panelSize: { width: 420, height: 360 },
+            content: `<div class="ticket-panel">
+                <div class="ticket-header">
+                    <span class="ticket-number">Ticket 08</span>
+                    <span class="ticket-series">Spirituality</span>
+                </div>
+                <div class="ticket-title-block">
+                    <h1 class="ticket-title">The Art of Conscious Living</h1>
+                    <p class="ticket-byline">Richard Alpert</p>
+                </div>
+                <div class="ticket-body">
+                    <p>Alpert (later Ram Dass) on integrating psychedelic insights into everyday spiritual practice.</p>
+                </div>
             </div>`,
             size: 'small'
         },
         {
             id: 'trip-kast',
-            name: 'Eric Kast - Dying Patient',
+            name: 'Ticket 09: Eric Kast',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 400 },
-            content: `<div class="panel-text">
-                <h3>LSD and the Dying Patient</h3>
-                <p class="byline">by Eric Kast</p>
-                <p>Medical research on using LSD to help terminal patients overcome fear and find peace with mortality.</p>
+            panelType: 'ticket-panel-type',
+            panelSize: { width: 420, height: 360 },
+            content: `<div class="ticket-panel">
+                <div class="ticket-header">
+                    <span class="ticket-number">Ticket 09</span>
+                    <span class="ticket-series">Palliative Care</span>
+                </div>
+                <div class="ticket-title-block">
+                    <h1 class="ticket-title">LSD and the Dying Patient</h1>
+                    <p class="ticket-byline">Eric Kast</p>
+                </div>
+                <div class="ticket-body">
+                    <p>Medical research on using LSD to help terminal patients overcome fear and find peace with mortality.</p>
+                </div>
             </div>`,
             size: 'small'
         },
         {
             id: 'trip-hoffer',
-            name: 'Abram Hoffer - Alcoholism',
+            name: 'Ticket 10: Abram Hoffer',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 400 },
-            content: `<div class="panel-text">
-                <h3>LSD Therapy of Alcoholism</h3>
-                <p class="byline">by Abram Hoffer</p>
-                <p>Clinical research on psychedelic-assisted treatment for alcohol addiction.</p>
+            panelType: 'ticket-panel-type',
+            panelSize: { width: 420, height: 360 },
+            content: `<div class="ticket-panel">
+                <div class="ticket-header">
+                    <span class="ticket-number">Ticket 10</span>
+                    <span class="ticket-series">Addiction</span>
+                </div>
+                <div class="ticket-title-block">
+                    <h1 class="ticket-title">LSD Therapy of Alcoholism</h1>
+                    <p class="ticket-byline">Abram Hoffer</p>
+                </div>
+                <div class="ticket-body">
+                    <p>Clinical research on psychedelic-assisted treatment for alcohol addiction.</p>
+                </div>
             </div>`,
             size: 'small'
         },
         {
             id: 'trip-smith',
-            name: 'Huston Smith - Religious Experience',
+            name: 'Ticket 11: Huston Smith',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 400 },
-            content: `<div class="panel-text">
-                <h3>The Significance of Artificially Induced Religious Experience</h3>
-                <p class="byline">by Huston Smith</p>
-                <p>Philosopher of religion examines whether chemically induced mystical states have genuine spiritual validity.</p>
+            panelType: 'ticket-panel-type',
+            panelSize: { width: 420, height: 360 },
+            content: `<div class="ticket-panel">
+                <div class="ticket-header">
+                    <span class="ticket-number">Ticket 11</span>
+                    <span class="ticket-series">Philosophy</span>
+                </div>
+                <div class="ticket-title-block">
+                    <h1 class="ticket-title">Artificially Induced Religious Experience</h1>
+                    <p class="ticket-byline">Huston Smith</p>
+                </div>
+                <div class="ticket-body">
+                    <p>Philosopher of religion examines whether chemically induced mystical states have genuine spiritual validity.</p>
+                </div>
             </div>`,
             size: 'small'
         },
         {
             id: 'trip-naranjo',
-            name: 'Claudio Naranjo - Ibogaine',
+            name: 'Ticket 12: Claudio Naranjo',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 400 },
-            content: `<div class="panel-text">
-                <h3>Therapeutic Uses of Ibogaine</h3>
-                <p class="byline">by Claudio Naranjo</p>
-                <p>Research on ibogaine, an African psychedelic with potential therapeutic applications.</p>
+            panelType: 'ticket-panel-type',
+            panelSize: { width: 420, height: 360 },
+            content: `<div class="ticket-panel">
+                <div class="ticket-header">
+                    <span class="ticket-number">Ticket 12</span>
+                    <span class="ticket-series">Ethnobotany</span>
+                </div>
+                <div class="ticket-title-block">
+                    <h1 class="ticket-title">Therapeutic Uses of Ibogaine</h1>
+                    <p class="ticket-byline">Claudio Naranjo</p>
+                </div>
+                <div class="ticket-body">
+                    <p>Research on ibogaine, an African psychedelic with potential therapeutic applications.</p>
+                </div>
             </div>`,
             size: 'small'
         },
         {
             id: 'trip-lee',
-            name: 'Paul Lee - Myth About Drugs',
+            name: 'Ticket 13: Paul Lee',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 400 },
-            content: `<div class="panel-text">
-                <h3>The Myth About Psychedelic Drugs</h3>
-                <p class="byline">by Paul Lee</p>
-                <p>Philosophical critique of misconceptions surrounding psychedelics, using Homer's Odyssey as metaphor.</p>
+            panelType: 'ticket-panel-type',
+            panelSize: { width: 420, height: 360 },
+            content: `<div class="ticket-panel">
+                <div class="ticket-header">
+                    <span class="ticket-number">Ticket 13</span>
+                    <span class="ticket-series">Mythology</span>
+                </div>
+                <div class="ticket-title-block">
+                    <h1 class="ticket-title">The Myth About Psychedelic Drugs</h1>
+                    <p class="ticket-byline">Paul Lee</p>
+                </div>
+                <div class="ticket-body">
+                    <p>Philosophical critique of misconceptions surrounding psychedelics, using Homer's Odyssey as metaphor.</p>
+                </div>
             </div>`,
             size: 'small'
         },
         {
             id: 'trip-leary',
-            name: 'Timothy Leary - Molecular Revolution',
+            name: 'Ticket 14: Timothy Leary',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 400 },
-            content: `<div class="panel-text">
-                <h3>The Molecular Revolution</h3>
-                <p class="byline">by Timothy Leary</p>
-                <p>Leary's vision of psychedelics as catalysts for social and spiritual transformation at the molecular level.</p>
+            panelType: 'ticket-panel-type',
+            panelSize: { width: 420, height: 360 },
+            content: `<div class="ticket-panel">
+                <div class="ticket-header">
+                    <span class="ticket-number">Ticket 14</span>
+                    <span class="ticket-series">Revolution</span>
+                </div>
+                <div class="ticket-title-block">
+                    <h1 class="ticket-title">The Molecular Revolution</h1>
+                    <p class="ticket-byline">Timothy Leary</p>
+                </div>
+                <div class="ticket-body">
+                    <p>Leary's vision of psychedelics as catalysts for social and spiritual transformation at the molecular level.</p>
+                </div>
             </div>`,
             size: 'small'
         }
@@ -1433,12 +2247,20 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             name: 'Plastic Exploding Inevitable',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 520, height: 480 },
-            content: `<div class="panel-text">
-                <h2>The Plastic Exploding Inevitable</h2>
-                <p class="byline">Warhol Factory Underground Newspaper</p>
-                <p>A one-shot underground newspaper from the Warhol Factory, featuring essays, poetry, and commentary on experimental cinema, avant-garde theater, and counterculture politics.</p>
-                <p><em>Open individual articles below to read each contribution.</em></p>
+            panelType: 'newspaper-panel-type',
+            panelSize: { width: 500, height: 520 },
+            content: `<div class="newspaper-panel">
+                <div class="newspaper-masthead">
+                    <h1 class="newspaper-title">The Plastic Exploding Inevitable</h1>
+                    <p class="newspaper-subtitle">A Warhol Factory Underground Newspaper</p>
+                    <p class="newspaper-dateline">New York City • 1966</p>
+                </div>
+                <div class="newspaper-body">
+                    <p>A one-shot underground newspaper featuring curated writings on underground cinema, poetry, and avant-garde culture from the mid-1960s.</p>
+                    <p>Contributors include <strong>Ron Tavel</strong> on underground filmmakers (Kenneth Anger, Gregory Markopoulos, Stan Brakhage, Jack Smith, Bill Vehr, Andy Warhol), <strong>Jonas Mekas</strong> defending "Chelsea Girls," <strong>Allen Ginsberg</strong> on political engagement, <strong>Gerard Malanga</strong> surveying American poetry post-1960, and <strong>Patricia Oberhaus</strong> on a Bob Dylan performance.</p>
+                    <p>Features contributions from the <em>East Village Other</em> and <em>Berkeley Barb</em>, plus <strong>John Wilcock</strong> on underground aesthetics.</p>
+                    <p><em>Read individual articles below.</em></p>
+                </div>
             </div>`,
             size: 'medium'
         },
@@ -1447,11 +2269,15 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             name: 'Ronald Tavel - The Silver Scum',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 500, height: 440 },
-            content: `<div class="panel-text">
-                <h3>The Silver Scum</h3>
-                <p class="byline">by Ronald Tavel</p>
-                <p>Tavel's essay on underground cinema, analyzing the work of independent filmmakers including Kenneth Anger, Andy Warhol, Stan Brakhage, and Jack Smith.</p>
+            panelType: 'newspaper-panel-type',
+            panelSize: { width: 460, height: 400 },
+            content: `<div class="newspaper-panel">
+                <h2 class="newspaper-headline">The Silver Scum</h2>
+                <p class="newspaper-byline">by Ronald Tavel</p>
+                <div class="newspaper-body">
+                    <p>Tavel's essay on underground cinema, analyzing the work of independent filmmakers including Kenneth Anger, Andy Warhol, Stan Brakhage, and Jack Smith.</p>
+                    <p>The underground exists precisely because the mainstream cannot contain it—and does not wish to.</p>
+                </div>
             </div>`,
             size: 'medium'
         },
@@ -1460,11 +2286,15 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             name: 'Jonas Mekas - Terror and Desperation',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 500, height: 440 },
-            content: `<div class="panel-text">
-                <h3>The Terror and Desperation of Chelsea Girls Is a Holy Terror</h3>
-                <p class="byline">by Jonas Mekas</p>
-                <p>Film critic and avant-garde filmmaker Mekas defends Warhol's controversial "Chelsea Girls" as a groundbreaking work of underground cinema.</p>
+            panelType: 'newspaper-panel-type',
+            panelSize: { width: 460, height: 420 },
+            content: `<div class="newspaper-panel">
+                <h2 class="newspaper-headline">The Terror and Desperation of Chelsea Girls Is a Holy Terror</h2>
+                <p class="newspaper-byline">by Jonas Mekas</p>
+                <div class="newspaper-body">
+                    <p>Film critic and avant-garde filmmaker Mekas defends Warhol's controversial "Chelsea Girls" as a groundbreaking work of underground cinema.</p>
+                    <p>The film terrifies because it shows us ourselves—unedited, unscripted, unbearable.</p>
+                </div>
             </div>`,
             size: 'medium'
         },
@@ -1473,11 +2303,14 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             name: 'East Village Other - Slum Goddess',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 400 },
-            content: `<div class="panel-text">
-                <h3>Slum Goddess</h3>
-                <p class="byline">from East Village Other</p>
-                <p>A feature from the underground newspaper documenting the counterculture scene in New York's Lower East Side.</p>
+            panelType: 'newspaper-panel-type',
+            panelSize: { width: 440, height: 360 },
+            content: `<div class="newspaper-panel">
+                <h2 class="newspaper-headline">Slum Goddess</h2>
+                <p class="newspaper-byline">from East Village Other</p>
+                <div class="newspaper-body">
+                    <p>A feature from the underground newspaper documenting the counterculture scene in New York's Lower East Side.</p>
+                </div>
             </div>`,
             size: 'small'
         },
@@ -1486,11 +2319,14 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             name: 'Gerard Malanga - Hustling for Army',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 500, height: 440 },
-            content: `<div class="panel-text">
-                <h3>Hustling for Army Health Razor Blades & Bomb Drop Yuk Yuk</h3>
-                <p class="byline">by Gerard Malanga</p>
-                <p>Warhol's assistant and Factory regular surveys modern American poetry from 1945 onward, discussing the Black Mountain School, San Francisco poets, and the New York School.</p>
+            panelType: 'newspaper-panel-type',
+            panelSize: { width: 460, height: 420 },
+            content: `<div class="newspaper-panel">
+                <h2 class="newspaper-headline">Hustling for Army Health Razor Blades & Bomb Drop Yuk Yuk</h2>
+                <p class="newspaper-byline">by Gerard Malanga</p>
+                <div class="newspaper-body">
+                    <p>Warhol's assistant and Factory regular surveys modern American poetry from 1945 onward, discussing the Black Mountain School, San Francisco poets, and the New York School.</p>
+                </div>
             </div>`,
             size: 'medium'
         },
@@ -1499,11 +2335,14 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             name: 'Allen Ginsberg - Political Action',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 400 },
-            content: `<div class="panel-text">
-                <h3>Allen Ginsberg on Political Action</h3>
-                <p class="byline">from East Village Other</p>
-                <p>The Beat poet's thoughts on activism, poetry, and the role of art in social change.</p>
+            panelType: 'newspaper-panel-type',
+            panelSize: { width: 440, height: 360 },
+            content: `<div class="newspaper-panel">
+                <h2 class="newspaper-headline">Allen Ginsberg on Political Action</h2>
+                <p class="newspaper-byline">from East Village Other</p>
+                <div class="newspaper-body">
+                    <p>The Beat poet's thoughts on activism, poetry, and the role of art in social change.</p>
+                </div>
             </div>`,
             size: 'small'
         },
@@ -1512,11 +2351,14 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             name: 'Patricia Oberhaus - Bobby, Barbie and Ken',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 500, height: 440 },
-            content: `<div class="panel-text">
-                <h3>Bobby, and Barbie and Ken in the Cat's Pink Mouth</h3>
-                <p class="byline">by Patricia Oberhaus</p>
-                <p>A surrealist prose piece exploring consumer culture and American identity through iconic toy figures.</p>
+            panelType: 'newspaper-panel-type',
+            panelSize: { width: 460, height: 400 },
+            content: `<div class="newspaper-panel">
+                <h2 class="newspaper-headline">Bobby, and Barbie and Ken in the Cat's Pink Mouth</h2>
+                <p class="newspaper-byline">by Patricia Oberhaus</p>
+                <div class="newspaper-body">
+                    <p>A surrealist prose piece exploring consumer culture and American identity through iconic toy figures.</p>
+                </div>
             </div>`,
             size: 'medium'
         },
@@ -1525,11 +2367,14 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             name: 'John Wilcock - EVO Freakout',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 400 },
-            content: `<div class="panel-text">
-                <h3>EVO Freakout</h3>
-                <p class="byline">by John Wilcock</p>
-                <p>A report on the East Village Other's counterculture happenings and the underground press movement.</p>
+            panelType: 'newspaper-panel-type',
+            panelSize: { width: 440, height: 360 },
+            content: `<div class="newspaper-panel">
+                <h2 class="newspaper-headline">EVO Freakout</h2>
+                <p class="newspaper-byline">by John Wilcock</p>
+                <div class="newspaper-body">
+                    <p>A report on the East Village Other's counterculture happenings and the underground press movement.</p>
+                </div>
             </div>`,
             size: 'small'
         },
@@ -1538,11 +2383,14 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             name: 'LA Free Press - What Is Joint Art?',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 400 },
-            content: `<div class="panel-text">
-                <h3>What Is Joint Art?</h3>
-                <p class="byline">from LA Free Press</p>
-                <p>A manifesto on collaborative artistic creation from the Los Angeles underground press.</p>
+            panelType: 'newspaper-panel-type',
+            panelSize: { width: 440, height: 360 },
+            content: `<div class="newspaper-panel">
+                <h2 class="newspaper-headline">What Is Joint Art?</h2>
+                <p class="newspaper-byline">from LA Free Press</p>
+                <div class="newspaper-body">
+                    <p>A manifesto on collaborative artistic creation from the Los Angeles underground press.</p>
+                </div>
             </div>`,
             size: 'small'
         }

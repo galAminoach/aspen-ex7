@@ -101,6 +101,12 @@ function navigateToItem(itemNumber) {
     const item = items.find(i => i.number === currentIssueNumber);
     const issueTitle = item ? item.title.toUpperCase() : `ISSUE ${currentIssueNumber}`;
 
+    // Get item name from issueContents
+    const issueItems = issueContents[currentIssueNumber] || [];
+    const currentItem = issueItems.find(i => i.number === itemNumber);
+    const itemName = currentItem ? currentItem.title.replace(/<br>/g, ' ') : '';
+    const displayItemName = itemName ? `${itemNumber}. ${itemName}` : `Item ${itemNumber}`;
+
     // Add marker class to pane content
     const paneContent = document.getElementById('paneContent');
     if (paneContent) paneContent.classList.add('item-view-active');
@@ -111,7 +117,7 @@ function navigateToItem(itemNumber) {
             <span class="pane-breadcrumb-separator">›</span>
             <span class="pane-breadcrumb-item pane-breadcrumb-issue" id="navBreadcrumbIssue" title="Return to Issue">ISSUE ${currentIssueNumber} — ${issueTitle}</span>
             <span class="pane-breadcrumb-separator">›</span>
-            <span class="pane-breadcrumb-item active">ITEM ${itemNumber}</span>
+            <span class="pane-breadcrumb-item active">${displayItemName}</span>
         </span>
     `;
 
@@ -670,6 +676,12 @@ function displayFilesInColumnsMode(itemNumber, containerSelector) {
     const themeColor = theme ? theme.primaryColor : '#FF8C00';
     const themeSecondary = theme ? theme.secondaryColor : '#FFB400';
 
+    // Get item name from issueContents
+    const issueItems = issueContents[currentIssueNumber] || [];
+    const currentItem = issueItems.find(i => i.number === itemNumber);
+    const itemName = currentItem ? currentItem.title.replace(/<br>/g, ' ') : '';
+    const displayItemName = itemName ? `${itemNumber}. ${itemName}` : `Item ${itemNumber}`;
+
     const key = `${currentIssueNumber}-${itemNumber}`;
     const files = itemFiles[key];
     if (!files) return;
@@ -689,7 +701,7 @@ function displayFilesInColumnsMode(itemNumber, containerSelector) {
     const breadcrumb = document.createElement('div');
     breadcrumb.className = 'breadcrumb';
     breadcrumb.innerHTML = `
-        <span class="breadcrumb-item" onclick="clearFilesColumnView()">ITEM ${itemNumber}</span>
+        <span class="breadcrumb-item" onclick="clearFilesColumnView()">${displayItemName}</span>
         <span class="breadcrumb-separator">›</span>
         <span class="breadcrumb-item">FILES</span>
     `;

@@ -1,0 +1,246 @@
+/* ========================================
+   TICKET PANEL - Trip Ticket Book Style
+   For Issue 3 LSD Conference ticket book
+   Evokes perforated ticket stubs
+   ======================================== */
+
+/* === TICKET CONTAINER === */
+.ticket-panel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+}
+
+/* === TICKET HEADER === */
+.ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    border-bottom: 2px dashed currentColor;
+    margin-bottom: 16px;
+}
+
+.ticket-number {
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    opacity: 0.7;
+}
+
+.ticket-series {
+    font-family: 'Courier New', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.5;
+}
+
+/* === TICKET TITLE BLOCK === */
+.ticket-title-block {
+    text-align: center;
+    margin: 0 0 16px 0;
+    padding: 0 20px;
+}
+
+.ticket-title {
+    font-family: 'Archivo Black', 'Impact', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    margin: 0 0 8px 0;
+}
+
+.ticket-byline {
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    font-style: normal;
+    margin: 0;
+    letter-spacing: 0.05em;
+}
+
+/* === TICKET BODY === */
+.ticket-body {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    padding: 0 20px;
+    flex: 1;
+}
+
+.ticket-body p {
+    margin-bottom: 1em;
+}
+
+.ticket-body p:last-child {
+    margin-bottom: 0;
+}
+
+/* === TICKET FOOTER - Perforated edge === */
+.ticket-footer {
+    margin-top: 16px;
+    padding: 12px 20px;
+    border-top: 2px dashed currentColor;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Courier New', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    opacity: 0.6;
+}
+
+/* === TICKET STUB (detachable portion) === */
+.ticket-stub {
+    border-left: 2px dashed currentColor;
+    padding-left: 16px;
+    margin-left: 16px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.7rem;
+    text-align: right;
+}
+
+/* ========================================
+   FILE PANEL OVERRIDE - Ticket Style
+   ======================================== */
+
+.file-panel.ticket-panel-type {
+    border: none !important;
+    background: transparent !important;
+}
+
+.file-panel.ticket-panel-type > .panel-header {
+    background: #FFFEF5;
+    border: 2px solid currentColor;
+    border-bottom: none;
+    border-radius: 2px 2px 0 0;
+}
+
+.file-panel.ticket-panel-type > .panel-content {
+    background: #FFFEF5 !important;
+    border: 2px solid currentColor;
+    border-top: none;
+    border-radius: 0 0 2px 2px;
+    position: relative;
+}
+
+/* Perforated edge effect on left side */
+.file-panel.ticket-panel-type > .panel-content::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 24px;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 8px,
+            #FFFEF5 8px,
+            #FFFEF5 10px
+        ),
+        linear-gradient(
+            to right,
+            rgba(0,0,0,0.05) 0,
+            transparent 100%
+        );
+    border-right: 2px dashed currentColor;
+}
+
+/* ========================================
+   ISSUE 3 - POP ART TICKET STYLING
+   ======================================== */
+
+body.issue-3-active .file-panel.ticket-panel-type > .panel-header,
+.issue-3-view .file-panel.ticket-panel-type > .panel-header {
+    background: #FFE066;
+    border-color: #222222;
+    color: #222222;
+}
+
+body.issue-3-active .file-panel.ticket-panel-type > .panel-content,
+.issue-3-view .file-panel.ticket-panel-type > .panel-content {
+    background:
+        /* Subtle halftone pattern */
+        radial-gradient(circle at 2px 2px, rgba(0,0,0,0.03) 1px, transparent 1px),
+        linear-gradient(180deg, #FFFEF5 0%, #FFF9E6 100%) !important;
+    background-size: 4px 4px, 100% 100%;
+    border-color: #222222;
+    color: #222222;
+    box-shadow: 3px 3px 0 #222222;
+}
+
+body.issue-3-active .file-panel.ticket-panel-type > .panel-content::before,
+.issue-3-view .file-panel.ticket-panel-type > .panel-content::before {
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            #FFE066 0,
+            #FFE066 6px,
+            transparent 6px,
+            transparent 12px
+        );
+    border-right-color: #222222;
+}
+
+body.issue-3-active .ticket-header,
+.issue-3-view .ticket-header {
+    border-bottom-color: #222222;
+}
+
+body.issue-3-active .ticket-title,
+.issue-3-view .ticket-title {
+    color: #222222;
+}
+
+body.issue-3-active .ticket-footer,
+.issue-3-view .ticket-footer {
+    border-top-color: #222222;
+}
+
+body.issue-3-active .ticket-stub,
+.issue-3-view .ticket-stub {
+    border-left-color: #222222;
+}
+
+/* Hover effect */
+body.issue-3-active .file-panel.ticket-panel-type > .panel-content:hover,
+.issue-3-view .file-panel.ticket-panel-type > .panel-content:hover {
+    box-shadow: 4px 4px 0 #222222;
+    transform: translate(-1px, -1px);
+}
+
+/* Close button styling */
+body.issue-3-active .file-panel.ticket-panel-type .panel-control-btn.close,
+.issue-3-view .file-panel.ticket-panel-type .panel-control-btn.close {
+    background: #FF006E !important;
+    border: 2px solid #222222 !important;
+    width: 16px !important;
+    height: 16px !important;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 768px) {
+    .ticket-title {
+        font-size: 1.1rem;
+    }
+
+    .ticket-body {
+        font-size: 0.85rem;
+    }
+
+    .file-panel.ticket-panel-type > .panel-content::before {
+        width: 16px;
+    }
+}

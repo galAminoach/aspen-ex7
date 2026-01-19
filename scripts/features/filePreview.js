@@ -29,6 +29,12 @@ function displayFilesInIconView(itemNumber, containerSelector) {
         file.panelSize = panelSizeOptions[Math.floor(Math.random() * panelSizeOptions.length)];
     });
 
+    // Get item name from issueContents
+    const issueItems = issueContents[currentIssueNumber] || [];
+    const currentItem = issueItems.find(i => i.number === itemNumber);
+    const itemName = currentItem ? currentItem.title.replace(/<br>/g, ' ') : '';
+    const displayItemName = itemName ? `${itemNumber}. ${itemName}` : `Item ${itemNumber}`;
+
     // Update the pane title with breadcrumb navigation using current issue theme
     const paneTitle = document.getElementById('paneTitle');
     const theme = issueThemes[currentIssueNumber];
@@ -38,7 +44,7 @@ function displayFilesInIconView(itemNumber, containerSelector) {
     paneTitle.innerHTML = `<span style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease;" id="navBreadcrumb">
         <span style="color: var(--theme-primary, ${primaryColor}); opacity: 0.7;">ISSUE ${currentIssueNumber}</span>
         <span style="color: var(--theme-primary, ${primaryColor}); opacity: 0.4;">›</span>
-        <span style="color: var(--theme-primary, ${primaryColor});">ITEM ${itemNumber}</span>
+        <span style="color: var(--theme-primary, ${primaryColor});">${displayItemName}</span>
     </span>`;
 
     const breadcrumb = document.getElementById('navBreadcrumb');
