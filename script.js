@@ -5079,8 +5079,110 @@ function restoreIssueDescription() {
     }
 }
 
+// Calculate optimal position for description panel based on icon positions
+// Returns { left, top } for the panel position that avoids overlapping icons and views panel
+// Panel should be in a prominent, visible location with padding from all edges
+function calculateDescriptionPanelPosition(iconPositions, containerWidth, containerHeight, panelWidth = 480, panelHeight = 200) {
+    // Views panel is at top-right (right: 20px, top: 60px, approximately 180px wide)
+    const viewsPanelRight = 20;
+    const viewsPanelTop = 60;
+    const viewsPanelWidth = 180;
+    const viewsPanelHeight = 50;
+
+    // Generous padding from all edges for prominent placement
+    const edgePadding = 40;
+    const topPadding = 80; // Extra top padding to account for header
+
+    // Define candidate positions to try (in order of preference - prominent positions first)
+    const candidates = [
+        // Top-left (most prominent, default position)
+        { left: edgePadding, top: topPadding },
+        // Upper-middle-left (slightly lower but still prominent)
+        { left: edgePadding, top: topPadding + 60 },
+        // Middle-left (vertically centered on left side)
+        { left: edgePadding, top: Math.max(topPadding, (containerHeight - panelHeight) / 2 - 50) },
+        // Top-center (if there's space between left icons and views panel)
+        { left: (containerWidth - panelWidth) / 2, top: topPadding },
+        // Upper-right below views panel (still visible)
+        { left: containerWidth - panelWidth - edgePadding, top: viewsPanelTop + viewsPanelHeight + 30 },
+        // Lower-middle-left (last resort but still with padding)
+        { left: edgePadding, top: containerHeight - panelHeight - edgePadding - 60 },
+    ];
+
+    // Helper function to check if two rectangles overlap
+    function rectOverlap(r1, r2) {
+        return !(r1.right < r2.left ||
+                 r1.left > r2.right ||
+                 r1.bottom < r2.top ||
+                 r1.top > r2.bottom);
+    }
+
+    // Count how many icons overlap with a given panel position
+    function countOverlaps(panelPos) {
+        const panelRect = {
+            left: panelPos.left,
+            top: panelPos.top,
+            right: panelPos.left + panelWidth,
+            bottom: panelPos.top + panelHeight
+        };
+
+        // Check overlap with views panel (top-right)
+        const viewsRect = {
+            left: containerWidth - viewsPanelRight - viewsPanelWidth,
+            top: viewsPanelTop,
+            right: containerWidth - viewsPanelRight,
+            bottom: viewsPanelTop + viewsPanelHeight
+        };
+
+        let overlapCount = 0;
+
+        if (rectOverlap(panelRect, viewsRect)) {
+            overlapCount += 100; // Heavy penalty for overlapping views panel
+        }
+
+        // Check overlap with each icon
+        for (const icon of iconPositions) {
+            const iconRect = {
+                left: icon.left,
+                top: icon.top,
+                right: icon.left + icon.width,
+                bottom: icon.top + icon.height + 60 // Include label height
+            };
+
+            if (rectOverlap(panelRect, iconRect)) {
+                overlapCount += 1;
+            }
+        }
+
+        return overlapCount;
+    }
+
+    // Try each candidate position, prefer ones with no overlaps
+    let bestCandidate = candidates[0];
+    let bestOverlapCount = countOverlaps(candidates[0]);
+
+    for (const candidate of candidates) {
+        const overlapCount = countOverlaps(candidate);
+
+        // If we find a position with no overlaps, use it immediately
+        if (overlapCount === 0) {
+            return candidate;
+        }
+
+        // Otherwise track the best (least overlapping) position
+        if (overlapCount < bestOverlapCount) {
+            bestOverlapCount = overlapCount;
+            bestCandidate = candidate;
+        }
+    }
+
+    // Return the best candidate (least overlaps), prioritizing prominent positions
+    return bestCandidate;
+}
+
 // Issue Description Panel Functions
-function createIssueDescriptionPanel(issueNumber) {
+// positionConfig: { left, top } - optional custom position
+function createIssueDescriptionPanel(issueNumber, positionConfig = null) {
     // Remove existing panel if any
     const existingPanel = document.querySelector('.issue-description-panel');
     if (existingPanel) {
@@ -5106,6 +5208,12 @@ function createIssueDescriptionPanel(issueNumber) {
         <div class="resize-handle bottom"></div>
         <div class="resize-handle corner"><svg class="resize-grip-svg" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 1L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 6L6 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 11L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 15L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
     `;
+
+    // Apply custom position if provided
+    if (positionConfig && positionConfig.left !== undefined && positionConfig.top !== undefined) {
+        panel.style.left = positionConfig.left + 'px';
+        panel.style.top = positionConfig.top + 'px';
+    }
 
     // Add to floating panels container
     const container = document.getElementById('floatingPanelsContainer');
@@ -5142,7 +5250,8 @@ function closeIssueDescriptionPanel() {
 }
 
 // Main Desktop Description Panel
-function createMainDescriptionPanel() {
+// positionConfig: { left, top } - optional custom position
+function createMainDescriptionPanel(positionConfig = null) {
     // Remove existing panel if any
     const existingPanel = document.querySelector('.main-description-panel');
     if (existingPanel) {
@@ -5165,6 +5274,12 @@ function createMainDescriptionPanel() {
         <div class="resize-handle bottom"></div>
         <div class="resize-handle corner"><svg class="resize-grip-svg" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 1L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 6L6 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 11L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 15L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
     `;
+
+    // Apply custom position if provided
+    if (positionConfig && positionConfig.left !== undefined && positionConfig.top !== undefined) {
+        panel.style.left = positionConfig.left + 'px';
+        panel.style.top = positionConfig.top + 'px';
+    }
 
     // Add to floating panels container
     const container = document.getElementById('floatingPanelsContainer');
@@ -5660,6 +5775,36 @@ function initDesktop() {
     // 3. Some overlap is allowed to create a "messy desktop" feel
 
     const positions = generateRandomFolderPositions(items, containerWidth, containerHeight, scaleFactor);
+
+    // Pre-calculate all icon bounds for description panel positioning
+    const iconBounds = items.map((item, i) => {
+        const size = item.size * scaleFactor;
+        const aspectRatio = item.aspectRatio;
+        const iconWidth = size;
+        const iconHeight = size * aspectRatio;
+        const pos = positions[i];
+        const left = pos.x * containerWidth - iconWidth / 2;
+        const top = pos.y * containerHeight - iconHeight / 2;
+
+        return {
+            left: left,
+            top: top,
+            width: iconWidth,
+            height: iconHeight
+        };
+    });
+
+    // Calculate optimal position for the main description panel
+    const windowWidth = window.innerWidth;
+    const windowHeight = window.innerHeight;
+    const mainDescPanelPosition = calculateDescriptionPanelPosition(
+        iconBounds,
+        windowWidth,
+        windowHeight,
+        480, // panel width
+        200  // estimated panel height
+    );
+
     items.forEach((item, i) => {
         const folderItem = document.createElement('div');
         // Add issue-specific hover class for issues 1-10
@@ -5954,8 +6099,8 @@ function initDesktop() {
     // Create views panel on main desktop
     createViewsPanel();
 
-    // Create main description panel on desktop
-    createMainDescriptionPanel();
+    // Create main description panel on desktop with calculated position
+    createMainDescriptionPanel(mainDescPanelPosition);
 }
 
 // Select folder
@@ -6770,12 +6915,9 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
     // Show pane first
     pane.classList.add('active');
 
-    // Create the issue description panel
-    createIssueDescriptionPanel(issueNumber);
-
     // Views panel already exists on desktop - don't recreate it
 
-    // Wait for pane to render, then populate
+    // Wait for pane to render, then calculate positions and render everything together
     setTimeout(() => {
         const content = issueContents[issueNumber] || [];
         currentIssueItems = content; // Store for view mode switching
@@ -6903,6 +7045,44 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
         }
 
         const positions = generatePositions(content, rules);
+
+        // Pre-calculate icon bounds for description panel positioning
+        const iconBounds = content.map((item, i) => {
+            const baseSize = item.size || 100;
+            const size = baseSize * scaleFactor;
+            const aspectRatio = item.aspectRatio || 1;
+            const iconWidth = size;
+            const iconHeight = size * aspectRatio;
+
+            let left = positions[i].x - iconWidth / 2;
+            let top = positions[i].y - iconHeight / 2;
+
+            // Keep within bounds (same logic as below)
+            left = Math.max(paddingLeft, Math.min(containerWidth - iconWidth - paddingRight, left));
+            top = Math.max(paddingTop, Math.min(containerHeight - iconHeight - paddingBottom, top));
+
+            return {
+                left: left,
+                top: top,
+                width: iconWidth,
+                height: iconHeight
+            };
+        });
+
+        // Calculate optimal position for the description panel
+        // Use window dimensions for the floating panel container
+        const windowWidth = window.innerWidth;
+        const windowHeight = window.innerHeight;
+        const descPanelPosition = calculateDescriptionPanelPosition(
+            iconBounds,
+            windowWidth,
+            windowHeight,
+            480, // panel width
+            200  // estimated panel height
+        );
+
+        // Create the issue description panel with the calculated position
+        createIssueDescriptionPanel(issueNumber, descPanelPosition);
 
         content.forEach((item, i) => {
             const folderItem = document.createElement('div');

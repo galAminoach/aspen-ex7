@@ -311,6 +311,36 @@ function initDesktop() {
     // 3. Some overlap is allowed to create a "messy desktop" feel
 
     const positions = generateRandomFolderPositions(items, containerWidth, containerHeight, scaleFactor);
+
+    // Pre-calculate all icon bounds for description panel positioning
+    const iconBounds = items.map((item, i) => {
+        const size = item.size * scaleFactor;
+        const aspectRatio = item.aspectRatio;
+        const iconWidth = size;
+        const iconHeight = size * aspectRatio;
+        const pos = positions[i];
+        const left = pos.x * containerWidth - iconWidth / 2;
+        const top = pos.y * containerHeight - iconHeight / 2;
+
+        return {
+            left: left,
+            top: top,
+            width: iconWidth,
+            height: iconHeight
+        };
+    });
+
+    // Calculate optimal position for the main description panel
+    const windowWidth = window.innerWidth;
+    const windowHeight = window.innerHeight;
+    const mainDescPanelPosition = calculateDescriptionPanelPosition(
+        iconBounds,
+        windowWidth,
+        windowHeight,
+        480, // panel width
+        200  // estimated panel height
+    );
+
     items.forEach((item, i) => {
         const folderItem = document.createElement('div');
         // Add issue-specific hover class for issues 1-10
@@ -605,8 +635,8 @@ function initDesktop() {
     // Create views panel on main desktop
     createViewsPanel();
 
-    // Create main description panel on desktop
-    createMainDescriptionPanel();
+    // Create main description panel on desktop with calculated position
+    createMainDescriptionPanel(mainDescPanelPosition);
 }
 
 // Select folder

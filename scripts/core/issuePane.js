@@ -82,12 +82,9 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
     // Show pane first
     pane.classList.add('active');
 
-    // Create the issue description panel
-    createIssueDescriptionPanel(issueNumber);
-
     // Views panel already exists on desktop - don't recreate it
 
-    // Wait for pane to render, then populate
+    // Wait for pane to render, then calculate positions and render everything together
     setTimeout(() => {
         const content = issueContents[issueNumber] || [];
         currentIssueItems = content; // Store for view mode switching
@@ -215,6 +212,44 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
         }
 
         const positions = generatePositions(content, rules);
+
+        // Pre-calculate icon bounds for description panel positioning
+        const iconBounds = content.map((item, i) => {
+            const baseSize = item.size || 100;
+            const size = baseSize * scaleFactor;
+            const aspectRatio = item.aspectRatio || 1;
+            const iconWidth = size;
+            const iconHeight = size * aspectRatio;
+
+            let left = positions[i].x - iconWidth / 2;
+            let top = positions[i].y - iconHeight / 2;
+
+            // Keep within bounds (same logic as below)
+            left = Math.max(paddingLeft, Math.min(containerWidth - iconWidth - paddingRight, left));
+            top = Math.max(paddingTop, Math.min(containerHeight - iconHeight - paddingBottom, top));
+
+            return {
+                left: left,
+                top: top,
+                width: iconWidth,
+                height: iconHeight
+            };
+        });
+
+        // Calculate optimal position for the description panel
+        // Use window dimensions for the floating panel container
+        const windowWidth = window.innerWidth;
+        const windowHeight = window.innerHeight;
+        const descPanelPosition = calculateDescriptionPanelPosition(
+            iconBounds,
+            windowWidth,
+            windowHeight,
+            480, // panel width
+            200  // estimated panel height
+        );
+
+        // Create the issue description panel with the calculated position
+        createIssueDescriptionPanel(issueNumber, descPanelPosition);
 
         content.forEach((item, i) => {
             const folderItem = document.createElement('div');
