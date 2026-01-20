@@ -41,7 +41,7 @@
 /* === TEXT PANEL CONTENT AREA === */
 .file-panel:has(.panel-text) > .panel-content {
     min-height: auto;
-    padding: 0 20px 20px 20px;
+    padding: 16px 20px 20px 20px;
 }
 
 /* === PANEL TEXT CONTENT === */
@@ -55,6 +55,7 @@
 }
 
 .panel-text p {
+    line-height: 1.45;
     margin-bottom: 12px;
 }
 

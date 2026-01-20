@@ -3547,9 +3547,10 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
 <div class="form-body">
 
 <!-- LOGO STACK -->
-<div class="form-logo-stack">Aspen<br>&nbsp;&nbsp;spen<br>&nbsp;&nbsp;&nbsp;&nbsp;pen<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;en<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n</div>
-
-<div class="form-inline-title">ORDER FORM</div>
+<div class="form-title-block">
+<div class="form-logo-stack">ASPEN<br>SPEN<br>PEN<br>EN<br>N</div>
+<div class="form-title">ORDER FORM</div>
+</div>
 
 <!-- RATES SECTION -->
 <div class="form-rates-section">
@@ -3892,14 +3893,14 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
 <div class="form-checkbox-option">
 <label>
 <input type="checkbox">
-<span><strong>1 year</strong> (reg $16.00 at single-copy rates) for only <strong class="form-text">$12.95</strong> — you save $2.95</span>
+<span><strong>1 year</strong> (reg $16.00 at single-copy rates) for only <strong class="form-text-red">$12.95</strong> — you save $2.95</span>
 </label>
 </div>
 
 <div class="form-checkbox-option">
 <label>
 <input type="checkbox">
-<span><strong>2 years</strong> (reg $32.00 at single-copy rates) for only <strong class="form-text">$23.90</strong> — you save $8.10</span>
+<span><strong>2 years</strong> (reg $32.00 at single-copy rates) for only <strong class="form-text-red">$23.90</strong> — you save $8.10</span>
 </label>
 </div>
 </div>
@@ -3938,7 +3939,7 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
 
 <!-- GIFT SECTION -->
 <div class="form-gift-box">
-<div class="form-gift-label">★ ASPEN MAKES A WONDERFUL GIFT!</div>
+<div class="form-gift-label">ASPEN MAKES A WONDERFUL GIFT!</div>
 <p>— and you can save even more! Once you subscribe you are entitled to give ASPEN gift subscriptions at only $10.95. Enclose name(s) and address(es) of recipients on back of this form with remittance for each. We will send a handsome gift card in your name to announce your thoughtful gift.</p>
 <p>I wish to send <input type="text" class="form-fill-input small"> gift subscriptions.</p>
 </div>
