@@ -85,7 +85,7 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
     // Views panel already exists on desktop - don't recreate it
 
     // Wait for pane to render, then calculate positions and render everything together
-    setTimeout(() => {
+    requestAnimationFrame(() => {
         const content = issueContents[issueNumber] || [];
         currentIssueItems = content; // Store for view mode switching
         const container = document.getElementById('paneFoldersContainer');
@@ -114,31 +114,73 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
         const usableWidth = containerWidth - paddingLeft - paddingRight;
         const usableHeight = containerHeight - paddingTop - paddingBottom;
 
-        // Issue-specific layout RULES
-        // type: 'grid' = fixed neat grid, 'random' = random with spacing rules
-        // minDistanceFactor: how close items can be (lower = can overlap more)
+        // Issue-specific layout RULES - each issue has a unique composition method
+        // type: determines the compositional framework for randomization
+        // sizeMode: 'uniform-small' | 'uniform-medium' | 'uniform-large' | 'varied' | 'extreme-varied'
+        // sizeScale: multiplier for base size (default 1.0)
+        // sizeVariation: how much sizes can vary (0 = none, 1 = full range)
         const layoutRules = {
-            1: { type: 'grid' },  // Groundbreakers - neat iPhone-like grid
-            2: { type: 'random', minDistanceFactor: 1.2 },  // White Box - gallery spacing
-            3: { type: 'random', minDistanceFactor: 0.3 },  // Pop Art - tight, overlaps OK
-            4: { type: 'random', minDistanceFactor: 0.9 },  // McLuhan - moderate spacing
-            5: { type: 'random', minDistanceFactor: 1.5 },  // Minimalism - max space between
-            6: { type: 'random', minDistanceFactor: 0.5 },  // Performance - can be closer
-            7: { type: 'random', minDistanceFactor: 1.0 },  // British - refined spacing
-            8: { type: 'random', minDistanceFactor: 1.3 },  // Conceptual - document spacing
-            9: { type: 'random', minDistanceFactor: 0.4 },  // Psychedelic - organic, overlap
-            10: { type: 'random', minDistanceFactor: 1.1 }  // Japanese - harmonious spacing
+            1: { type: 'grid', sizeMode: 'uniform-small', sizeScale: 1.0 },  // Groundbreakers - neat uniform icons
+            2: { type: 'perimeter', minDistanceFactor: 1.0, sizeMode: 'uniform-medium', sizeScale: 1.0 },  // White Box - gallery, uniform
+            3: { type: 'explosion', minDistanceFactor: 0.3, sizeMode: 'extreme-varied', sizeScale: 1.2 },  // Pop Art - wild size differences
+            4: { type: 'diagonal', minDistanceFactor: 0.8, sizeMode: 'varied', sizeScale: 1.1 },  // McLuhan - moderate variety
+            5: { type: 'corners', minDistanceFactor: 1.8, sizeMode: 'uniform-large', sizeScale: 1.0 },  // Minimalism - big bold icons
+            6: { type: 'arc', minDistanceFactor: 0.6, sizeMode: 'varied', sizeScale: 1.1 },  // Performance - theatrical variety
+            7: { type: 'rows', minDistanceFactor: 0.9, sizeMode: 'uniform-medium', sizeScale: 1.0 },  // British - orderly uniform
+            8: { type: 'scattered', minDistanceFactor: 0.4, sizeMode: 'varied', sizeScale: 1.0 },  // Conceptual - document variety
+            9: { type: 'spiral', minDistanceFactor: 0.5, sizeMode: 'extreme-varied', sizeScale: 1.2 },  // Psychedelic - organic wild sizes
+            10: { type: 'asymmetric', minDistanceFactor: 1.0, sizeMode: 'uniform-medium', sizeScale: 1.0 }  // Japanese - harmonious uniform
         };
 
-        const rules = layoutRules[issueNumber] || { type: 'random', minDistanceFactor: 0.8 };
+        const rules = layoutRules[issueNumber] || { type: 'random', minDistanceFactor: 0.8, sizeMode: 'varied', sizeScale: 1.0 };
+
+        // Calculate item size based on rules
+        function calculateItemSize(baseSize, rules) {
+            const scale = rules.sizeScale || 1.0;
+            const mode = rules.sizeMode || 'varied';
+
+            switch (mode) {
+                case 'uniform-small':
+                    return 100 * scale * scaleFactor;
+                case 'uniform-medium':
+                    return 130 * scale * scaleFactor;
+                case 'uniform-large':
+                    return 170 * scale * scaleFactor;
+                case 'extreme-varied':
+                    // Some very small, some very large - dramatic contrast
+                    const extremeRandom = Math.random();
+                    if (extremeRandom < 0.25) return (70 + Math.random() * 40) * scale * scaleFactor;   // Small
+                    if (extremeRandom > 0.75) return (200 + Math.random() * 80) * scale * scaleFactor;  // Large
+                    return (120 + Math.random() * 50) * scale * scaleFactor; // Medium
+                case 'varied':
+                default:
+                    // Moderate variation around the base size
+                    return (baseSize * (0.8 + Math.random() * 0.5)) * scale * scaleFactor;
+            }
+        }
+
+        // Shuffle array using Fisher-Yates algorithm
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
 
         // Generate positions based on layout type
         function generatePositions(items, rules) {
-            const positions = [];
+            const positions = new Array(items.length);
             const numItems = items.length;
+            const centerX = paddingLeft + usableWidth / 2;
+            const centerY = paddingTop + usableHeight / 2;
+
+            // Create shuffled indices so items are randomly assigned to composition slots
+            const shuffledIndices = shuffleArray([...Array(numItems).keys()]);
 
             if (rules.type === 'grid') {
-                // Fixed neat grid (like iPhone)
+                // Fixed neat grid (like iPhone) - shuffle which item goes in which cell
                 const cols = Math.ceil(Math.sqrt(numItems * 1.2));
                 const rows = Math.ceil(numItems / cols);
                 const cellW = usableWidth / cols;
@@ -147,13 +189,188 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                 for (let i = 0; i < numItems; i++) {
                     const col = i % cols;
                     const row = Math.floor(i / cols);
-                    positions.push({
+                    // Use shuffled index to place items randomly in grid cells
+                    positions[shuffledIndices[i]] = {
                         x: paddingLeft + (col + 0.5) * cellW,
                         y: paddingTop + (row + 0.5) * cellH
+                    };
+                }
+            } else if (rules.type === 'perimeter') {
+                // Gallery walls - items distributed along the edges
+                const perimeterLength = 2 * usableWidth + 2 * usableHeight;
+                const spacing = perimeterLength / numItems;
+
+                for (let i = 0; i < numItems; i++) {
+                    let dist = (i * spacing) + (Math.random() - 0.5) * spacing * 0.4;
+                    dist = dist % perimeterLength;
+
+                    let x, y;
+                    if (dist < usableWidth) {
+                        // Top edge
+                        x = paddingLeft + dist + (Math.random() - 0.5) * 30;
+                        y = paddingTop + Math.random() * usableHeight * 0.15;
+                    } else if (dist < usableWidth + usableHeight) {
+                        // Right edge
+                        x = paddingLeft + usableWidth - Math.random() * usableWidth * 0.15;
+                        y = paddingTop + (dist - usableWidth) + (Math.random() - 0.5) * 30;
+                    } else if (dist < 2 * usableWidth + usableHeight) {
+                        // Bottom edge
+                        x = paddingLeft + usableWidth - (dist - usableWidth - usableHeight) + (Math.random() - 0.5) * 30;
+                        y = paddingTop + usableHeight - Math.random() * usableHeight * 0.15;
+                    } else {
+                        // Left edge
+                        x = paddingLeft + Math.random() * usableWidth * 0.15;
+                        y = paddingTop + usableHeight - (dist - 2 * usableWidth - usableHeight) + (Math.random() - 0.5) * 30;
+                    }
+                    positions[shuffledIndices[i]] = { x, y };
+                }
+            } else if (rules.type === 'explosion') {
+                // Burst from center - items radiate outward with random angles
+                for (let i = 0; i < numItems; i++) {
+                    const angle = (i / numItems) * Math.PI * 2 + (Math.random() - 0.5) * 0.8;
+                    const minRadius = Math.min(usableWidth, usableHeight) * 0.15;
+                    const maxRadius = Math.min(usableWidth, usableHeight) * 0.45;
+                    const radius = minRadius + Math.random() * (maxRadius - minRadius);
+
+                    positions[shuffledIndices[i]] = {
+                        x: centerX + Math.cos(angle) * radius * (usableWidth / usableHeight),
+                        y: centerY + Math.sin(angle) * radius
+                    };
+                }
+            } else if (rules.type === 'diagonal') {
+                // Diagonal cascade - items flow from top-left to bottom-right
+                for (let i = 0; i < numItems; i++) {
+                    const progress = i / (numItems - 1 || 1);
+                    const baseX = paddingLeft + progress * usableWidth;
+                    const baseY = paddingTop + progress * usableHeight;
+
+                    // Add perpendicular offset for variation
+                    const perpOffset = (Math.random() - 0.5) * usableWidth * 0.25;
+                    const angle = Math.atan2(usableHeight, usableWidth) + Math.PI / 2;
+
+                    positions[shuffledIndices[i]] = {
+                        x: baseX + Math.cos(angle) * perpOffset,
+                        y: baseY + Math.sin(angle) * perpOffset
+                    };
+                }
+            } else if (rules.type === 'corners') {
+                // Sparse corners - items gravitate toward corners with lots of space
+                const corners = [
+                    { x: paddingLeft + usableWidth * 0.15, y: paddingTop + usableHeight * 0.15 },
+                    { x: paddingLeft + usableWidth * 0.85, y: paddingTop + usableHeight * 0.15 },
+                    { x: paddingLeft + usableWidth * 0.15, y: paddingTop + usableHeight * 0.85 },
+                    { x: paddingLeft + usableWidth * 0.85, y: paddingTop + usableHeight * 0.85 }
+                ];
+
+                for (let i = 0; i < numItems; i++) {
+                    const corner = corners[i % 4];
+                    const spread = Math.min(usableWidth, usableHeight) * 0.2;
+
+                    positions[shuffledIndices[i]] = {
+                        x: corner.x + (Math.random() - 0.5) * spread,
+                        y: corner.y + (Math.random() - 0.5) * spread
+                    };
+                }
+            } else if (rules.type === 'arc') {
+                // Stage arrangement - horizontal spread with depth rows (like performers on stage)
+                const numRows = Math.min(3, Math.ceil(numItems / 4));
+                const rowSpacing = usableHeight / (numRows + 1);
+
+                for (let i = 0; i < numItems; i++) {
+                    const row = i % numRows;
+                    const itemsInRow = Math.ceil(numItems / numRows);
+                    const colInRow = Math.floor(i / numRows);
+                    const colSpacing = usableWidth / (itemsInRow + 1);
+
+                    // Stagger rows - back rows offset horizontally
+                    const rowOffset = (row % 2 === 1) ? colSpacing * 0.5 : 0;
+
+                    positions[shuffledIndices[i]] = {
+                        x: paddingLeft + colSpacing * (colInRow + 1) + rowOffset + (Math.random() - 0.5) * colSpacing * 0.3,
+                        y: paddingTop + rowSpacing * (row + 1) + (Math.random() - 0.5) * rowSpacing * 0.2
+                    };
+                }
+            } else if (rules.type === 'rows') {
+                // Horizontal rows with slight randomness
+                const numRows = Math.ceil(Math.sqrt(numItems * 0.6));
+                const itemsPerRow = Math.ceil(numItems / numRows);
+                const rowHeight = usableHeight / numRows;
+
+                for (let i = 0; i < numItems; i++) {
+                    const row = Math.floor(i / itemsPerRow);
+                    const col = i % itemsPerRow;
+                    const itemsInThisRow = Math.min(itemsPerRow, numItems - row * itemsPerRow);
+                    const colWidth = usableWidth / itemsInThisRow;
+
+                    positions[shuffledIndices[i]] = {
+                        x: paddingLeft + (col + 0.5) * colWidth + (Math.random() - 0.5) * colWidth * 0.3,
+                        y: paddingTop + (row + 0.5) * rowHeight + (Math.random() - 0.5) * rowHeight * 0.25
+                    };
+                }
+            } else if (rules.type === 'scattered') {
+                // Papers on desk - clustered groups with overlaps allowed
+                const numClusters = Math.ceil(numItems / 3);
+                const clusterCenters = [];
+
+                // Generate cluster centers
+                for (let c = 0; c < numClusters; c++) {
+                    clusterCenters.push({
+                        x: paddingLeft + usableWidth * 0.2 + Math.random() * usableWidth * 0.6,
+                        y: paddingTop + usableHeight * 0.2 + Math.random() * usableHeight * 0.6
                     });
                 }
+
+                for (let i = 0; i < numItems; i++) {
+                    const cluster = clusterCenters[i % numClusters];
+                    const spread = Math.min(usableWidth, usableHeight) * 0.15;
+
+                    positions[shuffledIndices[i]] = {
+                        x: cluster.x + (Math.random() - 0.5) * spread * 2,
+                        y: cluster.y + (Math.random() - 0.5) * spread * 2
+                    };
+                }
+            } else if (rules.type === 'spiral') {
+                // Organic spiral outward from center
+                const maxRadius = Math.min(usableWidth, usableHeight) * 0.45;
+                const spiralTurns = 1.5;
+
+                for (let i = 0; i < numItems; i++) {
+                    const progress = i / numItems;
+                    const angle = progress * Math.PI * 2 * spiralTurns + Math.random() * 0.5;
+                    const radius = progress * maxRadius + Math.random() * maxRadius * 0.15;
+
+                    positions[shuffledIndices[i]] = {
+                        x: centerX + Math.cos(angle) * radius * (usableWidth / usableHeight) * 0.9,
+                        y: centerY + Math.sin(angle) * radius
+                    };
+                }
+            } else if (rules.type === 'asymmetric') {
+                // Zen asymmetric balance - weighted to one side
+                const weightedSide = Math.random() < 0.5 ? 'left' : 'right';
+                const primaryZone = weightedSide === 'left' ? 0.65 : 0.35;
+
+                for (let i = 0; i < numItems; i++) {
+                    let x, y;
+                    if (i < numItems * 0.7) {
+                        // 70% of items in the weighted zone
+                        if (weightedSide === 'left') {
+                            x = paddingLeft + Math.random() * usableWidth * primaryZone;
+                        } else {
+                            x = paddingLeft + usableWidth * (1 - primaryZone) + Math.random() * usableWidth * primaryZone;
+                        }
+                    } else {
+                        // 30% of items as counterbalance on opposite side
+                        if (weightedSide === 'left') {
+                            x = paddingLeft + usableWidth * 0.7 + Math.random() * usableWidth * 0.3;
+                        } else {
+                            x = paddingLeft + Math.random() * usableWidth * 0.3;
+                        }
+                    }
+                    y = paddingTop + Math.random() * usableHeight;
+                    positions[shuffledIndices[i]] = { x, y };
+                }
             } else {
-                // Random positions with spacing rules
+                // Fallback: random positions with spacing rules
                 const placedItems = [];
                 const maxAttempts = 80;
 
@@ -196,7 +413,6 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                     }
 
                     if (!bestPos) {
-                        // Fallback: random position
                         bestPos = {
                             x: paddingLeft + Math.random() * usableWidth,
                             y: paddingTop + Math.random() * usableHeight
@@ -208,15 +424,54 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                 }
             }
 
+            // Apply collision avoidance pass for non-grid layouts
+            if (rules.type !== 'grid' && rules.minDistanceFactor) {
+                return applyCollisionAvoidance(positions, items, rules.minDistanceFactor);
+            }
+
             return positions;
         }
+
+        // Collision avoidance - single pass nudge for overlapping items
+        function applyCollisionAvoidance(positions, items, minDistanceFactor) {
+            const n = positions.length;
+            for (let i = 0; i < n; i++) {
+                const itemSize = (items[i].size || 100) * scaleFactor;
+                for (let j = i + 1; j < n; j++) {
+                    const otherSize = (items[j].size || 100) * scaleFactor;
+                    const dx = positions[j].x - positions[i].x;
+                    const dy = positions[j].y - positions[i].y;
+                    const distSq = dx * dx + dy * dy;
+                    const avgSize = (itemSize + otherSize) / 2;
+                    const minDist = avgSize * minDistanceFactor * 0.6;
+
+                    if (distSq < minDist * minDist && distSq > 0) {
+                        const dist = Math.sqrt(distSq);
+                        const overlap = (minDist - dist) / 2;
+                        const nx = dx / dist;
+                        const ny = dy / dist;
+
+                        positions[i].x -= nx * overlap * 0.5;
+                        positions[i].y -= ny * overlap * 0.5;
+                        positions[j].x += nx * overlap * 0.5;
+                        positions[j].y += ny * overlap * 0.5;
+                    }
+                }
+            }
+            return positions;
+        }
+
+        // Pre-calculate sizes for all items based on rules (so they're consistent)
+        const itemSizes = content.map((item) => {
+            const baseSize = item.size || 100;
+            return calculateItemSize(baseSize, rules);
+        });
 
         const positions = generatePositions(content, rules);
 
         // Pre-calculate icon bounds for description panel positioning
         const iconBounds = content.map((item, i) => {
-            const baseSize = item.size || 100;
-            const size = baseSize * scaleFactor;
+            const size = itemSizes[i];
             const aspectRatio = item.aspectRatio || 1;
             const iconWidth = size;
             const iconHeight = size * aspectRatio;
@@ -259,9 +514,8 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             folderItem.dataset.index = i;
             folderItem.dataset.imageUrl = item.imageUrl;
 
-            // Apply responsive scaling to folder size
-            const baseSize = item.size || 100;
-            const size = baseSize * scaleFactor;
+            // Use pre-calculated size from rules
+            const size = itemSizes[i];
             const aspectRatio = item.aspectRatio || 1;
             const iconWidth = size;
             const iconHeight = size * aspectRatio;
@@ -619,6 +873,6 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                 switchViewMode(currentViewMode);
             }, 50);
         }
-    }, 100);
+    });
 }
 
