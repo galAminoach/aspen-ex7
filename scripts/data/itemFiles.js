@@ -3140,9 +3140,10 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
 <div class="form-body">
 
 <!-- LOGO STACK -->
-<div class="form-logo-stack">Aspen<br>&nbsp;&nbsp;spen<br>&nbsp;&nbsp;&nbsp;&nbsp;pen<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;en<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n</div>
-
-<div class="form-inline-title">ORDER FORM</div>
+<div class="form-title-block">
+<div class="form-logo-stack">ASPEN<br>SPEN<br>PEN<br>EN<br>N</div>
+<div class="form-title">ORDER FORM</div>
+</div>
 
 <!-- RATES SECTION -->
 <div class="form-rates-section">
@@ -3392,7 +3393,7 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
 
 <!-- INTRO TEXT -->
 <div class="form-warning-box">
-<div class="form-warning-title">⚡ WOULD LIKE TO KNOW:</div>
+<div class="form-warning-title">WOULD LIKE TO KNOW:</div>
 <p>Aspen is developing multi-media kits for schools and colleges. If this is something you or an associate are interested in, please let us know.</p>
 </div>
 
@@ -3449,7 +3450,7 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
 
 <!-- FOOTER -->
 <div class="form-footer">
-<div class="form-mail-label">✂ MAIL TO:</div>
+<div class="form-mail-label">MAIL TO:</div>
 <div class="form-address">ASPEN Magazine · 333 Sixth Avenue · New York, N.Y. 10014</div>
 <div class="form-tagline">The Multi-Media Magazine · Aspen Records · Aspen Film Library</div>
 </div>
@@ -3531,14 +3532,14 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
 
 <!-- GIFT SECTION -->
 <div class="form-gift-box">
-<div class="form-gift-label">★ ASPEN MAKES A WONDERFUL GIFT!</div>
+<div class="form-gift-label">ASPEN MAKES A WONDERFUL GIFT!</div>
 <p>— and you can save even more! Once you subscribe you are entitled to give ASPEN gift subscriptions at only $10.95. Enclose name(s) and address(es) of recipients on back of this form with remittance for each. We will send a handsome gift card in your name to announce your thoughtful gift.</p>
 <p>I wish to send <input type="text" class="form-fill-input small"> gift subscriptions.</p>
 </div>
 
 <!-- FOOTER -->
 <div class="form-footer">
-<div class="form-mail-label">✂ MAIL THIS SPECIAL FORM WITH REMITTANCE TO:</div>
+<div class="form-mail-label">MAIL THIS SPECIAL FORM WITH REMITTANCE TO:</div>
 <div class="form-address">ASPEN, 333 Sixth Avenue, New York, N.Y. 10014</div>
 </div>
 

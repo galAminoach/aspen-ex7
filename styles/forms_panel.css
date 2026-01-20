@@ -106,32 +106,33 @@
 
 /* ========================================
    LOGO STACK - Cascading "Aspen"
-   Large, light weight, tight leading
+   Bold, tight leading
    ======================================== */
 .form-logo-stack {
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 24px;
-    font-weight: 400;
-    line-height: 0.85;
-    letter-spacing: -0.01em;
+    font-family: 'Inter', sans-serif;
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 0.82;
+    letter-spacing: -0.04em;
     color: #1a1a1a;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
 }
 
 /* ========================================
    SECTION TITLE - "ORDER FORM"
-   Small caps, tracked, ruled
+   Bold, tracked, ruled
    ======================================== */
 .form-inline-title {
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 10px;
-    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.12em;
     color: #1a1a1a;
-    margin-bottom: 24px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #1a1a1a;
+    margin-bottom: 28px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #1a1a1a;
 }
 
 /* ========================================
@@ -142,13 +143,13 @@
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin-bottom: 14px;
+    margin-bottom: 18px;
 }
 
 .form-rates-label {
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 13px;
-    font-weight: 400;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
     color: #1a1a1a;
     letter-spacing: 0.01em;
 }
@@ -160,18 +161,19 @@
 .form-rate-row {
     display: flex;
     justify-content: flex-end;
-    gap: 24px;
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 13px;
-    font-weight: 400;
+    gap: 28px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
     color: #1a1a1a;
     line-height: 1.6;
 }
 
 .form-rate-row span:last-child {
-    min-width: 48px;
+    min-width: 56px;
     text-align: right;
     font-variant-numeric: tabular-nums;
+    font-weight: 700;
 }
 
 /* ========================================
@@ -181,34 +183,34 @@
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 13px;
-    font-weight: 400;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
     color: #1a1a1a;
-    margin-bottom: 14px;
+    margin-bottom: 18px;
     line-height: 1.5;
 }
 
 .form-note-sub {
     display: block;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 400;
     color: #666666;
     font-style: italic;
-    margin-top: 2px;
+    margin-top: 4px;
 }
 
 /* ========================================
-   INFO TEXT - Italic helper text
+   INFO TEXT - Helper text
    ======================================== */
 .form-info-text {
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
     font-weight: 400;
     font-style: italic;
-    line-height: 1.55;
+    line-height: 1.6;
     color: #555555;
-    margin: 0 0 24px 0;
+    margin: 0 0 28px 0;
 }
 
 /* ========================================
@@ -217,12 +219,12 @@
 .form-inline-check-row {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 13px;
-    font-weight: 400;
+    gap: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
     color: #1a1a1a;
-    margin: 14px 0;
+    margin: 18px 0;
     flex-wrap: wrap;
     line-height: 1.4;
 }
@@ -230,14 +232,14 @@
 .form-inline-check-row label {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     cursor: pointer;
 }
 
 .form-inline-check-row input[type="checkbox"],
 .form-inline-check-row input[type="radio"] {
-    width: 12px;
-    height: 12px;
+    width: 18px;
+    height: 18px;
     margin: 0;
     accent-color: #1a1a1a;
     cursor: pointer;
@@ -264,8 +266,8 @@
 .form-fields-group {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin: 8px 0 16px 0;
+    gap: 16px;
+    margin: 12px 0 20px 0;
 }
 
 /* ========================================
@@ -275,33 +277,35 @@
     display: flex;
     flex-direction: row;
     align-items: baseline;
-    gap: 10px;
+    gap: 12px;
 }
 
 .form-field-label {
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 13px;
-    font-weight: 400;
-    color: #1a1a1a;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #555555;
     white-space: nowrap;
     flex-shrink: 0;
-    min-width: 54px;
+    min-width: 70px;
 }
 
 /* ========================================
    INPUT FIELDS
-   Clean, minimal, precise
+   Bold underline style
    ======================================== */
 .form-fill-input {
     flex: 1;
-    padding: 2px 0;
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 14px;
-    font-weight: 400;
+    padding: 8px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
     color: #1a1a1a;
     background: transparent;
     border: none;
-    border-bottom: 1px solid #1a1a1a;
+    border-bottom: 2px solid #1a1a1a;
     border-radius: 0;
     box-sizing: border-box;
     line-height: 1.4;
@@ -312,15 +316,15 @@
 }
 
 .form-fill-input::placeholder {
-    color: #c0c0c0;
-    font-style: italic;
+    color: #aaaaaa;
+    font-style: normal;
     font-weight: 400;
 }
 
 .form-input-short {
-    width: 56px;
-    border-bottom: 1px solid #1a1a1a;
-    padding: 2px 0;
+    width: 90px;
+    border-bottom: 2px solid #1a1a1a;
+    padding: 8px 4px;
     text-align: center;
     font-variant-numeric: tabular-nums;
 }
@@ -357,29 +361,30 @@
    GIFT BOX - Bordered section
    ======================================== */
 .form-gift-box {
-    margin: 16px 0;
-    padding: 14px 16px;
-    border: 1px solid #1a1a1a;
+    margin: 24px 0;
+    padding: 20px 22px;
+    border: 3px solid #1a1a1a;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 14px;
     box-sizing: border-box;
 }
 
 .form-gift-label {
-    font-family: 'EB Garamond', Georgia, serif;
+    font-family: 'Inter', sans-serif;
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
     color: #1a1a1a;
-    letter-spacing: 0.01em;
 }
 
 .form-gift-box .form-row-3col {
-    gap: 12px;
+    gap: 14px;
 }
 
 .form-gift-box .form-inline-check-row {
-    margin: 6px 0 0 0;
+    margin: 8px 0 0 0;
 }
 
 /* ========================================
@@ -388,16 +393,16 @@
 .form-payment-row {
     display: flex;
     align-items: baseline;
-    gap: 6px;
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 13px;
-    font-weight: 400;
+    gap: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
     color: #1a1a1a;
-    margin: 20px 0 18px 0;
+    margin: 24px 0 20px 0;
 }
 
 .form-note-italic {
-    font-size: 10px;
+    font-size: 12px;
     font-style: italic;
     font-weight: 400;
     color: #888888;
@@ -409,15 +414,15 @@
    FOOTER - Mailing address
    ======================================== */
 .form-footer {
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid #1a1a1a;
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 11px;
-    font-weight: 400;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 2px solid #1a1a1a;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
     color: #1a1a1a;
     text-align: center;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
 }
 
 /* ========================================
@@ -426,20 +431,20 @@
 .form-actions {
     display: flex;
     justify-content: flex-end;
-    gap: 10px;
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid #e0e0e0;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #cccccc;
 }
 
 .form-btn {
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 10px;
-    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
-    padding: 7px 14px;
-    border: 1px solid #1a1a1a;
+    letter-spacing: 0.1em;
+    padding: 10px 18px;
+    border: 2px solid #1a1a1a;
     background: transparent;
     color: #1a1a1a;
     cursor: pointer;
@@ -464,14 +469,14 @@
    SAVE STATUS
    ======================================== */
 .form-save-status {
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
     font-weight: 400;
     font-style: italic;
     color: #999999;
     text-align: right;
-    margin-top: 6px;
-    height: 14px;
+    margin-top: 8px;
+    height: 16px;
     opacity: 0;
     transition: opacity 0.25s ease;
 }
@@ -489,16 +494,20 @@
    ======================================== */
 @media (max-width: 768px) {
     .form-body {
-        padding: 0 22px 22px 22px;
+        padding: 0 20px 20px 20px;
     }
 
     .form-logo-stack {
-        font-size: 22px;
+        font-size: 44px;
+    }
+
+    .form-inline-title {
+        font-size: 12px;
     }
 
     .form-rates-section {
         flex-direction: column;
-        gap: 6px;
+        gap: 8px;
         align-items: flex-start;
     }
 
@@ -512,32 +521,36 @@
 
     .form-note-row {
         flex-direction: column;
-        gap: 2px;
+        gap: 4px;
         align-items: flex-start;
     }
 
     .form-row-3col {
         flex-direction: column;
-        gap: 0;
+        gap: 12px;
     }
 
     .form-inline-check-row {
         gap: 8px;
     }
+
+    .form-gift-box {
+        padding: 16px 18px;
+    }
 }
 
 @media (max-width: 480px) {
     .form-body {
-        padding: 0 18px 18px 18px;
+        padding: 0 16px 16px 16px;
     }
 
     .form-logo-stack {
-        font-size: 20px;
+        font-size: 36px;
     }
 
     .form-inline-title {
-        font-size: 9px;
-        letter-spacing: 0.16em;
+        font-size: 11px;
+        letter-spacing: 0.1em;
     }
 
     .form-rates-label,
@@ -545,11 +558,11 @@
     .form-note-row,
     .form-inline-check-row,
     .form-payment-row {
-        font-size: 13px;
+        font-size: 14px;
     }
 
     .form-info-text {
-        font-size: 12px;
+        font-size: 13px;
     }
 
     .form-fill-input {
@@ -563,6 +576,392 @@
     .form-btn {
         width: 100%;
         text-align: center;
+        padding: 12px 16px;
+    }
+
+    .form-gift-box {
+        padding: 14px 16px;
+    }
+}
+
+/* ========================================
+   ROUGH SUBSCRIPTION FORM STYLES
+   Bold sans-serif, prominent fields, underline inputs
+   ======================================== */
+
+/* === TITLE BLOCK === */
+.form-title-block {
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 3px solid #1a1a1a;
+}
+
+.form-title-block .form-logo-stack {
+    font-family: 'Inter', sans-serif;
+    font-size: 72px;
+    font-weight: 900;
+    line-height: 0.78;
+    letter-spacing: -0.06em;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+ 
+.form-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #1a1a1a;
+    margin: 0;
+    line-height: 1.1;
+    border: 4px solid #1a1a1a;
+    padding: 20px;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+/* === FORM NUMBER/ID === */
+.form-number {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: #666666;
+    margin-top: 12px;
+}
+
+/* === WARNING/HIGHLIGHT BOX === */
+.form-warning-box {
+    background: transparent;
+    color: #1a1a1a;
+    padding: 24px 28px;
+    margin-bottom: 32px;
+    border: 3px solid #1a1a1a;
+    border-left: 8px solid #1a1a1a;
+}
+
+.form-warning-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 14px;
+}
+
+.form-warning-box p {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* === CHECKBOX OPTIONS === */
+.form-checkbox-option {
+    margin-bottom: 16px;
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+.form-checkbox-option:last-of-type {
+    margin-bottom: 28px;
+}
+
+.form-checkbox-option label {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #1a1a1a;
+}
+
+.form-checkbox-option input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    accent-color: #1a1a1a;
+    cursor: pointer;
+}
+
+.form-checkbox-option span {
+    flex: 1;
+}
+
+/* Strong text in checkbox labels */
+.form-checkbox-option span > strong:first-child {
+    font-weight: 800;
+    font-size: 17px;
+}
+
+.form-checkbox-option span > strong.form-text {
+    font-weight: 800;
+    font-size: 17px;
+}
+
+/* Inline inputs within checkbox labels */
+.form-checkbox-option .form-fill-input.medium {
+    display: inline-block;
+    width: 160px;
+    padding: 4px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    border: none;
+    border-bottom: 2px solid #1a1a1a;
+    background: transparent;
+    margin: 0 6px;
+    vertical-align: baseline;
+}
+
+.form-checkbox-option .form-fill-input.medium:focus {
+    outline: none;
+    background: transparent;
+}
+
+/* === FORM SECTIONS === */
+.form-section {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid #1a1a1a;
+}
+
+.form-section:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.form-section-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #1a1a1a;
+    margin: 0 0 18px 0;
+    line-height: 1.3;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #cccccc;
+}
+
+/* === FORM FIELDS - Underline Style === */
+.form-panel .form-field {
+    margin-bottom: 20px;
+}
+
+.form-panel .form-field-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #555555;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.form-panel .form-fill-input {
+    width: 100%;
+    padding: 8px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: #1a1a1a;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #1a1a1a;
+    border-radius: 0;
+}
+
+.form-panel .form-fill-input:focus {
+    outline: none;
+    background: transparent;
+}
+
+.form-panel .form-fill-input::placeholder {
+    color: #aaaaaa;
+    font-style: normal;
+    font-weight: 400;
+}
+
+/* === FORM ROWS === */
+.form-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.form-row .form-field {
+    margin-bottom: 0;
+}
+
+.form-row .flex-1 {
+    flex: 1;
+}
+
+.form-row .flex-2 {
+    flex: 2;
+}
+
+/* === TEXT ACCENT === */
+.form-text {
+    color: #333333;
+    font-weight: 700;
+}
+
+/* === FORM INSTRUCTION TEXT === */
+.form-instruction {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #666666;
+    margin-bottom: 16px;
+    padding: 10px 12px;
+    background: #f0f0f0;
+    border-left: 3px solid #1a1a1a;
+}
+
+/* === GIFT BOX - Rough Form Style === */
+.form-panel .form-gift-box {
+    margin: 28px 0;
+    padding: 20px 24px;
+    border: 3px solid #1a1a1a;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-sizing: border-box;
+}
+
+.form-panel .form-gift-box > strong,
+.form-panel .form-gift-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    color: #1a1a1a;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.form-panel .form-gift-box p {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #1a1a1a;
+    margin: 0 0 12px 0;
+}
+
+/* === FORM FOOTER - Bold Style === */
+.form-panel .form-footer {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 3px solid #1a1a1a;
+    text-align: center;
+}
+
+.form-mail-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: #555555;
+    margin-bottom: 12px;
+}
+
+.form-address {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+    letter-spacing: 0.01em;
+}
+
+.form-tagline {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: #888888;
+    margin-top: 8px;
+}
+
+/* === RESPONSIVE FOR ROUGH FORM === */
+@media (max-width: 768px) {
+    .form-title-block .form-logo-stack {
+        font-size: 56px;
+    }
+
+    .form-title {
+        font-size: 22px;
         padding: 10px 14px;
+    }
+
+    .form-warning-title {
+        font-size: 18px;
+    }
+
+    .form-warning-box p {
+        font-size: 15px;
+    }
+
+    .form-checkbox-option label {
+        font-size: 15px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .form-row .form-field {
+        margin-bottom: 20px;
+    }
+
+    .form-panel .form-gift-box {
+        padding: 16px 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-title-block .form-logo-stack {
+        font-size: 48px;
+    }
+
+    .form-title {
+        font-size: 18px;
+        padding: 8px 12px;
+    }
+
+    .form-section-title {
+        font-size: 13px;
+    }
+
+    .form-checkbox-option .form-fill-input.medium {
+        width: 120px;
+    }
+
+    .form-panel .form-gift-box {
+        padding: 14px 16px;
+    }
+
+    .form-panel .form-gift-box p {
+        font-size: 14px;
     }
 }
