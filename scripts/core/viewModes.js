@@ -855,18 +855,30 @@ function reorganizeAsList(container, isMainDesktop) {
         }
 
         // Create arrow for tree view (only in Issue Pane)
+        // Simple chevron style matching the X close button aesthetic
         if (!isMainDesktop) {
             const arrow = document.createElement('div');
             arrow.className = 'folder-arrow';
-            arrow.innerHTML = '▶'; // Will be styled/replaced by CSS
             arrow.style.cssText = `
-                font-size: 0.8rem;
-                width: 20px;
+                width: 16px;
+                height: 16px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 transition: transform 0.2s ease;
-                opacity: 0.7;
+                position: relative;
+            `;
+            // Create chevron with two lines (like > shape)
+            arrow.innerHTML = `
+                <span style="
+                    display: block;
+                    width: 6px;
+                    height: 6px;
+                    border-right: 2px solid currentColor;
+                    border-bottom: 2px solid currentColor;
+                    transform: rotate(-45deg);
+                    opacity: 0.7;
+                "></span>
             `;
             listItem.appendChild(arrow);
         }
@@ -1024,7 +1036,8 @@ function reorganizeAsList(container, isMainDesktop) {
     console.log('List reorganization complete');
 }
 
-// Tree View Toggle Function
+// Accordion Panel Toggle Function for List View
+// Shows file tree first, then clicking a file opens ONE full-width panel below it
 function toggleListExpansion(itemRow, itemNumber, issueNumber) {
     const container = itemRow.parentNode;
     const nextSibling = itemRow.nextElementSibling;
@@ -1042,15 +1055,28 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber) {
             nextSibling.style.opacity = '0';
             setTimeout(() => {
                 if (nextSibling.parentNode) nextSibling.parentNode.removeChild(nextSibling);
-            }, 300); // Match CSS transition
+            }, 300);
         }
     } else {
-        // Expand
-        // Close other open trees if desired? For now, let's allow multiple open.
+        // Expand - show file tree list
+        // Close other expanded items first
+        container.querySelectorAll('.folder-item.expanded').forEach(expandedItem => {
+            if (expandedItem !== itemRow) {
+                expandedItem.classList.remove('expanded');
+                const siblingTree = expandedItem.nextElementSibling;
+                if (siblingTree && siblingTree.classList.contains('file-list-tree')) {
+                    siblingTree.style.maxHeight = '0px';
+                    siblingTree.style.opacity = '0';
+                    setTimeout(() => {
+                        if (siblingTree.parentNode) siblingTree.parentNode.removeChild(siblingTree);
+                    }, 300);
+                }
+            }
+        });
 
         itemRow.classList.add('expanded');
 
-        // Create file list container
+        // Create file list tree container
         const fileList = document.createElement('div');
         fileList.className = 'file-list-tree';
         fileList.style.cssText = `
@@ -1058,22 +1084,22 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber) {
             opacity: 0;
             overflow: hidden;
             transition: max-height 0.3s ease, opacity 0.3s ease;
-            margin-left: 36px; /* Indent under arrow/icon */
-            padding-left: 10px;
-            border-left: 2px solid ${themeColor}44; /* Tree line vertical */
         `;
 
         const key = `${issueNumber}-${itemNumber}`;
         const files = itemFiles[key] || [];
 
         files.forEach((file, index) => {
+            // Create file row (clickable to open panel)
             const fileRow = document.createElement('div');
             fileRow.className = 'tree-file-item';
+            fileRow.dataset.fileId = file.id;
+            fileRow.dataset.fileIndex = index;
             fileRow.style.cssText = `
                 display: flex;
                 align-items: center;
                 gap: 10px;
-                padding: 8px 12px;
+                padding: 8px 0;
                 cursor: pointer;
                 position: relative;
                 color: ${themeColor};
@@ -1082,27 +1108,30 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber) {
                 transition: background 0.2s;
             `;
 
-            // Horizontal tree line connector
-            const connector = document.createElement('div');
-            connector.className = 'tree-connector';
-            connector.style.cssText = `
-                position: absolute;
-                left: -12px;
-                top: 50%;
-                width: 10px;
-                height: 2px;
-                background: ${themeColor}44;
+            // Chevron arrow (same style as item arrows)
+            const arrow = document.createElement('div');
+            arrow.className = 'file-arrow';
+            arrow.style.cssText = `
+                width: 16px;
+                height: 16px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: transform 0.2s ease;
+                flex-shrink: 0;
             `;
-            fileRow.appendChild(connector);
-
-            // File Icon
-            const iconChar = getFileIconChar(file.type);
-            const iconEl = document.createElement('div');
-            iconEl.textContent = iconChar;
-            iconEl.style.width = '20px';
-            iconEl.style.textAlign = 'center';
-            iconEl.style.opacity = '0.7';
-            fileRow.appendChild(iconEl);
+            arrow.innerHTML = `
+                <span style="
+                    display: block;
+                    width: 5px;
+                    height: 5px;
+                    border-right: 1.5px solid currentColor;
+                    border-bottom: 1.5px solid currentColor;
+                    transform: rotate(-45deg);
+                    opacity: 0.7;
+                "></span>
+            `;
+            fileRow.appendChild(arrow);
 
             // File Name
             const nameEl = document.createElement('div');
@@ -1110,22 +1139,20 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber) {
             nameEl.style.flex = '1';
             fileRow.appendChild(nameEl);
 
-            // Events
+            // Hover effects
             fileRow.addEventListener('mouseover', () => {
                 fileRow.style.background = 'rgba(255, 255, 255, 0.1)';
             });
             fileRow.addEventListener('mouseout', () => {
-                fileRow.style.background = 'transparent';
+                if (!fileRow.classList.contains('panel-open')) {
+                    fileRow.style.background = 'transparent';
+                }
             });
+
+            // Click to open accordion panel below this file row
             fileRow.addEventListener('click', (e) => {
                 e.stopPropagation();
-                console.log('File clicked:', file.name, itemNumber, file.id);
-                // Open file logic
-                if (typeof openFileWithSize === 'function') {
-                    openFileWithSize(itemNumber, file.id, file.size);
-                } else {
-                    console.error('openFileWithSize is not defined');
-                }
+                openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileList);
             });
 
             fileList.appendChild(fileRow);
@@ -1139,18 +1166,135 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber) {
         }
 
         // Trigger animation
-        // Trigger animation
         requestAnimationFrame(() => {
-            // Use scrollHeight for accurate height calculation instead of estimation
             fileList.style.maxHeight = fileList.scrollHeight + 'px';
             fileList.style.opacity = '1';
-
-            // If height changes dynamically (e.g. images loading), we might need to update this,
-            // but for now scrollHeight is much better than a fixed estimate.
-            // Also ensure parent doesn't constrain it
             fileList.style.position = 'relative';
+
+            // After animation completes, remove max-height so panels can expand
+            setTimeout(() => {
+                fileList.style.maxHeight = 'none';
+                fileList.style.overflow = 'visible';
+            }, 350);
         });
     }
+}
+
+// Open a single full-width accordion panel below a file row
+function openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileListContainer) {
+    const theme = issueThemes[issueNumber];
+    const themeColor = theme ? theme.primaryColor : '#FF8C00';
+    const themeBg = theme ? (theme.bgColor || '#FFFFFF') : '#FFFFFF';
+    const themeBorder = theme ? theme.borderColor || themeColor : '#000000';
+
+    // Check if this row already has a panel open (toggle behavior)
+    const isAlreadyOpen = fileRow.classList.contains('panel-open');
+
+    // Close any existing open panel first
+    const existingPanel = fileListContainer.querySelector('.accordion-panel');
+    const existingOpenRow = fileListContainer.querySelector('.tree-file-item.panel-open');
+
+    if (existingPanel) {
+        existingPanel.style.maxHeight = '0px';
+        existingPanel.style.opacity = '0';
+        setTimeout(() => {
+            if (existingPanel.parentNode) existingPanel.remove();
+        }, 300);
+    }
+    if (existingOpenRow) {
+        existingOpenRow.classList.remove('panel-open');
+        existingOpenRow.style.background = 'transparent';
+    }
+
+    // If clicking the same file that was open, just close it (don't reopen)
+    if (isAlreadyOpen) {
+        return;
+    }
+
+    // Mark this row as having panel open
+    fileRow.classList.add('panel-open');
+    fileRow.style.background = 'rgba(255, 255, 255, 0.15)';
+
+    // Create the accordion panel
+    const panel = document.createElement('div');
+    panel.className = `accordion-panel ${file.panelType || ''}`;
+    panel.dataset.fileId = file.id;
+    panel.dataset.itemNumber = itemNumber;
+
+    // Generate content based on file type
+    let contentHTML = '';
+
+    if (file.type === 'image' && file.url) {
+        contentHTML = `
+            <img src="${file.url}" class="panel-image" alt="${file.name}" style="width: 100%; height: auto; object-fit: cover; display: block;">
+            ${file.caption ? `<div class="panel-image-caption">${file.caption}</div>` : ''}
+            ${file.content ? file.content : ''}
+        `;
+    } else if (file.type === 'text' || (file.content && !file.url)) {
+        const textContent = file.content || `[Text file: ${file.name}]`;
+        const hasWrapper = file.panelType || (file.content && file.content.includes('panel-text'));
+        contentHTML = hasWrapper ? textContent : `<div class="panel-text">${textContent}</div>`;
+    } else if (file.type === 'audio' || (file.name && file.name.match(/\.(mp3|wav|aac|flac|ogg)$/i))) {
+        const bars = Array(8).fill(0).map((_, i) =>
+            `<div class="audio-bar" style="animation-delay: ${i * 0.05}s;"></div>`
+        ).join('');
+        contentHTML = `<div class="audio-waveform" style="display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 60px; padding: 20px;">${bars}</div>`;
+    } else if (file.type === 'video' || (file.name && file.name.match(/\.(mp4|avi|mov|mkv|webm)$/i))) {
+        contentHTML = `<div class="panel-video" style="display: flex; align-items: center; justify-content: center; font-size: 48px; padding: 40px;">▶</div>`;
+    } else if (file.name && file.name.match(/\.pdf$/i)) {
+        contentHTML = `<div class="panel-pdf" style="display: flex; align-items: center; justify-content: center; font-size: 48px; padding: 40px;">📄</div>`;
+    }
+
+    // Build panel HTML - just content, no header
+    panel.innerHTML = `
+        <div class="panel-content">
+            ${contentHTML}
+        </div>
+    `;
+
+    // Style for full-width, animated entrance - no extra margins/padding
+    panel.style.cssText = `
+        width: 100%;
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        background: ${themeBg};
+        border: 3px solid ${themeBorder};
+        border-radius: 0px;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+        display: flex;
+        flex-direction: column;
+        margin-top: 8px;
+        margin-bottom: 8px;
+        transition: max-height 0.4s ease, opacity 0.3s ease;
+        position: relative;
+        z-index: 10;
+    `;
+
+    // Insert panel after the file row
+    const nextFileRow = fileRow.nextElementSibling;
+    if (nextFileRow) {
+        fileListContainer.insertBefore(panel, nextFileRow);
+    } else {
+        fileListContainer.appendChild(panel);
+    }
+
+    // Animate open
+    requestAnimationFrame(() => {
+        // Set initial height for animation
+        panel.style.maxHeight = '2000px'; // Large enough for any content
+        panel.style.opacity = '1';
+
+        // After animation, allow natural height and update file list height
+        setTimeout(() => {
+            panel.style.maxHeight = 'none';
+            panel.style.overflow = 'visible';
+
+            // Update parent file list to accommodate panel
+            fileListContainer.style.maxHeight = 'none';
+            fileListContainer.style.overflow = 'visible';
+        }, 400);
+    });
 }
 
 function getFileIconChar(type) {

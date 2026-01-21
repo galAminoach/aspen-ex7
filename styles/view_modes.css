@@ -392,7 +392,179 @@ body.views-panel-active .view-mode-container {
     display: none;
 }
 
+/* === ACCORDION PANELS (List View Inline Panels) === */
+/* Full-width panel that opens below a file row in tree view */
 
+/* Accordion panel - full width, styled like floating panels */
+.accordion-panel {
+    width: 100%;
+    min-height: 150px;
+    background: var(--theme-bg, #FFFFFF);
+    border: 3px solid var(--theme-primary, #000000);
+    border-radius: 0px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15),
+                0 2px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    margin: 8px 0;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+}
+
+/* File row with open panel */
+.tree-file-item.panel-open {
+    background: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Rotate file arrow when panel is open */
+.tree-file-item.panel-open .file-arrow {
+    transform: rotate(90deg);
+}
+
+/* Accordion panel header - matches floating panel style */
+.accordion-panel .panel-header {
+    padding: 8px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: default;
+    user-select: none;
+    border-bottom: 3px solid var(--theme-primary, #000000);
+    background: var(--theme-bg, #FFFFFF);
+}
+
+.accordion-panel .panel-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.accordion-panel .panel-control-btn {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2.5px solid #222222;
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.accordion-panel .panel-control-btn.close::before,
+.accordion-panel .panel-control-btn.close::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 1.5px;
+    background: #222222;
+    top: 50%;
+    left: 50%;
+}
+
+.accordion-panel .panel-control-btn.close::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.accordion-panel .panel-control-btn.close::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.accordion-panel .panel-control-btn:hover {
+    border-color: #000;
+}
+
+.accordion-panel .panel-control-btn:hover::before,
+.accordion-panel .panel-control-btn:hover::after {
+    background: #000;
+}
+
+.accordion-panel .panel-header-name {
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+/* Accordion panel content */
+.accordion-panel .panel-content {
+    padding: 20px 40px;
+    overflow-y: visible;
+    overflow-x: hidden;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: stretch;
+    justify-content: flex-start;
+    min-height: 100px;
+}
+
+/* Image panels - no padding */
+.accordion-panel .panel-content:has(.panel-image) {
+    padding: 0;
+    gap: 0;
+}
+
+.accordion-panel .panel-image {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+}
+
+/* Animation for accordion panels appearing */
+@keyframes accordionPanelFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Hover effect on accordion panels */
+.accordion-panel:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2),
+                0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Double-click hint */
+.accordion-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: rgba(255, 255, 255, 0.05);
+    transition: opacity 0.2s ease;
+}
+
+.accordion-panel:active::after {
+    opacity: 1;
+}
+
+/* Responsive - single column on smaller screens */
+@media (max-width: 768px) {
+    .accordion-panels-container {
+        flex-direction: column;
+        gap: 12px;
+        margin-left: 10px;
+        padding-left: 10px;
+    }
+
+    .accordion-panel {
+        flex: 1 1 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+}
 
 /* Folder-icon sizing in list mode - preserve issue-specific decorative styles */
 /* Issue-specific hover effects (scale, rotate, shadows) are inherited from issue CSS */
