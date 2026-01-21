@@ -224,17 +224,31 @@ function switchViewMode(mode) {
     const issueDescriptionPanel = document.querySelector('.issue-description-panel');
     const mainDescriptionPanel = document.querySelector('.main-description-panel');
 
+    // Issue description panel: only show in icons view when in an issue pane
     if (issueDescriptionPanel) {
-        issueDescriptionPanel.style.display = (mode === 'icons') ? '' : 'none';
+        issueDescriptionPanel.style.display = (mode === 'icons' && !isMainDesktop) ? '' : 'none';
     }
+    // Main description panel: only show in icons view when on main desktop
     if (mainDescriptionPanel) {
-        mainDescriptionPanel.style.display = (mode === 'icons') ? '' : 'none';
+        mainDescriptionPanel.style.display = (mode === 'icons' && isMainDesktop) ? '' : 'none';
     }
 
     // Restore panels from gallery area when leaving gallery view
     // if (currentViewMode !== 'gallery' || mode !== 'gallery') {
     //     restoreFilePanelsFromGalleryArea();
     // }
+
+    // Save the currently open item number before switching views
+    // This allows us to restore the open item state in the new view
+    const savedOpenItemNumber = (typeof currentOpenItemNumber !== 'undefined') ? currentOpenItemNumber : null;
+
+    // Close floating panels when switching away from icons view (but remember the item)
+    if (!isMainDesktop && savedOpenItemNumber !== null) {
+        // Close all floating panels for the current issue
+        const panelSelector = `[id^="panel-issue${currentIssueNumber}-item"]`;
+        const panels = document.querySelectorAll(panelSelector);
+        panels.forEach(panel => panel.remove());
+    }
 
     // Reorganize based on mode
     if (mode === 'icons') {
@@ -273,7 +287,63 @@ function switchViewMode(mode) {
         reorganizeAsGallery(container, isMainDesktop);
     }
 
+    // Restore the open item state in the new view (issue pane only)
+    if (!isMainDesktop && savedOpenItemNumber !== null) {
+        restoreOpenItemInView(mode, savedOpenItemNumber, container);
+    }
+
     console.log('Mode switch complete');
+}
+
+// Restore the open item state when switching between view modes
+function restoreOpenItemInView(mode, itemNumber, container) {
+    // Small delay to ensure the view is fully rendered
+    setTimeout(() => {
+        if (mode === 'icons') {
+            // In icons view, re-open the floating panels
+            const key = `${currentIssueNumber}-${itemNumber}`;
+            if (itemFiles[key] && typeof openAllFilePanes === 'function') {
+                openAllFilePanes(itemNumber);
+            }
+        } else if (mode === 'list') {
+            // In list view, find and expand the item's accordion
+            const listItem = container.querySelector(`.folder-item[data-number="${itemNumber}"]`);
+            if (listItem) {
+                // Select the item
+                container.querySelectorAll('.folder-item').forEach(el => el.classList.remove('selected'));
+                listItem.classList.add('selected');
+                // Expand the file tree
+                const key = `${currentIssueNumber}-${itemNumber}`;
+                if (itemFiles[key] && typeof toggleListExpansion === 'function') {
+                    toggleListExpansion(listItem, itemNumber, currentIssueNumber);
+                }
+                // Scroll into view
+                listItem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        } else if (mode === 'columns') {
+            // In columns view, select the item and populate files column
+            // Use specific selector to avoid matching issues in the first column
+            const itemsColumn = container.querySelector('#paneColumnsItems');
+            const itemEl = itemsColumn?.querySelector(`.pane-column-item[data-number="${itemNumber}"]`);
+            if (itemEl) {
+                // Simulate a click to select and populate files
+                itemEl.click();
+                // Scroll into view
+                itemEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        } else if (mode === 'gallery') {
+            // In gallery view, select the item in the thumbnails and show in preview
+            const thumbnail = container.querySelector(`.gallery-thumbnails .folder-item[data-number="${itemNumber}"]`);
+            if (thumbnail) {
+                thumbnail.click();
+            }
+        }
+
+        // Restore currentOpenItemNumber since it may have been cleared
+        if (typeof currentOpenItemNumber !== 'undefined') {
+            currentOpenItemNumber = itemNumber;
+        }
+    }, 100);
 }
 
 function updateViewIcon(mode) {
@@ -629,7 +699,7 @@ function reattachItemEventListeners(container) {
             }
         });
 
-        // Double-click to open (desktop only)
+        // Double-click to open (desktop only, icons view only for issue pane)
         item.addEventListener('dblclick', (e) => {
             e.stopPropagation();
             if (isMobile() || isTouchDevice) return;
@@ -639,6 +709,9 @@ function reattachItemEventListeners(container) {
             if (isMainDesktop) {
                 openItem(itemNumber);
             } else {
+                // Only open floating panels in icons view
+                if (currentViewMode !== 'icons') return;
+
                 // Check if this item has files
                 const key = `${currentIssueNumber}-${itemNumber}`;
                 if (itemFiles[key]) {
@@ -1812,10 +1885,8 @@ function reorganizeAsColumns(container, isMainDesktop) {
         overflow-x: auto!important;
         `;
 
-    // Get current issue number from pane title
-    const paneTitle = document.getElementById('paneTitle');
-    const issueMatch = paneTitle?.textContent.match(/ISSUE (\d+)/);
-    const currentIssue = issueMatch ? parseInt(issueMatch[1]) : null;
+    // Use the global currentIssueNumber variable
+    const currentIssue = currentIssueNumber;
 
     // Get theme for current issue
     const currentTheme = currentIssue && issueThemes[currentIssue] ? issueThemes[currentIssue] : null;
@@ -2196,15 +2267,10 @@ function reorganizeAsColumns(container, isMainDesktop) {
             }
         });
 
-        // Double-click to open all files (desktop only)
+        // Double-click in columns view - files are already shown in third column, no action needed
         itemEl.addEventListener('dblclick', (e) => {
             e.stopPropagation();
-            if (isMobile() || isTouchDevice) return;
-
-            const key = `${currentIssueNumber}-${itemData.number}`;
-            if (itemFiles[key]) {
-                openAllFilePanes(itemData.number);
-            }
+            // In columns view, single click populates the files column - double click does nothing extra
         });
 
         itemsColumn.appendChild(itemEl);

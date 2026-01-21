@@ -790,10 +790,11 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                 }
             });
 
-            // Add double-click to open all file panes (desktop only)
+            // Add double-click to open all file panes (desktop only, icons view only)
             folderItem.addEventListener('dblclick', (e) => {
                 e.stopPropagation();
                 if (isMobile() || isTouchDevice) return;
+                if (currentViewMode !== 'icons') return; // Only open floating panels in icons view
 
                 const itemNumber = item.number;
                 // Check if this item has files
