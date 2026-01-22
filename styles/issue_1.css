@@ -33,6 +33,9 @@ body.issue-1-active .folder-icon,
 .issue-1-view .folder-icon,
 .desktop .folder-item[data-issue="1"] .folder-icon,
 .screensaver .folder-item[data-issue="1"] .folder-icon {
+    background-color: #000000 !important;
+    background-size: 155% 155% !important;
+    background-position: center center !important;
     filter: grayscale(100%) !important;
     border-radius: 0 !important;
     border: 4px solid rgba(255, 255, 255, 0.2) !important;
