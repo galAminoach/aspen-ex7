@@ -440,7 +440,7 @@ const itemFiles = {
             content: `<div class="panel-text">
                 <h2>Jazz: A Cool Duel</h2>
                 <p class="byline">A 20-page booklet with bound flexi-disc</p>
-                <p>For <a href="#" onclick="openItemByNumber(1, 3); return false;" style="color: var(--issue-accent, #9370DB);">accompanying audio</a>, listen to item 3</p>
+                <p>For <a href="#" onclick="openItemByNumber(1, 3, event); return false;" style="color: var(--issue-accent, #9370DB);">accompanying audio</a>, listen to item 3</p>
                 <img src="https://www.ubu.com/aspen/aspen1/images/jazz1.jpg" alt="Jazz: A Cool Duel cover" style="width: 200px; margin: 15px 0;">
                 <p>Give me the happy <a href="#" onclick="document.querySelector('[data-file-id=jazz-fisher]')?.click(); return false;" style="color: var(--issue-accent, #9370DB);">sounds of Dixieland</a>,<br>
                 not those morbid laments<br>
@@ -614,7 +614,7 @@ const itemFiles = {
             panelSize: { width: 400, height: 200 },
             content: `<div class="panel-text" style="text-align: center;">
                 <h2>With whom do you agree?</h2>
-                <p><a href="#" onclick="openItemByNumber(1, 3); return false;" style="color: var(--issue-accent, #9370DB); font-size: 1.2em;">Play our record</a> and see.</p>
+                <p><a href="#" onclick="openItemByNumber(1, 3, event); return false;" style="color: var(--issue-accent, #9370DB); font-size: 1.2em;">Play our record</a> and see.</p>
                 <p>One side is Dixieland;<br>The other is wayoutland.</p>
             </div>`,
             size: 'small'
@@ -12791,6 +12791,51 @@ function openAllFilePanes(itemNumber) {
         setTimeout(() => {
             createPanelPagination(files.length);
         }, files.length * 80 + 100);
+    }
+}
+
+// Open item by issue and item number - used for cross-item links
+// Closes all current panels and opens the target item's panels
+function openItemByNumber(issueNumber, itemNumber, event) {
+    // Stop event propagation to prevent any parent handlers from firing
+    if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+
+    // Close all currently open file panels
+    const container = document.getElementById('floatingPanelsContainer');
+    if (container) {
+        const allPanels = container.querySelectorAll('.file-panel');
+        allPanels.forEach(panel => panel.remove());
+    }
+
+    // Clear mobile pagination if present
+    removePanelPagination();
+
+    // Clear panel tracking
+    Object.keys(itemPanelGroups).forEach(key => {
+        itemPanelGroups[key] = { headerPanelId: null, contentPanelIds: [] };
+    });
+
+    // Reset cascade index for clean positioning
+    cascadeIndex = 0;
+
+    // Reset currentOpenItemNumber to allow opening new item
+    currentOpenItemNumber = null;
+
+    // If we're switching to a different issue, we need to open that issue first
+    if (issueNumber !== currentIssueNumber) {
+        openIssuePane(issueNumber);
+        // Wait for issue pane to open, then open the item
+        setTimeout(() => {
+            openAllFilePanes(itemNumber);
+        }, 300);
+    } else {
+        // Same issue, just open the new item after a brief delay to ensure cleanup is complete
+        setTimeout(() => {
+            openAllFilePanes(itemNumber);
+        }, 50);
     }
 }
 

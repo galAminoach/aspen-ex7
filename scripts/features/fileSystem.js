@@ -882,6 +882,51 @@ function openAllFilePanes(itemNumber) {
     }
 }
 
+// Open item by issue and item number - used for cross-item links
+// Closes all current panels and opens the target item's panels
+function openItemByNumber(issueNumber, itemNumber, event) {
+    // Stop event propagation to prevent any parent handlers from firing
+    if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+
+    // Close all currently open file panels
+    const container = document.getElementById('floatingPanelsContainer');
+    if (container) {
+        const allPanels = container.querySelectorAll('.file-panel');
+        allPanels.forEach(panel => panel.remove());
+    }
+
+    // Clear mobile pagination if present
+    removePanelPagination();
+
+    // Clear panel tracking
+    Object.keys(itemPanelGroups).forEach(key => {
+        itemPanelGroups[key] = { headerPanelId: null, contentPanelIds: [] };
+    });
+
+    // Reset cascade index for clean positioning
+    cascadeIndex = 0;
+
+    // Reset currentOpenItemNumber to allow opening new item
+    currentOpenItemNumber = null;
+
+    // If we're switching to a different issue, we need to open that issue first
+    if (issueNumber !== currentIssueNumber) {
+        openIssuePane(issueNumber);
+        // Wait for issue pane to open, then open the item
+        setTimeout(() => {
+            openAllFilePanes(itemNumber);
+        }, 300);
+    } else {
+        // Same issue, just open the new item after a brief delay to ensure cleanup is complete
+        setTimeout(() => {
+            openAllFilePanes(itemNumber);
+        }, 50);
+    }
+}
+
 // Mobile panel pagination
 function createPanelPagination(panelCount) {
     // Remove existing pagination
