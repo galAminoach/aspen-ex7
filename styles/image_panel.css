@@ -26,12 +26,9 @@
     display: none;
 }
 
-/* Close button styling for image panels - smaller, subtle */
+/* Close button styling for image panels - uses base size from panels.css */
 .file-panel.image-panel .panel-control-btn.close {
-    width: 16px;
-    height: 16px;
     background: rgba(255, 255, 255, 0.9);
-    border: 2px solid #222222;
     opacity: 0.8;
     transition: opacity 0.2s ease, transform 0.2s ease;
 }

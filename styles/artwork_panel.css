@@ -41,35 +41,9 @@
     display: none;
 }
 
-/* === CLOSE BUTTON - Circular X === */
+/* Close button - uses base styles from panels.css, only add hover effect */
 .file-panel.artwork-panel .panel-control-btn.close {
-    width: 18px;
-    height: 18px;
-    background: transparent;
-    border: 1.5px solid #1a1a1a;
-    border-radius: 50%;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.15s ease, color 0.15s ease;
-}
-
-.file-panel.artwork-panel .panel-control-btn.close::before,
-.file-panel.artwork-panel .panel-control-btn.close::after {
-    content: '';
-    position: absolute;
-    width: 8px;
-    height: 1.5px;
-    background: #1a1a1a;
-}
-
-.file-panel.artwork-panel .panel-control-btn.close::before {
-    transform: rotate(45deg);
-}
-
-.file-panel.artwork-panel .panel-control-btn.close::after {
-    transform: rotate(-45deg);
+    transition: background 0.15s ease;
 }
 
 .file-panel.artwork-panel .panel-control-btn.close:hover {

@@ -22,22 +22,7 @@
     background: #FFFFFF;
 }
 
-/* Close button - circular with x */
-.file-panel.small-text-panel .panel-control-btn.close {
-    width: 18px !important;
-    height: 18px !important;
-    border: 1.5px solid #1a1a1a !important;
-    border-radius: 50% !important;
-    background: transparent !important;
-    position: relative;
-}
-
-.file-panel.small-text-panel .panel-control-btn.close::before,
-.file-panel.small-text-panel .panel-control-btn.close::after {
-    width: 8px !important;
-    height: 1.5px !important;
-    background: #1a1a1a !important;
-}
+/* Close button - uses base styles from panels.css */
 /* 
 .file-panel.small-text-panel .panel-control-btn.close:hover {
     background: #1a1a1a !important;

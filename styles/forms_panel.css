@@ -24,24 +24,7 @@
     background: #FFFFFF !important;
 }
 
-/* === CLOSE BUTTON === */
-.file-panel.long-form-panel .panel-control-btn.close,
-.file-panel:has(.form-panel) .panel-control-btn.close {
-    width: 16px !important;
-    height: 16px !important;
-    border: 1.5px solid #1a1a1a !important;
-    border-radius: 50% !important;
-    background: transparent !important;
-}
-
-.file-panel.long-form-panel .panel-control-btn.close::before,
-.file-panel.long-form-panel .panel-control-btn.close::after,
-.file-panel:has(.form-panel) .panel-control-btn.close::before,
-.file-panel:has(.form-panel) .panel-control-btn.close::after {
-    width: 7px !important;
-    height: 1.5px !important;
-    background: #1a1a1a !important;
-}
+/* Close button - uses base styles from panels.css */
 
 /* === PANEL TITLE (in header) === */
 .file-panel.long-form-panel .panel-title,

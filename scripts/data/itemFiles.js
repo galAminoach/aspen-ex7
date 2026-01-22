@@ -204,11 +204,9 @@ const itemFiles = {
             name: 'Play the Record',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 400, height: 200 },
-            content: `<div class="panel-text" style="text-align: center;">
-                <h2>With whom do you agree?</h2>
-                <p><a href="#" onclick="openItemByNumber(1, 3, event); return false;" style="color: var(--issue-accent, #9370DB); font-size: 1.2em;">Play our record</a> and see.</p>
-                <p>One side is Dixieland;<br>The other is wayoutland.</p>
+            panelSize: { width: 400, height: 300 },
+            content: `<div class="panel-text";">
+                <h2 style="font-size: 1.4em; font-weight: normal; font-style: italic;">With whom do you agree?<br><a href="#" onclick="openItemByNumber(1, 3, event); return false;" style="color: var(--issue-accent, #9370DB);">Play our record</a> and see.<br>One side is Dixieland;<br>The other is wayoutland.</h2>
             </div>`,
             size: 'small'
         }

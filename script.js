@@ -611,11 +611,9 @@ const itemFiles = {
             name: 'Play the Record',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 400, height: 200 },
-            content: `<div class="panel-text" style="text-align: center;">
-                <h2>With whom do you agree?</h2>
-                <p><a href="#" onclick="openItemByNumber(1, 3, event); return false;" style="color: var(--issue-accent, #9370DB); font-size: 1.2em;">Play our record</a> and see.</p>
-                <p>One side is Dixieland;<br>The other is wayoutland.</p>
+            panelSize: { width: 400, height: 300 },
+            content: `<div class="panel-text";">
+                <h2 style="font-size: 1.4em; font-weight: normal; font-style: italic;">With whom do you agree?<br><a href="#" onclick="openItemByNumber(1, 3, event); return false;" style="color: var(--issue-accent, #9370DB);">Play our record</a> and see.<br>One side is Dixieland;<br>The other is wayoutland.</h2>
             </div>`,
             size: 'small'
         }
@@ -11920,6 +11918,40 @@ function closeContent() {
 // FILE SYSTEM - Double-click file opening and preview
 // ============================================
 
+// Helper function to generate consistent panel header HTML
+function getPanelHeaderHTML(options = {}) {
+    const { headerName = '', titleHTML = '' } = options;
+    return `
+        <div class="panel-header">
+            <div class="panel-controls">
+                <button class="panel-control-btn close" title="Close"></button>
+            </div>
+            ${headerName}
+            ${titleHTML}
+        </div>
+    `;
+}
+
+// Helper function to generate consistent resize handles HTML
+function getResizeHandlesHTML() {
+    return `
+        <div class="resize-handle right"></div>
+        <div class="resize-handle bottom"></div>
+        <div class="resize-handle corner"><svg class="resize-grip-svg" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 1L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 6L6 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 11L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    `;
+}
+
+// Helper function to setup close button event listener
+function setupPanelCloseButton(panel) {
+    const closeBtn = panel.querySelector('.panel-control-btn.close');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeFilePanel(panel.id);
+        });
+    }
+}
+
 let currentItemFolder = null;
 let currentViewTypeInFolder = 'columns'; // 'columns', 'icons'
 
@@ -13091,43 +13123,18 @@ function createFloatingPanelAtPosition(file, itemNumber, position) {
     const headerName = (isSmallTextPanel && file.name) ? `<span class="panel-header-name">${file.name}</span>` : '';
 
     panel.innerHTML = `
-        <div class="panel-header">
-            <div class="panel-controls">
-                <button class="panel-control-btn close" title="Close"></button>
-                <!-- COMMENTED OUT: Yellow minimize and green maximize buttons (not functional)
-                <button class="panel-control-btn minimize" title="Minimize"></button>
-                <button class="panel-control-btn maximize" title="Fullscreen"></button>
-                -->
-            </div>
-            ${headerName}
-            ${panelTitleHTML}
-        </div>
+        ${getPanelHeaderHTML({ headerName, titleHTML: panelTitleHTML })}
         <div class="panel-content">
             ${contentHTML}
         </div>
-        <div class="resize-handle right"></div>
-        <div class="resize-handle bottom"></div>
-        <div class="resize-handle corner"><svg class="resize-grip-svg" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 1L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 6L6 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 11L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 15L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        ${getResizeHandlesHTML()}
     `;
 
     // Add to container
     container.appendChild(panel);
 
-    // Add event listeners for buttons
-    const closeBtn = panel.querySelector('.panel-control-btn.close');
-    // COMMENTED OUT: Maximize button logic (not functional)
-    // const maxBtn = panel.querySelector('.panel-control-btn.maximize');
-
-    closeBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        closeFilePanel(panel.id);
-    });
-
-    // COMMENTED OUT: Maximize button event listener (not functional)
-    // maxBtn.addEventListener('click', (e) => {
-    //     e.stopPropagation();
-    //     togglePanelFullscreen(panel.id);
-    // });
+    // Setup close button
+    setupPanelCloseButton(panel);
 
     // Make draggable
     makeElementDraggable(panel);
@@ -13360,42 +13367,18 @@ function createFloatingPanel(file, itemNumber) {
     const headerName = (isSmallTextPanel && file.name) ? `<span class="panel-header-name">${file.name}</span>` : '';
 
     panel.innerHTML = `
-        <div class="panel-header">
-            <div class="panel-controls">
-                <button class="panel-control-btn close" title="Close"></button>
-                <!-- COMMENTED OUT: Yellow minimize and green maximize buttons (not functional)
-                <button class="panel-control-btn minimize" title="Minimize"></button>
-                <button class="panel-control-btn maximize" title="Fullscreen"></button>
-                -->
-            </div>
-            ${headerName}
-        </div>
+        ${getPanelHeaderHTML({ headerName })}
         <div class="panel-content">
             ${contentHTML}
         </div>
-        <div class="resize-handle right"></div>
-        <div class="resize-handle bottom"></div>
-        <div class="resize-handle corner"><svg class="resize-grip-svg" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 1L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 6L6 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 11L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 15L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        ${getResizeHandlesHTML()}
     `;
-
-    // Add event listeners for buttons
-    const closeBtn = panel.querySelector('.panel-control-btn.close');
-    // COMMENTED OUT: Maximize button logic (not functional)
-    // const maxBtn = panel.querySelector('.panel-control-btn.maximize');
-
-    closeBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        closeFilePanel(panel.id);
-    });
-
-    // COMMENTED OUT: Maximize button event listener (not functional)
-    // maxBtn.addEventListener('click', (e) => {
-    //     e.stopPropagation();
-    //     togglePanelFullscreen(panel.id);
-    // });
 
     // Add to container
     container.appendChild(panel);
+
+    // Setup close button
+    setupPanelCloseButton(panel);
 
     // Make draggable
     makeElementDraggable(panel);
@@ -13590,19 +13573,10 @@ function openAudioPlayerPanelAtPosition(title, duration, audioUrl, x, y) {
         return `<div class="waveform-bar" style="height: ${baseHeight}px; animation-delay: ${delay}s"></div>`;
     }).join('');
 
+    const titleHTML = `<div class="panel-title"><span class="panel-title-left">${title}</span></div>`;
+
     panel.innerHTML = `
-        <div class="panel-header">
-            <div class="panel-controls">
-                <button class="panel-control-btn close" title="Close"></button>
-                   <!-- COMMENTED OUT: Yellow minimize and green maximize buttons (not functional)
-                <button class="panel-control-btn minimize" title="Minimize"></button>
-                <button class="panel-control-btn maximize" title="Fullscreen"></button>
-                -->
-            </div>
-            <div class="panel-title">
-                <span class="panel-title-left">${title}</span>
-            </div>
-        </div>
+        ${getPanelHeaderHTML({ titleHTML })}
         <div class="panel-content audio-player-content">
             <div class="audio-grid-overlay"></div>
 
@@ -14071,35 +14045,18 @@ function resizeElement(e) {
 
     // Apply width change
     if (resizeMode === 'right' || resizeMode === 'corner') {
-
         newWidth = Math.min(maxWidth, Math.max(minWidth, resizeStartWidth + deltaX));
-        // draggedElement.style.width = newWidth + 'px';
     }
 
     // Apply height change
     if (resizeMode === 'bottom' || resizeMode === 'corner') {
         newHeight = Math.min(maxHeight, Math.max(minHeight, resizeStartHeight + deltaY));
-
-
-        // // Calculate content height at current width (text has reflowed)
-        // const panelHeader = draggedElement.querySelector('.panel-header');
-        // const panelContent = draggedElement.querySelector('.panel-content');
-        // const headerHeight = panelHeader ? panelHeader.offsetHeight : 0;
-        // const contentScrollHeight = panelContent ? panelContent.scrollHeight : 0;
-        // const borderHeight = 6; // Account for borders
-        // const maxContentHeight = headerHeight + contentScrollHeight + borderHeight;
-
-        // Max height is the smaller of viewport limit and content height at current width
-        // const maxHeight = Math.min(maxViewportHeight, maxContentHeight);
-
-        // const newHeight = Math.min(maxHeight, Math.max(minHeight, resizeStartHeight + deltaY));
-        // draggedElement.style.height = newHeight + 'px';
     }
 
     draggedElement.style.width = newWidth + 'px';
-    draggedElement.style.height = newHeight + 'px';
-    draggedElement.style.maxHeight = 'none'; // Allow the explicit height to take over
-
+    // Use maxHeight instead of height to allow content to be smaller if it fits
+    draggedElement.style.maxHeight = newHeight + 'px';
+    draggedElement.style.height = 'auto';
 }
 
 function stopDragging() {
