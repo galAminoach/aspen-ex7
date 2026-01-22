@@ -242,7 +242,7 @@ const issueContents = {
     1: [
         // GROUNDBREAKERS - Clean iPhone-like grid: uniform sizes, neat arrangement
         { number: 1, title: 'Box', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo1.gif', size: 100, aspectRatio: 1.0 },
-        { number: 2, title: 'Jazz: A Cool Duel', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo2.gif', size: 100, aspectRatio: 1.0 },
+        { number: 2, title: 'Jazz: A Cool Duel', imageUrl: 'https://www.ubu.com/aspen/aspen1/images/jazz1.jpg', size: 100, aspectRatio: 1.0 },
         { number: 3, title: 'Two Sides of Jazz', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo3.gif', size: 100, aspectRatio: 1.0 },
         { number: 4, title: 'Ski-Roaming,<br>Lift-Shunning', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo1.gif', size: 100, aspectRatio: 1.0 },
         { number: 5, title: 'A Sanctuary for Deer,<br>Peacocks, and People', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo2.gif', size: 100, aspectRatio: 1.0 },

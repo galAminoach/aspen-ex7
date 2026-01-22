@@ -33,6 +33,7 @@ body.issue-1-active .folder-icon,
 .issue-1-view .folder-icon,
 .desktop .folder-item[data-issue="1"] .folder-icon,
 .screensaver .folder-item[data-issue="1"] .folder-icon {
+    filter: grayscale(100%) !important;
     border-radius: 0 !important;
     border: 4px solid rgba(255, 255, 255, 0.2) !important;
     box-shadow: 0 6px 0 rgba(0, 0, 0, 1),
@@ -75,6 +76,7 @@ body.issue-1-active .gallery-thumbnail-item,
 body.issue-1-active .gallery-thumbnail-item > div,
 .issue-1-view .gallery-thumbnail-item,
 .issue-1-view .gallery-thumbnail-item > div {
+    filter: grayscale(100%) !important;
     border-radius: 0 !important;
     border: 3px solid rgba(255, 255, 255, 0.2) !important;
     box-shadow: 0 4px 0 rgba(0, 0, 0, 1),
