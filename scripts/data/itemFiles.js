@@ -213,44 +213,74 @@ const itemFiles = {
     ],
     '1-3': [
         {
-            id: 'audio-1',
-            name: 'Two Sides of Jazz',
+            id: 'audio-1-track1',
+            name: 'St. James Infirmary Blues',
             type: 'text',
             extension: 'txt',
             panelType: 'audio-panel',
-            panelSize: { width: 480, height: 580 },
+            panelSize: { width: 420, height: 480 },
+            panelTitle: { left: '♫ Audio', right: 'SIDE A' },
             content: `<div class="audio-panel">
-                <div class="audio-body">
-                    <section class="audio-artist-section">
-                        <div class="artist-header">
-                            <div class="album-art-container">
-                                <img src="https://ubu.com/aspen/aspen1/images/index1illo3.gif" alt="Vinyl Record" class="audio-album-art">
-                                <div class="audio-vinyl-deco"></div>
-                            </div>
-                            <div class="artist-info">
-                                <h2 class="artist-name">Two Sides of Jazz</h2>
-                                <p class="album-title"><strong>7¼" 33⅓ rpm Stereophonic Flexi-Disc</strong></p>
-                            </div>
-                        </div>
-                        <div class="track-list">
-                            <div class="track-item">
-                                <div class="track-info">
-                                    <span class="track-title"><strong>Track 1:</strong> St. James Infirmary Blues</span>
-                                    <span class="track-subtitle">Yank Lawson (trumpet), Clancy Hayes (vocals), Peanuts Hucko (clarinet), Lou Stein (piano), Lou McGarrity (bass), Morey Field (drums)</span>
-                                    <span class="track-subtitle">From the 1964 Aspen Jazz Party • 6:10</span>
-                                </div>
-                            </div>
-                            <div class="track-item">
-                                <div class="track-info">
-                                    <span class="track-title"><strong>Track 2:</strong> Israel</span>
-                                    <span class="track-subtitle">Bill Evans Trio — Bill Evans (piano), Chuck Israels (bass), Larry Bunker (drums)</span>
-                                    <span class="track-subtitle">From "Bill Evans Trio '65" (Verve 8613) • 4:47</span>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-            </div>`,
+<div class="audio-body">
+<section class="audio-artist-section">
+<div class="artist-header">
+<div class="album-art-container">
+<img src="https://ubu.com/aspen/aspen1/images/index1illo3.gif" alt="Vinyl Record" class="audio-album-art">
+<div class="audio-vinyl-deco"></div>
+</div>
+<div class="artist-info">
+<h2 class="artist-name">St. James Infirmary Blues</h2>
+<p class="album-credits">Yank Lawson, trumpet; Clancy Hayes, vocals; Peanuts Hucko, clarinet; Lou Stein, piano; Lou McGarrity, bass; Morey Field, drums.</p>
+</div>
+</div>
+<div class="track-list">
+<div class="track-item" data-audio-url="https://www.ubu.com/media/sound/aspen/mp3/stJames.mp3" data-track-title="St. James Infirmary Blues" data-track-duration="6:10">
+<div class="track-info">
+<span class="track-title"><strong>St. James Infirmary Blues</strong></span>
+<span class="track-subtitle">6:10</span>
+</div>
+<span class="track-play-icon">▶</span>
+</div>
+</div>
+</section>
+</div>
+</div>`,
+            size: 'medium'
+        },
+        {
+            id: 'audio-1-track2',
+            name: 'Israel (Bill Evans Trio)',
+            type: 'text',
+            extension: 'txt',
+            panelType: 'audio-panel',
+            panelSize: { width: 420, height: 480 },
+            panelTitle: { left: '♫ Audio', right: 'SIDE B' },
+            content: `<div class="audio-panel">
+<div class="audio-body">
+<section class="audio-artist-section">
+<div class="artist-header">
+<div class="album-art-container">
+<img src="https://ubu.com/aspen/aspen1/images/index1illo3.gif" alt="Vinyl Record" class="audio-album-art">
+<div class="audio-vinyl-deco"></div>
+</div>
+<div class="artist-info">
+<h2 class="artist-name">Bill Evans Trio</h2>
+<p class="album-title"><strong>Israel</strong></p>
+<p class="album-credits">Bill Evans, piano; Chuck Israels, bass; Larry Bunker, drums.<br>Originally released on "Bill Evans Trio '65" (Verve 8613).</p>
+</div>
+</div>
+<div class="track-list">
+<div class="track-item" data-audio-url="https://www.ubu.com/media/sound/aspen/mp3/israel.mp3" data-track-title="Israel" data-track-duration="4:47">
+<div class="track-info">
+<span class="track-title"><strong>Israel</strong></span>
+<span class="track-subtitle">4:47</span>
+</div>
+<span class="track-play-icon">▶</span>
+</div>
+</div>
+</section>
+</div>
+</div>`,
             size: 'medium'
         }
     ],

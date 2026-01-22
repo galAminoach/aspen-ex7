@@ -71,8 +71,8 @@
 .folder-item.file-item.audio .folder-icon {
     /* Remove all frame styling */
     background-color: transparent !important;
-    /* SVG: Document outline with folded corner + play triangle - uses currentColor for theming */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M2 9C2 4.58172 5.58172 1 10 1H56.3431C58.4653 1 60.5004 1.84285 61.9569 3.34315L86.6569 28.3431C88.1571 29.8434 89 31.9348 89 34.1213V107C89 111.418 85.4183 115 81 115H10C5.58172 115 2 111.418 2 107V9Z' stroke='%23000000' stroke-width='4'/%3E%3Cpath d='M35 75.5V43.5L62 59.5L35 75.5Z' stroke='%23000000' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    /* SVG: Document outline with play triangle - matches info icon viewBox and stroke style */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 97 125'%3E%3Cpath d='M12 3 L55 3 Q60 3 64 7 L90 33 Q94 37 94 42 L94 113 C94 119 90 123 84 123 L12 123 C6 123 2 119 2 113 L2 13 C2 7 6 3 12 3 Z' fill='none' stroke='%23000000' stroke-width='4'/%3E%3Cpath d='M36 52 L36 90 L66 71 Z' fill='none' stroke='%23000000' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
     background-size: contain !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
@@ -103,7 +103,7 @@
 /* Issue-specific audio icon colors */
 /* Issue 1 - Black Box (white icon) */
 body.issue-1-active .folder-item.file-item.audio .folder-icon {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M2 9C2 4.58172 5.58172 1 10 1H56.3431C58.4653 1 60.5004 1.84285 61.9569 3.34315L86.6569 28.3431C88.1571 29.8434 89 31.9348 89 34.1213V107C89 111.418 85.4183 115 81 115H10C5.58172 115 2 111.418 2 107V9Z' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M35 75.5V43.5L62 59.5L35 75.5Z' stroke='%23ffffff' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 97 125'%3E%3Cpath d='M12 3 L55 3 Q60 3 64 7 L90 33 Q94 37 94 42 L94 113 C94 119 90 123 84 123 L12 123 C6 123 2 119 2 113 L2 13 C2 7 6 3 12 3 Z' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M36 52 L36 90 L66 71 Z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
 }
 
 /* Issue 2 - White Box (black icon) - default */
@@ -1481,7 +1481,7 @@ body.issue-1-active .folder-item[data-icon-type="form"] .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 97 125'%3E%3Cpath d='M12 2 L55 2 L95 42 L95 113 L83 125 L12 125 L2 115 L2 12 Z' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Crect x='20' y='48' width='12' height='12' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cline x1='38' y1='54' x2='76' y2='54' stroke='%23ffffff' stroke-width='3'/%3E%3Crect x='20' y='68' width='12' height='12' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cpath d='M23 74 L26 77 L30 71' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3Cline x1='38' y1='74' x2='76' y2='74' stroke='%23ffffff' stroke-width='3'/%3E%3Crect x='20' y='88' width='12' height='12' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cline x1='38' y1='94' x2='60' y2='94' stroke='%23ffffff' stroke-width='3'/%3E%3C/svg%3E") !important;
 }
 body.issue-1-active .folder-item.file-item.audio .folder-icon {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M10 2 L52 2 L89 39 L89 105 L79 115 L10 115 L2 107 L2 10 Z' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M35 75.5V43.5L62 59.5L35 75.5Z' stroke='%23ffffff' stroke-width='4' stroke-linejoin='miter'/%3E%3C/svg%3E") !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 97 125'%3E%3Cpath d='M12 3 L55 3 Q60 3 64 7 L90 33 Q94 37 94 42 L94 113 C94 119 90 123 84 123 L12 123 C6 123 2 119 2 113 L2 13 C2 7 6 3 12 3 Z' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M36 52 L36 90 L66 71 Z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
 }
 body.issue-1-active .folder-item.file-item.video .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M10 2 L52 2 L89 39 L89 105 L79 115 L10 115 L2 107 L2 10 Z' stroke='%23ffffff' stroke-width='4'/%3E%3Crect x='18' y='42' width='54' height='40' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cpath d='M38 52 L38 72 L54 62 Z' fill='%23ffffff'/%3E%3C/svg%3E") !important;
