@@ -2070,7 +2070,8 @@ function reorganizeAsColumns(container, isMainDesktop) {
             emptyMsg.style.cssText = `
         padding: 12px;
         font-size: 0.8rem;
-        color: rgba(255, 255, 255, 0.4);
+        color: ${themeColor};
+        opacity: 0.4;
         text-align: center;
         font-style: italic;
         `;
@@ -2088,42 +2089,30 @@ function reorganizeAsColumns(container, isMainDesktop) {
                 border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             `;
 
-            // Add file name header
-            const nameHeader = document.createElement('div');
-            nameHeader.style.cssText = `
-                font-size: 0.8rem;
-                font-weight: 700;
-                text-transform: uppercase;
-                letter-spacing: 0.05em;
-                color: ${themeFadedColor};
-                margin-bottom: 12px;
-                opacity: 0.9;
-            `;
-            nameHeader.textContent = file.name;
-            fileContainer.appendChild(nameHeader);
+            // File name header removed - no title above content in columns view
 
-            // Render Content
+            // Render Content - use theme's primary color for text
             const contentDiv = document.createElement('div');
             contentDiv.style.cssText = `
                 font-size: 0.9rem;
                 line-height: 1.5;
-                color: rgba(255, 255, 255, 0.85);
+                color: ${themeColor};
             `;
 
             if (file.content) {
                 const wrapper = document.createElement('div');
                 wrapper.innerHTML = file.content;
+                wrapper.style.color = themeColor;
 
-                // Ensure readability on dark background by forcing color inheritance
-                const texts = wrapper.querySelectorAll('.panel-text, h1, h2, h3, h4, p, li, blockquote, span');
-                texts.forEach(el => {
-                    el.style.color = 'inherit';
+                // Force ALL elements to use theme color with !important
+                const allElements = wrapper.querySelectorAll('*');
+                allElements.forEach(el => {
+                    el.style.setProperty('color', themeColor, 'important');
                 });
 
-                // Style headings to stand out but fit hierarchy
+                // Style headings
                 const headings = wrapper.querySelectorAll('h1, h2, h3');
                 headings.forEach(h => {
-                    h.style.color = themeColor;
                     h.style.marginTop = '0';
                     h.style.marginBottom = '8px';
                 });
@@ -2137,10 +2126,10 @@ function reorganizeAsColumns(container, isMainDesktop) {
                     img.style.marginTop = '8px';
                 });
 
-                // Handle bylines specifically
+                // Handle bylines specifically - reduced opacity
                 const bylines = wrapper.querySelectorAll('.byline');
                 bylines.forEach(b => {
-                    b.style.color = 'rgba(255,255,255,0.6)';
+                    b.style.opacity = '0.6';
                     b.style.fontStyle = 'italic';
                 });
 

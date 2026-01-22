@@ -135,7 +135,7 @@
 }
 
 .letterprint-divider.line {
-    height: 1px;
+    height: 1.5px;
     background: linear-gradient(
         to right,
         transparent,
@@ -754,7 +754,6 @@ body.issue-3-active .letterprint-body > p:first-of-type::first-letter,
     float: left;
     line-height: 0.75;
     padding-right: 8px;
-    padding-top: 5px;
     font-weight: 600;
     color: #222222;
 }
@@ -795,7 +794,7 @@ body.issue-3-active .letterprint-divider,
 
 body.issue-3-active .letterprint-divider.line,
 .issue-3-view .letterprint-divider.line {
-    height: 1px;
+    height: px;
     background: #222222;
 }
 

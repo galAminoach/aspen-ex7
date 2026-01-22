@@ -1993,3 +1993,47 @@ body.issue-10-active .views-panel .view-icon-btn.active {
     border-color: #1a1a1a;
     color: #E8DCC8;
 }
+
+/* ========================================
+   COLUMNS VIEW - FORCE THEME COLORS IN FILES COLUMN
+   Override all text colors including drop caps
+   ======================================== */
+
+/* Issue 3 Pop Art - Force yellow text in columns view */
+.pane-folders-container.mode-columns .file-content-preview,
+.pane-folders-container.mode-columns .file-content-preview * {
+    color: var(--theme-primary) !important;
+}
+
+.pane-folders-container.mode-columns .file-content-preview .letterprint-body,
+.pane-folders-container.mode-columns .file-content-preview .letterprint-body * {
+    color: var(--theme-primary) !important;
+}
+
+/* Force drop cap (::first-letter) to use theme color */
+.pane-folders-container.mode-columns .file-content-preview p::first-letter,
+.pane-folders-container.mode-columns .file-content-preview .letterprint-body > p:first-of-type::first-letter {
+    color: var(--theme-primary) !important;
+}
+
+/* Force ALL pseudo-elements (::before, ::after) to use theme color */
+/* Need high specificity to override issue-specific styles */
+body .pane-folders-container.mode-columns .file-content-preview *::before,
+body .pane-folders-container.mode-columns .file-content-preview *::after,
+body .pane-folders-container.mode-columns #paneColumnsFiles *::before,
+body .pane-folders-container.mode-columns #paneColumnsFiles *::after,
+body .pane-folders-container.mode-columns .letterprint-quote::before,
+body.issue-3-active .pane-folders-container.mode-columns .letterprint-quote::before,
+body.issue-3-active .mode-columns .letterprint-quote::before {
+    color: var(--theme-primary) !important;
+}
+
+/* Force divider lines to use theme color (background property) */
+body .pane-folders-container.mode-columns .letterprint-divider,
+body .pane-folders-container.mode-columns .letterprint-divider.line,
+body.issue-3-active .pane-folders-container.mode-columns .letterprint-divider,
+body.issue-3-active .pane-folders-container.mode-columns .letterprint-divider.line,
+body.issue-3-active .mode-columns .letterprint-divider.line {
+    background: var(--theme-primary) !important;
+    color: var(--theme-primary) !important;
+}
