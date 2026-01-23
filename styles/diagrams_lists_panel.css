@@ -51,7 +51,7 @@
     max-width: 100%;
     height: auto;
     border: 2px solid var(--theme-primary, #0055FF);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    box-shadow: none;
 }
 
 .diagram-map-caption {
@@ -91,7 +91,7 @@
     font-size: 1.5rem;
     font-weight: 900;
     border-radius: 50%;
-    box-shadow: 0 4px 12px rgba(0, 85, 255, 0.3);
+    box-shadow: none;
 }
 
 .station-number::before {
@@ -149,7 +149,7 @@
     max-width: 100%;
     height: auto;
     border: 1px solid var(--theme-border, #e0e0e0);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    box-shadow: none;
 }
 
 .station-image-caption {

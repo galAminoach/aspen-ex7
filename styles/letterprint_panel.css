@@ -433,7 +433,7 @@
 .file-panel.letterprint-panel > .panel-content {
     border: 3px solid #000000;
     border-top: none;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    box-shadow: none;
     width: 500px;
     max-width: 100%;
     max-height: calc(100% - 50px);
@@ -591,7 +591,7 @@ body.issue-3-active .file-panel.letterprint-panel > .panel-content,
         linear-gradient(180deg, #FFFEF5 0%, #FFF9E6 100%) !important;
     /* position: relative removed - was causing resize handle to jump */
     /* Simple paper shadow - no colored stripes */
-    box-shadow: 2px 4px 12px rgba(0,0,0,0.15);
+    box-shadow: none;
     border-radius: 0 0 2px 2px;
 }
 
@@ -676,7 +676,7 @@ body.issue-3-active .file-panel.letterprint-panel > .panel-content::after,
     /* Simple shadow for mobile */
     body.issue-3-active .file-panel.letterprint-panel > .panel-content,
     .issue-3-view .file-panel.letterprint-panel > .panel-content {
-        box-shadow: 2px 4px 12px rgba(0,0,0,0.15);
+        box-shadow: none;
     }
 }
 
@@ -903,7 +903,7 @@ body.issue-3-active .letterprint-sheet-indicator,
 body.issue-3-active .file-panel.letterprint-panel > .panel-content:hover,
 .issue-3-view .file-panel.letterprint-panel > .panel-content:hover {
     /* Simple shadow on hover - no colored stripes */
-    box-shadow: 3px 6px 16px rgba(0,0,0,0.2);
+    box-shadow: none;
 }
 
 /* === RESIZE HANDLE FIX === */
@@ -1151,7 +1151,7 @@ body.issue-3-active .file-panel.letterprint-image-panel > .panel-content,
         ),
         /* Slight cream paper color */
         linear-gradient(180deg, #FFFEF5 0%, #FFF9E6 100%) !important;
-    box-shadow: 2px 4px 12px rgba(0,0,0,0.15) !important;
+    box-shadow: none !important;
     border-radius: 0 0 2px 2px;
     padding: 4px 4px !important;
 }
@@ -1192,6 +1192,6 @@ body.issue-3-active .gallery-letterprint-panel,
         /* Slight cream paper color */
         linear-gradient(180deg, #FFFEF5 0%, #FFF9E6 100%) !important;
     border-radius: 2px !important;
-    box-shadow: 2px 4px 12px rgba(0,0,0,0.15) !important;
+    box-shadow: none !important;
 }
 

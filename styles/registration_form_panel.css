@@ -202,7 +202,7 @@
 .input-field:focus {
     outline: none;
     border-color: var(--theme-primary, #0055FF);
-    box-shadow: 0 0 0 3px rgba(0, 85, 255, 0.1);
+    box-shadow: none;
 }
 
 /* === TEXTAREA === */
@@ -221,7 +221,7 @@
 .textarea-field:focus {
     outline: none;
     border-color: var(--theme-primary, #0055FF);
-    box-shadow: 0 0 0 3px rgba(0, 85, 255, 0.1);
+    box-shadow: none;
 }
 
 /* === SELECT DROPDOWN === */
@@ -291,7 +291,7 @@
 
 .submit-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 85, 255, 0.3);
+    box-shadow: none;
 }
 
 .submit-btn:active {

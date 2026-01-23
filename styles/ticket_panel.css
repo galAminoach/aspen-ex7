@@ -175,7 +175,7 @@ body.issue-3-active .file-panel.ticket-panel-type > .panel-content,
     background-size: 4px 4px, 100% 100%;
     border-color: #222222;
     color: #222222;
-    box-shadow: 3px 3px 0 #222222;
+    box-shadow: none;
 }
 
 body.issue-3-active .file-panel.ticket-panel-type > .panel-content::before,
@@ -214,7 +214,7 @@ body.issue-3-active .ticket-stub,
 /* Hover effect */
 body.issue-3-active .file-panel.ticket-panel-type > .panel-content:hover,
 .issue-3-view .file-panel.ticket-panel-type > .panel-content:hover {
-    box-shadow: 4px 4px 0 #222222;
+    box-shadow: none;
     transform: translate(-1px, -1px);
 }
 

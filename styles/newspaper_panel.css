@@ -168,7 +168,7 @@ body.issue-3-active .file-panel.newspaper-panel-type > .panel-content,
         linear-gradient(180deg, #FFFEF8 0%, #FFF8E8 100%) !important;
     border-color: #222222;
     color: #222222;
-    box-shadow: 2px 2px 0 #222222;
+    box-shadow: none;
 }
 
 /* Mimeograph smudge effect */
@@ -207,7 +207,7 @@ body.issue-3-active .newspaper-rule,
 /* Hover effect */
 body.issue-3-active .file-panel.newspaper-panel-type > .panel-content:hover,
 .issue-3-view .file-panel.newspaper-panel-type > .panel-content:hover {
-    box-shadow: 3px 3px 0 #222222;
+    box-shadow: none;
     transform: translate(-1px, -1px);
 }
 

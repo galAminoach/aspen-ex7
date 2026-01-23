@@ -18,7 +18,7 @@
     outline-width: 0 !important;
     border-radius: 12px !important;
     overflow: hidden;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.5) !important;
+    box-shadow: none !important;
 }
 
 .file-panel:has(.audio-panel) .panel-header,
@@ -146,7 +146,7 @@
         /* Base vinyl */
         radial-gradient(circle at center, #252525 0%, #1a1a1a 100%);
     animation: spin 2.5s linear infinite;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    box-shadow: none;
 }
 
 /* Shiny highlight */
@@ -475,7 +475,7 @@
 
 .audio-btn.play-btn:hover {
     transform: scale(1.1);
-    box-shadow: 0 0 20px rgba(229, 57, 53, 0.5);
+    box-shadow: none;
 }
 
 .audio-progress-container {
@@ -727,7 +727,7 @@ body.issue-9-active .file-panel.audio-panel {
     border: none !important;
     outline: none !important;
     background: #1a1a1a !important;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.5) !important;
+    box-shadow: none !important;
 }
 
 .file-panel.audio-panel .panel-header,
@@ -794,7 +794,7 @@ body.issue-7-active .file-panel.audio-panel .panel-header {
         radial-gradient(circle at center, transparent 72%, #2a2a2a 72.5%, #2a2a2a 73%, transparent 73%),
         radial-gradient(circle at center, transparent 88%, #333 88.5%, #333 89%, transparent 89%),
         linear-gradient(180deg, #252525 0%, #1a1a1a 100%);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    box-shadow: none;
     position: relative;
 }
 
@@ -984,7 +984,7 @@ body.issue-7-active .file-panel.audio-panel .panel-header {
     border: none !important;
     outline: none !important;
     background: #1a1a1a !important;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.5) !important;
+    box-shadow: none !important;
     z-index: 99999 !important;
     position: fixed !important;
     overflow: hidden;
