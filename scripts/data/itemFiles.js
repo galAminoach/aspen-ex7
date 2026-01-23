@@ -34,16 +34,14 @@ const itemFiles = {
                 <h2>Jazz: A Cool Duel</h2>
                 <p class="byline">A 20-page booklet with bound flexi-disc</p>
                 <p>For <a href="#" onclick="openItemByNumber(1, 3, event); return false;" style="color: var(--issue-accent, #9370DB);">accompanying audio</a>, listen to item 3</p>
-                <img src="https://www.ubu.com/aspen/aspen1/images/jazz1.jpg" alt="Jazz: A Cool Duel cover" style="width: 200px; margin: 15px 0;">
-                <p>Give me the happy <a href="#" onclick="document.querySelector('[data-file-id=jazz-fisher]')?.click(); return false;" style="color: var(--issue-accent, #9370DB);">sounds of Dixieland</a>,<br>
+                <img src="https://www.ubu.com/aspen/aspen1/images/jazz1.jpg" alt="Jazz: A Cool Duel cover" style="width: 100%; margin: 15px 0;">
+                <p style="margin-bottom: 1.5em;">Give me the happy <a href="#" onclick="document.querySelector('[data-file-id=jazz-fisher]')?.click(); return false;" style="color: var(--issue-accent, #9370DB);">sounds of Dixieland</a>,<br>
                 not those morbid laments<br>
                 and clichés of Progressive,<br>
                 says Freddie Fisher</p>
-                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
-                <p style="text-align: right;">Now wait a minute, Dad;<br>
+                <p style="margin-bottom: 1.5em;">Now wait a minute, Dad;<br>
                 <a href="#" onclick="document.querySelector('[data-file-id=jazz-hendricks]')?.click(); return false;" style="color: var(--issue-accent, #9370DB);">those young cats</a> ain't all bad,<br>
                 answers Jon Hendricks</p>
-                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
                 <p>Just <a href="#" onclick="document.querySelector('[data-file-id=jazz-israels]')?.click(); return false;" style="color: var(--issue-accent, #9370DB);">what is this thing</a><br>
                 called jazz?<br>
                 Note by note,<br>
