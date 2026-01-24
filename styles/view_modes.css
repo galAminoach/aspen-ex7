@@ -887,10 +887,10 @@ body.views-panel-active .view-mode-container {
     transform: none !important;
     display: flex !important;
     flex-direction: column !important;
-    flex: 1 !important;
+    flex: 1 1 auto !important;
     gap: 6px !important;
     text-align: left !important;
-    min-width: 0 !important;
+    min-width: max-content !important;
     justify-content: center !important;
 }
 
@@ -912,6 +912,8 @@ body.views-panel-active .view-mode-container {
     text-align: left !important;
     margin-bottom: 0 !important;
     letter-spacing: -0.01em !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
 }
 
 /* Subtitle - hidden for compact rows */
@@ -925,12 +927,11 @@ body.views-panel-active .view-mode-container {
     text-align: left;
     font-size: 0.75rem;
     font-weight: 700;
-    min-width: 200px;
 }
 
 .pane-folders-container.mode-list .folder-title span {
     display: inline;
-    white-space: normal;
+    white-space: nowrap;
 }
 
 .pane-folders-container.mode-list .folder-title br {
