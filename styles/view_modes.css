@@ -606,6 +606,201 @@ body.views-panel-active .view-mode-container {
     margin-bottom: 0.8em !important;
 }
 
+/* ========================================
+   ACCORDION PANEL - SPECIALIZED PANEL TYPE OVERRIDES
+   Disable two-column layout for panel types with unique layouts
+   ======================================== */
+
+/* LETTERPRINT PANELS - Preserve centered typography and single-column layout */
+.accordion-panel .panel-content:has(.letterprint-panel),
+.accordion-panel .panel-content .letterprint-panel,
+.accordion-panel .panel-content .letterprint-panel * {
+    column-count: 1 !important;
+    column-span: none !important;
+}
+
+.accordion-panel .panel-content .letterprint-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Preserve letterprint typography hierarchy */
+.accordion-panel .panel-content .letterprint-title {
+    font-size: 1.6rem !important;
+    text-align: center !important;
+    column-span: all !important;
+}
+
+.accordion-panel .panel-content .letterprint-byline {
+    font-size: 0.85rem !important;
+    text-align: center !important;
+}
+
+/* FORM PANELS - Preserve clean form layout with underline inputs */
+.accordion-panel .panel-content:has(.form-panel),
+.accordion-panel .panel-content .form-panel,
+.accordion-panel .panel-content .form-panel * {
+    column-count: 1 !important;
+    column-span: none !important;
+}
+
+.accordion-panel .panel-content .form-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Preserve cascading ASPEN logo */
+.accordion-panel .panel-content .form-logo-stack {
+    font-size: 56px !important;
+    line-height: 0.78 !important;
+    text-align: center !important;
+}
+
+.accordion-panel .panel-content .form-title {
+    font-size: 20px !important;
+    text-align: center !important;
+    margin: 16px 0 24px 0 !important;
+}
+
+/* Keep form field labels small */
+.accordion-panel .panel-content .form-field-label {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+}
+
+/* Preserve checkbox layout */
+.accordion-panel .panel-content .form-checkbox-option {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+}
+
+/* Preserve inline input sizing */
+.accordion-panel .panel-content .form-fill-input.medium {
+    width: 160px !important;
+    border-bottom: 2px solid #1a1a1a !important;
+}
+
+/* TICKET PANELS - Preserve perforated edge design */
+.accordion-panel .panel-content:has(.ticket-panel),
+.accordion-panel .panel-content .ticket-panel,
+.accordion-panel .panel-content .ticket-panel * {
+    column-count: 1 !important;
+    column-span: none !important;
+}
+
+.accordion-panel .panel-content .ticket-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Preserve ticket header with dashed border */
+.accordion-panel .panel-content .ticket-header {
+    border-bottom: 2px dashed #222222 !important;
+    padding-bottom: 12px !important;
+}
+
+/* Keep ticket title centered */
+.accordion-panel .panel-content .ticket-title {
+    font-size: 1.3rem !important;
+    text-align: center !important;
+}
+
+/* Preserve small monospace text */
+.accordion-panel .panel-content .ticket-number,
+.accordion-panel .panel-content .ticket-series {
+    font-size: 0.7rem !important;
+    font-family: 'Courier New', monospace !important;
+}
+
+/* NEWSPAPER PANELS - Preserve masthead and article layout */
+.accordion-panel .panel-content:has(.newspaper-panel),
+.accordion-panel .panel-content .newspaper-panel,
+.accordion-panel .panel-content .newspaper-panel * {
+    column-count: 1 !important;
+    column-span: none !important;
+}
+
+.accordion-panel .panel-content .newspaper-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Preserve newspaper masthead */
+.accordion-panel .panel-content .newspaper-masthead {
+    border-bottom: 3px double #222222 !important;
+    padding-bottom: 12px !important;
+    margin-bottom: 20px !important;
+}
+
+.accordion-panel .panel-content .newspaper-title {
+    font-size: 1.6rem !important;
+    text-align: center !important;
+    text-transform: uppercase !important;
+}
+
+/* Keep newspaper body justified */
+.accordion-panel .panel-content .newspaper-body {
+    font-size: 0.88rem !important;
+    line-height: 1.5 !important;
+    text-align: justify !important;
+}
+
+.accordion-panel .panel-content .newspaper-headline {
+    font-size: 1.2rem !important;
+    text-transform: uppercase !important;
+}
+
+/* IMAGE PANELS - Full-width image display */
+.accordion-panel .panel-content:has(.panel-image),
+.accordion-panel .panel-content .panel-image {
+    column-count: 1 !important;
+    column-span: none !important;
+    padding: 0 !important;
+}
+
+.accordion-panel .panel-content .panel-image {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+}
+
+/* OVERRIDE GENERAL PARAGRAPH STYLES FOR SPECIAL PANELS */
+/* Prevent accordion's large paragraph styles from affecting special panel content */
+.accordion-panel .panel-content .form-panel p,
+.accordion-panel .panel-content .ticket-panel p,
+.accordion-panel .panel-content .newspaper-panel p {
+    font-size: inherit !important;
+    line-height: inherit !important;
+    margin-bottom: inherit !important;
+}
+
+/* Letterprint paragraphs use specific sizing - moved here to override above rules */
+.accordion-panel .panel-content .letterprint-panel p,
+.accordion-panel .panel-content .letterprint-body p {
+    font-size: 1.3rem !important;
+    line-height: 1.7rem !important;
+    text-align: left !important;
+    margin-bottom: 1.3rem !important;
+}
+
+/* Letterprint quotes - same size as paragraphs */
+.accordion-panel .panel-content .letterprint-quote,
+.accordion-panel .panel-content .letterprint-quote p {
+    font-size: 1.3rem !important;
+    line-height: 1.7rem !important;
+}
+
+/* Fix letterprint byline centering in accordion */
+.accordion-panel .panel-content .letterprint-byline,
+.accordion-panel .panel-content .letterprint-panel .letterprint-byline,
+.accordion-panel .panel-content .letterprint-byline .author {
+    text-align: center !important;
+    display: block !important;
+}
+
 /* Bylines and metadata - subtle */
 .accordion-panel .panel-content .byline {
     font-size: 0.9rem !important;
