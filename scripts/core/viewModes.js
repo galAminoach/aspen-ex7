@@ -1013,7 +1013,7 @@ function reorganizeAsList(container, isMainDesktop) {
                 const files = itemFiles[key];
 
                 if (files && files.length > 0) {
-                    toggleListExpansion(listItem, itemData.number, currentIssueNumber);
+                    toggleListExpansion(listItem, itemData.number, currentIssueNumber, itemData);
                 }
             }
         });
@@ -1032,7 +1032,7 @@ function reorganizeAsList(container, isMainDesktop) {
                 // Issue pane: double-click behaves like click -> toggle
                 const key = `${currentIssueNumber}-${itemData.number}`;
                 if (itemFiles[key]) {
-                    toggleListExpansion(listItem, itemData.number, currentIssueNumber);
+                    toggleListExpansion(listItem, itemData.number, currentIssueNumber, itemData);
                 }
             }
         });
@@ -1044,7 +1044,7 @@ function reorganizeAsList(container, isMainDesktop) {
 
 // Accordion Panel Toggle Function for List View
 // Shows file tree first, then clicking a file opens ONE full-width panel below it
-function toggleListExpansion(itemRow, itemNumber, issueNumber) {
+function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
     const container = itemRow.parentNode;
     const nextSibling = itemRow.nextElementSibling;
     const isExpanded = itemRow.classList.contains('expanded');
@@ -1095,74 +1095,83 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber) {
         const key = `${issueNumber}-${itemNumber}`;
         const files = itemFiles[key] || [];
 
-        files.forEach((file, index) => {
-            // Create file row (clickable to open panel)
-            const fileRow = document.createElement('div');
-            fileRow.className = 'tree-file-item';
-            fileRow.dataset.fileId = file.id;
-            fileRow.dataset.fileIndex = index;
-            fileRow.style.cssText = `
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                padding: 8px 0;
-                cursor: pointer;
-                position: relative;
-                color: ${themeColor};
-                font-size: 0.8rem;
-                border-radius: 4px;
-                transition: background 0.2s;
-            `;
+        // Get the item title (clean it from HTML tags like <br>)
+        const itemTitle = itemData ? (itemData.title || itemData.name || '').replace(/<br>/g, ' ').trim() : '';
 
-            // Chevron arrow (same style as item arrows)
-            const arrow = document.createElement('div');
-            arrow.className = 'file-arrow';
-            arrow.style.cssText = `
-                width: 16px;
-                height: 16px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                transition: transform 0.2s ease;
-                flex-shrink: 0;
-            `;
-            arrow.innerHTML = `
-                <span style="
-                    display: block;
-                    width: 5px;
-                    height: 5px;
-                    border-right: 1.5px solid currentColor;
-                    border-bottom: 1.5px solid currentColor;
-                    transform: rotate(-45deg);
-                    opacity: 0.7;
-                "></span>
-            `;
-            fileRow.appendChild(arrow);
+        // Filter out panels whose name matches the item title (they're redundant - skip them entirely)
+        const displayFiles = files.filter(file =>
+            file.name.trim().toLowerCase() !== itemTitle.toLowerCase()
+        );
 
-            // File Name
-            const nameEl = document.createElement('div');
-            nameEl.textContent = file.name;
-            nameEl.style.flex = '1';
-            fileRow.appendChild(nameEl);
+        // Show all non-matching panels as clickable rows
+        displayFiles.forEach((file, index) => {
+                // Create file row (clickable to open panel)
+                const fileRow = document.createElement('div');
+                fileRow.className = 'tree-file-item';
+                fileRow.dataset.fileId = file.id;
+                fileRow.dataset.fileIndex = index;
+                fileRow.style.cssText = `
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 8px 0;
+                    cursor: pointer;
+                    position: relative;
+                    color: ${themeColor};
+                    font-size: 0.8rem;
+                    border-radius: 4px;
+                    transition: background 0.2s;
+                `;
 
-            // Hover effects
-            fileRow.addEventListener('mouseover', () => {
-                fileRow.style.background = 'rgba(255, 255, 255, 0.1)';
+                // Chevron arrow (same style as item arrows)
+                const arrow = document.createElement('div');
+                arrow.className = 'file-arrow';
+                arrow.style.cssText = `
+                    width: 16px;
+                    height: 16px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    transition: transform 0.2s ease;
+                    flex-shrink: 0;
+                `;
+                arrow.innerHTML = `
+                    <span style="
+                        display: block;
+                        width: 5px;
+                        height: 5px;
+                        border-right: 1.5px solid currentColor;
+                        border-bottom: 1.5px solid currentColor;
+                        transform: rotate(-45deg);
+                        opacity: 0.7;
+                    "></span>
+                `;
+                fileRow.appendChild(arrow);
+
+                // File Name
+                const nameEl = document.createElement('div');
+                nameEl.textContent = file.name;
+                nameEl.style.flex = '1';
+                fileRow.appendChild(nameEl);
+
+                // Hover effects
+                fileRow.addEventListener('mouseover', () => {
+                    fileRow.style.background = 'rgba(255, 255, 255, 0.1)';
+                });
+                fileRow.addEventListener('mouseout', () => {
+                    if (!fileRow.classList.contains('panel-open')) {
+                        fileRow.style.background = 'transparent';
+                    }
+                });
+
+                // Click to open accordion panel below this file row
+                fileRow.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileList);
+                });
+
+                fileList.appendChild(fileRow);
             });
-            fileRow.addEventListener('mouseout', () => {
-                if (!fileRow.classList.contains('panel-open')) {
-                    fileRow.style.background = 'transparent';
-                }
-            });
-
-            // Click to open accordion panel below this file row
-            fileRow.addEventListener('click', (e) => {
-                e.stopPropagation();
-                openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileList);
-            });
-
-            fileList.appendChild(fileRow);
-        });
 
         // Insert after itemRow
         if (nextSibling) {
