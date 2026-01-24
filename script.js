@@ -471,28 +471,70 @@ const itemFiles = {
 
                         <p>The word seems to have been originally used in referring to the peccadillos of procreation. It was spelled "jass" at that time and one would think of it as an entirely different word, except that the first jazz band ever to record used it thusly on their first recordings: "The Dixieland Jass Band."</p>
 
-                        <p>The Victor Recording Company by using the language of love in identifying their product extended the usage of the word to denote peccadillos of music.</p>
-
-                        <p>After the first few records, the word was changed to jazz and since then it has been used indiscriminately in referring to anything and everything, no longer confining itself to the coverage of biology and music. The term "all that jazz," meaning something on the order of "stuff and nonsense," illustrates pretty well the latitude of potential involved.</p>
                     </div>
                     <div style="width: 180px; flex-shrink: 0;">
                         <img src="https://www.ubu.com/aspen/aspen1/images/jazz2.jpg" alt="Jazz musician" style="width: 100%; margin-bottom: 10px;">
                     </div>
                 </div>
 
-                <p>However, it must be granted that in its employ as pertains to music, usage of the word is stretched to its utter dimension.</p>
+                 <p>The Victor Recording Company by using the language of love in identifying their product extended the usage of the word to denote peccadillos of music.</p>
 
+                        <p>After the first few records, the word was changed to jazz and since then it has been used indiscriminately in referring to anything and everything, no longer confining itself to the coverage of biology and music. The term "all that jazz," meaning something on the order of "stuff and nonsense," illustrates pretty well the latitude of potential involved.</p>
+
+                <p>However, it must be granted that in its employ as pertains to music, usage of the word is stretched to its utter dimension.</p>
+                <p>The word "pole" is used in alluding to opposite ends of the earth, for instance, and depending on which end one has reference to at the time, that end is properly and gracefully classified with a proper prefix, such as north or south, as the predicament calls for. This is done to somewhat relieve anonymity.</p>
                 <p>Not so in music. Jazz is Jazz.</p>
 
                 <p>The happy sounds of Dixie and the morbid laments and cliches of progressive (?) jazz (?) are lumped as one.</p>
 
                 <p>Couldn't we at least have a north jazz and a south jazz?</p>
-
+                <p>It seems that contemporary music, having become the antithesis of what the term "jazz" originally implied, would deserve some definite category.</p>
+                <p>First, they called it bebop, then they called it rebop and then bop and then, either to give the mutilation meaning or to further the confusion, they called it jazz. But it's like I say, jazz is jazz.</p>
+                <p>On occasion, writers will refer to the product as "sound." These cats are getting close — one step farther and they'd have made it.</p>
                 <p>It has always seemed to me that instinct should be the criterion of jazz, in its rendition, as well as in the listening.</p>
-
                 <p>Today, analysis, strategy and science have become everything. Two and two is four, man. Don't Juilliard and Berklee say so!</p>
-
                 <p>The old-time jazz man didn't know that two and two was four, this being true because he was instinctively aware of the fact that no two was ever equal to another two because no ones were ever alike.</p>
+                <p>Sure enough, you can travel in space, using mathematics as a springboard, and you can produce music with an I.B.M. machine, but in my book, the boys in the Model Ts didn't do too bad by ear.</p>
+                <p>I've seen a performer under this contemporary approach virtually wear out a trumpet in one chorus, playing everything from a bass part to a piccolo part on the same instrument.</p>
+                <p>Man, was I amazed! However, I'd much rather hear a guy like Beiderbecke play just one note, within the staff, or anywhere else for that matter. Jazz is Jazz. Mostly, I guess it's what people think it is. Some think it's taking a horn apart and putting it back together in one chorus of sixteen measures and some think it's holding a long, high note (preferably a little flat and without vibrato) for thirtytwo measures—and the longer you hold it the sooner it'll fit.</p>
+                <p>And techniques? Wow! But it's like Joe Marsala once said—"If you don't care what notes you use, who can't have a technique?"</p>
+                <p>The distance between notes has always seemed of importance to me—both up and down and sideways. Nowadays, they just bunch 'em up in all directions and goddam!</p>
+
+                <p>MY FAVORITE WAY OF listening to most of today's output is with a pair of tight-fitting earplugs and a pair of dark glasses, so you can't see anything much either, and then proceed to get loaded.</p>
+
+                <p>Rock and Roll has something, though— namely, the dancers—and one can get his kicks out of trying to think up some practical use for the twist.</p>
+
+                <p>It wasn't too long ago I attended a jazz (?) session in the modern idiom and had forgotten my dark glasses.</p>
+
+                <p>Here are these cats, black glasses by the square foot, and wall-to-wall beards and they're playing the blues in B flat in the key of A. That is, they're playing it in B sharp and A at the same time. This is jazz, man, but only half as good as when they get all screwed up.</p>
+
+                <p>How they can tell when they're all screwed up, I don't know, but they can tell somehow and even through the beards and dark glasses you can tell they're all cheered up — soul music avant garde!</p>
+
+                <p>Now that they're completely fouled up and nobody knows where the hell they're at (except the audience) they really get crackin' and things get better all the time as anything fits anywhere and everything sounds the same as it did in the first place, except more so, and louder, which is really impossible, so the saxophone player evidently gets to feeling rather hopeless and casually drops out and one of the other guys, seeing this, figures it's the end and also drops out.</p>
+
+                <p>This is a hell of a good chance for the piano player, who hasn't been heard so far, and he bats his brains out for an indefinite period whilst the dropouts sit there growing beards.</p>
+
+                <p>Suddenly, but not too soon, the boys find out where they're at and figure it's a good time to have an intermission—while they're ahead. So this is what they try to do and in trying to stop they get so really fouled up it sounds like a special ending and this inspires the drummer to a fifteen minute solo.</p>
+
+                <p>The rest of the band sits there and pick their noses, etc. for a quarter of an hour. Now the trumpet man takes off on a cadenza as a signal that the drummer is through with his solo, which everybody accepts except the drummer, so now the only thing left to do is to try to drown out the drummer, which they finally do, and now after another ten minutes of trying to find out who's got the ball, they finally get the ducks back in the pond and an intermission is had.</p>
+
+                <p>They all meander over to a table where sits a chick (with dark glasses) who looks like an offspring of Lady Macbeth by Dracula. A round of introductions takes place wherein all the boys smile, thereby showing their teeth and giving their faces a much needed biological identity, and become seated, which offers another clue.</p>
+
+                <p>Nothing much happens now for awhile and they just sit looking as if they'd just gotten through with inventing a tea kettle with a whistle on it, or something, until one heads for the powder room, another toward the bar and another for the cigarette machine, whilst the fourth one remains at the table with this Charles Addams weirdo and gazes into her eyes through two thicknesses of dark glasses — his and hers.</p>
+
+                <p>Being in no mood to hear "How High the Moon" again in a multitude of keys simultaneously, I have me another snort and powder out before I have to call a tug boat to get me home.</p>
+
+                <p>As time goes by, I try to keep "tripped up" (that's the latest for "hepped up") by reading musicians' magazines and it seems that night clubs everywhere, generally speaking, are closing their doors or eliminating live entertainment. Personally, I think a few less beards and a little more music would tend to alleviate this situation.</p>
+
+                <p>For instance, there's this guy from Denver by the name of Dick Gibson who likes music.</p>
+
+                <p>Two years ago, wanting to hear some Dixie music, he laid out eight thousand bucks and hired some of his favorite musicians and had himself a bash in Aspen that wouldn't quit.</p>
+
+                <p>Now, last year, he was in the mood again and underwrote a bash for fifteen thousand smackeroos and at eighty-five dollars per ticket, he was sold out with calls for more.</p>
+
+                <p>This September, he's done it again, and it looks like a yearly bash. That's an example of what music will do for business and I venture to say there'll never be a beard in the place unless it's some cat with a complimentary ticket and if there happen to occur any flatted fifths, they'll be the bottled variety.</p>
+
+                <p>I wrote this mess, and from what I gather, it seems that I don't like beards and do like Dixie. Well, jazz is jazz, and I guess I'm stuck with the hairless variety.</p>
 
                 <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid #666;">
                     <p style="font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.5px;"><strong>FREDDIE FISHER:</strong> The author has this to say about himself:</p>
@@ -521,23 +563,39 @@ const itemFiles = {
                         </p>
                     </div>
                     <div style="flex: 1;">
-                        <p>When Freddie Fisher says, "I doubt if any word in the English language is more capable of saying less about as many different subjects than the word 'jazz'", he speaks more intelligently on the subject than many a so-called "jazz critic" has. I don't know about you, but that's my view. I take the position that the only critic of music is the musician.</p>
+                       <p>When Freddie Fisher says, "I doubt if any word in the English language is more capable of saying less about as many different subjects than the word "jazz", he speaks more intelligently on the subject than many a so-called "jazz critic" has. I don't know about you, but that's my view. I take the position that the only critic of music is the musician.</p>
 
                         <p>Continues Freddie: "The word seems to have been originally used in referring to the peccadillos of procreation." This statement contains a great and important revelation and I would like to delve into it in more depth, by way of explanation. In a work called "Evolution of The Blues," in which I had my say, I said it this way:</p>
 
-                        <p>"Now, in New Orleans when the French flag was unfurled, the Crescent City was known as 'The Paris of The New World,' a city wherein right from the start there was plenty of culture music, and art.</p>
-
-                        <p>"And in the evenin' when the work was done, the French let the slaves have a little fun. They blew a castoff horn and played a broken drum and let the rhythm cut loose some. And they always sang. They sang in the fields in the heat of the day. They sang in the evenin' when the day went away. They sang of work and earth and sod. In a brand new language they sang the praises of God."</p>
-
-                        <p>Yet, the young cats are the spiritual children of the old cats, and if the old cats don't like what the young cats do they really can blame no one but themselves, and I sincerely believe this to be true.</p>
-
-                        <p>However, blanket condemnations of "modernists" are dangerous, 'cause you might overlook the contributions of the cats who have attained high position because they have carried forward an old and honorable tradition. I refer, in the main, to Miles Davis, Horace Silver and John Coltrane.</p>
-
-                        <p>About John Coltrane let me make myself clear. Like him or not, he is playing faster than most of us can hear. I have a theory, and some may call me a fool, but I think that inept and unartistic imitators trying to play like 'Trane started the whole avant-garde school.</p>
-
-                        <p>So, let's keep the best of the new ways and put it with the warmth and feeling of the old days and have a ball, 'cause I'd rather have bad music than no music at all.</p>
+                        <p style="margin-bottom: 1em;">"Now, in New Orleans when the French flag was unfurled, the Crescent City was known as 'The Paris of The New World,' a city wherein right from the start there was plenty of culture music, and art.</p>
                     </div>
                 </div>
+
+                <p>"And in the evenin' when the work was done, the French let the slaves have a little fun. They blew a castoff horn and played a broken drum and let the rhythm cut loose some. And they always sang. They sang in the fields in the heat of the day. They sang in the evenin' when the day went away. They sang of work and earth and sod. In a brand new language they sang the praises of God. 'Though the church was new and the language was too the feelin' of children is always true, so the spirituals became the way of expressing the hope of a better day. 'Steal Away' could be taken differently if three or four of the children turned up missin' the very next day, and 'Swing Low, Sweet Chariot' made many a sad eye gleam when it meant that the Underground Railroad was runnin' full steam. Through spirituals the children could send messages while workin' with their shovels and hoes right under the master's nose.</p>
+
+                <p>"Now, cities are sinful. There ain't no more to it. If you ever get a chance to move outa one, do it, 'cause when the children got to the cities they still sang the music of the church, but the words they was singin' left the church in the lurch. In the church, women are called 'Sister' and the music had no hues, but out side the church women became 'Baby' and the music became the Blues. Or, as the scholars would say: Spirituals are the music of earth and sod expressing the slaves' belief in God. Blues are the music of suffering and strife expressing the secular side of life."</p>
+
+                <p>This is what Freddie Fisher means when he speaks of "peccadillos of procreation." The chicks involved were not interested in procreation, but sensation. No one can refute the fact that the music which had been born in church had been systematically relegated to houses of ill repute. And the word "jass" or "jazz" didn't—and still doesn't, refer to the music at all, but to the sexual activity engaged in by the girls on call. American musicians— older and newer, still have to labor under the onerous connotation of a word that is less descriptive of music than of a sewer. In every American city it's still the norm to erect expensive opera houses glorifying a European art form.</p>
+
+                <hr style="margin: 25px 0; border: none; border-top: 1px solid #999;">
+
+                <p>Yet, the young cats are the spiritual children of the old cats, and if the old cats don't like what the young cats do they really can blame no one but themselves, and I sincerely believe this to be true. It's comparable to the careless, immoral parents of today who do anything they care to, then refer to their children as "juvenile delinquents" when they do the things their parents do. The father is supposed to guide the child, but some of the old cats cut up pretty wild. Okay, so the only places where they could play the music was in joints where whiskey was sold by the cup, but did the old cats have to try their best to drink it all up? If a man is alotted 70 years in the Bible before he draws his last breath, how come so many older cats used to drink themselves to death? Just what is the difference between an old cat who takes a drink wherever and whenever he can grab it and the young cat with a heroin habit? Everything's faster these days, and heroin's quicker than liquor. Both seem, to me, a crime. Perhaps the difference is one of time.</p>
+
+                <p>Still, I agree with Freddie that the average old cat is more musical and mellow than the average young fellow. At least in the old days the only experts were the musicians alone. Nowadays "critics" are crawling out of the woodwork and many of them have become widely known. And the service these "critics" have rendered to the art form they pretend to criticize is that they have cut it up more ways than two boardinghouse pies. Just what does the term "progressive" mean? Does it mean Stan Kenton playing atonally and dissonantly loud enough to draw a crowd, then, when everybody got hip to what was goin' on in his head, quittin' the scene declaring, "Jazz is dead"? But he met his Waterloo and time was his Wellington. Long live Duke Ellington!</p>
+
+                <p>And what about the young cat who is advised by critics that he should attend schools to learn where he's at? There's an old saying: "If you don't like it, you can lump it," but to me it's downright silly of a young cat to walk past Louis' and Dizzy's and Bobby Hackett's house on his way to learn how to play the trumpet, or to pass Coleman Hawkins with his axe on his way to learn how to play sax. When it comes to this music we unfortunately call jazz, these men and others are the only schools, and students of this music who learn in any other are fools.</p>
+
+                <p>However, blanket condemnations of "modernists" are dangerous, 'cause you might overlook the contributions of the cats who have attained high position because they have carried forward an old and honorable tradition. I refer, in the main, to Miles Davis, Horace Silver and John Coltrane. About Miles we need not waste word. He is out of Diz via Bird. His playing sometimes attains a poignancy that moves one to tears. He is the most individual trumpet stylist in years. One could not refute this if he tried. It cannot be denied.</p>
+
+                <div style="margin: 20px 0;">
+                    <img src="https://www.ubu.com/aspen/aspen1/images/jazz4.jpg" alt="Jazz illustration" style="width: 100%; display: block;">
+                </div>
+
+                <p>Less well-known is the contribution of Horace Silver, whose groups have always created a sensation and who is the Duke Ellington of this generation, since it is wellknown that virtually all the compositions his groups perform are his own. The sound Horace created with the original Jazz Messengers was so down that both Horace and Art Blakey work successfully using what is basically the same sound.</p>
+
+                <p>About John Coltrane let me make myself clear. Like him or not, he is playing faster than most of us can hear. I have a theory, and some may call me a fool, but I think that inept and unartistic imitators trying to play like 'Trane started the whole avant-garde school.</p>
+
+                <p>So, let's keep the best of the new ways and put it with the warmth and feeling of the old days and have a ball, 'cause I'd rather have bad music than no music at all.</p>
 
                 <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid #666;">
                     <p style="font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.5px;"><strong>JON HENDRICKS:</strong> Singer, drummer, shortstory writer and poet, Jon Hendricks is one of the top jazz lyricists. Everything he writes (including this article) has a strong jazz beat—or as Jon says, "Take a little time and you'll find a little rhyme." As middleman in the trios of Lambert, Hendricks & Ross and Lambert, Hendricks & Pavan, he became sort of the James Joyce of Jive.</p>
@@ -565,6 +623,8 @@ const itemFiles = {
                         <p>Dixieland and progressive jazz both fall within this definition, along with all the other myriad kinds of jazz music. Discussions of these particular musical differences are questions of style.</p>
 
                         <p>The characteristics of any good music fall into two general categories: those which convey emotional qualities, and those which convey a sense of form, giving the emotional content a shape to ride on and helping to make the feelings understandable to someone besides the person who is playing.</p>
+
+                        <p>The most important thing about the emotional qualities is that they must be there. The artist must be in intimate contact with those spontaneous elements of his personality in order to give a creative and meaningful performance.</p>
                     </div>
                     <div style="width: 150px; flex-shrink: 0;">
                         <img src="https://www.ubu.com/aspen/aspen1/images/jazz5.jpg" alt="Louis Armstrong, Jack Teagarden, Barney Bigard, Dizzy Gillespie" style="width: 100%; margin-bottom: 8px;">
@@ -576,8 +636,6 @@ const itemFiles = {
                         </p>
                     </div>
                 </div>
-
-                <p>The most important thing about the emotional qualities is that they must be there. The artist must be in intimate contact with those spontaneous elements of his personality in order to give a creative and meaningful performance.</p>
 
                 <div style="display: flex; gap: 20px; margin-top: 15px;">
                     <div style="flex: 1;">
