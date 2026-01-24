@@ -8648,32 +8648,13 @@ function reorganizeAsList(container, isMainDesktop) {
     container.classList.remove('mode-icons', 'mode-columns', 'mode-gallery');
     container.classList.add('mode-list');
 
-    // Set container style for list layout
+    // Set container style for list layout - minimal, let CSS handle magazine layout
     container.style.cssText = `
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        padding: ${isMainDesktop ? '50px 100px 20px' : '20px 40px'};
+        display: block;
         overflow-y: auto;
         height: 100%;
         box-sizing: border-box;
     `;
-
-    // Add list header
-    const header = document.createElement('div');
-    header.className = 'list-header';
-    if (isMainDesktop) {
-        header.innerHTML = `
-            <div class="list-header-icon"></div>
-            <div class="list-header-name" style="color: rgba(0,0,0,0.4);">ISSUES</div>
-        `;
-    } else {
-        header.innerHTML = `
-            <div class="list-header-icon"></div>
-            <div class="list-header-name">Name</div>
-        `;
-    }
-    container.appendChild(header);
 
     // Determine items source
     const activeItems = isMainDesktop
@@ -8696,56 +8677,30 @@ function reorganizeAsList(container, isMainDesktop) {
 
         listItem.style.animationDelay = `${i * 0.04}s`;
 
-        // Use generic list item styling
-        listItem.style.cssText = `
-            position: relative !important;
-            left: auto !important;
-            top: auto !important;
-            display: flex !important;
-            align-items: center;
-            gap: 16px;
-            padding: 10px 16px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            cursor: pointer;
-            transition: background 0.2s ease, border-color 0.2s ease;
-        `;
+        // Minimal inline styling - let CSS handle magazine layout
+        listItem.style.cursor = 'pointer';
 
-        // Context-specific styling
+        // Context-specific color only
         if (isMainDesktop) {
-            listItem.style.background = 'rgba(0, 0, 0, 0.05)';
-            listItem.style.border = '1px solid rgba(0, 0, 0, 0.1)';
             listItem.style.color = 'rgba(0, 0, 0, 0.8)';
         } else {
             // Apply theme color for issues
             const theme = issueThemes[currentIssueNumber];
             if (theme && theme.primaryColor) {
                 listItem.style.color = theme.primaryColor;
-                listItem.style.borderColor = theme.primaryColor + '33'; // Faded border
             }
         }
 
         // Create arrow for tree view (only in Issue Pane)
-        // Simple chevron style matching the X close button aesthetic
         if (!isMainDesktop) {
             const arrow = document.createElement('div');
             arrow.className = 'folder-arrow';
-            arrow.style.cssText = `
-                width: 16px;
-                height: 16px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                transition: transform 0.2s ease;
-                position: relative;
-            `;
-            // Create chevron with two lines (like > shape)
+            // Minimal inline style - let CSS position it
             arrow.innerHTML = `
                 <span style="
                     display: block;
-                    width: 6px;
-                    height: 6px;
+                    width: 8px;
+                    height: 8px;
                     border-right: 2px solid currentColor;
                     border-bottom: 2px solid currentColor;
                     transform: rotate(-45deg);
@@ -8755,6 +8710,10 @@ function reorganizeAsList(container, isMainDesktop) {
             listItem.appendChild(arrow);
         }
 
+        // Create content wrapper for magazine layout
+        const contentWrapper = document.createElement('div');
+        contentWrapper.className = 'folder-item-content';
+
         // Create icon
         let icon;
         let contentType = null;
@@ -8763,88 +8722,60 @@ function reorganizeAsList(container, isMainDesktop) {
             icon = document.createElement('div');
             icon.className = 'folder-icon';
             const imageUrl = itemData.imageUrl;
-            // Match column view icon sizing
-            const baseSize = itemData.size || 100;
-            const aspectRatio = itemData.aspectRatio || 1;
-            const scaledSize = Math.max(baseSize * 0.15, 28);
-            const scaledWidth = scaledSize;
-            const scaledHeight = scaledSize * aspectRatio;
+            // Magazine layout - let CSS handle sizing
             icon.style.cssText = `
-                width: ${scaledWidth}px;
-                height: ${scaledHeight}px;
-                min-width: ${scaledWidth}px;
-                min-height: ${scaledHeight}px;
                 background-image: url('${imageUrl}');
                 background-size: cover;
                 background-position: center;
                 background-color: #ccc;
-                border-radius: 4px;
-                flex: 0 0 auto;
             `;
         } else {
-            // For issues - use same icon creation as columns view
+            // For issues - magazine layout with larger images
             const baseSize = itemData.size || 100;
             const aspectRatio = itemData.aspectRatio || 1;
-            const scaledSize = Math.max(baseSize * 0.25, 24);
-            const scaledWidth = scaledSize;
-            const scaledHeight = scaledSize * aspectRatio;
 
-            // Use helper function to create icon with proper content type
-            const iconResult = createItemIcon(itemData, currentIssueNumber, scaledWidth, scaledHeight);
+            // Use helper function to create icon
+            const iconResult = createItemIcon(itemData, currentIssueNumber, baseSize, baseSize * aspectRatio);
             icon = iconResult.icon;
             contentType = iconResult.contentType;
 
-            // Add content type classes to icon only (not list item) for CSS styling
-            // Adding file-item to listItem breaks the flex-row layout
+            // Add content type classes
             if (contentType) {
                 icon.classList.add(contentType, `item-${itemData.number}`);
                 listItem.dataset.contentType = contentType;
             }
+            // Remove inline sizing to let CSS handle it
+            icon.style.width = '';
+            icon.style.height = '';
+            icon.style.minWidth = '';
+            icon.style.minHeight = '';
         }
 
-        // Label
+        // Label - magazine layout with subtitle
         const label = document.createElement('div');
         label.className = 'folder-label';
 
         if (isMainDesktop) {
-            // Match column view label styling
-            label.style.cssText = `
-                position: relative !important;
-                top: auto !important;
-                left: auto !important;
-                transform: none !important;
-                text-align: left;
-                flex: 1;
-                display: flex;
-                flex-direction: column;
-                gap: 2px;
-            `;
+            const titleText = itemData.title || 'Untitled';
+            const subtitle = itemData.subtitle || itemData.description || '';
             label.innerHTML = `
-                <span class="folder-number" style="font-size: 0.65rem; opacity: 0.6;">ISSUE ${itemData.number}</span>
-                <span class="folder-title" style="font-size: 0.85rem; font-weight: 600;">${itemData.title}</span>
+                <span class="folder-number">ISSUE ${itemData.number}</span>
+                <h2 class="folder-title">${titleText}</h2>
+                ${subtitle ? `<p class="folder-subtitle">${subtitle}</p>` : ''}
             `;
         } else {
-            // Match column view styling exactly
-            label.style.cssText = `
-                position: relative !important;
-                top: auto !important;
-                left: auto !important;
-                transform: none !important;
-                text-align: left;
-                flex: 1;
-                display: flex;
-                flex-direction: column;
-                gap: 2px;
-            `;
             const titleText = (itemData.title || itemData.name || 'Unknown').replace(/<br>/g, ' ');
+            const subtitle = itemData.subtitle || itemData.description || '';
             label.innerHTML = `
-                <span class="folder-number" style="font-size: 0.65rem; opacity: 0.6;">ITEM ${itemData.number}</span>
-                <span class="folder-title" style="font-size: 0.8rem; font-weight: 600;">${titleText}</span>
+                <span class="folder-number">ITEM ${itemData.number}</span>
+                <h2 class="folder-title">${titleText}</h2>
+                ${subtitle ? `<p class="folder-subtitle">${subtitle}</p>` : ''}
             `;
         }
 
-        listItem.appendChild(icon);
-        listItem.appendChild(label);
+        contentWrapper.appendChild(icon);
+        contentWrapper.appendChild(label);
+        listItem.appendChild(contentWrapper);
 
         // Events - use CSS classes for hover
         listItem.addEventListener('mouseover', () => {
