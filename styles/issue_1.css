@@ -34,7 +34,7 @@ body.issue-1-active .folder-icon,
 .desktop .folder-item[data-issue="1"] .folder-icon,
 .screensaver .folder-item[data-issue="1"] .folder-icon {
     background-color: #000000 !important;
-    background-size: 155% 155% !important;
+    background-size: cover !important;
     background-position: center center !important;
     filter: grayscale(100%) !important;
     border-radius: 0 !important;
@@ -55,6 +55,12 @@ body.issue-1-active .folder-icon,
     ) !important;
     position: relative;
     overflow: hidden;
+}
+
+/* Zoom effect only on Item 1 */
+body.issue-1-active .folder-item[data-number="1"] .folder-icon,
+.issue-1-view .folder-item[data-number="1"] .folder-icon {
+    background-size: 155% 155% !important;
 }
 
 /* iPhone-style glossy glass overlay */

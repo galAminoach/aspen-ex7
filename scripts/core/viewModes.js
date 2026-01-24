@@ -940,9 +940,11 @@ function reorganizeAsList(container, isMainDesktop) {
             icon = iconResult.icon;
             contentType = iconResult.contentType;
 
-            // Add content type classes
+            // Add content type classes (same as issuePane.js)
             if (contentType) {
-                icon.classList.add(contentType, `item-${itemData.number}`);
+                // Add classes to listItem (folder-item), NOT to icon
+                listItem.classList.add('file-item', contentType);
+                listItem.classList.add(`item-${itemData.number}`);
                 listItem.dataset.contentType = contentType;
             }
             // Remove inline sizing to let CSS handle it
@@ -2495,7 +2497,7 @@ function reorganizeAsGallery(container, isMainDesktop) {
 
     // Add first item to preview (large display like Finder)
     const previewItem = document.createElement('div');
-    previewItem.className = 'gallery-preview-icon-only';
+    previewItem.className = 'gallery-preview-icon-only folder-item';
     previewItem.style.cssText = `
         display: flex;
         align-items: center;
@@ -2504,31 +2506,38 @@ function reorganizeAsGallery(container, isMainDesktop) {
         height: 100%;
         `;
 
-    const previewIcon = document.createElement('div');
-    const firstImageUrl = currentIssueItems[0]?.imageUrl;
-    const firstAspectRatio = currentIssueItems[0]?.aspectRatio || 1;
+    const firstItemData = currentIssueItems[0];
+    const firstAspectRatio = firstItemData?.aspectRatio || 1;
 
     // Make preview large-calculate size to fit container
     const previewWidth = Math.min(600, window.innerWidth * 0.5);
     const previewHeight = previewWidth * firstAspectRatio;
 
-    previewIcon.style.cssText = `
-        width: ${previewWidth}px;
-        height: ${previewHeight}px;
-        max-width: 90%;
-        max-height: 90%;
-        border-radius: 8px;
-        background-size: cover;
-        background-position: center;
-        background-image: url('${firstImageUrl}');
-        background-color: #666;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-        `;
+    // Use helper function to create icon with proper content type (same as other views)
+    const { icon: previewIcon, contentType: previewContentType } = createItemIcon(
+        firstItemData,
+        currentIssueNumber,
+        previewWidth,
+        previewHeight
+    );
+
+    // Add content type classes to preview item
+    if (previewContentType) {
+        previewItem.classList.add('file-item', previewContentType);
+        previewItem.classList.add(`item-${firstItemData.number}`);
+        previewItem.dataset.contentType = previewContentType;
+    }
+
+    // Override icon styling for preview
+    previewIcon.style.maxWidth = '90%';
+    previewIcon.style.maxHeight = '90%';
+    previewIcon.style.borderRadius = '8px';
+    previewIcon.style.boxShadow = '0 8px 32px rgba(0, 0, 0, 0.4)';
+
     previewItem.appendChild(previewIcon);
     preview.appendChild(previewItem);
 
-    // Add info for first item
-    const firstItemData = currentIssueItems[0];
+    // Add info for first item (use existing firstItemData variable)
     if (firstItemData) {
         info.innerHTML = `
             <div class="gallery-info-item" >
@@ -2550,9 +2559,6 @@ function reorganizeAsGallery(container, isMainDesktop) {
     // Add all items to thumbnails with proportional sizing
     currentIssueItems.forEach((itemData, index) => {
         if (!itemData) return;
-
-        // Get image URL from currentIssueItems
-        const imageUrl = itemData.imageUrl;
 
         // Calculate proportional size with aspect ratio-different sizes
         const baseSize = itemData.size || 100;
@@ -2591,18 +2597,23 @@ function reorganizeAsGallery(container, isMainDesktop) {
             thumbContainer.style.background = 'rgba(255, 255, 255, 0.15)';
         }
 
-        // Create icon with image
-        const thumbIcon = document.createElement('div');
-        thumbIcon.className = 'folder-icon';
-        thumbIcon.style.cssText = `
-        width: 100%;
-        height: 100%;
-        border-radius: 3px;
-        background-size: cover;
-        background-position: center;
-        background-image: url('${imageUrl}');
-        background-color: #666;
-        `;
+        // Use helper function to create icon with proper content type (same as other views)
+        const { icon: thumbIcon, contentType } = createItemIcon(itemData, currentIssueNumber, scaledWidth, scaledHeight);
+
+        // Add content type classes (same as issuePane.js)
+        if (contentType) {
+            thumbContainer.classList.add('file-item', contentType);
+            thumbContainer.classList.add(`item-${itemData.number}`);
+            thumbContainer.dataset.contentType = contentType;
+        }
+
+        // Override icon sizing for gallery thumbnails
+        thumbIcon.style.width = '100%';
+        thumbIcon.style.height = '100%';
+        thumbIcon.style.minWidth = '';
+        thumbIcon.style.minHeight = '';
+        thumbIcon.style.borderRadius = '3px';
+
         thumbContainer.appendChild(thumbIcon);
 
         // Click handler - single click shows item files in preview area (gallery-style navigation)
