@@ -433,7 +433,7 @@ body.views-panel-active .view-mode-container {
     flex-direction: column;
     overflow: visible;
     margin: 0;
-    padding: 40px 80px;
+    padding: 40px 15px;
     transition: max-height 0.4s ease, opacity 0.3s ease;
 }
 
@@ -519,13 +519,13 @@ body.views-panel-active .view-mode-container {
 
 /* Accordion panel content - TWO-COLUMN LAYOUT with LARGE images */
 .accordion-panel .panel-content {
-    padding: 0;
+    padding: 0 !important;
     overflow-y: visible;
     overflow-x: hidden;
     flex: 1;
     display: block;
     column-count: 2;
-    column-gap: 3em;
+    column-gap: 2em;
     min-height: 100px;
     line-height: 1.7;
     width: 100%;
@@ -636,14 +636,7 @@ body.views-panel-active .view-mode-container {
     text-align: center !important;
 }
 
-/* FORM PANELS - Preserve clean form layout with underline inputs */
-.accordion-panel .panel-content:has(.form-panel),
-.accordion-panel .panel-content .form-panel,
-.accordion-panel .panel-content .form-panel * {
-    column-count: 1 !important;
-    column-span: none !important;
-}
-
+/* FORM PANELS - Allow two-column layout to fill width */
 .accordion-panel .panel-content .form-panel {
     width: 100% !important;
     max-width: 100% !important;
