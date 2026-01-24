@@ -1042,6 +1042,34 @@ function reorganizeAsList(container, isMainDesktop) {
     console.log('List reorganization complete');
 }
 
+// Helper function to generate file content HTML
+function generateFileContent(file, issueNumber) {
+    let contentHTML = '';
+
+    if (file.type === 'image' && file.url) {
+        contentHTML = `
+            <img src="${file.url}" class="panel-image" alt="${file.name}" style="width: 100%; height: auto; object-fit: cover; display: block;">
+            ${file.caption ? `<div class="panel-image-caption">${file.caption}</div>` : ''}
+            ${file.content ? file.content : ''}
+        `;
+    } else if (file.type === 'text' || (file.content && !file.url)) {
+        const textContent = file.content || `[Text file: ${file.name}]`;
+        const hasWrapper = file.panelType || (file.content && file.content.includes('panel-text'));
+        contentHTML = hasWrapper ? textContent : `<div class="panel-text">${textContent}</div>`;
+    } else if (file.type === 'audio' || (file.name && file.name.match(/\.(mp3|wav|aac|flac|ogg)$/i))) {
+        const bars = Array(8).fill(0).map((_, i) =>
+            `<div class="audio-bar" style="animation-delay: ${i * 0.05}s;"></div>`
+        ).join('');
+        contentHTML = `<div class="audio-waveform" style="display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 60px; padding: 20px;">${bars}</div>`;
+    } else if (file.type === 'video' || (file.name && file.name.match(/\.(mp4|avi|mov|mkv|webm)$/i))) {
+        contentHTML = `<div class="panel-video" style="display: flex; align-items: center; justify-content: center; font-size: 48px; padding: 40px;">▶</div>`;
+    } else if (file.name && file.name.match(/\.pdf$/i)) {
+        contentHTML = `<div class="panel-pdf" style="display: flex; align-items: center; justify-content: center; font-size: 48px; padding: 40px;">📄</div>`;
+    }
+
+    return `<div class="panel-content">${contentHTML}</div>`;
+}
+
 // Accordion Panel Toggle Function for List View
 // Shows file tree first, then clicking a file opens ONE full-width panel below it
 function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
@@ -1082,7 +1110,74 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
 
         itemRow.classList.add('expanded');
 
-        // Create file list tree container
+        const key = `${issueNumber}-${itemNumber}`;
+        const files = itemFiles[key] || [];
+
+        // Get the item title (clean it from HTML tags like <br>)
+        const itemTitle = itemData ? (itemData.title || itemData.name || '').replace(/<br>/g, ' ').trim() : '';
+
+        // If only one file, show its content directly
+        if (files.length === 1) {
+            const firstFile = files[0];
+            // Show content directly without file list
+            const contentPanel = document.createElement('div');
+            contentPanel.className = 'file-list-tree direct-content';
+            contentPanel.style.cssText = `
+                max-height: 0;
+                opacity: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease, opacity 0.3s ease;
+            `;
+
+            // Create the accordion panel directly
+            const panel = document.createElement('div');
+            panel.className = `accordion-panel ${firstFile.panelType || ''}`;
+            panel.dataset.fileId = firstFile.id;
+            panel.dataset.itemNumber = itemNumber;
+
+            // Generate content based on file type
+            let contentHTML = generateFileContent(firstFile, issueNumber);
+            panel.innerHTML = contentHTML;
+
+            // Apply theme styling
+            const theme = issueThemes[issueNumber];
+            const themeColor = theme ? theme.primaryColor : '#FF8C00';
+            const themeBg = theme ? (theme.bgColor || '#FFFFFF') : '#FFFFFF';
+            const themeBorder = theme ? theme.borderColor || themeColor : '#000000';
+
+            panel.style.cssText = `
+                border: 1px solid ${themeBorder};
+                background: ${themeBg};
+                color: ${themeColor};
+                padding: 20px;
+                border-radius: 4px;
+                box-sizing: border-box;
+                overflow: auto;
+            `;
+
+            contentPanel.appendChild(panel);
+
+            // Insert after itemRow
+            if (nextSibling) {
+                container.insertBefore(contentPanel, nextSibling);
+            } else {
+                container.appendChild(contentPanel);
+            }
+
+            // Trigger animation
+            requestAnimationFrame(() => {
+                contentPanel.style.maxHeight = Math.max(panel.scrollHeight + 40, 300) + 'px';
+                contentPanel.style.opacity = '1';
+                setTimeout(() => {
+                    contentPanel.style.maxHeight = 'none';
+                    contentPanel.style.overflow = 'visible';
+                }, 350);
+            });
+
+            return; // Exit early - don't show file list
+        }
+
+        // Multiple files: show file list, but filter out files whose name matches the item title
         const fileList = document.createElement('div');
         fileList.className = 'file-list-tree';
         fileList.style.cssText = `
@@ -1092,18 +1187,12 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
             transition: max-height 0.3s ease, opacity 0.3s ease;
         `;
 
-        const key = `${issueNumber}-${itemNumber}`;
-        const files = itemFiles[key] || [];
-
-        // Get the item title (clean it from HTML tags like <br>)
-        const itemTitle = itemData ? (itemData.title || itemData.name || '').replace(/<br>/g, ' ').trim() : '';
-
-        // Filter out panels whose name matches the item title (they're redundant - skip them entirely)
+        // Filter out files whose name matches the item title (they're redundant)
         const displayFiles = files.filter(file =>
             file.name.trim().toLowerCase() !== itemTitle.toLowerCase()
         );
 
-        // Show all non-matching panels as clickable rows
+        // Show non-matching files as clickable rows
         displayFiles.forEach((file, index) => {
                 // Create file row (clickable to open panel)
                 const fileRow = document.createElement('div');
