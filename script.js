@@ -9838,12 +9838,16 @@ function reorganizeAsColumns(container, isMainDesktop) {
                 font-size: 0.9rem;
                 line-height: 1.5;
                 color: ${themeColor};
+                width: 100%;
+                max-width: 100%;
             `;
 
             if (file.content) {
                 const wrapper = document.createElement('div');
                 wrapper.innerHTML = file.content;
                 wrapper.style.color = themeColor;
+                wrapper.style.width = '100%';
+                wrapper.style.maxWidth = '100%';
 
                 // Force ALL elements to use theme color with !important
                 const allElements = wrapper.querySelectorAll('*');
@@ -9858,13 +9862,16 @@ function reorganizeAsColumns(container, isMainDesktop) {
                     h.style.marginBottom = '8px';
                 });
 
-                // Fix images width
+                // Fix images width - medium size for better balance
                 const images = wrapper.querySelectorAll('img');
                 images.forEach(img => {
-                    img.style.maxWidth = '100%';
+                    img.style.minWidth = '50%';
+                    img.style.maxWidth = '60%';
                     img.style.height = 'auto';
                     img.style.borderRadius = '4px';
-                    img.style.marginTop = '8px';
+                    img.style.marginTop = '12px';
+                    img.style.marginBottom = '12px';
+                    img.style.display = 'block';
                 });
 
                 // Handle bylines specifically - reduced opacity
@@ -9880,11 +9887,13 @@ function reorganizeAsColumns(container, isMainDesktop) {
                 const img = document.createElement('img');
                 img.src = file.url;
                 img.style.cssText = `
-                    max-width: 100%;
+                    max-width: 60%;
                     height: auto;
                     border-radius: 4px;
                     display: block;
                     box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                    margin-top: 12px;
+                    margin-bottom: 12px;
                 `;
                 contentDiv.appendChild(img);
             } else {

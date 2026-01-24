@@ -639,6 +639,14 @@ body.views-panel-active .view-mode-container {
     background: transparent !important;
 }
 
+/* Files column (third column) - wider for better content display */
+.pane-folders-container.mode-columns #paneColumnsFiles {
+    flex: 1 !important;
+    min-width: 400px !important;
+    max-width: none !important;
+    padding: 12px 24px !important;
+}
+
 .pane-folders-container.mode-columns .column-panel:last-child {
     border-right: none !important;
 }
@@ -2036,4 +2044,117 @@ body.issue-3-active .pane-folders-container.mode-columns .letterprint-divider.li
 body.issue-3-active .mode-columns .letterprint-divider.line {
     background: var(--theme-primary) !important;
     color: var(--theme-primary) !important;
+}
+
+/* ========================================
+   COLUMNS MODE - FILE CONTENT STYLING
+   Better layout for full-width content display
+   ======================================== */
+
+/* File content preview containers */
+.pane-folders-container.mode-columns .file-content-preview {
+    max-width: 100%;
+    line-height: 1.6;
+}
+
+/* Images in columns mode - medium size for better balance */
+.pane-folders-container.mode-columns .file-content-preview img,
+.pane-folders-container.mode-columns #paneColumnsFiles img {
+    max-width: 60% !important;
+    height: auto !important;
+    display: block !important;
+    margin: 16px 0 !important;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Paragraphs in columns mode - better spacing */
+.pane-folders-container.mode-columns .file-content-preview p {
+    margin-bottom: 20px;
+    max-width: 100%;
+}
+
+/* Headings in columns mode */
+.pane-folders-container.mode-columns .file-content-preview h1,
+.pane-folders-container.mode-columns .file-content-preview h2,
+.pane-folders-container.mode-columns .file-content-preview h3 {
+    margin-top: 16px;
+    margin-bottom: 32px;
+    font-size: 2rem;
+    line-height: 1.3;
+    max-width: 100%;
+}
+
+/* ========================================
+   LIST MODE - FILE CONTENT STYLING
+   Better spacing for accordion panels
+   ======================================== */
+
+/* Paragraphs in list mode accordion panels - increased spacing */
+.pane-folders-container.mode-list .accordion-panel .panel-content p,
+.accordion-panel .panel-content p {
+    margin-bottom: 24px;
+}
+
+/* Headings in list mode accordion panels */
+.pane-folders-container.mode-list .accordion-panel .panel-content h1,
+.pane-folders-container.mode-list .accordion-panel .panel-content h2,
+.pane-folders-container.mode-list .accordion-panel .panel-content h3,
+.accordion-panel .panel-content h1,
+.accordion-panel .panel-content h2,
+.accordion-panel .panel-content h3 {
+    margin-top: 16px;
+    margin-bottom: 32px;
+    font-size: 2rem;
+    line-height: 1.3;
+    max-width: 100%;
+}
+
+/* ========================================
+   COLUMNS/LIST MODE - LETTERPRINT PANEL OVERRIDES
+   Force full width for letterprint content
+   ======================================== */
+
+/* Override letterprint panel fixed width in columns mode */
+.pane-folders-container.mode-columns .file-content-preview .letterprint-panel,
+.pane-folders-container.mode-columns .letterprint-body,
+.pane-folders-container.mode-columns .letterprint-title-block,
+.pane-folders-container.mode-columns .letterprint-verse,
+.pane-folders-container.mode-columns .letterprint-quote {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Override letterprint panel fixed width in list mode */
+.pane-folders-container.mode-list .accordion-panel .letterprint-panel,
+.pane-folders-container.mode-list .accordion-panel .letterprint-body,
+.pane-folders-container.mode-list .accordion-panel .letterprint-title-block,
+.pane-folders-container.mode-list .accordion-panel .letterprint-verse,
+.pane-folders-container.mode-list .accordion-panel .letterprint-quote {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* ========================================
+   SPECIAL TYPOGRAPHY - JAZZ QUESTION
+   Distinctive styling for rhetorical question
+   ======================================== */
+
+/* Jazz question paragraph - special typography treatment */
+.question {
+    font-style: italic !important;
+    font-size: 1.1rem !important;
+    text-align: center !important;
+    margin: 32px 0 !important;
+    padding: 20px 0 !important;
+    letter-spacing: 0.02em !important;
+    text-indent: 0 !important;
+}
+
+/* In columns and list modes - even more prominent */
+.pane-folders-container.mode-columns .question,
+.pane-folders-container.mode-list .question {
+    font-size: 1.3rem !important;
+    margin: 40px 0 !important;
+    font-weight: 500 !important;
 }
