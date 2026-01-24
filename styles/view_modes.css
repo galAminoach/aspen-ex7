@@ -2662,10 +2662,19 @@ body.issue-3-active .mode-columns .letterprint-divider.line {
     text-indent: 0 !important;
 }
 
-/* In columns and list modes - even more prominent */
-.pane-folders-container.mode-columns .question,
-.pane-folders-container.mode-list .question {
-    font-size: 1.3rem !important;
-    margin: 40px 0 !important;
-    font-weight: 500 !important;
+/* === STICKY FILE ROWS IN ROW VIEW === */
+/* Make file rows sticky when their panels are open */
+
+.mode-list .tree-file-item.panel-open {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: inherit;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Ensure file list container allows sticky positioning */
+.file-list-tree {
+    position: relative;
 }

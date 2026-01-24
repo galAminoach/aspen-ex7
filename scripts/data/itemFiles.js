@@ -643,8 +643,8 @@ const itemFiles = {
             extension: 'txt',
             panelSize: { width: 520, height: 360 },
             content: `<div class="panel-text small">
-                <p><strong>Our Ad Gallery,</strong> A black folder, 9-1/8 by 12 inches.</p>
-                <p>Encloses a color booklet, 36pp, 7-7/8 by 8-3/8 inches, about IBM's pavillion at the New York World's Fair; a color booklet, 26pp, 3-7/8 by 8-5/8 inches, for Fabergé "Make-Op" cosmetics; a color sheet for Grant's scotch, 9 by 12 inches; a folded color sheet for Xerox, 17 by 11 inches; a black and white sheet for Adele Simpson, 8-3/4 by 10-5/8 inches; a green and white sheet for the Seven Arts Book Society, 8-7/8 by 10-1/2 inches.</p>
+                <p><strong>Our Ad Gallery,</strong> A black folder, 9-1/8 by 12 inches.
+                Encloses a color booklet, 36pp, 7-7/8 by 8-3/8 inches, about IBM's pavillion at the New York World's Fair; a color booklet, 26pp, 3-7/8 by 8-5/8 inches, for Fabergé "Make-Op" cosmetics; a color sheet for Grant's scotch, 9 by 12 inches; a folded color sheet for Xerox, 17 by 11 inches; a black and white sheet for Adele Simpson, 8-3/4 by 10-5/8 inches; a green and white sheet for the Seven Arts Book Society, 8-7/8 by 10-1/2 inches.</p>
             </div>`,
             size: 'small'
         }

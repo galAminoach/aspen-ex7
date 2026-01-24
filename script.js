@@ -8133,7 +8133,7 @@ function switchViewMode(mode) {
     } else if (mode === 'gallery') {
         // Ensure ambient behaviors are handled correctly (maybe disabled or specific)
         if (window.startAmbientBehaviors && !isMainDesktop) {
-            // For gallery, we might want to keep it or use a specific mode, 
+            // For gallery, we might want to keep it or use a specific mode,
             // but usually gallery items are fixed. Let's disable for safety or test.
             // Actually gallery has its own "swim" animation in CSS, so JS ambient might interfere.
             if (window.stopAmbientBehaviors) stopAmbientBehaviors();
@@ -9059,24 +9059,18 @@ function openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileList
     // Check if this row already has a panel open (toggle behavior)
     const isAlreadyOpen = fileRow.classList.contains('panel-open');
 
-    // Close any existing open panel first
-    const existingPanel = fileListContainer.querySelector('.accordion-panel');
-    const existingOpenRow = fileListContainer.querySelector('.tree-file-item.panel-open');
-
-    if (existingPanel) {
-        existingPanel.style.maxHeight = '0px';
-        existingPanel.style.opacity = '0';
-        setTimeout(() => {
-            if (existingPanel.parentNode) existingPanel.remove();
-        }, 300);
-    }
-    if (existingOpenRow) {
-        existingOpenRow.classList.remove('panel-open');
-        existingOpenRow.style.background = 'transparent';
-    }
-
-    // If clicking the same file that was open, just close it (don't reopen)
+    // If clicking the same file that was open, close it
     if (isAlreadyOpen) {
+        const existingPanel = fileRow.nextElementSibling;
+        if (existingPanel && existingPanel.classList.contains('accordion-panel')) {
+            existingPanel.style.maxHeight = '0px';
+            existingPanel.style.opacity = '0';
+            setTimeout(() => {
+                if (existingPanel.parentNode) existingPanel.remove();
+            }, 300);
+        }
+        fileRow.classList.remove('panel-open');
+        fileRow.style.background = 'transparent';
         return;
     }
 
