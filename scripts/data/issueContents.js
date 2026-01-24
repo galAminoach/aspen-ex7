@@ -16,7 +16,7 @@ const issueContents = {
         { number: 6, title: 'The Hide-and-Seek<br>Bird of the Timberline', imageUrl: 'https://www.ubu.com/aspen/aspen1/images/ptarmiganWhite.jpg', size: 100, aspectRatio: 1.0 },
         { number: 7, title: 'Configurations of<br>the New World', imageUrl: 'https://www.ubu.com/aspen/aspen1/images/configurations1.jpg', size: 100, aspectRatio: 1.0 },
         { number: 8, title: 'A Letter from<br>Phyllis Johnson', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo2.gif', size: 100, aspectRatio: 1.0 },
-        { number: 9, title: 'Our Ad Gallery', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo3.gif', size: 100, aspectRatio: 1.0 }
+        { number: 9, title: 'Our Ad Gallery', imageUrl: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Crect width="100" height="100" fill="%23000000"/%3E%3C/svg%3E', size: 100, aspectRatio: 1.0 }
     ],
     2: [
         // WHITE BOX - Minimalist, clean: small uniform sizes, gallery-like
