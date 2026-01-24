@@ -626,14 +626,18 @@ body.views-panel-active .view-mode-container {
 
 /* Preserve letterprint typography hierarchy */
 .accordion-panel .panel-content .letterprint-title {
-    font-size: 1.6rem !important;
+    font-size: 1.3rem !important;
     text-align: center !important;
     column-span: all !important;
+    font-weight: 700 !important;
+    margin-bottom: 1.5rem !important;
 }
 
 .accordion-panel .panel-content .letterprint-byline {
     font-size: 0.85rem !important;
     text-align: center !important;
+    font-style: italic !important;
+    margin-top: 1.5rem !important;
 }
 
 /* FORM PANELS - Allow two-column layout to fill width */
@@ -773,17 +777,18 @@ body.views-panel-active .view-mode-container {
 /* Letterprint paragraphs use specific sizing - moved here to override above rules */
 .accordion-panel .panel-content .letterprint-panel p,
 .accordion-panel .panel-content .letterprint-body p {
-    font-size: 1.3rem !important;
-    line-height: 1.7rem !important;
+    font-size: 0.95rem !important;
+    line-height: 1.65rem !important;
     text-align: left !important;
-    margin-bottom: 1.3rem !important;
+    margin-bottom: 1.2rem !important;
 }
 
-/* Letterprint quotes - same size as paragraphs */
+/* Letterprint quotes - slightly larger and italic */
 .accordion-panel .panel-content .letterprint-quote,
 .accordion-panel .panel-content .letterprint-quote p {
-    font-size: 1.3rem !important;
+    font-size: 1.05rem !important;
     line-height: 1.7rem !important;
+    font-style: italic !important;
 }
 
 /* Fix letterprint byline centering in accordion */
@@ -1125,6 +1130,51 @@ body.views-panel-active .view-mode-container {
 .pane-folders-container.mode-columns .files-column {
     border-right: 2px solid rgba(255, 255, 255, 0.15);
     border-left: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+/* ========================================
+   COLUMNS MODE - COLUMN HEADERS & VISUAL POLISH
+   ======================================== */
+
+/* Column panel headers - if they exist */
+.pane-folders-container.mode-columns .column-header {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 12px 12px 16px 12px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid rgba(128, 128, 128, 0.2);
+    opacity: 0.8;
+}
+
+/* Empty state message for content column */
+.pane-folders-container.mode-columns #paneColumnsFiles:empty::before {
+    content: "Select an item to view its contents";
+    display: block;
+    text-align: center;
+    padding: 60px 20px;
+    opacity: 0.5;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* Subtle separator between column panels */
+.pane-folders-container.mode-columns .column-panel:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(255, 255, 255, 0.1) 20%,
+        rgba(255, 255, 255, 0.1) 80%,
+        transparent 100%
+    );
+    pointer-events: none;
 }
 
 /* === COLUMNS MODE - Issue-specific animation overrides === */
@@ -2385,30 +2435,186 @@ body.issue-3-active .mode-columns .letterprint-divider.line {
 
 /* Images in columns mode - medium size for better balance */
 .pane-folders-container.mode-columns .file-content-preview img,
+/* Images in columns mode - elegant presentation */
 .pane-folders-container.mode-columns #paneColumnsFiles img {
-    max-width: 60% !important;
+    max-width: 100% !important;
     height: auto !important;
     display: block !important;
-    margin: 16px 0 !important;
-    border-radius: 4px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    border-radius: 6px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Paragraphs in columns mode - better spacing */
-.pane-folders-container.mode-columns .file-content-preview p {
-    margin-bottom: 20px;
-    max-width: 100%;
+.pane-folders-container.mode-columns #paneColumnsFiles img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
 }
 
-/* Headings in columns mode */
-.pane-folders-container.mode-columns .file-content-preview h1,
-.pane-folders-container.mode-columns .file-content-preview h2,
+/* ========================================
+   COLUMNS MODE - SPECIAL PANEL TYPES
+   Letterprint, Forms, Audio, etc.
+   ======================================== */
+
+/* LETTERPRINT PANELS in columns mode */
+.pane-folders-container.mode-columns .letterprint-panel {
+    padding: 32px 24px !important;
+}
+
+.pane-folders-container.mode-columns .letterprint-title {
+    font-size: 1.8rem !important;
+    text-align: center !important;
+    margin-bottom: 24px !important;
+    font-weight: 800 !important;
+}
+
+.pane-folders-container.mode-columns .letterprint-body p {
+    font-size: 1.05rem !important;
+    line-height: 1.8 !important;
+    margin-bottom: 20px !important;
+}
+
+.pane-folders-container.mode-columns .letterprint-quote {
+    font-size: 1.15rem !important;
+    font-style: italic !important;
+    text-align: center !important;
+    margin: 32px 0 !important;
+    padding: 0 40px !important;
+}
+
+.pane-folders-container.mode-columns .letterprint-byline {
+    text-align: center !important;
+    font-size: 0.95rem !important;
+    margin-top: 32px !important;
+    font-style: italic !important;
+}
+
+/* AUDIO PANELS in columns mode */
+.pane-folders-container.mode-columns .audio-panel {
+    padding: 24px !important;
+    background: #1a1a1a !important;
+    border-radius: 8px !important;
+}
+
+.pane-folders-container.mode-columns .audio-panel .artist-name {
+    font-size: 1.2rem !important;
+    margin-bottom: 12px !important;
+}
+
+.pane-folders-container.mode-columns .audio-panel .album-art-container {
+    width: 100% !important;
+    max-width: 200px !important;
+    margin: 0 auto 20px !important;
+}
+
+.pane-folders-container.mode-columns .audio-panel .track-title {
+    font-size: 0.95rem !important;
+}
+
+/* FORM PANELS in columns mode */
+.pane-folders-container.mode-columns .form-panel {
+    padding: 28px 24px !important;
+}
+
+.pane-folders-container.mode-columns .form-logo-stack {
+    font-size: 48px !important;
+    margin-bottom: 20px !important;
+}
+
+.pane-folders-container.mode-columns .form-title {
+    font-size: 1.3rem !important;
+    margin-bottom: 24px !important;
+}
+
+/* ========================================
+   COLUMNS MODE - CONTENT DISPLAY ENHANCEMENTS
+   Beautiful typography and layout for file content
+   ======================================== */
+
+/* Files column content wrapper */
+.pane-folders-container.mode-columns #paneColumnsFiles {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-left: 2px solid rgba(128, 128, 128, 0.15) !important;
+}
+
+/* File content preview container */
+.pane-folders-container.mode-columns .file-content-preview {
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+/* Headings in columns mode - bold and prominent */
+.pane-folders-container.mode-columns .file-content-preview h1 {
+    font-size: 2.2rem !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    margin: 0 0 28px 0 !important;
+    letter-spacing: -0.02em;
+}
+
+.pane-folders-container.mode-columns .file-content-preview h2 {
+    font-size: 1.6rem !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    margin: 32px 0 20px 0 !important;
+    letter-spacing: -0.01em;
+}
+
 .pane-folders-container.mode-columns .file-content-preview h3 {
-    margin-top: 16px;
-    margin-bottom: 32px;
-    font-size: 2rem;
-    line-height: 1.3;
+    font-size: 1.2rem !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    margin: 24px 0 16px 0 !important;
+}
+
+/* Paragraphs in columns mode - generous spacing */
+.pane-folders-container.mode-columns .file-content-preview p {
+    margin-bottom: 20px !important;
+    line-height: 1.75 !important;
     max-width: 100%;
+}
+
+/* First paragraph after heading - larger drop cap effect */
+/* Disabled to prevent conflicts with bylines and other short paragraphs */
+/* .pane-folders-container.mode-columns .file-content-preview h1 + p:first-letter,
+.pane-folders-container.mode-columns .file-content-preview h2 + p:first-letter {
+    font-size: 3.2em;
+    font-weight: 700;
+    float: left;
+    line-height: 0.85;
+    margin: 0.1em 0.1em 0 0;
+    color: var(--theme-primary, rgba(255, 255, 255, 0.9));
+} */
+
+/* Blockquotes - styled emphasis */
+.pane-folders-container.mode-columns .file-content-preview blockquote {
+    border-left: 4px solid var(--theme-primary, rgba(255, 255, 255, 0.4));
+    padding-left: 24px;
+    margin: 28px 0;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+/* Lists - clean and readable */
+.pane-folders-container.mode-columns .file-content-preview ul,
+.pane-folders-container.mode-columns .file-content-preview ol {
+    margin: 20px 0;
+    padding-left: 28px;
+}
+
+.pane-folders-container.mode-columns .file-content-preview li {
+    margin-bottom: 10px;
+    line-height: 1.7;
+}
+
+/* Strong and emphasis */
+.pane-folders-container.mode-columns .file-content-preview strong {
+    font-weight: 700;
+    color: var(--theme-primary, rgba(255, 255, 255, 1));
+}
+
+.pane-folders-container.mode-columns .file-content-preview em {
+    font-style: italic;
+    color: var(--theme-primary, rgba(255, 255, 255, 0.95));
 }
 
 /* ========================================
