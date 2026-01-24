@@ -113,6 +113,9 @@ function showItemInDescriptionPanel(issueNumber, itemNumber) {
 
     // Update the pane title breadcrumb to show item
     updatePaneTitleBreadcrumb(issueNumber, itemNumber, file.name);
+
+    // Constrain panel position after content change (panel size may have changed)
+    setTimeout(() => constrainPanelPosition(panel), 0);
 }
 
 // Update the main pane title breadcrumb
@@ -415,6 +418,9 @@ function createIssueDescriptionPanel(issueNumber, positionConfig = null) {
     // Make draggable
     makeElementDraggable(panel);
 
+    // Constrain position within viewport bounds after panel is added to DOM
+    setTimeout(() => constrainPanelPosition(panel), 0);
+
     return panel;
 }
 
@@ -481,6 +487,9 @@ function createMainDescriptionPanel(positionConfig = null) {
     // Make draggable
     makeElementDraggable(panel);
 
+    // Constrain position within viewport bounds after panel is added to DOM
+    setTimeout(() => constrainPanelPosition(panel), 0);
+
     return panel;
 }
 
@@ -496,4 +505,50 @@ function closeMainDescriptionPanel() {
         panel.remove();
     }
 }
+
+// Constrain a panel's position within viewport bounds
+function constrainPanelPosition(panel) {
+    if (!panel) return;
+
+    const padding = 100; // Minimum distance from edges
+
+    // Get current position
+    const currentLeft = parseInt(panel.style.left) || 0;
+    const currentTop = parseInt(panel.style.top) || 0;
+
+    // Get panel dimensions
+    const rect = panel.getBoundingClientRect();
+    const panelWidth = rect.width;
+    const panelHeight = rect.height;
+
+    // Calculate max positions
+    const maxX = window.innerWidth - panelWidth - padding;
+    const maxY = window.innerHeight - panelHeight - padding;
+
+    // Constrain position
+    const constrainedLeft = Math.max(padding, Math.min(currentLeft, maxX));
+    const constrainedTop = Math.max(padding, Math.min(currentTop, maxY));
+
+    // Apply constrained position
+    panel.style.left = constrainedLeft + 'px';
+    panel.style.top = constrainedTop + 'px';
+}
+
+// Constrain all description panels within viewport bounds
+function constrainAllDescriptionPanels() {
+    const issuePanel = document.querySelector('.issue-description-panel');
+    const mainPanel = document.querySelector('.main-description-panel');
+
+    if (issuePanel) {
+        constrainPanelPosition(issuePanel);
+    }
+    if (mainPanel) {
+        constrainPanelPosition(mainPanel);
+    }
+}
+
+// Add window resize listener to keep panels within bounds
+window.addEventListener('resize', () => {
+    constrainAllDescriptionPanels();
+});
 
