@@ -1,42 +1,73 @@
 // ------------------------------------------------------------
 // storage.js
-// Position saving/loading with localStorage
-// Lines 96-131 from script-old.js
+// Position saving/loading with sessionStorage
+// Positions persist during session but reset on page refresh
 // ------------------------------------------------------------
 
-// ========================================
-// POSITION SAVING/LOADING (localStorage)
-// ========================================
-const POSITIONS_STORAGE_KEY = 'aspen_positions';
-
-function getSavedPositions() {
-    try {
-        const saved = localStorage.getItem(POSITIONS_STORAGE_KEY);
-        if (saved) {
-            const parsed = JSON.parse(saved);
-            // Validate structure
-            if (parsed && typeof parsed === 'object') {
-                return {
-                    folders: parsed.folders || {},
-                    panels: parsed.panels || {}
-                };
-            }
-        }
-        return { folders: {}, panels: {} };
-    } catch (e) {
-        // Clear corrupted data
-        localStorage.removeItem(POSITIONS_STORAGE_KEY);
-        return { folders: {}, panels: {} };
-    }
-}
+// In-memory storage for icon positions (session-only, no localStorage)
+const iconPositions = {};
 
 function savePosition(type, id, left, top) {
-    // Position saving disabled - panels reset on refresh
-    return;
+    // Save position in memory for this session
+    const key = `${type}-${id}`;
+    iconPositions[key] = { left, top };
 }
 
 function getSavedPosition(type, id) {
-    // Position loading disabled - always return null to use default centered position
-    return null;
+    // Get saved position from memory
+    const key = `${type}-${id}`;
+    return iconPositions[key] || null;
+}
+
+// Save all current desktop icon positions
+function saveAllDesktopPositions() {
+    const container = document.getElementById('foldersContainer');
+    if (!container) return;
+
+    const items = container.querySelectorAll('.folder-item');
+    items.forEach(item => {
+        const id = item.dataset.number;
+        if (id) {
+            const left = item.offsetLeft;
+            const top = item.offsetTop;
+            savePosition('desktop-icon', id, left, top);
+        }
+    });
+}
+
+// Apply saved positions to desktop icons
+function applySavedDesktopPositions() {
+    const container = document.getElementById('foldersContainer');
+    if (!container) return;
+
+    const items = container.querySelectorAll('.folder-item');
+    items.forEach(item => {
+        const id = item.dataset.number;
+        if (id) {
+            const saved = getSavedPosition('desktop-icon', id);
+            if (saved) {
+                item.style.left = `${saved.left}px`;
+                item.style.top = `${saved.top}px`;
+            }
+        }
+    });
+}
+
+// Apply saved positions to issue icons
+function applySavedIssuePositions(issueNumber) {
+    const container = document.querySelector('.pane-folders-container');
+    if (!container) return;
+
+    const items = container.querySelectorAll('.folder-item');
+    items.forEach(item => {
+        const id = item.dataset.number;
+        if (id) {
+            const saved = getSavedPosition(`issue-${issueNumber}-icon`, id);
+            if (saved) {
+                item.style.left = `${saved.left}px`;
+                item.style.top = `${saved.top}px`;
+            }
+        }
+    });
 }
 

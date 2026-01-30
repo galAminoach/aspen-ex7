@@ -137,20 +137,24 @@ function updatePaneTitleBreadcrumb(issueNumber, itemNumber, itemName) {
         </span>
     `;
 
-    // Add click handlers
+    // Add click handlers (click + touch for mobile)
     const aspenBreadcrumb = paneTitle.querySelector('.pane-breadcrumb-aspen');
     if (aspenBreadcrumb) {
-        aspenBreadcrumb.addEventListener('click', (e) => {
+        const handleAspenClick = (e) => {
+            e.preventDefault();
             e.stopPropagation();
             if (typeof closeIssuePane === 'function') {
                 closeIssuePane();
             }
-        });
+        };
+        aspenBreadcrumb.addEventListener('click', handleAspenClick);
+        aspenBreadcrumb.addEventListener('touchend', handleAspenClick);
     }
 
     const issueBreadcrumb = paneTitle.querySelector('.pane-breadcrumb-issue');
     if (issueBreadcrumb) {
-        issueBreadcrumb.addEventListener('click', (e) => {
+        const handleIssueClick = (e) => {
+            e.preventDefault();
             e.stopPropagation();
             // Close all panels for the current item
             closeAllItemPanels(issueNumber, itemNumber);
@@ -158,7 +162,9 @@ function updatePaneTitleBreadcrumb(issueNumber, itemNumber, itemName) {
             restoreIssueDescription();
             // Restore breadcrumb to issue level
             restorePaneTitleToIssue(issueNumber);
-        });
+        };
+        issueBreadcrumb.addEventListener('click', handleIssueClick);
+        issueBreadcrumb.addEventListener('touchend', handleIssueClick);
     }
 }
 
@@ -194,15 +200,18 @@ function restorePaneTitleToIssue(issueNumber) {
         </span>
     `;
 
-    // Add click handler for ASPEN
+    // Add click handler for ASPEN (click + touch for mobile)
     const aspenBreadcrumb = paneTitle.querySelector('.pane-breadcrumb-aspen');
     if (aspenBreadcrumb) {
-        aspenBreadcrumb.addEventListener('click', (e) => {
+        const handleAspenClick = (e) => {
+            e.preventDefault();
             e.stopPropagation();
             if (typeof closeIssuePane === 'function') {
                 closeIssuePane();
             }
-        });
+        };
+        aspenBreadcrumb.addEventListener('click', handleAspenClick);
+        aspenBreadcrumb.addEventListener('touchend', handleAspenClick);
     }
 }
 
@@ -378,7 +387,7 @@ function createIssueDescriptionPanel(issueNumber, positionConfig = null) {
     if (!issueData) return;
 
     const panel = document.createElement('div');
-    panel.className = 'issue-description-panel';
+    panel.className = 'description-panel issue-description-panel';
     panel.id = 'issue-description-panel';
 
     panel.innerHTML = `
@@ -394,8 +403,8 @@ function createIssueDescriptionPanel(issueNumber, positionConfig = null) {
         <div class="resize-handle corner"><svg class="resize-grip-svg" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 1L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 6L6 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 11L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 15L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
     `;
 
-    // Apply custom position if provided
-    if (positionConfig && positionConfig.left !== undefined && positionConfig.top !== undefined) {
+    // Apply custom position if provided (only on desktop, not mobile/tablet)
+    if (!shouldUseMobileLayout() && positionConfig && positionConfig.left !== undefined && positionConfig.top !== undefined) {
         panel.style.left = positionConfig.left + 'px';
         panel.style.top = positionConfig.top + 'px';
     }
@@ -447,7 +456,7 @@ function createMainDescriptionPanel(positionConfig = null) {
     }
 
     const panel = document.createElement('div');
-    panel.className = 'main-description-panel';
+    panel.className = 'description-panel main-description-panel';
     panel.id = 'main-description-panel';
 
     panel.innerHTML = `
@@ -463,8 +472,8 @@ function createMainDescriptionPanel(positionConfig = null) {
         <div class="resize-handle corner"><svg class="resize-grip-svg" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 1L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 6L6 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 11L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 15L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
     `;
 
-    // Apply custom position if provided
-    if (positionConfig && positionConfig.left !== undefined && positionConfig.top !== undefined) {
+    // Apply custom position if provided (only on desktop, not mobile/tablet)
+    if (!shouldUseMobileLayout() && positionConfig && positionConfig.left !== undefined && positionConfig.top !== undefined) {
         panel.style.left = positionConfig.left + 'px';
         panel.style.top = positionConfig.top + 'px';
     }
@@ -509,6 +518,13 @@ function closeMainDescriptionPanel() {
 // Constrain a panel's position within viewport bounds
 function constrainPanelPosition(panel) {
     if (!panel) return;
+
+    // On mobile/tablet, clear any inline position styles to let CSS centering work
+    if (shouldUseMobileLayout()) {
+        panel.style.left = '';
+        panel.style.top = '';
+        return;
+    }
 
     const padding = 100; // Minimum distance from edges
 

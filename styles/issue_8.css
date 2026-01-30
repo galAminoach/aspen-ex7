@@ -25,6 +25,7 @@ body.issue-8-active .list-header {
 body.issue-8-active .folder-icon,
 .issue-8-view .folder-icon,
 .desktop .folder-item[data-issue="8"] .folder-icon,
+.pane-column-issue[data-issue="8"] .folder-icon,
 .screensaver .folder-item[data-issue="8"] .folder-icon {
     border-radius: 3px !important;
     border: 2px solid rgba(0, 0, 0, 0.2) !important;
@@ -35,29 +36,31 @@ body.issue-8-active .folder-icon,
 
 
 
-/* File folder tab */
+/* File folder tab - smaller proportional tab for desktop and columns view */
 body.issue-8-active .folder-icon::before,
 .issue-8-view .folder-icon::before,
 .desktop .folder-item[data-issue="8"] .folder-icon::before,
+.pane-column-issue[data-issue="8"] .folder-icon::before,
 .screensaver .folder-item[data-issue="8"] .folder-icon::before {
     content: '';
     position: absolute;
-    top: -16px;
-    left: 12px;
-    width: 80px;
-    height: 24px;
+    top: -10px;
+    left: 6px;
+    width: 40px;
+    height: 12px;
     background: inherit;
-    border: 2px solid rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(0, 0, 0, 0.2);
     border-bottom: none;
-    border-radius: 6px 6px 0 0;
+    border-radius: 4px 4px 0 0;
     z-index: -1;
-    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.1);
 }
 
 /* Stamp appears on hover */
 body.issue-8-active .folder-item:hover .folder-icon::after,
 .issue-8-view .folder-item:hover .folder-icon::after,
 .desktop .folder-item[data-issue="8"]:hover .folder-icon::after,
+.pane-column-issue[data-issue="8"]:hover .folder-icon::after,
 .screensaver .folder-item[data-issue="8"] .folder-icon::after {
     content: 'COPY';
     position: absolute;
@@ -273,6 +276,29 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-item.selected {
     background: rgba(217, 48, 37, 0.2) !important;
 }
 
+/* Apply selected background to file-list-tree and tree-file-items when parent is selected */
+body.issue-8-active .pane-folders-container.mode-list .folder-item.selected + .file-list-tree {
+    background: transparent !important;
+}
+
+body.issue-8-active .pane-folders-container.mode-list .folder-item.selected + .file-list-tree .tree-file-item {
+    background: rgba(217, 48, 37, 0.2) !important;
+}
+
+/* Accordion panel styling for Issue 8 - transparent background and uses theme text color */
+body.issue-8-active .accordion-panel {
+    background: rgba(217, 48, 37, 0.2) !important;
+    color: #000000 !important;
+}
+
+body.issue-8-active .accordion-panel .panel-content,
+body.issue-8-active .accordion-panel .panel-content p,
+body.issue-8-active .accordion-panel .panel-content h1,
+body.issue-8-active .accordion-panel .panel-content h2,
+body.issue-8-active .accordion-panel .panel-content h3 {
+    color: #000000 !important;
+}
+
 /* === LIST MODE - Scale the folder tab === */
 body.issue-8-active .pane-folders-container.mode-list .folder-icon::before {
     /* Scale down proportionally for 48px icon */
@@ -291,4 +317,27 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-icon::before {
     top: -7px;
     left: 4px;
     border-radius: 3px 3px 0 0;
+}
+
+/* === VIEW BUTTONS - Fluxus / Rubber Stamp === */
+/* Manila folder, xerox aesthetic, playful chaos */
+body.issue-8-active .view-mode-container .view-icon-btn {
+    background: #E8D5B7 !important;
+    border: 2px dashed #000000 !important;
+    color: #000000 !important;
+    border-radius: 2px !important;
+    transition: all 0.15s ease !important;
+}
+
+body.issue-8-active .view-mode-container .view-icon-btn:hover {
+    background: rgba(0, 0, 0, 0.1) !important;
+    transform: rotate(-2deg) scale(1.05) !important;
+}
+
+body.issue-8-active .view-mode-container .view-icon-btn.active {
+    background: #000000 !important;
+    border-color: #000000 !important;
+    color: #E8D5B7 !important;
+    box-shadow: 2px 2px 0 #D93025 !important;
+    transform: rotate(1deg) !important;
 }

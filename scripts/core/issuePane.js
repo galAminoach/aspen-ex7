@@ -46,7 +46,8 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
         }
     });
 
-    // Set breadcrumb navigation in pane title
+    // Set issue title in pane header (left side)
+    // Format: "ISSUE N — TITLE" with clickable ASPEN prefix
     paneTitle.innerHTML = `
         <span class="pane-breadcrumb">
             <span class="pane-breadcrumb-item pane-breadcrumb-aspen" title="Return to Desktop">ASPEN</span>
@@ -55,20 +56,21 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
         </span>
     `;
 
-    // Add click handler for ASPEN breadcrumb
+    // Add click handler for ASPEN breadcrumb to return to desktop (click + touch for mobile)
     const aspenBreadcrumb = paneTitle.querySelector('.pane-breadcrumb-aspen');
     if (aspenBreadcrumb) {
-        aspenBreadcrumb.addEventListener('click', (e) => {
+        const handleAspenClick = (e) => {
+            e.preventDefault();
             e.stopPropagation();
             closeIssuePane();
-        });
+        };
+        aspenBreadcrumb.addEventListener('click', handleAspenClick);
+        aspenBreadcrumb.addEventListener('touchend', handleAspenClick);
     }
 
-    // Update issue date display in header
-    const issueData = issueDescriptions[issueNumber];
-    const issueDateDisplay = document.getElementById('issueDateDisplay');
-    if (issueDateDisplay && issueData) {
-        issueDateDisplay.textContent = issueData.date;
+    // Update header view buttons to reflect current view mode
+    if (typeof updateHeaderViewButtons === 'function') {
+        updateHeaderViewButtons();
     }
 
     // Update URL hash for browser navigation (unless triggered by popstate)
@@ -95,22 +97,24 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
         // Calculate responsive scale factor (same as desktop)
         const baseWidth = 1920;
         const currentWidth = window.innerWidth;
+        const isMobileView = isMobile();
         let scaleFactor = currentWidth / baseWidth;
         scaleFactor = Math.max(0.4, Math.min(scaleFactor, 1.2));
 
         if (currentWidth <= 768) {
-            scaleFactor = Math.max(0.5, currentWidth / 1200);
+            // Better scaling for mobile - smaller icons to fit compositions
+            scaleFactor = Math.max(0.4, currentWidth / 1400);
         }
         if (currentWidth <= 480) {
-            scaleFactor = Math.max(0.35, currentWidth / 1400);
+            scaleFactor = Math.max(0.3, currentWidth / 1600);
         }
 
         // Generate positions for content folders
-        // Use percentage-based padding like the main desktop
-        const paddingLeft = containerWidth * 0.08;
-        const paddingRight = containerWidth * 0.08;
-        const paddingTop = containerHeight * 0.08;
-        const paddingBottom = containerHeight * 0.15; // More bottom padding for labels
+        // Use percentage-based padding - more padding on mobile to prevent edge cutoff
+        const paddingLeft = containerWidth * (isMobileView ? 0.10 : 0.08);
+        const paddingRight = containerWidth * (isMobileView ? 0.10 : 0.08);
+        const paddingTop = containerHeight * (isMobileView ? 0.06 : 0.08);
+        const paddingBottom = containerHeight * (isMobileView ? 0.12 : 0.15);
         const usableWidth = containerWidth - paddingLeft - paddingRight;
         const usableHeight = containerHeight - paddingTop - paddingBottom;
 
@@ -136,6 +140,14 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
 
         // Calculate item size based on rules
         function calculateItemSize(baseSize, rules) {
+            // On mobile, use uniform sizes for clean grid layout
+            if (isMobileView) {
+                // Calculate size based on screen width to fit 3 columns with padding
+                const screenWidth = window.innerWidth;
+                const mobileIconSize = Math.min(80, (screenWidth - 60) / 3.5);
+                return mobileIconSize;
+            }
+
             const scale = rules.sizeScale || 1.0;
             const mode = rules.sizeMode || 'varied';
 
@@ -175,6 +187,25 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             const numItems = items.length;
             const centerX = paddingLeft + usableWidth / 2;
             const centerY = paddingTop + usableHeight / 2;
+
+            // On mobile, always use a clean grid layout
+            if (isMobileView) {
+                const cols = 3;
+                const rows = Math.ceil(numItems / cols);
+                const cellW = usableWidth / cols;
+                const cellH = usableHeight / rows;
+
+                for (let i = 0; i < numItems; i++) {
+                    const col = i % cols;
+                    const row = Math.floor(i / cols);
+                    // Items placed in order (Item 1 top-left, etc.)
+                    positions[i] = {
+                        x: paddingLeft + (col + 0.5) * cellW,
+                        y: paddingTop + (row + 0.5) * cellH
+                    };
+                }
+                return positions;
+            }
 
             // Create shuffled indices so items are randomly assigned to composition slots
             const shuffledIndices = shuffleArray([...Array(numItems).keys()]);
@@ -432,29 +463,37 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             return positions;
         }
 
-        // Collision avoidance - single pass nudge for overlapping items
+        // Collision avoidance - nudge overlapping items apart
+        // On mobile, apply multiple passes with stronger separation
         function applyCollisionAvoidance(positions, items, minDistanceFactor) {
             const n = positions.length;
-            for (let i = 0; i < n; i++) {
-                const itemSize = (items[i].size || 100) * scaleFactor;
-                for (let j = i + 1; j < n; j++) {
-                    const otherSize = (items[j].size || 100) * scaleFactor;
-                    const dx = positions[j].x - positions[i].x;
-                    const dy = positions[j].y - positions[i].y;
-                    const distSq = dx * dx + dy * dy;
-                    const avgSize = (itemSize + otherSize) / 2;
-                    const minDist = avgSize * minDistanceFactor * 0.6;
+            // More passes on mobile for better separation
+            const passes = isMobileView ? 3 : 1;
+            // Stronger separation factor on mobile
+            const mobileFactor = isMobileView ? 1.5 : 1.0;
 
-                    if (distSq < minDist * minDist && distSq > 0) {
-                        const dist = Math.sqrt(distSq);
-                        const overlap = (minDist - dist) / 2;
-                        const nx = dx / dist;
-                        const ny = dy / dist;
+            for (let pass = 0; pass < passes; pass++) {
+                for (let i = 0; i < n; i++) {
+                    const itemSize = (items[i].size || 100) * scaleFactor;
+                    for (let j = i + 1; j < n; j++) {
+                        const otherSize = (items[j].size || 100) * scaleFactor;
+                        const dx = positions[j].x - positions[i].x;
+                        const dy = positions[j].y - positions[i].y;
+                        const distSq = dx * dx + dy * dy;
+                        const avgSize = (itemSize + otherSize) / 2;
+                        const minDist = avgSize * minDistanceFactor * 0.6 * mobileFactor;
 
-                        positions[i].x -= nx * overlap * 0.5;
-                        positions[i].y -= ny * overlap * 0.5;
-                        positions[j].x += nx * overlap * 0.5;
-                        positions[j].y += ny * overlap * 0.5;
+                        if (distSq < minDist * minDist && distSq > 0) {
+                            const dist = Math.sqrt(distSq);
+                            const overlap = (minDist - dist) / 2;
+                            const nx = dx / dist;
+                            const ny = dy / dist;
+
+                            positions[i].x -= nx * overlap * 0.5;
+                            positions[i].y -= ny * overlap * 0.5;
+                            positions[j].x += nx * overlap * 0.5;
+                            positions[j].y += ny * overlap * 0.5;
+                        }
                     }
                 }
             }
@@ -556,6 +595,7 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                 if (!itemContentType && firstFile.type) {
                     if (firstFile.type === 'audio') itemContentType = 'audio';
                     else if (firstFile.type === 'video') itemContentType = 'video';
+                    else if (firstFile.type === 'ticket') itemContentType = 'ticket';
                     // 'text' type items show cover images, not file icons
                     else if (firstFile.type === 'image') itemContentType = 'image';
                 }
@@ -646,14 +686,21 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                     <span class="folder-title" style="font-size: ${0.8 * baseFontSize}rem;">${titleParts}</span>
                 `;
             } else {
-                // Wrap each part between <br> tags in a span to prevent unwanted line breaks
-                const titleParts = item.title.split('<br>').map(part => `<span>${part}</span>`).join('<br>');
+                // On mobile, show only "Item X" - on desktop show full label
+                if (isMobile()) {
+                    folderLabel.innerHTML = `
+                        <span class="folder-number" style="font-size: ${0.8 * baseFontSize}rem;">Item ${item.number}</span>
+                    `;
+                } else {
+                    // Wrap each part between <br> tags in a span to prevent unwanted line breaks
+                    const titleParts = item.title.split('<br>').map(part => `<span>${part}</span>`).join('<br>');
 
-                folderLabel.innerHTML = `
-                    <span class="folder-number" style="font-size: ${0.65 * baseFontSize}rem;">ITEM ${item.number}</span>
-                    <span class="folder-title" style="font-size: ${0.8 * baseFontSize}rem;">${titleParts}</span>
-                    ${item.subtitle ? `<span class="folder-subtitle" style="font-size: ${0.65 * baseFontSize}rem;">${item.subtitle}</span>` : ''}
-                `;
+                    folderLabel.innerHTML = `
+                        <span class="folder-number" style="font-size: ${0.65 * baseFontSize}rem;">ITEM ${item.number}</span>
+                        <span class="folder-title" style="font-size: ${0.8 * baseFontSize}rem;">${titleParts}</span>
+                        ${item.subtitle ? `<span class="folder-subtitle" style="font-size: ${0.65 * baseFontSize}rem;">${item.subtitle}</span>` : ''}
+                    `;
+                }
             }
 
             folderItem.appendChild(folderIcon);
@@ -738,8 +785,8 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                         endMobileDrag(folderItem);
                     }
 
-                    // Save position (not implemented for issue pane yet, but keeps consistency)
-                    // const folderId = ...
+                    // Save position for this issue
+                    savePosition(`issue-${currentIssueNumber}-icon`, item.number, folderItem.offsetLeft, folderItem.offsetTop);
                     return;
                 }
 
@@ -860,11 +907,18 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                     isDragging = false;
                     dragStarted = false;
                     folderItem.classList.remove('dragging');
+                    // Save position for this issue
+                    savePosition(`issue-${currentIssueNumber}-icon`, item.number, folderItem.offsetLeft, folderItem.offsetTop);
                 }
             });
 
             container.appendChild(folderItem);
         });
+
+        // Apply any saved positions for this issue's icons
+        if (typeof applySavedIssuePositions === 'function') {
+            applySavedIssuePositions(issueNumber);
+        }
 
         // If we're in a view mode other than icons, apply that view mode
         // This ensures switching issues in column/list/gallery view works correctly

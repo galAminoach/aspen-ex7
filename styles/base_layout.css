@@ -46,19 +46,18 @@ body {
     letter-spacing: 1.12px;
 }
 
-/* Issue date display in pane header */
-.issue-date-display {
-    font-size: 11.2px;
-    font-weight: 600;
-    letter-spacing: 1.12px;
-    text-transform: uppercase;
-    color: var(--theme-primary, #222222);
-}
-
 .pane-header-right {
     display: flex;
     align-items: center;
     gap: 16px;
+}
+
+/* Header date text (desktop status bar) */
+.header-date {
+    font-size: 11.2px;
+    font-weight: 600;
+    letter-spacing: 1.12px;
+    text-transform: uppercase;
 }
 
 /* === DESKTOP BOTTOM BAR === */
@@ -459,12 +458,26 @@ body {
         gap: 8px;
         height: auto;
         padding: 12px 16px;
+        /* Ensure header is above floating panels */
+        position: relative;
+        z-index: 10001;
+        pointer-events: auto;
     }
 
     .pane-breadcrumb {
         font-size: 0.65rem;
         /* Smaller font */
         line-height: 1.4;
+        pointer-events: auto;
+    }
+
+    .pane-breadcrumb-item:not(.active) {
+        /* Larger touch target on mobile */
+        padding: 8px 4px;
+        margin: -4px -2px;
+        min-height: 32px;
+        display: inline-flex;
+        align-items: center;
     }
 
     .pane-title {
@@ -481,10 +494,19 @@ body {
 .pane-breadcrumb-item:not(.active) {
     opacity: 0.5;
     cursor: pointer;
+    pointer-events: auto;
+    /* Ensure touch/click targets work on mobile */
+    -webkit-tap-highlight-color: rgba(255, 255, 255, 0.2);
+    touch-action: manipulation;
+    padding: 4px 2px;
 }
 
 .pane-breadcrumb-item:not(.active):hover {
     opacity: 0.8;
+}
+
+.pane-breadcrumb-item:not(.active):active {
+    opacity: 1;
 }
 
 .pane-breadcrumb-item.active {
@@ -579,15 +601,13 @@ body {
 /* === GALLERY VIEW BASE === */
 .gallery-preview {
     flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 60px;
-    background: transparent;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    display: block;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.97);
     min-height: 0;
     position: relative;
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .gallery-info {
@@ -625,17 +645,37 @@ body {
 .gallery-thumbnails {
     display: flex;
     flex-direction: row;
-    gap: 10px;
-    padding: 16px 20px;
+    gap: 8px;
+    padding: 12px 20px;
     background: transparent;
     border-top: 1px solid rgba(255, 255, 255, 0.15);
     overflow-x: auto;
     overflow-y: hidden;
     height: auto;
-    max-height: 140px;
+    max-height: 100px;
     flex-shrink: 0;
     align-items: center;
     justify-content: flex-start;
+}
+
+/* Uniform thumbnail sizing */
+.gallery-thumbnails .gallery-thumbnail-item,
+.gallery-thumbnails .folder-item {
+    width: 60px !important;
+    height: 60px !important;
+    min-width: 60px !important;
+    min-height: 60px !important;
+    flex-shrink: 0 !important;
+}
+
+.gallery-thumbnails .gallery-thumbnail-item .folder-icon,
+.gallery-thumbnails .folder-item .folder-icon {
+    width: 100% !important;
+    height: 100% !important;
+    min-width: unset !important;
+    min-height: unset !important;
+    background-size: cover !important;
+    background-position: center !important;
 }
 
 /* === ICON FOLDER VIEW === */

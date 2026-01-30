@@ -144,6 +144,19 @@ body:not([class*="issue-"]) .pane-content .column-panel {
 }
 
 /* === LIST & COLUMN VIEW (Desktop - light background) === */
+/* Override view mode CSS variables for light backgrounds */
+.desktop {
+    --view-selected-bg: rgba(0, 0, 0, 0.12);
+    --view-selected-border: rgba(0, 0, 0, 0.6);
+    --view-hover-bg: rgba(0, 0, 0, 0.08);
+    --view-column-border: rgba(0, 0, 0, 0.1);
+    --view-column-bg: rgba(255, 255, 255, 0.03);
+    --view-column-bg-alt: rgba(255, 255, 255, 0.05);
+    --view-scrollbar-track: rgba(0, 0, 0, 0.05);
+    --view-scrollbar-thumb: rgba(0, 0, 0, 0.2);
+    --view-scrollbar-thumb-hover: rgba(0, 0, 0, 0.3);
+}
+
 .desktop .list-header {
     border-bottom: 2px solid rgba(0, 0, 0, 0.1);
     color: #333333;
@@ -159,7 +172,7 @@ body:not([class*="issue-"]) .pane-content .column-panel {
 .desktop .folders-container.pane-folders-container.mode-list,
 .desktop .folders-container.pane-folders-container.mode-columns,
 .desktop .folders-container.pane-folders-container.mode-gallery {
-    padding-top: 60px;
+    padding-top: 60px !important;
 }
 
 body:not([class*="issue-"]) .pane-content .folder-icon {
@@ -230,53 +243,6 @@ body:not([class*="issue-"]) .pane-content::-webkit-scrollbar-thumb {
 
 body:not([class*="issue-"]) .pane-content::-webkit-scrollbar-thumb:hover {
     background: rgba(255, 255, 255, 0.5);
-}
-
-/* === EXPERIENCE VIEW === */
-body:not([class*="issue-"]) .experience-view {
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(10px);
-}
-
-/* === WINDOW HEADER === */
-body:not([class*="issue-"]) .window-header {
-    background: #222222;
-    color: white;
-    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
-}
-
-/* === WINDOW BUTTONS === */
-body:not([class*="issue-"]) .window-button {
-    border: 1px solid rgba(0, 0, 0, 0.2);
-    transition: transform 0.2s;
-}
-
-body:not([class*="issue-"]) .window-button:hover {
-    transform: scale(1.2);
-}
-
-body:not([class*="issue-"]) .window-button.close {
-    background: #FF5F56;
-}
-
-/* COMMENTED OUT: Yellow minimize and green maximize button styles (not functional)
-body:not([class*="issue-"]) .window-button.minimize {
-    background: #FFBD2E;
-}
-
-body:not([class*="issue-"]) .window-button.maximize {
-    background: #27C93F;
-}
-*/
-
-/* === COLOR BASE === */
-body:not([class*="issue-"]) .color-base {
-    transition: background-color 0.4s ease;
-}
-
-/* === IMAGE ELEMENT === */
-body:not([class*="issue-"]) .image-element img {
-    box-shadow: none;
 }
 
 /* === RESIZE HANDLE === */

@@ -1,31 +1,158 @@
 /* ========================================
    VIEW MODES - Icons, List, Columns, Gallery
    View mode layouts and interactions
+
+   TABLE OF CONTENTS:
+   1. CSS Variables
+   2. Shared View Mode Utilities
+   3. Icons Mode
+   4. List Mode (Rows)
+   5. Columns Mode
+   6. Gallery Mode
+   7. Animations
+   8. Responsive / Mobile
    ======================================== */
 
-/* === ICON VIEW === */
-@keyframes wiggle {
-    0% {
-        transform: rotate(0deg);
-    }
+/* ========================================
+   1. CSS VARIABLES
+   Default values for dark backgrounds (issue panes)
+   Override in desktop_main.css for light backgrounds
+   ======================================== */
 
-    25% {
-        transform: rotate(-2deg);
-    }
-
-    50% {
-        transform: rotate(2deg);
-    }
-
-    75% {
-        transform: rotate(-1deg);
-    }
-
-    100% {
-        transform: rotate(0deg);
-    }
+:root {
+    /* Selected state */
+    --view-selected-bg: rgba(255, 255, 255, 0.06);
+    --view-selected-border: rgba(255, 255, 255, 0.9);
+    /* Hover state */
+    --view-hover-bg: rgba(255, 255, 255, 0.04);
+    /* Columns mode panel styling */
+    --view-column-border: rgba(128, 128, 128, 0.2);
+    --view-column-bg: rgba(255, 255, 255, 0.02);
+    --view-column-bg-alt: rgba(255, 255, 255, 0.05);
+    /* Scrollbar styling */
+    --view-scrollbar-track: rgba(0, 0, 0, 0.03);
+    --view-scrollbar-thumb: rgba(128, 128, 128, 0.3);
+    --view-scrollbar-thumb-hover: rgba(128, 128, 128, 0.5);
 }
 
+/* === Global h3 Serif Font === */
+.accordion-panel h3,
+.file-content-preview h3,
+.gallery-panel-display h3,
+.panel-content h3 {
+    font-family: Georgia, 'Times New Roman', Times, serif !important;
+}
+
+/* === Global Image Height Constraint === */
+/* Limit image height to fit within viewport across all views */
+.accordion-panel .panel-content img,
+.file-content-preview img,
+.gallery-panel-display img {
+    max-height: 80vh;
+    object-fit: contain;
+}
+
+/* ========================================
+   2. SHARED VIEW MODE UTILITIES
+   Common elements across view modes
+   ======================================== */
+
+/* === View Mode Controls (Header Buttons) === */
+.view-mode-container {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.status-bar .view-mode-container .view-icon-btn {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.08);
+    border: 1.5px solid rgba(0, 0, 0, 0.12);
+    border-radius: 4px;
+    color: var(--theme-primary, #333333);
+    opacity: 0.6;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.status-bar .view-mode-container .view-icon-btn:hover {
+    background: rgba(0, 0, 0, 0.12);
+    border-color: rgba(0, 0, 0, 0.2);
+    opacity: 0.85;
+}
+
+.status-bar .view-mode-container .view-icon-btn.active {
+    background: var(--theme-primary, #1a1a1a);
+    border-color: var(--theme-primary, #1a1a1a);
+    color: var(--theme-bg, #FFFFFF);
+    opacity: 1;
+}
+
+.status-bar .view-mode-container .view-icon-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* Views panel - deprecated, hidden */
+.views-panel {
+    display: none !important;
+}
+
+/* === Pane Folders Container === */
+.pane-folders-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    min-height: 600px;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pane-folders-container.mode-list,
+.pane-folders-container.mode-columns,
+.pane-folders-container.mode-gallery {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* === Hide Floating Panels in Non-Icons Views === */
+/* Floating panels should only appear in Icons view */
+/* When issue pane is in list/columns/gallery mode, hide floating panels */
+body:has(.issue-pane.active .pane-folders-container.mode-list) .floating-panels-container,
+body:has(.issue-pane.active .pane-folders-container.mode-columns) .floating-panels-container,
+body:has(.issue-pane.active .pane-folders-container.mode-gallery) .floating-panels-container {
+    display: none !important;
+}
+
+/* === Pane Content Folder Items === */
+.pane-content .folder-item {
+    position: absolute;
+    user-select: none;
+    cursor: pointer;
+}
+
+.pane-content .folder-item.dragging {
+    z-index: 1000;
+    transition: none !important;
+    animation: none !important;
+}
+
+.pane-content .folder-item.dragging .folder-icon {
+    transition: none !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 -2px 0 rgba(0, 0, 0, 0.2) !important;
+}
+
+/* === Screensaver Folder === */
+.screensaver-folder .folder-icon {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+    transition: filter 0.1s;
+}
+
+/* === Dragging States === */
 .wiggle {
     animation: wiggle 0.3s ease-in-out infinite !important;
 }
@@ -35,6 +162,11 @@
     opacity: 0.9;
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
 }
+
+/* ========================================
+   3. ICONS MODE
+   Absolute positioned folder icons
+   ======================================== */
 
 .icon-folder-view.active {
     display: flex;
@@ -49,244 +181,19 @@
     gap: 12px;
 }
 
-/* === VIEW MODE CONTROLS (in header - hidden when views panel exists) === */
-.view-mode-container {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-/* Hide header view controls when views panel is active */
-body.views-panel-active .view-mode-container {
-    display: none;
-}
-
-/* === VIEWS PANEL - Small floating panel, draggable === */
-.views-panel {
-    position: fixed;
-    top: 60px;
-    right: 20px;
-    left: auto;
-    z-index: 10100;
-    /* background: #E5E5E5; */
-
-    border: 2px solid #1a1a1a;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    pointer-events: auto;
-    display: flex;
-    gap: 4px;
-    padding: 8px 10px;
-    cursor: grab;
-}
-
-.views-panel:active {
-    cursor: grabbing;
-}
-
-/* Views panel icon buttons on desktop - always dark/gray styling */
-.desktop-views-panel .view-icon-btn {
-    width: 32px;
-    height: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.8) !important;
-    border: 1.5px solid rgba(0, 0, 0, 0.2) !important;
-    border-radius: 4px;
-    color: #333333 !important;
-    opacity: 0.8;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    box-shadow: none !important;
-}
-
-.desktop-views-panel .view-icon-btn:hover {
-    background: rgba(255, 255, 255, 1) !important;
-    border-color: rgba(0, 0, 0, 0.4) !important;
-    color: #1a1a1a !important;
-    opacity: 1;
-    box-shadow: none !important;
-}
-
-.desktop-views-panel .view-icon-btn.active {
-    background: #1a1a1a !important;
-    border-color: #1a1a1a !important;
-    color: #FFFFFF !important;
-    opacity: 1;
-    box-shadow: none !important;
-}
-
-/* Views panel icon buttons - default styling for issue panes */
-.views-panel .view-icon-btn {
-    width: 32px;
-    height: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.8);
-    border: 1.5px solid rgba(0, 0, 0, 0.2);
-    border-radius: 4px;
-    color: #333333;
-    opacity: 0.8;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.views-panel .view-icon-btn:hover {
-    background: rgba(255, 255, 255, 1);
-    border-color: rgba(0, 0, 0, 0.4);
-    color: #1a1a1a;
-    opacity: 1;
-}
-
-.views-panel .view-icon-btn.active {
-    background: #1a1a1a;
-    border-color: #1a1a1a;
-    color: #FFFFFF;
-    opacity: 1;
-}
-
-.views-panel .view-icon-btn svg {
-    width: 16px;
-    height: 16px;
-}
-
-.view-icon-btn {
-    width: 26px;
-    height: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0, 0, 0, 0.15);
-    border: 1.5px solid rgba(255, 255, 255, 0.12);
-    border-radius: 4px;
-    color: var(--theme-primary, rgba(255, 255, 255, 0.45));
-    opacity: 0.45;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.view-icon-btn:hover {
-    background: rgba(0, 0, 0, 0.25);
-    border-color: var(--theme-primary, rgba(255, 255, 255, 0.25));
-    color: var(--theme-primary, rgba(255, 255, 255, 0.65));
-    opacity: 0.65;
-    transform: translateY(-0.5px);
-}
-
-.view-icon-btn.active {
-    background: rgba(0, 0, 0, 0.3);
-    border: 2px solid var(--theme-primary, #000000);
-    color: var(--theme-primary, #000000);
-    opacity: 1;
-    box-shadow: 0 0 12px var(--theme-primary, rgba(0, 0, 0, 0.6)),
-        inset 0 0 8px var(--theme-primary, rgba(0, 0, 0, 0.2));
-}
-
-.view-icon-btn svg {
-    width: 14px;
-    height: 14px;
-}
-
-.view-button:hover {
-    background: rgba(0, 0, 0, 0.3);
-    border-color: var(--theme-primary, rgba(255, 255, 255, 0.4));
-    transform: translateY(-1px);
-}
-
-.view-option:hover {
-    background: rgba(255, 255, 255, 0.1);
-}
-
-.view-option.active {
-    background: var(--theme-hover-glow, rgba(255, 140, 0, 0.15));
-}
-
-.view-option-check {
-    width: 16px;
-    height: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    opacity: 0;
-}
-
-.view-option.active .view-option-check {
-    opacity: 1;
-}
-
-/* === PANE FOLDERS CONTAINER === */
-.pane-folders-container {
-    width: 100%;
-    height: 100%;
-    position: relative;
-    min-height: 600px;
-    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.pane-folders-container.mode-list,
-.pane-folders-container.mode-columns,
-.pane-folders-container.mode-gallery {
-    height: 100%;
-    min-height: 0;
-    /* Override min-height: 600px to allow flex/scroll to work */
-    overflow: hidden;
-    /* Base state, override per mode */
-}
-
-/* Force scroll for list mode */
-.pane-folders-container.mode-list {
-    overflow-y: auto !important;
-    padding: 0 !important;
-}
-
-/* Scrollbar styling for list mode */
-.pane-folders-container.mode-list::-webkit-scrollbar {
-    width: 8px;
-    display: block !important;
-}
-
-.pane-folders-container.mode-list::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.05);
-}
-
-.pane-folders-container.mode-list::-webkit-scrollbar-thumb {
-    background: rgba(128, 128, 128, 0.4);
-    border-radius: 4px;
-}
-
-.pane-folders-container.mode-list::-webkit-scrollbar-thumb:hover {
-    background: rgba(128, 128, 128, 0.6);
-}
-
-/* === ICONS MODE === */
 .pane-folders-container.mode-icons .folder-item {
     position: absolute;
 }
 
-/* Hide labels in icons view (except on mobile) */
 .pane-folders-container.mode-icons .folder-label {
     display: none !important;
-}
-
-@media (max-width: 768px) {
-    .pane-folders-container.mode-icons .folder-label {
-        display: flex !important;
-        /* Revert to default flex display */
-    }
-
-    /* Hide view mode controls in issue pane header on mobile */
-    .view-mode-container {
-        display: none !important;
-    }
 }
 
 .pane-folders-container.mode-icons .folder-item:hover {
     z-index: 100;
 }
 
-/* Selected state for icons mode - visible border indicator matching other views */
+/* Selected state */
 .pane-folders-container.mode-icons .folder-item.selected {
     background: rgba(255, 255, 255, 0.1) !important;
     border-radius: 8px;
@@ -297,10 +204,7 @@ body.views-panel-active .view-mode-container {
     outline-offset: 2px;
 }
 
-/* .pane-folders-container.mode-icons .folder-item.nearby-dragging {
-    animation: scaredFolderJump 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-} */
-
+/* Dragging state */
 .pane-folders-container.mode-icons .folder-item.dragging {
     z-index: 1000;
     transition: none !important;
@@ -311,8 +215,81 @@ body.views-panel-active .view-mode-container {
     transition: none !important;
 }
 
-/* === LIST MODE === */
-/* Wide-format inspired by Counterpractice, Various Artists references */
+/* === Image Folder Item === */
+.image-folder-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40%;
+    height: 20%;
+    background: var(--theme-hover-glow, rgba(255, 140, 0, 0.15));
+    border-radius: 0 0 6px 0;
+    z-index: 2;
+}
+
+.image-folder-item::after {
+    content: '';
+    position: absolute;
+    inset: 20% 0 0 0;
+    background-image: var(--folder-bg, none);
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+    opacity: 0.85;
+}
+
+.image-folder-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px var(--theme-hover-glow, rgba(255, 140, 0, 0.3)), 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.image-folder-item:hover::before {
+    background: var(--theme-selected-glow, rgba(255, 140, 0, 0.25));
+}
+
+.image-folder-item.selected {
+    border: 2px solid var(--theme-hover-glow, rgba(255, 140, 0, 0.8));
+    box-shadow: 0 0 20px var(--theme-hover-glow, rgba(255, 140, 0, 0.6)), 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.image-folder-label {
+    position: relative;
+    z-index: 3;
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: var(--theme-primary, #FF8C00);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    padding: 6px 8px;
+    line-height: 1.3;
+    word-break: break-word;
+    background: rgba(0, 0, 0, 0.6);
+    width: 100%;
+    margin-top: auto;
+    border-top: 1px solid var(--theme-accent, rgba(255, 180, 0, 0.2));
+    backdrop-filter: blur(4px);
+}
+
+/* ========================================
+   4. LIST MODE (Rows)
+   Wide-format horizontal rows with tree files
+   ======================================== */
+
+.pane-folders-container.mode-list {
+    overflow-y: auto !important;
+    padding: 0 !important;
+}
+
+/* Scrollbar */
+.pane-folders-container.mode-list::-webkit-scrollbar {
+    width: 8px;
+    display: block !important;
+}
+
+/* === List Mode Folder Item === */
 .pane-folders-container.mode-list .folder-item {
     position: relative !important;
     left: auto !important;
@@ -323,24 +300,25 @@ body.views-panel-active .view-mode-container {
     border-radius: 0 !important;
     background: transparent !important;
     border-bottom: 1px solid rgba(128, 128, 128, 0.12) !important;
-    /* Disable ambient animations in list mode - ensure consistent row heights */
     animation: none !important;
     transform: none !important;
     transition: background 0.3s ease !important;
     border-left: none !important;
 }
 
-/* Selected state for list mode - subtle full row highlight */
 .pane-folders-container.mode-list .folder-item.selected {
+    background: var(--view-selected-bg) !important;
+}
+
+.pane-folders-container.mode-list .folder-item.hovered {
+    background: var(--view-hover-bg) !important;
+}
+
+.pane-folders-container.mode-list .folder-item.expanded {
     background: rgba(255, 255, 255, 0.06) !important;
 }
 
-/* Hover state for list mode */
-.pane-folders-container.mode-list .folder-item.hovered {
-    background: rgba(255, 255, 255, 0.04) !important;
-}
-
-/* List mode row content wrapper - flex container, image ALWAYS on left */
+/* Row content wrapper */
 .pane-folders-container.mode-list .folder-item-content {
     display: flex;
     flex-direction: row;
@@ -349,31 +327,79 @@ body.views-panel-active .view-mode-container {
     width: 100%;
 }
 
-/* Desktop list mode selected/hover */
-.folders-container.mode-list .folder-item.selected {
-    border-left: 3px solid var(--theme-primary, rgba(0, 0, 0, 0.6)) !important;
-    background: rgba(0, 0, 0, 0.12) !important;
+/* === List Mode Folder Icon === */
+.pane-folders-container.mode-list .folder-icon {
+    width: auto !important;
+    min-width: 80px !important;
+    max-width: 120px !important;
+    height: auto !important;
+    min-height: 60px !important;
+    max-height: 90px !important;
+    flex-shrink: 0 !important;
+    object-fit: cover !important;
+    border-radius: 0 !important;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1) !important;
 }
 
-.folders-container.mode-list .folder-item.hovered {
-    background: rgba(0, 0, 0, 0.08) !important;
+/* === List Mode Folder Label === */
+.pane-folders-container.mode-list .folder-label {
+    background-color: transparent !important;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important;
+    gap: 6px !important;
+    text-align: left !important;
+    min-width: 600px !important;
+    justify-content: center !important;
 }
 
-/* Animations disabled for consistent row heights - transform causes alignment issues */
-/* .pane-folders-container.mode-list .folder-item:nth-child(odd) {
-    animation: listCollisionOdd 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+.pane-folders-container.mode-list .folder-number {
+    font-size: 0.65rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.15em !important;
+    text-transform: uppercase !important;
+    opacity: 0.55 !important;
+    margin-bottom: 2px !important;
 }
 
-.pane-folders-container.mode-list .folder-item:nth-child(even) {
-    animation: listCollisionEven 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+.pane-folders-container.mode-list .folder-title {
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    text-align: left !important;
+    margin-bottom: 0 !important;
+    letter-spacing: -0.01em !important;
+    white-space: normal !important;
+    word-wrap: normal !important;
+    overflow: visible !important;
+    flex: 1;
+    min-width: 200px;
+    max-width: 100%;
 }
 
-.pane-folders-container.mode-list .folder-item:nth-child(3n) {
-    animation: listCollisionThird 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
-} */
+.pane-folders-container.mode-list .folder-title span {
+    display: inline;
+    white-space: normal;
+}
 
-/* === TREE VIEW STYLES === */
-/* Arrow positioned at top-left of row */
+.pane-folders-container.mode-list .folder-title br {
+    content: " ";
+    display: inline;
+}
+
+.pane-folders-container.mode-list .folder-title br::after {
+    content: " ";
+}
+
+.pane-folders-container.mode-list .folder-subtitle {
+    display: none !important;
+}
+
+/* === List Mode Tree View === */
 .pane-folders-container.mode-list .folder-arrow {
     position: absolute;
     top: 28px;
@@ -392,22 +418,16 @@ body.views-panel-active .view-mode-container {
     transform: rotate(90deg);
 }
 
-.pane-folders-container.mode-list .folder-item.expanded {
-    background: rgba(255, 255, 255, 0.06) !important;
-}
-
 .file-list-tree {
     position: relative !important;
     display: flex;
     flex-direction: column;
     width: 100%;
-    overflow: hidden;
+    overflow: visible !important;
     flex-shrink: 0;
     margin-bottom: 0;
-    padding: 16px 0;
     background: rgba(255, 255, 255, 0.02);
     border-bottom: 1px solid rgba(128, 128, 128, 0.1);
-    /* Space after tree */
     transform-origin: top;
 }
 
@@ -415,15 +435,31 @@ body.views-panel-active .view-mode-container {
     display: none;
 }
 
-/* === ACCORDION PANELS (List View Inline Panels) === */
-/* Full-width panel that opens below a file row in tree view */
+/* File rows when panels are open */
+.mode-list .tree-file-item.panel-open {
+    background: inherit;
+}
 
-/* Accordion panel - FULL-WIDTH GRID LAYOUT */
-/* Content fills entire width with proper spacing */
+/* === List Mode List Header === */
+.list-header-icon {
+    width: 32px;
+    min-width: 32px;
+}
+
+.list-header-name {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* ========================================
+   LIST MODE - ACCORDION PANELS
+   Full-width inline panels in tree view
+   ======================================== */
+
 .accordion-panel {
     width: 100%;
-    min-height: 200px;
-    background: var(--theme-bg, #FFFFFF);
+    min-height: auto;
+    max-height: none !important;
     border: none;
     border-top: 1px solid rgba(128, 128, 128, 0.15);
     border-bottom: 1px solid rgba(128, 128, 128, 0.15);
@@ -431,23 +467,18 @@ body.views-panel-active .view-mode-container {
     box-shadow: none;
     display: flex;
     flex-direction: column;
-    overflow: visible;
+    overflow: visible !important;
     margin: 0;
-    padding: 40px 15px;
-    transition: max-height 0.4s ease, opacity 0.3s ease;
+    padding: 12px 80px;
+    transition: opacity 0.3s ease;
 }
 
-/* File row with open panel */
-.tree-file-item.panel-open {
-    background: rgba(255, 255, 255, 0.15) !important;
-}
-
-/* Rotate file arrow when panel is open */
+/* Arrow rotation when panel is open */
 .tree-file-item.panel-open .file-arrow {
     transform: rotate(90deg);
 }
 
-/* Accordion panel header - minimal */
+/* Accordion panel header */
 .accordion-panel .panel-header {
     padding: 0 0 20px 0;
     display: flex;
@@ -517,32 +548,36 @@ body.views-panel-active .view-mode-container {
     opacity: 1;
 }
 
-/* Accordion panel content - TWO-COLUMN LAYOUT with LARGE images */
+/* Accordion panel content - Two-column layout */
 .accordion-panel .panel-content {
-    padding: 0 !important;
+    padding: 0;
     overflow-y: visible;
     overflow-x: hidden;
     flex: 1;
     display: block;
     column-count: 2;
-    column-gap: 2em;
+    column-gap: 5em;
     min-height: 100px;
     line-height: 1.7;
     width: 100%;
     max-width: 100%;
 }
 
-/* Base paragraph styling - larger for better readability */
-.accordion-panel .panel-content p {
-    font-size: 1.15rem !important;
-    line-height: 1.5 !important;
-    margin-bottom: 1.3rem!important;
+/* === Accordion Typography - Size Adjustments Only === */
+/* (Base styles defined in panels.css) */
+
+.accordion-panel .panel-content p,
+.column-panel .panel-content p {
+    font-size: 1.35rem !important;
+    line-height: 1.35 !important;
+    font-weight: 400 !important;
+    /* margin-top: 1.2rem; */
     break-inside: avoid;
 }
 
-/* Headings - larger sizes */
-.accordion-panel .panel-content h1 {
-    font-size: 3rem !important;
+.accordion-panel .panel-content h1,
+.column-panel .panel-content h1 {
+    font-size: 8rem !important;
     font-weight: 600 !important;
     line-height: 1.2 !important;
     padding-top: 15px !important;
@@ -550,24 +585,31 @@ body.views-panel-active .view-mode-container {
 }
 
 .accordion-panel .panel-content h2 {
-    font-size: 1.8rem !important;
+    font-size: 2.4rem !important;
     font-weight: 600 !important;
-    line-height: 1.3 !important;
+    line-height: 1.25 !important;
     margin: 0 0 30px 0 !important;
     break-after: avoid;
     break-inside: avoid;
 }
 
-.accordion-panel .panel-content h3 {
-    font-size: 18px !important;
-    font-weight: 600 !important;
+/* h3 inside content area only - not the title column */
+.accordion-panel .panel-content > div:last-child h3,
+.accordion-panel .panel-content .panel-text h3,
+.accordion-panel .panel-content .letterprint-panel h3 {
+    /* font-size: 18px !important; */
     line-height: 1.2 !important;
-    margin: 0 0 4px 0 !important;
     break-after: avoid;
     break-inside: avoid;
 }
 
-/* Images - LARGE, fill column width by using column-width calculation */
+/* Title column h3 - larger for 2-column layout */
+.accordion-panel .panel-content > div:first-child > h3 {
+    font-size: 1.8rem !important;
+    line-height: 1.3 !important;
+}
+
+/* Accordion images */
 .accordion-panel .panel-content img {
     width: 100% !important;
     max-width: 100% !important;
@@ -579,8 +621,17 @@ body.views-panel-active .view-mode-container {
     break-inside: avoid;
 }
 
-/* Override inline width for image containers in accordion panels - float beside text */
-/* Single image containers (no captions) - larger, 50% width */
+/* Preserve float styles for images */
+.accordion-panel .panel-content img[style*="float: right"],
+.accordion-panel .panel-content img[style*="float:right"] {
+    width: auto !important;
+    max-width: 35% !important;
+    float: right !important;
+    margin: 0 0 1rem 1.5rem !important;
+    display: inline !important;
+}
+
+/* Image containers - single images (no captions) */
 .accordion-panel .panel-content div[style*="width: 180px"]:not(:has(p)),
 .accordion-panel .panel-content div[style*="width: 150px"]:not(:has(p)) {
     width: 50% !important;
@@ -589,7 +640,7 @@ body.views-panel-active .view-mode-container {
     margin-bottom: 1em !important;
 }
 
-/* Image containers with captions - narrower, 30% width */
+/* Image containers with captions */
 .accordion-panel .panel-content div[style*="width: 180px"]:has(p),
 .accordion-panel .panel-content div[style*="width: 150px"]:has(p) {
     width: 30% !important;
@@ -598,7 +649,7 @@ body.views-panel-active .view-mode-container {
     margin-bottom: 1em !important;
 }
 
-/* Caption text inside image containers - keep small, don't override with large paragraph styles */
+/* Caption text inside image containers */
 .accordion-panel .panel-content div[style*="width: 180px"] p,
 .accordion-panel .panel-content div[style*="width: 150px"] p {
     font-size: 0.8em !important;
@@ -606,12 +657,10 @@ body.views-panel-active .view-mode-container {
     margin-bottom: 0.8em !important;
 }
 
-/* ========================================
-   ACCORDION PANEL - SPECIALIZED PANEL TYPE OVERRIDES
-   Disable two-column layout for panel types with unique layouts
-   ======================================== */
+/* === Accordion - Special Panel Type Overrides === */
+/* Disable two-column for panels with unique layouts */
 
-/* LETTERPRINT PANELS - Preserve centered typography and single-column layout */
+/* LETTERPRINT PANELS */
 .accordion-panel .panel-content:has(.letterprint-panel),
 .accordion-panel .panel-content .letterprint-panel,
 .accordion-panel .panel-content .letterprint-panel * {
@@ -624,7 +673,6 @@ body.views-panel-active .view-mode-container {
     max-width: 100% !important;
 }
 
-/* Preserve letterprint typography hierarchy */
 .accordion-panel .panel-content .letterprint-title {
     font-size: 1.3rem !important;
     text-align: center !important;
@@ -640,13 +688,40 @@ body.views-panel-active .view-mode-container {
     margin-top: 1.5rem !important;
 }
 
-/* FORM PANELS - Allow two-column layout to fill width */
+.accordion-panel .panel-content .letterprint-panel p,
+.accordion-panel .panel-content .letterprint-body p,
+.accordion-panel .panel-content .letterprint-quote p,
+.accordion-panel .panel-content .letterprint-byline p {
+    font-size: 1.2rem !important;
+    line-height: 1.7rem !important;
+    text-align: left !important;
+    margin-bottom: 1.1rem !important;
+}
+
+.accordion-panel .panel-content .letterprint-panel h1 {
+    font-size: 1.5rem;
+}
+
+.accordion-panel .panel-content .letterprint-quote,
+.accordion-panel .panel-content .letterprint-quote p {
+    font-size: 1.05rem !important;
+    line-height: 1.7rem !important;
+    font-style: italic !important;
+}
+
+.accordion-panel .panel-content .letterprint-byline,
+.accordion-panel .panel-content .letterprint-panel .letterprint-byline,
+.accordion-panel .panel-content .letterprint-byline .author {
+    text-align: center !important;
+    display: block !important;
+}
+
+/* FORM PANELS */
 .accordion-panel .panel-content .form-panel {
     width: 100% !important;
     max-width: 100% !important;
 }
 
-/* Preserve cascading ASPEN logo */
 .accordion-panel .panel-content .form-logo-stack {
     font-size: 56px !important;
     line-height: 0.78 !important;
@@ -659,27 +734,24 @@ body.views-panel-active .view-mode-container {
     margin: 16px 0 24px 0 !important;
 }
 
-/* Keep form field labels small */
 .accordion-panel .panel-content .form-field-label {
     font-size: 12px !important;
     font-weight: 700 !important;
     text-transform: uppercase !important;
 }
 
-/* Preserve checkbox layout */
 .accordion-panel .panel-content .form-checkbox-option {
     display: flex !important;
     flex-direction: column !important;
     gap: 14px !important;
 }
 
-/* Preserve inline input sizing */
 .accordion-panel .panel-content .form-fill-input.medium {
     width: 160px !important;
     border-bottom: 2px solid #1a1a1a !important;
 }
 
-/* TICKET PANELS - Preserve perforated edge design */
+/* TICKET PANELS */
 .accordion-panel .panel-content:has(.ticket-panel),
 .accordion-panel .panel-content .ticket-panel,
 .accordion-panel .panel-content .ticket-panel * {
@@ -692,26 +764,23 @@ body.views-panel-active .view-mode-container {
     max-width: 100% !important;
 }
 
-/* Preserve ticket header with dashed border */
 .accordion-panel .panel-content .ticket-header {
     border-bottom: 2px dashed #222222 !important;
     padding-bottom: 12px !important;
 }
 
-/* Keep ticket title centered */
 .accordion-panel .panel-content .ticket-title {
     font-size: 1.3rem !important;
     text-align: center !important;
 }
 
-/* Preserve small monospace text */
 .accordion-panel .panel-content .ticket-number,
 .accordion-panel .panel-content .ticket-series {
     font-size: 0.7rem !important;
     font-family: 'Courier New', monospace !important;
 }
 
-/* NEWSPAPER PANELS - Preserve masthead and article layout */
+/* NEWSPAPER PANELS */
 .accordion-panel .panel-content:has(.newspaper-panel),
 .accordion-panel .panel-content .newspaper-panel,
 .accordion-panel .panel-content .newspaper-panel * {
@@ -724,7 +793,6 @@ body.views-panel-active .view-mode-container {
     max-width: 100% !important;
 }
 
-/* Preserve newspaper masthead */
 .accordion-panel .panel-content .newspaper-masthead {
     border-bottom: 3px double #222222 !important;
     padding-bottom: 12px !important;
@@ -737,7 +805,6 @@ body.views-panel-active .view-mode-container {
     text-transform: uppercase !important;
 }
 
-/* Keep newspaper body justified */
 .accordion-panel .panel-content .newspaper-body {
     font-size: 0.88rem !important;
     line-height: 1.5 !important;
@@ -749,68 +816,104 @@ body.views-panel-active .view-mode-container {
     text-transform: uppercase !important;
 }
 
-/* IMAGE PANELS - Full-width image display */
-.accordion-panel .panel-content:has(.panel-image),
-.accordion-panel .panel-content .panel-image {
+/* TEXT PANELS (.panel-text) */
+/* === SHARED TYPOGRAPHY for Row, Columns, and Gallery Views === */
+.accordion-panel .panel-content:has(.panel-text),
+.accordion-panel .panel-content .panel-text,
+.accordion-panel .panel-content .panel-text *,
+.pane-folders-container.mode-columns .file-content-preview:has(.panel-text),
+.pane-folders-container.mode-columns .file-content-preview .panel-text,
+.pane-folders-container.mode-columns .file-content-preview .panel-text *,
+.gallery-panel-display:has(.panel-text),
+.gallery-panel-display .panel-text,
+.gallery-panel-display .panel-text * {
     column-count: 1 !important;
     column-span: none !important;
-    padding: 0 !important;
 }
 
-.accordion-panel .panel-content .panel-image {
+.accordion-panel .panel-content .panel-text,
+.pane-folders-container.mode-columns .file-content-preview .panel-text,
+.gallery-panel-display .panel-text {
     width: 100% !important;
     max-width: 100% !important;
-    height: auto !important;
-    object-fit: contain !important;
 }
 
-/* OVERRIDE GENERAL PARAGRAPH STYLES FOR SPECIAL PANELS */
-/* Prevent accordion's large paragraph styles from affecting special panel content */
-.accordion-panel .panel-content .form-panel p,
-.accordion-panel .panel-content .ticket-panel p,
-.accordion-panel .panel-content .newspaper-panel p {
-    font-size: inherit !important;
-    line-height: inherit !important;
-    margin-bottom: inherit !important;
+.accordion-panel .panel-content .panel-text p,
+.pane-folders-container.mode-columns .file-content-preview .panel-text p,
+.pane-folders-container.mode-columns .file-content-preview p,
+.gallery-panel-display .panel-text p,
+.gallery-panel-display p {
+    font-size: 1.35rem !important;
+    line-height: 1.35 !important;
+    font-weight: 400 !important;
+    margin: 0 0 0.8em 0 !important;
+    break-inside: avoid;
 }
 
-/* Letterprint paragraphs use specific sizing - moved here to override above rules */
-.accordion-panel .panel-content .letterprint-panel p,
-.accordion-panel .panel-content .letterprint-body p {
-    font-size: 0.95rem !important;
-    line-height: 1.65rem !important;
-    text-align: left !important;
-    margin-bottom: 1.2rem !important;
+.accordion-panel .panel-content .panel-text h2,
+.pane-folders-container.mode-columns .file-content-preview h2,
+.gallery-panel-display h2 {
+    font-size: 2.4rem !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+    margin: 0 0 24px 0 !important;
 }
 
-/* Letterprint quotes - slightly larger and italic */
-.accordion-panel .panel-content .letterprint-quote,
-.accordion-panel .panel-content .letterprint-quote p {
-    font-size: 1.05rem !important;
-    line-height: 1.7rem !important;
-    font-style: italic !important;
+.accordion-panel .panel-content .panel-text h3,
+.pane-folders-container.mode-columns .file-content-preview h3,
+.gallery-panel-display h3 {
+    font-size: 1.4rem !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+    margin: 0 0 16px 0 !important;
 }
 
-/* Fix letterprint byline centering in accordion */
-.accordion-panel .panel-content .letterprint-byline,
-.accordion-panel .panel-content .letterprint-panel .letterprint-byline,
-.accordion-panel .panel-content .letterprint-byline .author {
-    text-align: center !important;
-    display: block !important;
-}
-
-/* Bylines and metadata - subtle */
-.accordion-panel .panel-content .byline {
+.accordion-panel .panel-content .panel-text .byline,
+.pane-folders-container.mode-columns .file-content-preview .byline,
+.gallery-panel-display .byline {
     font-size: 0.9rem !important;
     opacity: 0.65 !important;
     font-style: italic !important;
     margin-bottom: 1.2em !important;
 }
 
-/* Image panels - no padding */
-.accordion-panel .panel-content:has(.panel-image) {
-    padding: 0;
-    gap: 0;
+.accordion-panel .panel-content .panel-text img,
+.pane-folders-container.mode-columns .file-content-preview img,
+.gallery-panel-display img {
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 1em 0 !important;
+    break-inside: avoid;
+}
+
+/* No margin for images inside image row/grid layouts */
+.accordion-panel .panel-content .panel-text .images-row figure img,
+.accordion-panel .panel-content .panel-text .images-grid-2x2 figure img,
+.pane-folders-container.mode-columns .file-content-preview .images-row figure img,
+.pane-folders-container.mode-columns .file-content-preview .images-grid-2x2 figure img,
+.gallery-panel-display .images-row figure img,
+.gallery-panel-display .images-grid-2x2 figure img {
+    margin-bottom: 0 !important;
+}
+
+/* Small text panels - consistent sizing */
+.accordion-panel .panel-content .panel-text.small p,
+.pane-folders-container.mode-columns .file-content-preview .panel-text.small p,
+.gallery-panel-display .panel-text.small p,
+body.issue-3-active .accordion-panel .panel-content .panel-text.small p,
+body .accordion-panel .panel-content .panel-text.small p {
+    font-size: 1.35rem !important;
+    line-height: 1.35 !important;
+    font-weight: 400 !important;
+    font-family: inherit !important;
+}
+
+/* IMAGE PANELS */
+.accordion-panel .panel-content:has(.panel-image),
+.accordion-panel .panel-content .panel-image {
+    column-count: 1 !important;
+    column-span: none !important;
+    padding: 0 !important;
 }
 
 .accordion-panel .panel-image {
@@ -820,22 +923,219 @@ body.views-panel-active .view-mode-container {
     display: block;
 }
 
-/* Animation for accordion panels appearing */
-@keyframes accordionPanelFadeIn {
-    0% {
-        opacity: 0;
-        transform: translateY(-10px) scale(0.98);
+/* Image panels - no padding/borders */
+.accordion-panel:has(.panel-image) {
+    padding: 0 !important;
+    min-height: 0 !important;
+    border: none !important;
+    margin: 0 !important;
+}
+
+.accordion-panel .panel-content:has(.panel-image) {
+    padding: 0;
+    gap: 0;
+}
+
+/* Override paragraph styles for special panels */
+.accordion-panel .panel-content .form-panel p,
+.accordion-panel .panel-content .ticket-panel p,
+.accordion-panel .panel-content .newspaper-panel p {
+    font-size: inherit !important;
+    line-height: inherit !important;
+    margin-bottom: inherit !important;
+}
+
+/* Bylines and metadata */
+.accordion-panel .panel-content .byline {
+    font-size: 0.9rem !important;
+    opacity: 0.65 !important;
+    font-style: italic !important;
+    margin-bottom: 1.2em !important;
+}
+
+/* === Accordion Panel Grid Layout (2-column) === */
+.accordion-panel .panel-content.grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 2.5fr;
+    gap: clamp(20px, 4vw, 60px);
+    width: 100%;
+    /* box-sizing: border-box; */
+    column-count: unset; /* Override column-count from .panel-content */
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+/* Make title column (h3 headline) sticky */
+.accordion-panel .panel-content.grid-layout .title-column {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    z-index: 50;
+    background: #000;
+    padding: 10px 0;
+
+}
+
+.accordion-panel .panel-content .title-column h3 {
+    font-size: 2.5rem !important;
+    font-weight: 200 !important;
+    line-height: 1.4;
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    /* font-style: italic; */
+}
+
+.accordion-panel .panel-content .content-area {
+    font-size: clamp(1rem, 1.5vw, 1.35rem);
+    line-height: 1.45;
+    font-weight: 400 !important;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: flex-start;
+    margin-left: clamp(2rem, 8vw, 10rem);
+    margin-right: clamp(2rem, 8vw, 10rem);
+}
+
+.accordion-panel .panel-content .content-area p {
+    font-weight: 400 !important;
+}
+
+.accordion-panel .panel-content .content-area > img {
+    flex: 0 1 auto;
+    max-width: min(100%, 900px);
+    max-height: 90vh;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+/* .accordion-panel .panel-content .content-area > .content-text {
+    flex: 1 1 200px;
+    min-width: 100px;
+} */
+
+/* When content-text has images, use 2-column grid layout */
+/* .accordion-panel .panel-content .content-area .content-text:has(img) {
+    display: grid;
+    grid-template-columns: 1fr 0.5fr;
+    gap: 2rem;
+    align-items: start;
+} */
+
+/* Text paragraphs go in first column */
+/* .accordion-panel .panel-content .content-area .content-text:has(img) p {
+    grid-column: 1;
+} */
+
+/* Images go in second column, stacked */
+/* .accordion-panel .panel-content .content-area .content-text img {
+    grid-column: 2;
+    grid-row: 1 / span 20;
+    max-width: 100%;
+    max-height: 70vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    justify-self: end;
+} */
+
+/* On narrow screens, stack vertically */
+@media (max-width: 900px) {
+    .accordion-panel .panel-content .content-area .content-text:has(img) {
+        grid-template-columns: 1fr;
     }
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
+
+    .accordion-panel .panel-content .content-area .content-text:has(img) p {
+        grid-column: 1;
+    }
+
+    .accordion-panel .panel-content .content-area .content-text img {
+        grid-column: 1;
+        grid-row: auto;
+        max-height: 50vh;
+        justify-self: center;
     }
 }
 
-/* Hover effect on accordion panels */
-.accordion-panel:hover {
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2),
-                0 3px 8px rgba(0, 0, 0, 0.15);
+/* Row view responsive - switch to single column layout */
+@media (max-width: 1024px) {
+    .accordion-panel .panel-content.grid-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .accordion-panel .panel-content.grid-layout .title-column {
+        position: relative;
+        top: auto;
+        padding: 0 0 10px 0;
+    }
+
+    .accordion-panel .panel-content .title-column h3 {
+        font-size: 2rem !important;
+    }
+
+    .accordion-panel .panel-content .content-area {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
+
+.accordion-panel .panel-content .content-area h1,
+.accordion-panel .panel-content .content-area h2,
+.accordion-panel .panel-content .content-area h3,
+.accordion-panel .panel-content .content-area h4 {
+    margin-top: 5px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.accordion-panel .panel-content .content-area .byline {
+    opacity: 0.7;
+    font-style: italic;
+    margin-bottom: 16px;
+}
+
+.accordion-panel .panel-content .content-area hr {
+    border: none;
+    border-top: 1px solid currentColor;
+    opacity: 0.3;
+    margin: 20px 0;
+}
+
+.accordion-panel .panel-content .fallback-message {
+    opacity: 0.6;
+}
+
+/* Centered content layout for special panels */
+.accordion-panel .panel-content.centered-content {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Media content styling */
+.accordion-panel .panel-content.media-content {
+    padding: 20px;
+}
+
+.accordion-panel .panel-content.media-content audio {
+    width: 100%;
+    max-width: 400px;
+}
+
+.accordion-panel .panel-content.media-content video {
+    width: 100%;
+    max-width: 500px;
+    margin: 12px 0;
+}
+
+/* Letterprint image */
+.accordion-panel .panel-content .letterprint-image {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-top: 20px;
 }
 
 /* Double-click hint */
@@ -853,290 +1153,133 @@ body.views-panel-active .view-mode-container {
     opacity: 1;
 }
 
-/* Responsive - single column on smaller screens */
-@media (max-width: 768px) {
-    .accordion-panels-container {
-        flex-direction: column;
-        gap: 12px;
-        margin-left: 10px;
-        padding-left: 10px;
-    }
-
-    .accordion-panel {
-        flex: 1 1 100%;
-        min-width: 0;
-        max-width: 100%;
-    }
+/* === List Mode Theme Color Overrides === */
+.pane-folders-container.mode-list .accordion-panel,
+.pane-folders-container.mode-list .accordion-panel * {
+    color: var(--theme-primary) !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+    padding: 10px 0;
+    padding-left: 0;
+    padding-right: 0;
 }
 
-/* Folder-icon sizing in list mode - small, compact icons */
-.pane-folders-container.mode-list .folder-icon {
-    width: auto !important;
-    min-width: 80px !important;
-    max-width: 120px !important;
-    height: auto !important;
-    min-height: 60px !important;
-    max-height: 90px !important;
-    flex-shrink: 0 !important;
-    object-fit: cover !important;
-    border-radius: 0 !important;
-    /* Ensure hover transitions work */
-    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1) !important;
+.pane-folders-container.mode-list .accordion-panel .letterprint-body,
+.pane-folders-container.mode-list .accordion-panel .letterprint-body * {
+    color: var(--theme-primary) !important;
 }
 
-/* List mode text content - compact */
-.pane-folders-container.mode-list .folder-label {
-    position: relative !important;
-    top: auto !important;
-    left: auto !important;
-    transform: none !important;
-    display: flex !important;
-    flex-direction: column !important;
-    flex: 1 1 auto !important;
-    gap: 6px !important;
-    text-align: left !important;
-    min-width: max-content !important;
-    justify-content: center !important;
+.pane-folders-container.mode-list .accordion-panel p::first-letter,
+.pane-folders-container.mode-list .accordion-panel .letterprint-body > p:first-of-type::first-letter {
+    color: var(--theme-primary) !important;
 }
 
-/* Item number - small, uppercase */
-.pane-folders-container.mode-list .folder-number {
-    font-size: 0.65rem !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.15em !important;
-    text-transform: uppercase !important;
-    opacity: 0.55 !important;
-    margin-bottom: 2px !important;
+body .pane-folders-container.mode-list .accordion-panel *::before,
+body .pane-folders-container.mode-list .accordion-panel *::after,
+body .pane-folders-container.mode-list .accordion-panel .letterprint-quote::before {
+    color: var(--theme-primary) !important;
 }
 
-/* Title - medium size for compact rows */
-.pane-folders-container.mode-list .folder-title {
-    font-size: 1.1rem !important;
-    font-weight: 700 !important;
-    line-height: 1.3 !important;
-    text-align: left !important;
-    margin-bottom: 0 !important;
-    letter-spacing: -0.01em !important;
-    white-space: nowrap !important;
-    overflow: visible !important;
+body .pane-folders-container.mode-list .accordion-panel .letterprint-divider,
+body .pane-folders-container.mode-list .accordion-panel .letterprint-divider.line {
+    background: var(--theme-primary) !important;
+    color: var(--theme-primary) !important;
 }
 
-/* Subtitle - hidden for compact rows */
-.pane-folders-container.mode-list .folder-subtitle {
-    display: none !important;
+/* Letterprint panel full width in list mode */
+.pane-folders-container.mode-list .accordion-panel .letterprint-panel,
+.pane-folders-container.mode-list .accordion-panel .letterprint-body,
+.pane-folders-container.mode-list .accordion-panel .letterprint-title-block,
+.pane-folders-container.mode-list .accordion-panel .letterprint-verse,
+.pane-folders-container.mode-list .accordion-panel .letterprint-quote {
+    width: 100% !important;
+    max-width: 100% !important;
 }
 
-.pane-folders-container.mode-list .folder-title,
-.pane-folders-container.mode-columns .folder-title {
-    flex: 1;
-    text-align: left;
-    font-size: 0.75rem;
-    font-weight: 700;
-}
+/* ========================================
+   5. COLUMNS MODE
+   Three-column browser layout
+   ======================================== */
 
-.pane-folders-container.mode-list .folder-title span {
-    display: inline;
-    white-space: nowrap;
-}
-
-.pane-folders-container.mode-list .folder-title br {
-    content: " ";
-    display: inline;
-}
-
-.pane-folders-container.mode-list .folder-title br::after {
-    content: " ";
-}
-
-/* === COLUMNS MODE === */
-/* Unified folder-item styles for columns mode - consistent across all issues */
-/* Note: folder-icon styles (clip-path, border, shadow, hover) are preserved from issue-specific CSS */
 .pane-folders-container.mode-columns {
     display: flex !important;
     flex-direction: row !important;
     gap: 0 !important;
     height: 100% !important;
-    overflow-x: auto !important;
+    overflow-x: hidden !important;
+    width: 100% !important;
+    max-width: 100% !important;
 }
 
+/* === Column Panels === */
 .pane-folders-container.mode-columns .column-panel {
     display: flex !important;
     flex-direction: column !important;
-    min-width: 280px !important;
-    border-right: 1px solid rgba(128, 128, 128, 0.15) !important;
-    padding: 12px !important;
+    min-width: 320px !important;
+    border-right: 2px solid var(--view-column-border) !important;
+    padding: 20px 16px !important;
     overflow-y: auto !important;
-    background: transparent !important;
-}
-
-/* Files column (third column) - wider for better content display */
-.pane-folders-container.mode-columns #paneColumnsFiles {
-    flex: 1 !important;
-    min-width: 400px !important;
-    max-width: none !important;
-    padding: 12px 24px !important;
+    background: var(--view-column-bg) !important;
+    transition: background 0.3s ease !important;
 }
 
 .pane-folders-container.mode-columns .column-panel:last-child {
     border-right: none !important;
 }
 
-.pane-folders-container.mode-columns .folder-item {
-    position: relative !important;
-    left: auto !important;
-    top: auto !important;
+/* Files column (third column) - wider */
+.pane-folders-container.mode-columns #paneColumnsFiles {
+    flex: 1 !important;
+    min-width: 450px !important;
+    max-width: none !important;
+    padding: 20px 30px !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-left: 2px solid rgba(128, 128, 128, 0.15) !important;
+}
+
+/* Centered content for non-default panels */
+.pane-folders-container.mode-columns #paneColumnsFiles.all-non-default-panels {
     display: flex !important;
-    flex-direction: row !important;
+    flex-direction: column !important;
     align-items: center !important;
-    gap: 12px !important;
-    padding: 10px 8px !important;
-    margin-bottom: 2px !important;
-    border-radius: 6px !important;
-    background: transparent !important;
-    /* Disable ambient animations in columns mode - ensure consistent row heights */
-    animation: none !important;
-    transform: none !important;
-    transition: background 0.3s ease, border-left 0.2s ease !important;
-    border-left: 3px solid transparent !important;
+    padding: 20px 30px !important;
 }
 
-/* Selected state for columns mode - consistent visible indicator */
-.pane-folders-container.mode-columns .folder-item.selected {
-    border-left: 3px solid var(--theme-selected-glow, var(--theme-primary, rgba(255, 255, 255, 0.9))) !important;
+.pane-folders-container.mode-columns #paneColumnsFiles.all-non-default-panels .file-content-preview {
+    max-width: 600px !important;
+    width: 100% !important;
 }
 
-/* Selected state for column items (pane and desktop) - visible left border */
-.pane-column-item.selected,
-.desktop-column-item.selected {
-    border-left: 3px solid var(--theme-selected-glow, var(--theme-primary, rgba(255, 255, 255, 0.9))) !important;
-    background: rgba(255, 255, 255, 0.15) !important;
+/* Empty state message */
+.pane-folders-container.mode-columns #paneColumnsFiles:empty::before {
+    content: "Select an item to view its contents";
+    display: block;
+    text-align: center;
+    padding: 60px 20px;
+    opacity: 0.5;
+    font-size: 0.9rem;
+    font-style: italic;
 }
 
-/* Hover state for column items */
-.pane-column-item.hovered {
-    background: rgba(255, 255, 255, 0.08) !important;
+/* Column scrollbars */
+.pane-folders-container.mode-columns .column-panel::-webkit-scrollbar {
+    width: 6px;
 }
 
-.desktop-column-item.hovered {
-    background: rgba(0, 0, 0, 0.05) !important;
+.pane-folders-container.mode-columns .column-panel::-webkit-scrollbar-track {
+    background: var(--view-scrollbar-track);
 }
 
-/* Column issue items selected state */
-.desktop-column-issue.selected {
-    border-left: 3px solid var(--theme-primary, rgba(0, 0, 0, 0.6)) !important;
-    background: rgba(0, 0, 0, 0.1) !important;
+.pane-folders-container.mode-columns .column-panel::-webkit-scrollbar-thumb {
+    background: var(--view-scrollbar-thumb);
+    border-radius: 3px;
 }
 
-.pane-column-issue.selected {
-    border-left: 3px solid var(--theme-selected-glow, var(--theme-primary, rgba(255, 255, 255, 0.9))) !important;
-    background: rgba(255, 255, 255, 0.15) !important;
+.pane-folders-container.mode-columns .column-panel::-webkit-scrollbar-thumb:hover {
+    background: var(--view-scrollbar-thumb-hover);
 }
 
-/* Column issue items hover state */
-.desktop-column-issue.hovered {
-    background: rgba(0, 0, 0, 0.05) !important;
-}
-
-.pane-column-issue.hovered {
-    background: rgba(255, 255, 255, 0.08) !important;
-}
-
-/* Animations disabled for consistent row heights - transform causes alignment issues */
-/* .pane-folders-container.mode-columns .folder-item:nth-child(odd) {
-    animation: dropInColumns 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
-               columnWiggleOdd 2s ease-in-out infinite 0.5s;
-}
-
-.pane-folders-container.mode-columns .folder-item:nth-child(even) {
-    animation: dropInColumns 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
-               columnWiggleEven 2.5s ease-in-out infinite 0.5s;
-}
-
-.pane-folders-container.mode-columns .folder-item:nth-child(3n) {
-    animation: dropInColumns 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
-               columnWiggleThird 3s ease-in-out infinite 0.5s;
-} */
-
-
-/* Folder-icon sizing in columns mode - preserve issue-specific decorative styles */
-/* Issue-specific hover effects (scale, rotate, shadows) are inherited from issue CSS */
-.pane-folders-container.mode-columns .folder-icon {
-    width: 32px !important;
-    height: 32px !important;
-    min-width: 32px !important;
-    max-height: 32px !important;
-    flex-shrink: 0 !important;
-    /* Ensure hover transitions work */
-    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1) !important;
-}
-
-.pane-folders-container.mode-columns .folder-label {
-    position: relative !important;
-    top: auto !important;
-    left: auto !important;
-    transform: none !important;
-    flex: 1;
-    text-align: left !important;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start !important;
-    gap: 2px;
-}
-
-.pane-folders-container.mode-columns .folder-number {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 700;
-    opacity: 0.8;
-    flex-shrink: 0;
-}
-
-.pane-folders-container.mode-columns .folder-subtitle {
-    display: none;
-}
-
-.pane-folders-container.mode-columns .folder-title {
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-align: left !important;
-}
-
-/* === COLUMNS VIEW - Issue List (First Column) === */
-/* Style the issue list items in columns view to use theme color */
-.column-issue-item {
-    color: var(--theme-primary, #222222) !important;
-}
-
-/* Ensure all text in columns mode is left-aligned */
-.pane-folders-container.mode-columns .folder-item .folder-label {
-    text-align: left !important;
-}
-
-.pane-folders-container.mode-columns .folder-title span {
-    display: inline;
-    white-space: normal;
-}
-
-.pane-folders-container.mode-columns .folder-title br {
-    content: " ";
-    display: inline;
-}
-
-.pane-folders-container.mode-columns .folder-title br::after {
-    content: " ";
-}
-
-/* Files column (for columns mode) */
-.pane-folders-container.mode-columns .files-column {
-    border-right: 2px solid rgba(255, 255, 255, 0.15);
-    border-left: 2px solid rgba(255, 255, 255, 0.15);
-}
-
-/* ========================================
-   COLUMNS MODE - COLUMN HEADERS & VISUAL POLISH
-   ======================================== */
-
-/* Column panel headers - if they exist */
+/* Column headers */
 .pane-folders-container.mode-columns .column-header {
     font-size: 0.7rem;
     font-weight: 700;
@@ -1148,18 +1291,7 @@ body.views-panel-active .view-mode-container {
     opacity: 0.8;
 }
 
-/* Empty state message for content column */
-.pane-folders-container.mode-columns #paneColumnsFiles:empty::before {
-    content: "Select an item to view its contents";
-    display: block;
-    text-align: center;
-    padding: 60px 20px;
-    opacity: 0.5;
-    font-size: 0.9rem;
-    font-style: italic;
-}
-
-/* Subtle separator between column panels */
+/* Subtle separator */
 .pane-folders-container.mode-columns .column-panel:not(:last-child)::after {
     content: '';
     position: absolute;
@@ -1177,11 +1309,134 @@ body.views-panel-active .view-mode-container {
     pointer-events: none;
 }
 
-/* === COLUMNS MODE - Issue-specific animation overrides === */
-/* These rules ensure folder-items in columns mode don't have conflicting transforms */
-/* from issue-specific ambient animations (issue 1, 3, 7, 8 have transforms that break layout) */
+/* === Columns Mode Folder Item === */
+.pane-folders-container.mode-columns .folder-item {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 14px 12px !important;
+    margin-bottom: 4px !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    animation: none !important;
+    transform: none !important;
+    transition: all 0.2s ease !important;
+    border-left: 3px solid transparent !important;
+    cursor: pointer !important;
+}
+
+.pane-folders-container.mode-columns .folder-item.selected {
+    border-left: 3px solid var(--view-selected-border) !important;
+    background: var(--view-selected-bg) !important;
+}
+
+.pane-folders-container.mode-columns .folder-item:hover {
+    background: var(--view-hover-bg) !important;
+}
+
+/* Column items selected/hover state */
+.pane-column-item.selected,
+.desktop-column-item.selected,
+.pane-column-issue.selected,
+.desktop-column-issue.selected {
+    border-left: 3px solid var(--view-selected-border) !important;
+    background: var(--view-selected-bg) !important;
+}
+
+.pane-column-item.hovered,
+.desktop-column-item.hovered,
+.pane-column-issue.hovered,
+.desktop-column-issue.hovered {
+    background: var(--view-hover-bg) !important;
+}
+
+/* === Columns Mode Folder Icon === */
+.pane-folders-container.mode-columns .folder-icon {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    max-height: 42px !important;
+    flex-shrink: 0 !important;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1) !important;
+}
+
+/* === Columns Mode Folder Label === */
+.pane-folders-container.mode-columns .folder-label {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    flex: 1 1 auto !important;
+    text-align: left !important;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 4px;
+    min-width: 0 !important;
+    overflow: visible !important;
+}
+
+.pane-folders-container.mode-columns .folder-number {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    flex-shrink: 0;
+}
+
+.pane-folders-container.mode-columns .folder-subtitle {
+    display: none;
+}
+
+.pane-folders-container.mode-columns .folder-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: left !important;
+    line-height: 1.3;
+    white-space: normal !important;
+    overflow: visible !important;
+    word-wrap: break-word;
+    flex: 1;
+    min-width: 200px;
+    max-width: 100%;
+}
+
+.pane-folders-container.mode-columns .folder-title span {
+    display: inline;
+    white-space: normal;
+}
+
+.pane-folders-container.mode-columns .folder-title br {
+    content: " ";
+    display: inline;
+}
+
+.pane-folders-container.mode-columns .folder-title br::after {
+    content: " ";
+}
+
+/* Issue list items in columns view */
+.column-issue-item {
+    color: var(--theme-primary, #222222) !important;
+}
+
+/* Files column border */
+.pane-folders-container.mode-columns .files-column {
+    border-right: 2px solid rgba(255, 255, 255, 0.15);
+    border-left: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+/* === Columns Mode - Issue Animation Overrides === */
+/* Disable transforms that break layout */
 body.issue-1-active .pane-folders-container.mode-columns .folder-item,
 body.issue-1-active .pane-folders-container.mode-columns .folder-item:nth-child(3n),
+body.issue-1-active .pane-folders-container.mode-columns .folder-item:nth-child(n),
 body.issue-3-active .pane-folders-container.mode-columns .folder-item,
 body.issue-3-active .pane-folders-container.mode-columns .folder-item:nth-child(5n+1),
 body.issue-3-active .pane-folders-container.mode-columns .folder-item:nth-child(5n+2),
@@ -1192,12 +1447,13 @@ body.issue-3-active .pane-folders-container.mode-columns .folder-item:nth-child(
 body.issue-7-active .pane-folders-container.mode-columns .folder-item,
 body.issue-8-active .pane-folders-container.mode-columns .folder-item {
     animation: none !important;
-    transform: none !important;
+    transform: scale(1) translateY(0) !important;
     filter: none !important;
     margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-top: 0 !important;
 }
 
-/* Ensure folder-label text is properly positioned in columns for all issues */
 body.issue-1-active .pane-folders-container.mode-columns .folder-label,
 body.issue-3-active .pane-folders-container.mode-columns .folder-label,
 body.issue-7-active .pane-folders-container.mode-columns .folder-label,
@@ -1210,247 +1466,286 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
     padding: 0 !important;
 }
 
-/* === GALLERY MODE === */
-/* Unified folder-item styles for gallery mode - consistent across all issues */
-.pane-folders-container.mode-gallery {
+body.issue-1-active .pane-folders-container.mode-columns .folder-icon,
+body.issue-1-active .pane-folders-container.mode-columns .folder-icon::before,
+body.issue-1-active .pane-folders-container.mode-columns .folder-icon::after {
+    animation: none !important;
+    transform: scale(1) !important;
+}
+
+body.issue-1-active .pane-folders-container.mode-columns .folder-item * {
+    animation: none !important;
+}
+
+/* === Columns Mode Content Typography === */
+.pane-folders-container.mode-columns .file-content-preview {
+    max-width: 100%;
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+/* Content wrapper - flexbox for side-by-side layout */
+.pane-folders-container.mode-columns .file-content-preview .content-wrapper {
     display: flex;
-    flex-direction: row;
-    gap: 0;
-    height: 100%;
-    padding: 0;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: flex-start;
 }
 
-.gallery-preview .folder-item {
-    position: relative !important;
-    left: auto !important;
-    top: auto !important;
-    transform: none !important;
-    transition: all 0.3s ease;
-    animation: galleryItemFloat 3s ease-in-out infinite;
+/* Images */
+.pane-folders-container.mode-columns .file-content-preview img,
+.pane-folders-container.mode-columns #paneColumnsFiles img {
+    max-width: min(100%, 500px) !important;
+    max-height: 70vh !important;
+    height: auto !important;
+    display: block !important;
+    margin: 0 0 1.5em 0 !important;
+    border-radius: 6px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    object-fit: contain !important;
+    flex: 0 1 auto;
 }
 
-.gallery-preview .folder-label {
-    display: none !important;
-}
-
-.gallery-thumbnails .folder-item .folder-label {
-    display: none !important;
-}
-
-/* Gallery thumbnails - preserve issue-specific decorative styles, disable swim animation */
-.gallery-thumbnails .folder-item {
-    position: relative !important;
-    left: auto !important;
-    top: auto !important;
-    transform: none !important;
-    background: transparent !important;
-    animation: none !important;
-    border: 2px solid transparent !important;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
-}
-
-/* Selected state for gallery thumbnails - visible border indicator */
-.gallery-thumbnails .folder-item.selected,
-.gallery-thumbnail-item.selected {
-    border: 2px solid var(--theme-selected-glow, var(--theme-primary, rgba(255, 255, 255, 0.9))) !important;
-    box-shadow: 0 0 12px var(--theme-selected-glow, var(--theme-primary, rgba(255, 255, 255, 0.5))) !important;
-}
-
-/* Hover state for gallery thumbnails */
-.gallery-thumbnails .folder-item.hovered,
-.gallery-thumbnail-item.hovered {
-    border: 2px solid rgba(255, 255, 255, 0.4) !important;
-}
-
-/* Gallery preview item - preserve issue-specific styles, disable swim animation */
-.gallery-preview .folder-item {
-    animation: none !important;
-}
-
-.gallery-preview .folder-item .folder-label {
-    display: none !important;
-}
-
-
-/* === PANE CONTENT FOLDER ITEMS === */
-.pane-content .folder-item {
-    position: absolute;
-    user-select: none;
-    cursor: pointer;
-}
-
-.pane-content .folder-item.dragging {
-    z-index: 1000;
-    transition: none !important;
-    animation: none !important;
-}
-
-.pane-content .folder-item.dragging .folder-icon {
-    transition: none !important;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 -2px 0 rgba(0, 0, 0, 0.2) !important;
-}
-
-/* === SCREENSAVER FOLDER === */
-.screensaver-folder .folder-icon {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
-    transition: filter 0.1s;
-}
-
-/* === IMAGE FOLDER ITEM === */
-.image-folder-item::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 40%;
-    height: 20%;
-    background: var(--theme-hover-glow, rgba(255, 140, 0, 0.15));
-    border-radius: 0 0 6px 0;
-    z-index: 2;
-}
-
-.image-folder-item::after {
-    content: '';
-    position: absolute;
-    inset: 20% 0 0 0;
-    background-image: var(--folder-bg, none);
-    background-size: cover;
-    background-position: center;
-    z-index: 1;
-    opacity: 0.85;
-}
-
-.image-folder-item:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px var(--theme-hover-glow, rgba(255, 140, 0, 0.3)), 0 4px 12px rgba(0, 0, 0, 0.4);
-}
-
-.image-folder-item:hover::before {
-    background: var(--theme-selected-glow, rgba(255, 140, 0, 0.25));
-}
-
-.image-folder-item.selected {
-    border: 2px solid var(--theme-hover-glow, rgba(255, 140, 0, 0.8));
-    box-shadow: 0 0 20px var(--theme-hover-glow, rgba(255, 140, 0, 0.6)), 0 4px 12px rgba(0, 0, 0, 0.4);
-}
-
-.image-folder-label {
-    position: relative;
-    z-index: 3;
-    font-size: 0.6rem;
-    font-weight: 700;
-    color: var(--theme-primary, #FF8C00);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    text-align: center;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
-    padding: 6px 8px;
-    line-height: 1.3;
-    word-break: break-word;
-    background: rgba(0, 0, 0, 0.6);
-    width: 100%;
-    margin-top: auto;
-    border-top: 1px solid var(--theme-accent, rgba(255, 180, 0, 0.2));
-    backdrop-filter: blur(4px);
-}
-
-/* === LIST VIEW === */
-
-.list-header-icon {
-    width: 32px;
-    min-width: 32px;
-}
-
-.list-header-name {
-    flex: 1;
+.pane-folders-container.mode-columns .file-content-preview .content-text {
+    flex: 1 1 250px;
     min-width: 200px;
 }
 
-@keyframes listCollisionOdd {
-    0% {
-        transform: translateX(-100px);
-        opacity: 0;
-    }
-
-    60% {
-        transform: translateX(20px);
-    }
-
-    80% {
-        transform: translateX(-10px);
-    }
-
-    100% {
-        transform: translateX(0);
-        opacity: 1;
-    }
+.pane-folders-container.mode-columns #paneColumnsFiles img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
 }
 
-@keyframes listCollisionEven {
-    0% {
-        transform: translateX(100px);
-        opacity: 0;
-    }
-
-    60% {
-        transform: translateX(-15px);
-    }
-
-    80% {
-        transform: translateX(8px);
-    }
-
-    100% {
-        transform: translateX(0);
-        opacity: 1;
-    }
+/* Blockquotes */
+.pane-folders-container.mode-columns .file-content-preview blockquote {
+    border-left: 4px solid var(--theme-primary, rgba(255, 255, 255, 0.4));
+    padding-left: 24px;
+    margin: 28px 0;
+    font-style: italic;
+    opacity: 0.9;
 }
 
-@keyframes listCollisionThird {
-    0% {
-        transform: translateY(-50px) scale(1.3);
-        opacity: 0;
-    }
-
-    70% {
-        transform: translateY(10px) scale(0.95);
-    }
-
-    100% {
-        transform: translateY(0) scale(1);
-        opacity: 1;
-    }
+/* Lists */
+.pane-folders-container.mode-columns .file-content-preview ul,
+.pane-folders-container.mode-columns .file-content-preview ol {
+    margin: 20px 0;
+    padding-left: 28px;
 }
 
-@keyframes listHeaderGlitch {
-
-    0%,
-    90%,
-    100% {
-        transform: translateX(0);
-        text-shadow: none;
-        filter: none;
-    }
-
-    91% {
-        transform: translateX(-3px);
-        text-shadow: 3px 0 rgba(255, 0, 0, 0.8), -3px 0 rgba(0, 255, 255, 0.8);
-        filter: hue-rotate(180deg);
-    }
-
-    92% {
-        transform: translateX(3px);
-        text-shadow: -3px 0 rgba(255, 0, 0, 0.8), 3px 0 rgba(0, 255, 255, 0.8);
-    }
-
-    93% {
-        transform: translateX(0);
-        text-shadow: none;
-        filter: none;
-    }
+.pane-folders-container.mode-columns .file-content-preview li {
+    margin-bottom: 10px;
+    line-height: 1.7;
 }
 
-/* === COLUMNS VIEW === */
+/* Strong and emphasis */
+.pane-folders-container.mode-columns .file-content-preview strong {
+    font-weight: 700;
+    color: var(--theme-primary, rgba(255, 255, 255, 1));
+}
+
+.pane-folders-container.mode-columns .file-content-preview em {
+    font-style: italic;
+    color: var(--theme-primary, rgba(255, 255, 255, 0.95));
+}
+
+/* === Columns Mode Theme Color Overrides === */
+.pane-folders-container.mode-columns .file-content-preview,
+.pane-folders-container.mode-columns .file-content-preview * {
+    color: var(--theme-primary) !important;
+}
+
+.pane-folders-container.mode-columns .file-content-preview .letterprint-body,
+.pane-folders-container.mode-columns .file-content-preview .letterprint-body * {
+    color: var(--theme-primary) !important;
+}
+
+.pane-folders-container.mode-columns .file-content-preview p::first-letter,
+.pane-folders-container.mode-columns .file-content-preview .letterprint-body > p:first-of-type::first-letter {
+    color: var(--theme-primary) !important;
+}
+
+body .pane-folders-container.mode-columns .file-content-preview *::before,
+body .pane-folders-container.mode-columns .file-content-preview *::after,
+body .pane-folders-container.mode-columns #paneColumnsFiles *::before,
+body .pane-folders-container.mode-columns #paneColumnsFiles *::after,
+body .pane-folders-container.mode-columns .letterprint-quote::before,
+body.issue-3-active .pane-folders-container.mode-columns .letterprint-quote::before,
+body.issue-3-active .mode-columns .letterprint-quote::before {
+    color: var(--theme-primary) !important;
+}
+
+body .pane-folders-container.mode-columns .letterprint-divider,
+body .pane-folders-container.mode-columns .letterprint-divider.line,
+body.issue-3-active .pane-folders-container.mode-columns .letterprint-divider,
+body.issue-3-active .pane-folders-container.mode-columns .letterprint-divider.line,
+body.issue-3-active .mode-columns .letterprint-divider.line {
+    background: var(--theme-primary) !important;
+    color: var(--theme-primary) !important;
+}
+
+/* Letterprint full width */
+.pane-folders-container.mode-columns .file-content-preview .letterprint-panel,
+.pane-folders-container.mode-columns .letterprint-body,
+.pane-folders-container.mode-columns .letterprint-title-block,
+.pane-folders-container.mode-columns .letterprint-verse,
+.pane-folders-container.mode-columns .letterprint-quote {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* === Columns Mode Special Panel Styles === */
+
+/* LETTERPRINT */
+.pane-folders-container.mode-columns .letterprint-panel {
+    padding: 32px 24px !important;
+}
+
+.pane-folders-container.mode-columns .letterprint-title {
+    font-size: 1.8rem !important;
+    text-align: center !important;
+    margin-bottom: 24px !important;
+    font-weight: 800 !important;
+}
+
+.pane-folders-container.mode-columns .letterprint-body p {
+    font-size: 1.05rem !important;
+    line-height: 1.8 !important;
+    margin-bottom: 20px !important;
+}
+
+.pane-folders-container.mode-columns .letterprint-quote {
+    font-size: 1.15rem !important;
+    font-style: italic !important;
+    text-align: center !important;
+    margin: 32px 0 !important;
+    padding: 0 40px !important;
+}
+
+.pane-folders-container.mode-columns .letterprint-byline {
+    text-align: center !important;
+    font-size: 0.95rem !important;
+    margin-top: 32px !important;
+    font-style: italic !important;
+}
+
+/* AUDIO PANELS */
+.pane-folders-container.mode-columns .audio-panel {
+    padding: 24px !important;
+    background: #1a1a1a !important;
+    border-radius: 8px !important;
+}
+
+.pane-folders-container.mode-columns .audio-panel .artist-name {
+    font-size: 1.2rem !important;
+    margin-bottom: 12px !important;
+}
+
+.pane-folders-container.mode-columns .audio-panel .album-art-container {
+    width: 100% !important;
+    max-width: 200px !important;
+    margin: 0 auto 20px !important;
+}
+
+.pane-folders-container.mode-columns .audio-panel .track-title {
+    font-size: 0.95rem !important;
+}
+
+/* FORM PANELS */
+.pane-folders-container.mode-columns .form-panel {
+    padding: 28px 24px !important;
+}
+
+.pane-folders-container.mode-columns .form-logo-stack {
+    font-size: 48px !important;
+    margin-bottom: 20px !important;
+}
+
+.pane-folders-container.mode-columns .form-title {
+    font-size: 1.3rem !important;
+    margin-bottom: 24px !important;
+}
+
+/* === Desktop Columns View === */
+.folders-container.mode-columns {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 0 !important;
+    height: calc(100vh - 60px) !important;
+    overflow-x: auto !important;
+    padding-top: 60px !important;
+}
+
+.folders-container.mode-columns .column-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 280px !important;
+    max-width: 400px !important;
+    border-right: 1px solid var(--view-column-border) !important;
+    padding: 12px !important;
+    overflow-y: auto !important;
+    background: var(--view-column-bg) !important;
+}
+
+.folders-container.mode-columns .column-panel:nth-child(2) {
+    background: var(--view-column-bg-alt) !important;
+}
+
+.folders-container.mode-columns .column-panel:nth-child(3) {
+    flex: 1 !important;
+    max-width: none !important;
+    background: var(--view-column-bg) !important;
+}
+
+.folders-container.mode-columns .column-panel:last-child {
+    border-right: none !important;
+}
+
+/* Desktop column scrollbars */
+.folders-container.mode-columns .column-panel::-webkit-scrollbar {
+    width: 8px;
+}
+
+.folders-container.mode-columns .column-panel::-webkit-scrollbar-track {
+    background: var(--view-scrollbar-track);
+}
+
+.folders-container.mode-columns .column-panel::-webkit-scrollbar-thumb {
+    background: var(--view-scrollbar-thumb);
+    border-radius: 4px;
+}
+
+.folders-container.mode-columns .column-panel::-webkit-scrollbar-thumb:hover {
+    background: var(--view-scrollbar-thumb-hover);
+}
+
+/* Desktop column items */
+.desktop-column-issue,
+.desktop-column-item {
+    animation: dropInColumns 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.desktop-column-issue:nth-child(odd),
+.desktop-column-item:nth-child(odd) {
+    animation-delay: 0.02s;
+}
+
+.desktop-column-issue:nth-child(even),
+.desktop-column-item:nth-child(even) {
+    animation-delay: 0.04s;
+}
+
+.desktop-column-file {
+    animation: fadeInUp 0.3s ease forwards;
+}
+
+/* Column placeholder */
+.column-placeholder {
+    font-style: italic;
+    opacity: 0.6;
+}
+
+/* General column panel scrollbar (legacy) */
 .column-panel:last-child {
     border-right: none;
 }
@@ -1472,279 +1767,57 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
     background: rgba(255, 255, 255, 0.5);
 }
 
-@keyframes columnWiggleOdd {
-
-    0%,
-    100% {
-        transform: translateX(0);
-    }
-
-    25% {
-        transform: translateX(-3px);
-    }
-
-    50% {
-        transform: translateX(2px);
-    }
-
-    75% {
-        transform: translateX(-1px);
-    }
+/* Remove bottom padding when in list/columns mode */
+.pane-content:has(.pane-folders-container.mode-list),
+.pane-content:has(.pane-folders-container.mode-columns) {
+    padding-bottom: 0;
 }
 
-@keyframes columnWiggleEven {
+/* ========================================
+   6. GALLERY MODE
+   Preview area with thumbnails
+   ======================================== */
 
-    0%,
-    100% {
-        transform: translateX(0);
-    }
-
-    30% {
-        transform: translateX(3px);
-    }
-
-    60% {
-        transform: translateX(-2px);
-    }
-
-    80% {
-        transform: translateX(1px);
-    }
+/* Remove padding when in gallery mode */
+.pane-content:has(.pane-folders-container.mode-gallery) {
+    padding: 0;
 }
 
-@keyframes columnWiggleThird {
-
-    0%,
-    100% {
-        transform: translateY(0) scale(1);
-    }
-
-    33% {
-        transform: translateY(-2px) scale(1.01);
-    }
-
-    66% {
-        transform: translateY(2px) scale(0.99);
-    }
+.pane-folders-container.mode-gallery {
+    display: flex;
+    flex-direction: row;
+    gap: 0;
+    height: 100%;
+    padding: 0;
 }
 
-@keyframes columnsHoverFlash {
-
-    0%,
-    100% {
-        background: rgba(255, 255, 255, 0.08);
-        transform: translateX(0) scale(1);
-    }
-
-    25% {
-        background: rgba(255, 0, 255, 0.15);
-        transform: translateX(-3px) scale(1.02);
-        filter: brightness(1.3);
-    }
-
-    50% {
-        background: rgba(0, 255, 255, 0.15);
-        transform: translateX(3px) scale(1.05);
-        filter: brightness(1.5) hue-rotate(90deg);
-    }
-
-    75% {
-        background: var(--theme-hover-glow, rgba(255, 140, 0, 0.15));
-        transform: translateX(-2px) scale(1.03);
-        filter: brightness(1.4) hue-rotate(180deg);
-    }
-}
-
-@keyframes columnsSelectedGlow {
-
-    0%,
-    100% {
-        background: var(--theme-selected-glow, rgba(255, 140, 0, 0.2));
-        box-shadow: 0 0 25px var(--theme-hover-glow, rgba(255, 140, 0, 0.8));
-        filter: brightness(1);
-    }
-
-    33% {
-        background: rgba(255, 0, 255, 0.25);
-        box-shadow: 0 0 35px rgba(255, 0, 255, 1);
-        filter: brightness(1.5) saturate(2);
-    }
-
-    66% {
-        background: rgba(0, 255, 255, 0.25);
-        box-shadow: 0 0 35px rgba(0, 255, 255, 1);
-        filter: brightness(1.7) saturate(2.5) hue-rotate(120deg);
-    }
-}
-
-/* === DESKTOP COLUMNS VIEW (Three-column browser) === */
-.folders-container.mode-columns {
-    display: flex !important;
-    flex-direction: row !important;
-    gap: 0 !important;
-    height: calc(100vh - 60px) !important;
-    overflow-x: auto !important;
-    padding-top: 60px !important;
-}
-
-.folders-container.mode-columns .column-panel {
-    display: flex !important;
-    flex-direction: column !important;
-    min-width: 280px !important;
-    max-width: 400px !important;
-    border-right: 1px solid rgba(0, 0, 0, 0.1) !important;
-    padding: 12px !important;
-    overflow-y: auto !important;
-    background: rgba(255, 255, 255, 0.03) !important;
-}
-
-.folders-container.mode-columns .column-panel:nth-child(2) {
-    background: rgba(255, 255, 255, 0.05) !important;
-}
-
-.folders-container.mode-columns .column-panel:nth-child(3) {
-    flex: 1 !important;
-    max-width: none !important;
-    background: rgba(255, 255, 255, 0.02) !important;
-}
-
-.folders-container.mode-columns .column-panel:last-child {
-    border-right: none !important;
-}
-
-/* Desktop column scrollbars - darker for light background */
-.folders-container.mode-columns .column-panel::-webkit-scrollbar {
-    width: 8px;
-}
-
-.folders-container.mode-columns .column-panel::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.05);
-}
-
-.folders-container.mode-columns .column-panel::-webkit-scrollbar-thumb {
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: 4px;
-}
-
-.folders-container.mode-columns .column-panel::-webkit-scrollbar-thumb:hover {
-    background: rgba(0, 0, 0, 0.3);
-}
-
-/* Desktop column items */
-.desktop-column-issue,
-.desktop-column-item {
-    animation: dropInColumns 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-.desktop-column-issue:nth-child(odd),
-.desktop-column-item:nth-child(odd) {
-    animation-delay: 0.02s;
-}
-
-.desktop-column-issue:nth-child(even),
-.desktop-column-item:nth-child(even) {
-    animation-delay: 0.04s;
-}
-
-/* Desktop column file items */
-.desktop-column-file {
-    animation: fadeInUp 0.3s ease forwards;
-}
-
-@keyframes fadeInUp {
-    0% {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Column placeholder text */
-.column-placeholder {
-    font-style: italic;
-    opacity: 0.6;
-}
-
-/* === GALLERY VIEW === */
-
-/* Gallery panels area - displays open file panels neatly at top */
-/* .gallery-panels-area {
-    display: none;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 16px;
-    background: rgba(255, 255, 255, 0.05);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    max-height: 50vh;
-    overflow-y: auto;
-    flex-shrink: 0;
-} */
-/* 
-.gallery-panels-area:empty {
-    display: none !important;
-} */
-
-/* Style file panels when inside gallery area */
-/* .gallery-panels-area .file-panel {
+/* === Gallery Thumbnails === */
+.gallery-thumbnails .folder-item {
     position: relative !important;
     left: auto !important;
     top: auto !important;
     transform: none !important;
-    margin: 0 !important;
-    max-width: 380px !important;
-    max-height: 320px !important;
-    min-width: 200px;
-    flex-shrink: 0; */
-    /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    background: transparent !important;
+    animation: none !important;
+    border: 2px solid transparent !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
 }
 
-.gallery-panels-area .file-panel .panel-content {
-    max-height: 160px;
-    overflow: auto;
+.gallery-thumbnails .folder-item .folder-label {
+    display: none !important;
 }
 
-.gallery-panels-area .file-panel img {
-    max-height: 150px;
-    width: auto;
-    object-fit: contain;
-} */
-
-.gallery-main-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    height: 100%;
-    min-width: 0;
+/* Selected state */
+.gallery-thumbnails .folder-item.selected,
+.gallery-thumbnail-item.selected {
+    border: 2px solid var(--theme-selected-glow, var(--theme-primary, rgba(255, 255, 255, 0.9))) !important;
+    box-shadow: 0 0 12px var(--theme-selected-glow, var(--theme-primary, rgba(255, 255, 255, 0.5))) !important;
 }
 
-.gallery-info-item {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding-bottom: 12px;
-}
-
-.gallery-info-title {
-    font-size: 0.95rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    color: var(--theme-primary, #FF8C00);
-    line-height: 1.3;
-    margin-bottom: 4px;
-}
-
-.gallery-info-divider {
-    width: 100%;
-    height: 1px;
-    background: rgba(255, 255, 255, 0.15);
-    margin: 8px 0;
+/* Hover state */
+.gallery-thumbnails .folder-item.hovered,
+.gallery-thumbnail-item.hovered {
+    border: 2px solid rgba(255, 255, 255, 0.4) !important;
 }
 
 .gallery-thumbnail-item {
@@ -1762,166 +1835,137 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
         inset 0 0 20px var(--theme-hover-glow, rgba(255, 140, 0, 0.3));
 }
 
-@keyframes galleryItemFloat {
-
-    0%,
-    100% {
-        transform: translateY(0) scale(1);
-        filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.4));
-    }
-
-    33% {
-        transform: translateY(-10px) scale(1.02);
-        filter: drop-shadow(0 15px 40px rgba(255, 0, 255, 0.3)) brightness(1.1);
-    }
-
-    66% {
-        transform: translateY(-5px) scale(1.05);
-        filter: drop-shadow(0 20px 50px rgba(0, 255, 255, 0.3)) brightness(1.2);
-    }
-}
-
-@keyframes galleryBackgroundPulse {
-
-    0%,
-    100% {
-        background: rgba(0, 0, 0, 0.2);
-    }
-
-    25% {
-        background: rgba(255, 0, 255, 0.05);
-    }
-
-    50% {
-        background: rgba(0, 255, 255, 0.05);
-    }
-
-    75% {
-        background: var(--theme-hover-glow, rgba(255, 140, 0, 0.05));
-    }
-}
-
-@keyframes thumbnailGlitch {
-
-    0%,
-    100% {
-        transform: scale(1.05) translate(0, 0);
-        filter: drop-shadow(0 0 15px var(--theme-hover-glow, rgba(255, 140, 0, 0.8))) brightness(1.3);
-    }
-
-    33% {
-        transform: scale(1.08) translate(-2px, 2px);
-        filter: drop-shadow(0 0 20px rgba(255, 0, 255, 1)) brightness(1.5) hue-rotate(120deg);
-    }
-
-    66% {
-        transform: scale(1.1) translate(2px, -2px);
-        filter: drop-shadow(0 0 20px rgba(0, 255, 255, 1)) brightness(1.7) hue-rotate(240deg);
-    }
-}
-
-@keyframes thumbnailActivePulse {
-
-    0%,
-    100% {
-        filter: brightness(1) saturate(1);
-        box-shadow: 0 0 25px var(--theme-hover-glow, rgba(255, 140, 0, 1));
-    }
-
-    50% {
-        filter: brightness(1.6) saturate(2.5) hue-rotate(180deg);
-        box-shadow: 0 0 35px rgba(255, 0, 255, 1.5), inset 0 0 25px rgba(0, 255, 255, 0.5);
-    }
-}
-
-/* === GALLERY SCROLLBARS === */
-.gallery-thumbnails::-webkit-scrollbar {
-    height: 8px;
-}
-
-.gallery-thumbnails::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.2);
-}
-
-.gallery-thumbnails::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.3);
-    border-radius: 4px;
-}
-
-.gallery-thumbnails::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.5);
-}
-
-.gallery-info::-webkit-scrollbar {
-    width: 6px;
-}
-
-.gallery-info::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.2);
-}
-
-.gallery-info::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.3);
-    border-radius: 3px;
-}
-
-.gallery-info::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.5);
-}
-
-/* === GALLERY CAROUSEL (Swipe Navigation) === */
-.gallery-carousel {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
+/* === Gallery Preview === */
+.gallery-preview {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0;
     display: flex;
     flex-direction: column;
 }
 
-.gallery-carousel-track {
-    display: flex;
-    height: 100%;
-    transition: transform 0.3s ease-out;
-    cursor: grab;
+.gallery-preview .folder-item {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    transition: all 0.3s ease;
+    animation: none !important;
 }
 
-.gallery-carousel-track.dragging {
-    transition: none;
-    cursor: grabbing;
+.gallery-preview .folder-item .folder-label {
+    display: none !important;
+}
+
+.gallery-preview .folder-label {
+    display: none !important;
+}
+
+/* === Gallery Main Content === */
+.gallery-main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    height: 100%;
+    min-width: 0;
+}
+
+/* === Gallery Info Sidebar === */
+.gallery-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 12px;
+}
+
+.gallery-info-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--theme-primary, #FF8C00);
+    line-height: 1.3;
+    margin-bottom: 4px;
+    margin-top: 30px;
+}
+
+.gallery-info-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.15);
+    margin: 8px 0;
+}
+
+/* === Gallery File Navigation === */
+.gallery-file-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.gallery-info-nav-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    padding: 2px 4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.gallery-info-nav-btn:hover {
+    border-bottom-color: #fff;
+    color: #fff;
+}
+
+.gallery-info-nav-btn:disabled {
+    opacity: 0.25;
+    cursor: default;
+    border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+.gallery-info-nav-btn:disabled:hover {
+    border-bottom-color: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.gallery-file-counter {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* === Gallery Carousel === */
+.gallery-carousel {
+    position: relative;
+    width: 100%;
+}
+
+.gallery-carousel-track {
+    display: block;
+    width: 100%;
 }
 
 .gallery-carousel-item {
-    flex-shrink: 0;
-    width: 70%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px 10px;
-    opacity: 0.4;
-    transform: scale(0.85);
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    width: 100%;
+    display: none;
 }
 
 .gallery-carousel-item.active {
-    opacity: 1;
-    transform: scale(1);
+    display: block;
 }
 
 .gallery-carousel-item .gallery-panel-display {
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 8px;
-    max-width: 100%;
-    max-height: 100%;
-    overflow: auto;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    background: transparent;
+    border-radius: 0;
+    width: 100%;
+    box-shadow: none;
 }
 
 .gallery-carousel-item .gallery-panel-display .panel-body {
-    padding: 32px 36px;
-    max-height: 400px;
-    overflow: auto;
+    padding: 0;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 /* Dot indicators */
@@ -1956,702 +2000,296 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-label {
     transform: scale(1.3);
 }
 
-/* Hide dots if only 1 file */
 .gallery-dots.single-file {
     display: none;
 }
 
-/* === ICONS VIEW ANIMATIONS === */
-@keyframes iconsSelectedPulse {
-
-    0%,
-    100% {
-        transform: scale(1);
-        filter: drop-shadow(0 0 20px var(--theme-hover-glow, rgba(255, 140, 0, 1))) brightness(1);
-    }
-
-    33% {
-        transform: scale(1.08);
-        filter: drop-shadow(0 0 25px rgba(255, 0, 255, 1)) brightness(1.4) hue-rotate(120deg);
-    }
-
-    66% {
-        transform: scale(0.95);
-        filter: drop-shadow(0 0 25px rgba(0, 255, 255, 1)) brightness(1.6) hue-rotate(240deg);
-    }
+/* === Gallery Scrollbars === */
+.gallery-thumbnails::-webkit-scrollbar {
+    height: 16px;
 }
 
-@keyframes scaredFolderJump {
-    0% {
-        transform: translate(0, 0) scale(1);
-    }
-
-    30% {
-        transform: translate(var(--scare-x, 15px), var(--scare-y, -15px)) scale(0.95);
-    }
-
-    100% {
-        transform: translate(var(--scare-x, 15px), var(--scare-y, -15px)) scale(1);
-    }
-}
-
-@keyframes draggingShake {
-
-    0%,
-    100% {
-        transform: scale(1);
-    }
-
-    25% {
-        transform: scale(1.05);
-    }
-
-    75% {
-        transform: scale(1.05);
-    }
-}
-
-@keyframes itemClickFlash {
-    0% {
-        transform: scale(1);
-        filter: brightness(1);
-    }
-
-    50% {
-        transform: scale(1.15);
-        filter: brightness(2.5) saturate(3) hue-rotate(180deg);
-        box-shadow: 0 0 40px var(--theme-hover-glow, rgba(255, 140, 0, 1));
-    }
-
-    100% {
-        transform: scale(1);
-        filter: brightness(1);
-    }
-}
-
-/* === AUDIO BAR ANIMATION === */
-.audio-bar {
-    width: 2px;
-    background: var(--theme-primary, #FF8C00);
-    border-radius: 1px;
-    box-shadow: 0 0 6px var(--theme-hover-glow, rgba(255, 140, 0, 0.6));
-    animation: audioBar 0.6s ease-in-out infinite;
-    flex: 1;
-}
-
-@keyframes audioBar {
-
-    0%,
-    100% {
-        height: 5px;
-    }
-
-    50% {
-        height: 40px;
-    }
-}
-
-/* ========================================
-   VIEWS PANEL - ISSUE-SPECIFIC FANCY SHAPES
-   The small views panel gets the animated shapes
-   ======================================== */
-
-/* === ISSUE 1: Black Box - Brutalist corner cuts === */
-body.issue-1-active .views-panel {
-    background: #000000;
-    border: 3px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 4px 0 rgba(0, 0, 0, 1),
-        0 4px 12px rgba(0, 0, 0, 0.8),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    clip-path: polygon(0 8px, 8px 0, calc(100% - 8px) 0, 100% 8px,
-            100% calc(100% - 8px), calc(100% - 8px) 100%,
-            8px 100%, 0 calc(100% - 8px));
-    padding: 12px 14px;
-}
-
-body.issue-1-active .views-panel .view-icon-btn {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.3);
-    color: #FFFFFF;
-}
-
-body.issue-1-active .views-panel .view-icon-btn:hover {
-    background: rgba(255, 255, 255, 0.2);
-    border-color: rgba(255, 255, 255, 0.5);
-}
-
-body.issue-1-active .views-panel .view-icon-btn.active {
-    background: #FFFFFF;
-    border-color: #FFFFFF;
-    color: #000000;
-}
-
-body.issue-1-active .views-panel:hover {
-    transform: scale(1.02);
-    box-shadow: 0 6px 0 rgba(0, 0, 0, 1),
-        0 6px 16px rgba(0, 0, 0, 0.9);
-}
-
-/* === ISSUE 2: White Box - Soft rounded === */
-body.issue-2-active .views-panel {
-    background: #FAFAF8;
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    border-radius: 10px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04),
-        0 2px 6px rgba(0, 0, 0, 0.02),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8);
-}
-
-body.issue-2-active .views-panel .view-icon-btn {
-    background: rgba(0, 0, 0, 0.05);
-    border-color: rgba(0, 0, 0, 0.1);
-    color: #666666;
-}
-
-body.issue-2-active .views-panel .view-icon-btn:hover {
-    background: rgba(0, 0, 0, 0.1);
-    border-color: rgba(0, 0, 0, 0.2);
-    color: #333333;
-}
-
-body.issue-2-active .views-panel .view-icon-btn.active {
-    background: #666666;
-    border-color: #666666;
-    color: #FFFFFF;
-}
-
-body.issue-2-active .views-panel:hover {
-    transform: scale(1.015) translateY(-1px);
-}
-
-/* === ISSUE 3: Pop Art - Starburst explosion shape === */
-body.issue-3-active .views-panel {
-    background: #ff0088;
-    border: 4px solid #000000;
-    box-shadow: 0 6px 0 #DC143C,
-        0 6px 16px rgba(0, 0, 0, 0.4);
-    clip-path: polygon(50% 0%, 58% 8%, 70% 3%, 78% 12%,
-            92% 8%, 95% 22%, 100% 35%, 95% 50%,
-            100% 65%, 95% 78%, 92% 92%, 78% 88%,
-            70% 97%, 58% 92%, 50% 100%, 42% 92%,
-            30% 97%, 22% 88%, 8% 92%, 5% 78%,
-            0% 65%, 5% 50%, 0% 35%, 5% 22%,
-            8% 8%, 22% 12%, 30% 3%, 42% 8%);
-    padding: 16px 20px;
-}
-
-body.issue-3-active .views-panel .view-icon-btn {
-    background: #FFFF00;
-    border: 3px solid #000000;
-    color: #000000;
-    border-radius: 0;
-}
-
-body.issue-3-active .views-panel .view-icon-btn:hover {
-    background: #00FFFF;
-    border-color: #000000;
-    transform: scale(1.1);
-}
-
-body.issue-3-active .views-panel .view-icon-btn.active {
-    background: #000000;
-    border: 3px solid #FFFF00;
-    color: #FFFF00;
-    box-shadow: 4px 4px 0 #0055FF;
-}
-
-body.issue-3-active .views-panel:hover {
-    transform: scale(1.03) rotate(2deg);
-    box-shadow: 0 10px 0 #DC143C,
-        0 10px 24px rgba(0, 0, 0, 0.5);
-}
-
-/* === ISSUE 4: McLuhan - Circuit chip with notches === */
-body.issue-4-active .views-panel {
-    background: #ff5900;
-    border: 2px solid rgba(0, 255, 65, 0.6);
-    box-shadow: 0 3px 10px rgba(0, 71, 171, 0.4),
-        inset 0 0 0 1px rgba(0, 255, 65, 0.3),
-        inset 0 0 15px rgba(0, 255, 65, 0.1);
-    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px,
-            100% calc(100% - 16px), calc(100% - 16px) 100%,
-            16px 100%, 0 calc(100% - 16px));
-    padding: 12px 16px;
-}
-
-body.issue-4-active .views-panel .view-icon-btn {
-    background: rgba(0, 0, 0, 0.15);
-    border-color: #000000;
-    color: #000000;
-}
-
-body.issue-4-active .views-panel .view-icon-btn:hover {
-    background: rgba(0, 0, 0, 0.25);
-    box-shadow: 0 0 8px rgba(0, 255, 65, 0.4);
-}
-
-body.issue-4-active .views-panel .view-icon-btn.active {
-    background: #000000;
-    border-color: #000000;
-    color: #ff5900;
-}
-
-body.issue-4-active .views-panel:hover {
-    transform: scale(1.02);
-    box-shadow: 0 5px 14px rgba(0, 71, 171, 0.5),
-        inset 0 0 0 1px rgba(0, 255, 65, 0.5),
-        inset 0 0 25px rgba(0, 255, 65, 0.15);
-}
-
-/* === ISSUE 5: Minimalism - Strict square, 1px hairline === */
-body.issue-5-active .views-panel {
-    background: #FFFFFF;
-    border: 1px solid rgba(0, 0, 0, 0.9);
-    box-shadow: none;
-    border-radius: 0;
-}
-
-body.issue-5-active .views-panel .view-icon-btn {
-    background: transparent;
-    border: 1px solid rgba(0, 0, 0, 0.3);
-    border-radius: 0;
-    color: #000000;
-}
-
-body.issue-5-active .views-panel .view-icon-btn:hover {
-    background: rgba(0, 0, 0, 0.05);
-    border-color: rgba(0, 0, 0, 0.6);
-}
-
-body.issue-5-active .views-panel .view-icon-btn.active {
-    background: #000000;
-    border-color: #000000;
-    color: #FFFFFF;
-}
-
-body.issue-5-active .views-panel:hover {
-    transform: none;
-}
-
-/* === ISSUE 6: Performance Art - Kraft paper === */
-body.issue-6-active .views-panel {
-    background: #F5F2E8;
-    border: 2px solid #1a1a1a;
-}
-
-body.issue-6-active .views-panel .view-icon-btn {
-    background: rgba(26, 26, 26, 0.1);
-    border-color: #1a1a1a;
-    color: #1a1a1a;
-}
-
-body.issue-6-active .views-panel .view-icon-btn:hover {
-    background: rgba(26, 26, 26, 0.2);
-}
-
-body.issue-6-active .views-panel .view-icon-btn.active {
-    background: #1a1a1a;
-    border-color: #1a1a1a;
-    color: #F5F2E8;
-}
-
-/* === ISSUE 7: British - Cream elegant === */
-body.issue-7-active .views-panel {
-    background: #F0EDE5;
-    border: 2px solid #1a1a1a;
-}
-
-body.issue-7-active .views-panel .view-icon-btn {
-    background: rgba(26, 26, 26, 0.1);
-    border-color: #1a1a1a;
-    color: #1a1a1a;
-}
-
-body.issue-7-active .views-panel .view-icon-btn:hover {
-    background: rgba(26, 26, 26, 0.2);
-}
-
-body.issue-7-active .views-panel .view-icon-btn.active {
-    background: #1a1a1a;
-    border-color: #1a1a1a;
-    color: #F0EDE5;
-}
-
-/* === ISSUE 8: Fluxus - Manila tan === */
-body.issue-8-active .views-panel {
-    background: #E8D5B7;
-    border: 2px solid #000000;
-}
-
-body.issue-8-active .views-panel .view-icon-btn {
-    background: rgba(0, 0, 0, 0.1);
-    border-color: #000000;
-    color: #000000;
-}
-
-body.issue-8-active .views-panel .view-icon-btn:hover {
+.gallery-thumbnails::-webkit-scrollbar-track {
     background: rgba(0, 0, 0, 0.2);
 }
 
-body.issue-8-active .views-panel .view-icon-btn.active {
-    background: #000000;
-    border-color: #000000;
-    color: #E8D5B7;
-}
-
-/* === ISSUE 9: Psychedelia - Liquid blob with animation === */
-body.issue-9-active .views-panel {
-    background: #0066FF;
-    border: 3px solid rgba(255, 0, 255, 0.8);
-    border-radius: 60% 40% 50% 50% / 50% 55% 45% 50%;
-    box-shadow: 0 0 20px rgba(255, 0, 255, 0.5),
-        0 0 40px rgba(0, 255, 255, 0.3),
-        0 0 60px rgba(255, 255, 0, 0.2),
-        inset 0 0 20px rgba(255, 0, 255, 0.15);
-    animation: viewsPanelPsychedelicMorph 3s ease-in-out infinite;
-    padding: 14px 18px;
-}
-
-@keyframes viewsPanelPsychedelicMorph {
-
-    0%,
-    100% {
-        border-radius: 60% 40% 50% 50% / 50% 55% 45% 50%;
-        box-shadow: 0 0 15px rgba(255, 0, 255, 0.4),
-            0 0 30px rgba(0, 255, 255, 0.25),
-            inset 0 0 15px rgba(255, 255, 0, 0.08);
-    }
-
-    33% {
-        border-radius: 40% 60% 55% 45% / 55% 45% 55% 45%;
-        box-shadow: 0 0 18px rgba(0, 255, 255, 0.45),
-            0 0 35px rgba(255, 255, 0, 0.3),
-            inset 0 0 18px rgba(255, 0, 255, 0.1);
-    }
-
-    66% {
-        border-radius: 50% 50% 40% 60% / 45% 50% 50% 55%;
-        box-shadow: 0 0 22px rgba(255, 255, 0, 0.4),
-            0 0 40px rgba(255, 0, 255, 0.3),
-            inset 0 0 22px rgba(0, 255, 255, 0.1);
-    }
-}
-
-body.issue-9-active .views-panel .view-icon-btn {
-    background: rgba(255, 255, 255, 0.15);
-    border-color: rgba(255, 255, 255, 0.5);
-    color: #FFFFFF;
-    border-radius: 50%;
-}
-
-body.issue-9-active .views-panel .view-icon-btn:hover {
+.gallery-thumbnails::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.3);
-    border-color: rgba(255, 255, 255, 0.8);
-    box-shadow: 0 0 12px rgba(255, 0, 255, 0.6);
+    border-radius: 4px;
 }
 
-body.issue-9-active .views-panel .view-icon-btn.active {
-    background: #FFFFFF;
-    border-color: #FFFFFF;
-    color: #0066FF;
+.gallery-thumbnails::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
 }
 
-/* === ISSUE 10: Asia/Japanese - Paper beige === */
-body.issue-10-active .views-panel {
-    background: #E8DCC8;
-    border: 2px solid #1a1a1a;
+.gallery-info::-webkit-scrollbar {
+    width: 6px;
 }
 
-body.issue-10-active .views-panel .view-icon-btn {
-    background: rgba(26, 26, 26, 0.1);
-    border-color: #1a1a1a;
-    color: #1a1a1a;
+.gallery-info::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
 }
 
-body.issue-10-active .views-panel .view-icon-btn:hover {
-    background: rgba(26, 26, 26, 0.2);
+.gallery-info::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
 }
 
-body.issue-10-active .views-panel .view-icon-btn.active {
-    background: #1a1a1a;
-    border-color: #1a1a1a;
-    color: #E8DCC8;
+.gallery-info::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
 }
 
 /* ========================================
-   COLUMNS VIEW - FORCE THEME COLORS IN FILES COLUMN
-   Override all text colors including drop caps
+   GALLERY VIEW - PANEL CONTENT STYLING
+   Synchronized with List View (accordion panel)
    ======================================== */
 
-/* Issue 3 Pop Art - Force yellow text in columns view */
-.pane-folders-container.mode-columns .file-content-preview,
-.pane-folders-container.mode-columns .file-content-preview * {
-    color: var(--theme-primary) !important;
+/* Gallery panel container */
+.gallery-panel-container {
+    width: 100%;
+    padding: 40px 80px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.15);
 }
 
-.pane-folders-container.mode-columns .file-content-preview .letterprint-body,
-.pane-folders-container.mode-columns .file-content-preview .letterprint-body * {
-    color: var(--theme-primary) !important;
+.gallery-panel-container:first-child {
+    padding-top: 72px;
+    border-bottom: none;
 }
 
-/* Force drop cap (::first-letter) to use theme color */
-.pane-folders-container.mode-columns .file-content-preview p::first-letter,
-.pane-folders-container.mode-columns .file-content-preview .letterprint-body > p:first-of-type::first-letter {
-    color: var(--theme-primary) !important;
+.gallery-panel-container:last-child {
+    padding-bottom: 40px;
+    border-bottom: none;
 }
 
-/* Force ALL pseudo-elements (::before, ::after) to use theme color */
-/* Need high specificity to override issue-specific styles */
-body .pane-folders-container.mode-columns .file-content-preview *::before,
-body .pane-folders-container.mode-columns .file-content-preview *::after,
-body .pane-folders-container.mode-columns #paneColumnsFiles *::before,
-body .pane-folders-container.mode-columns #paneColumnsFiles *::after,
-body .pane-folders-container.mode-columns .letterprint-quote::before,
-body.issue-3-active .pane-folders-container.mode-columns .letterprint-quote::before,
-body.issue-3-active .mode-columns .letterprint-quote::before {
-    color: var(--theme-primary) !important;
+/* Gallery panel display - Two-column layout */
+.gallery-panel-display {
+    width: 100%;
+    display: block;
+    column-count: 2;
+    column-gap: 5em;
+    line-height: 1.7;
 }
 
-/* Force divider lines to use theme color (background property) */
-body .pane-folders-container.mode-columns .letterprint-divider,
-body .pane-folders-container.mode-columns .letterprint-divider.line,
-body.issue-3-active .pane-folders-container.mode-columns .letterprint-divider,
-body.issue-3-active .pane-folders-container.mode-columns .letterprint-divider.line,
-body.issue-3-active .mode-columns .letterprint-divider.line {
-    background: var(--theme-primary) !important;
-    color: var(--theme-primary) !important;
+/* Small text panels - single column */
+.gallery-panel-display.small-panel {
+    column-count: 1;
+    max-width: 800px;
 }
 
-/* ========================================
-   COLUMNS MODE - FILE CONTENT STYLING
-   Better layout for full-width content display
-   ======================================== */
-
-/* File content preview containers */
-.pane-folders-container.mode-columns .file-content-preview {
-    max-width: 100%;
-    line-height: 1.6;
+.gallery-panel-display .panel-body {
+    width: 100%;
 }
 
-/* Images in columns mode - medium size for better balance */
-.pane-folders-container.mode-columns .file-content-preview img,
-/* Images in columns mode - elegant presentation */
-.pane-folders-container.mode-columns #paneColumnsFiles img {
+/* Gallery h1 specific styling */
+.gallery-panel-display h1 {
+    font-size: clamp(3rem, 8vw, 8rem) !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    padding-top: 15px !important;
+    column-span: all;
+}
+
+/* Image containers */
+.gallery-panel-display div[style*="width: 180px"]:not(:has(p)),
+.gallery-panel-display div[style*="width: 150px"]:not(:has(p)) {
+    width: 50% !important;
+    float: left !important;
+    margin-right: 2em !important;
+    margin-bottom: 1em !important;
+}
+
+.gallery-panel-display div[style*="width: 180px"]:has(p),
+.gallery-panel-display div[style*="width: 150px"]:has(p) {
+    width: 30% !important;
+    float: left !important;
+    margin-right: 2em !important;
+    margin-bottom: 1em !important;
+}
+
+.gallery-panel-display div[style*="width: 180px"] p,
+.gallery-panel-display div[style*="width: 150px"] p {
+    font-size: 0.8em !important;
+    line-height: 1.4 !important;
+    margin-bottom: 0.8em !important;
+}
+
+/* === Gallery - Special Panel Type Overrides === */
+
+/* LETTERPRINT */
+.gallery-panel-display:has(.letterprint-panel),
+.gallery-panel-display .letterprint-panel,
+.gallery-panel-display .letterprint-panel * {
+    column-count: 1 !important;
+    column-span: none !important;
+}
+
+.gallery-panel-display .letterprint-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.gallery-panel-display .letterprint-title {
+    font-size: 1.3rem !important;
+    text-align: center !important;
+    column-span: all !important;
+    font-weight: 700 !important;
+    margin-bottom: 1.5rem !important;
+}
+
+.gallery-panel-display .letterprint-byline {
+    font-size: 0.85rem !important;
+    text-align: center !important;
+    font-style: italic !important;
+    margin-top: 1.5rem !important;
+}
+
+.gallery-panel-display .letterprint-panel p,
+.gallery-panel-display .letterprint-body p {
+    font-size: 0.95rem !important;
+    line-height: 1.65rem !important;
+    text-align: left !important;
+    margin-bottom: 1.2rem !important;
+}
+
+.gallery-panel-display .letterprint-quote,
+.gallery-panel-display .letterprint-quote p {
+    font-size: 1.05rem !important;
+    line-height: 1.7rem !important;
+    font-style: italic !important;
+}
+
+.gallery-panel-display .letterprint-byline,
+.gallery-panel-display .letterprint-panel .letterprint-byline,
+.gallery-panel-display .letterprint-byline .author {
+    text-align: center !important;
+    display: block !important;
+}
+
+/* FORM PANELS */
+.gallery-panel-display .form-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.gallery-panel-display .form-logo-stack {
+    font-size: 56px !important;
+    line-height: 0.78 !important;
+    text-align: center !important;
+}
+
+.gallery-panel-display .form-title {
+    font-size: 20px !important;
+    text-align: center !important;
+    margin: 16px 0 24px 0 !important;
+}
+
+.gallery-panel-display .form-field-label {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+}
+
+.gallery-panel-display .form-checkbox-option {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+}
+
+.gallery-panel-display .form-fill-input.medium {
+    width: 160px !important;
+    border-bottom: 2px solid #1a1a1a !important;
+}
+
+/* TICKET PANELS */
+.gallery-panel-display:has(.ticket-panel),
+.gallery-panel-display .ticket-panel,
+.gallery-panel-display .ticket-panel * {
+    column-count: 1 !important;
+    column-span: none !important;
+}
+
+.gallery-panel-display .ticket-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.gallery-panel-display .ticket-header {
+    border-bottom: 2px dashed #222222 !important;
+    padding-bottom: 12px !important;
+}
+
+.gallery-panel-display .ticket-title {
+    font-size: 1.3rem !important;
+    text-align: center !important;
+}
+
+.gallery-panel-display .ticket-number,
+.gallery-panel-display .ticket-series {
+    font-size: 0.7rem !important;
+    font-family: 'Courier New', monospace !important;
+}
+
+/* NEWSPAPER PANELS */
+.gallery-panel-display:has(.newspaper-panel),
+.gallery-panel-display .newspaper-panel,
+.gallery-panel-display .newspaper-panel * {
+    column-count: 1 !important;
+    column-span: none !important;
+}
+
+.gallery-panel-display .newspaper-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.gallery-panel-display .newspaper-masthead {
+    border-bottom: 3px double #222222 !important;
+    padding-bottom: 12px !important;
+    margin-bottom: 20px !important;
+}
+
+.gallery-panel-display .newspaper-title {
+    font-size: 1.6rem !important;
+    text-align: center !important;
+    text-transform: uppercase !important;
+}
+
+.gallery-panel-display .newspaper-body {
+    font-size: 0.88rem !important;
+    line-height: 1.5 !important;
+    text-align: justify !important;
+}
+
+.gallery-panel-display .newspaper-headline {
+    font-size: 1.2rem !important;
+    text-transform: uppercase !important;
+}
+
+/* IMAGE PANELS */
+.gallery-panel-display:has(.panel-image),
+.gallery-panel-display .panel-image {
+    column-count: 1 !important;
+    column-span: none !important;
+    padding: 0 !important;
+}
+
+.gallery-panel-display .panel-image {
+    width: 100% !important;
     max-width: 100% !important;
     height: auto !important;
-    display: block !important;
-    border-radius: 6px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    object-fit: contain !important;
 }
 
-.pane-folders-container.mode-columns #paneColumnsFiles img:hover {
-    transform: scale(1.02);
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+/* Override paragraph styles for special panels */
+.gallery-panel-display .form-panel p,
+.gallery-panel-display .ticket-panel p,
+.gallery-panel-display .newspaper-panel p {
+    font-size: inherit !important;
+    line-height: inherit !important;
+    margin-bottom: inherit !important;
 }
 
-/* ========================================
-   COLUMNS MODE - SPECIAL PANEL TYPES
-   Letterprint, Forms, Audio, etc.
-   ======================================== */
-
-/* LETTERPRINT PANELS in columns mode */
-.pane-folders-container.mode-columns .letterprint-panel {
-    padding: 32px 24px !important;
-}
-
-.pane-folders-container.mode-columns .letterprint-title {
-    font-size: 1.8rem !important;
-    text-align: center !important;
-    margin-bottom: 24px !important;
-    font-weight: 800 !important;
-}
-
-.pane-folders-container.mode-columns .letterprint-body p {
-    font-size: 1.05rem !important;
-    line-height: 1.8 !important;
-    margin-bottom: 20px !important;
-}
-
-.pane-folders-container.mode-columns .letterprint-quote {
-    font-size: 1.15rem !important;
-    font-style: italic !important;
-    text-align: center !important;
-    margin: 32px 0 !important;
-    padding: 0 40px !important;
-}
-
-.pane-folders-container.mode-columns .letterprint-byline {
-    text-align: center !important;
-    font-size: 0.95rem !important;
-    margin-top: 32px !important;
-    font-style: italic !important;
-}
-
-/* AUDIO PANELS in columns mode */
-.pane-folders-container.mode-columns .audio-panel {
-    padding: 24px !important;
-    background: #1a1a1a !important;
-    border-radius: 8px !important;
-}
-
-.pane-folders-container.mode-columns .audio-panel .artist-name {
-    font-size: 1.2rem !important;
-    margin-bottom: 12px !important;
-}
-
-.pane-folders-container.mode-columns .audio-panel .album-art-container {
-    width: 100% !important;
-    max-width: 200px !important;
-    margin: 0 auto 20px !important;
-}
-
-.pane-folders-container.mode-columns .audio-panel .track-title {
-    font-size: 0.95rem !important;
-}
-
-/* FORM PANELS in columns mode */
-.pane-folders-container.mode-columns .form-panel {
-    padding: 28px 24px !important;
-}
-
-.pane-folders-container.mode-columns .form-logo-stack {
-    font-size: 48px !important;
-    margin-bottom: 20px !important;
-}
-
-.pane-folders-container.mode-columns .form-title {
-    font-size: 1.3rem !important;
-    margin-bottom: 24px !important;
-}
-
-/* ========================================
-   COLUMNS MODE - CONTENT DISPLAY ENHANCEMENTS
-   Beautiful typography and layout for file content
-   ======================================== */
-
-/* Files column content wrapper */
-.pane-folders-container.mode-columns #paneColumnsFiles {
-    background: rgba(255, 255, 255, 0.03) !important;
-    border-left: 2px solid rgba(128, 128, 128, 0.15) !important;
-}
-
-/* File content preview container */
-.pane-folders-container.mode-columns .file-content-preview {
-    line-height: 1.7;
-    font-size: 0.95rem;
-}
-
-/* Headings in columns mode - bold and prominent */
-.pane-folders-container.mode-columns .file-content-preview h1 {
-    font-size: 2.2rem !important;
-    font-weight: 800 !important;
-    line-height: 1.2 !important;
-    margin: 0 0 28px 0 !important;
-    letter-spacing: -0.02em;
-}
-
-.pane-folders-container.mode-columns .file-content-preview h2 {
-    font-size: 1.6rem !important;
-    font-weight: 700 !important;
-    line-height: 1.3 !important;
-    margin: 32px 0 20px 0 !important;
-    letter-spacing: -0.01em;
-}
-
-.pane-folders-container.mode-columns .file-content-preview h3 {
-    font-size: 1.2rem !important;
-    font-weight: 700 !important;
-    line-height: 1.4 !important;
-    margin: 24px 0 16px 0 !important;
-}
-
-/* Paragraphs in columns mode - generous spacing */
-.pane-folders-container.mode-columns .file-content-preview p {
-    margin-bottom: 20px !important;
-    line-height: 1.75 !important;
-    max-width: 100%;
-}
-
-/* First paragraph after heading - larger drop cap effect */
-/* Disabled to prevent conflicts with bylines and other short paragraphs */
-/* .pane-folders-container.mode-columns .file-content-preview h1 + p:first-letter,
-.pane-folders-container.mode-columns .file-content-preview h2 + p:first-letter {
-    font-size: 3.2em;
-    font-weight: 700;
-    float: left;
-    line-height: 0.85;
-    margin: 0.1em 0.1em 0 0;
-    color: var(--theme-primary, rgba(255, 255, 255, 0.9));
-} */
-
-/* Blockquotes - styled emphasis */
-.pane-folders-container.mode-columns .file-content-preview blockquote {
-    border-left: 4px solid var(--theme-primary, rgba(255, 255, 255, 0.4));
-    padding-left: 24px;
-    margin: 28px 0;
-    font-style: italic;
-    opacity: 0.9;
-}
-
-/* Lists - clean and readable */
-.pane-folders-container.mode-columns .file-content-preview ul,
-.pane-folders-container.mode-columns .file-content-preview ol {
-    margin: 20px 0;
-    padding-left: 28px;
-}
-
-.pane-folders-container.mode-columns .file-content-preview li {
-    margin-bottom: 10px;
-    line-height: 1.7;
-}
-
-/* Strong and emphasis */
-.pane-folders-container.mode-columns .file-content-preview strong {
-    font-weight: 700;
-    color: var(--theme-primary, rgba(255, 255, 255, 1));
-}
-
-.pane-folders-container.mode-columns .file-content-preview em {
-    font-style: italic;
-    color: var(--theme-primary, rgba(255, 255, 255, 0.95));
-}
-
-/* ========================================
-   LIST MODE - FILE CONTENT STYLING (REMOVED - handled above)
-   ======================================== */
-
-/* ========================================
-   COLUMNS/LIST MODE - LETTERPRINT PANEL OVERRIDES
-   Force full width for letterprint content
-   ======================================== */
-
-/* Override letterprint panel fixed width in columns mode */
-.pane-folders-container.mode-columns .file-content-preview .letterprint-panel,
-.pane-folders-container.mode-columns .letterprint-body,
-.pane-folders-container.mode-columns .letterprint-title-block,
-.pane-folders-container.mode-columns .letterprint-verse,
-.pane-folders-container.mode-columns .letterprint-quote {
-    width: 100% !important;
-    max-width: 100% !important;
-}
-
-/* Override letterprint panel fixed width in list mode */
-.pane-folders-container.mode-list .accordion-panel .letterprint-panel,
-.pane-folders-container.mode-list .accordion-panel .letterprint-body,
-.pane-folders-container.mode-list .accordion-panel .letterprint-title-block,
-.pane-folders-container.mode-list .accordion-panel .letterprint-verse,
-.pane-folders-container.mode-list .accordion-panel .letterprint-quote {
-    width: 100% !important;
-    max-width: 100% !important;
-}
-
-/* ========================================
-   SPECIAL TYPOGRAPHY - JAZZ QUESTION
-   Distinctive styling for rhetorical question
-   ======================================== */
-
-/* Jazz question paragraph - special typography treatment */
+/* === Special Typography - Jazz Question === */
 .question {
     font-style: italic !important;
     font-size: 1.1rem !important;
@@ -2662,19 +2300,357 @@ body.issue-3-active .mode-columns .letterprint-divider.line {
     text-indent: 0 !important;
 }
 
-/* === STICKY FILE ROWS IN ROW VIEW === */
-/* Make file rows sticky when their panels are open */
+/* ========================================
+   7. ANIMATIONS
+   All keyframe animations
+   ======================================== */
 
-.mode-list .tree-file-item.panel-open {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: inherit;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+@keyframes wiggle {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+    75% { transform: rotate(-1deg); }
+    100% { transform: rotate(0deg); }
 }
 
-/* Ensure file list container allows sticky positioning */
-.file-list-tree {
-    position: relative;
+@keyframes accordionPanelFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes dropInColumns {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes thumbnailActivePulse {
+    0%, 100% {
+        filter: brightness(1) saturate(1);
+        box-shadow: 0 0 25px var(--theme-hover-glow, rgba(255, 140, 0, 1));
+    }
+    50% {
+        filter: brightness(1.6) saturate(2.5) hue-rotate(180deg);
+        box-shadow: 0 0 35px rgba(255, 0, 255, 1.5), inset 0 0 25px rgba(0, 255, 255, 0.5);
+    }
+}
+
+/* Audio bar animation */
+.audio-bar {
+    width: 2px;
+    background: var(--theme-primary, #FF8C00);
+    border-radius: 1px;
+    box-shadow: 0 0 6px var(--theme-hover-glow, rgba(255, 140, 0, 0.6));
+    animation: audioBar 0.6s ease-in-out infinite;
+    flex: 1;
+}
+
+@keyframes audioBar {
+    0%, 100% { height: 5px; }
+    50% { height: 40px; }
+}
+
+/* ========================================
+   8. RESPONSIVE / MOBILE
+   ======================================== */
+
+/* === Columns View - Responsive Behavior === */
+/* Shrink left columns while preserving content panel width */
+
+/* Medium screens - hide titles, show only numbers */
+@media (max-width: 1200px) {
+    .pane-folders-container.mode-columns {
+        overflow-x: hidden !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .pane-folders-container.mode-columns .column-panel {
+        min-width: 120px !important;
+        max-width: 160px !important;
+        flex: 0 0 auto !important;
+        padding: 16px 12px !important;
+    }
+
+    .pane-folders-container.mode-columns #paneColumnsFiles {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+    }
+
+    /* Hide folder title, show only number */
+    .pane-folders-container.mode-columns .folder-title {
+        display: none !important;
+    }
+
+    .pane-folders-container.mode-columns .folder-number {
+        font-size: 0.75rem !important;
+        font-weight: 700 !important;
+    }
+
+    .pane-folders-container.mode-columns .folder-label {
+        gap: 0 !important;
+    }
+
+    /* Smaller icons */
+    .pane-folders-container.mode-columns .folder-icon {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+    }
+
+    .pane-folders-container.mode-columns .folder-item {
+        gap: 10px !important;
+        padding: 10px 8px !important;
+    }
+
+    /* Column headers */
+    .pane-folders-container.mode-columns .column-header,
+    .pane-folders-container.mode-columns .issues-column-header,
+    .pane-folders-container.mode-columns .items-column-header {
+        font-size: 0.65rem !important;
+        padding: 8px 4px 12px 4px !important;
+    }
+}
+
+/* Smaller screens - more compact */
+@media (max-width: 1000px) {
+    .pane-folders-container.mode-columns .column-panel {
+        min-width: 100px !important;
+        max-width: 130px !important;
+        padding: 14px 10px !important;
+    }
+
+    .pane-folders-container.mode-columns .folder-icon {
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+    }
+
+    .pane-folders-container.mode-columns .folder-item {
+        gap: 8px !important;
+        padding: 8px 6px !important;
+    }
+
+    .pane-folders-container.mode-columns .folder-number {
+        font-size: 0.7rem !important;
+    }
+}
+
+/* Even smaller screens - minimal left columns */
+@media (max-width: 850px) {
+    .pane-folders-container.mode-columns .column-panel {
+        min-width: 85px !important;
+        max-width: 110px !important;
+        padding: 12px 8px !important;
+    }
+
+    .pane-folders-container.mode-columns #paneColumnsFiles {
+        padding: 16px 20px !important;
+    }
+
+    /* Smaller icons */
+    .pane-folders-container.mode-columns .folder-icon {
+        width: 30px !important;
+        height: 30px !important;
+        min-width: 30px !important;
+    }
+
+    .pane-folders-container.mode-columns .folder-item {
+        gap: 6px !important;
+        padding: 6px 4px !important;
+    }
+
+    .pane-folders-container.mode-columns .folder-number {
+        font-size: 0.65rem !important;
+    }
+
+    .pane-folders-container.mode-columns .column-header,
+    .pane-folders-container.mode-columns .issues-column-header,
+    .pane-folders-container.mode-columns .items-column-header {
+        font-size: 0.6rem !important;
+    }
+}
+
+/* === Mobile - Hide view mode controls === */
+@media (max-width: 768px) {
+    .pane-folders-container.mode-icons .folder-label {
+        display: flex !important;
+    }
+
+    .view-mode-container {
+        display: none !important;
+    }
+
+    /* Accordion panels */
+    .accordion-panels-container {
+        flex-direction: column;
+        gap: 12px;
+        margin-left: 10px;
+        padding-left: 10px;
+    }
+
+    .accordion-panel {
+        flex: 1 1 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Gallery panels */
+    .gallery-panel-container {
+        padding: 24px 20px;
+    }
+
+    .gallery-panel-display {
+        column-count: 1;
+    }
+
+    /* List view */
+    .pane-folders-container.mode-list {
+        padding: 60px 12px 20px !important;
+    }
+
+    .pane-folders-container.mode-list .folder-item {
+        padding: 12px !important;
+        gap: 10px !important;
+    }
+
+    .pane-folders-container.mode-list .folder-icon {
+        min-width: 50px !important;
+        max-width: 70px !important;
+        min-height: 40px !important;
+        max-height: 55px !important;
+    }
+
+    .pane-folders-container.mode-list .folder-label {
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+    }
+
+    .pane-folders-container.mode-list .folder-number {
+        font-size: 0.6rem !important;
+    }
+
+    .pane-folders-container.mode-list .folder-title {
+        font-size: 0.75rem !important;
+    }
+
+    /* Columns view */
+    .pane-folders-container.mode-columns {
+        padding: 60px 8px 20px !important;
+    }
+
+    .pane-folders-container.mode-columns .column-panel {
+        min-width: 140px !important;
+    }
+
+    .pane-folders-container.mode-columns .folder-icon {
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        min-height: 40px !important;
+    }
+
+    .pane-folders-container.mode-columns .folder-title {
+        font-size: 0.65rem !important;
+    }
+
+    /* Icons view */
+    .pane-folders-container.mode-icons {
+        padding: 20px 10px !important;
+    }
+
+    /* Gallery view */
+    .pane-folders-container.mode-gallery {
+        padding: 60px 12px 20px !important;
+    }
+
+    .pane-folders-container.mode-gallery .gallery-thumbnails {
+        gap: 8px !important;
+        padding: 10px !important;
+    }
+
+    .pane-folders-container.mode-gallery .gallery-thumbnail-item {
+        width: 50px !important;
+        height: 50px !important;
+    }
+
+    /* === Responsive Image Layout - Stack vertically on mobile === */
+    .accordion-panel .panel-content .content-area,
+    .pane-folders-container.mode-columns .file-content-preview .content-wrapper {
+        flex-direction: column;
+    }
+
+    .accordion-panel .panel-content .content-area > img,
+    .pane-folders-container.mode-columns .file-content-preview img {
+        max-width: 100% !important;
+        max-height: 60vh !important;
+    }
+
+    .accordion-panel .panel-content .content-area > .content-text,
+    .pane-folders-container.mode-columns .file-content-preview .content-text {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+}
+
+/* === Small Mobile (480px and below) === */
+@media (max-width: 480px) {
+    .pane-folders-container.mode-list .folder-item {
+        padding: 10px !important;
+        gap: 8px !important;
+    }
+
+    .pane-folders-container.mode-list .folder-icon {
+        min-width: 40px !important;
+        max-width: 55px !important;
+        min-height: 30px !important;
+        max-height: 45px !important;
+    }
+
+    .pane-folders-container.mode-list .folder-number {
+        font-size: 0.55rem !important;
+    }
+
+    .pane-folders-container.mode-list .folder-title {
+        font-size: 0.7rem !important;
+    }
+
+    .pane-folders-container.mode-columns .column-panel {
+        min-width: 120px !important;
+    }
+
+    .pane-folders-container.mode-columns .folder-icon {
+        width: 35px !important;
+        height: 35px !important;
+        min-width: 35px !important;
+        min-height: 35px !important;
+    }
+
+    .pane-folders-container.mode-gallery .gallery-thumbnail-item {
+        width: 40px !important;
+        height: 40px !important;
+    }
 }

@@ -20,49 +20,49 @@ const issueContents = {
     ],
     2: [
         // WHITE BOX - Minimalist, clean: small uniform sizes, gallery-like
-        { number: 1, title: 'The White Box', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 75, aspectRatio: 0.9 },
-        { number: 2, title: 'Scriabin: Again<br>and Again', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo2.gif', size: 75, aspectRatio: 1.0 },
-        { number: 3, title: 'Works by Alexander<br>Scriabin', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 75, aspectRatio: 1.0 },
-        { number: 4, title: 'Ski Racing:<br>Edging the Possible', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo2.gif', size: 75, aspectRatio: 0.9 },
-        { number: 5, title: 'The Robert Murrays', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 75, aspectRatio: 1.0 },
-        { number: 6, title: 'Farewell to<br>a Canyon', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo2.gif', size: 75, aspectRatio: 1.0 },
-        { number: 7, title: 'The Young Outs vs.<br>The Establishment', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 75, aspectRatio: 0.9 }
+        { number: 1, title: 'The White Box', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 75, aspectRatio: 0.8 },
+        { number: 2, title: 'Scriabin: Again<br>and Again', imageUrl: 'https://www.ubu.com/aspen/aspen2/images/scriabin1.jpg', size: 75, aspectRatio: 0.8 },
+        { number: 3, title: 'Works by Alexander<br>Scriabin', imageUrl: 'https://www.ubu.com/aspen/aspen2/images/index2illo2.gif', size: 75, aspectRatio: 0.8 },
+        { number: 4, title: 'Ski Racing:<br>Edging the Possible', imageUrl: 'https://www.ubu.com/aspen/aspen2/images/skiRacing1.jpg', size: 75, aspectRatio: 0.8 },
+        { number: 5, title: 'The Robert Murrays', imageUrl: 'https://www.ubu.com/aspen/aspen2/images/adaptable4.jpg', size: 75, aspectRatio: 0.8 },
+        { number: 6, title: 'Farewell to<br>a Canyon', imageUrl: 'https://www.ubu.com/aspen/aspen2/images/canyon1.jpg', size: 75, aspectRatio: 0.8 },
+        { number: 7, title: 'The Young Outs vs.<br>The Establishment', imageUrl: 'https://www.ubu.com/aspen/aspen2/images/youngOuts8.jpg', size: 75, aspectRatio: 0.8 }
     ],
     3: [
-        // POP ART - Bold, high contrast: mix of very large and small sizes for visual impact
+        // POP ART - Bold geometric composition: 3 size tiers (large/medium/small) with square aspect ratios
         { number: 1, title: 'Box', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 200, aspectRatio: 1.25 },
-        { number: 2, title: 'Music, Man,<br>That\'s Where It\'s At', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo2.gif', size: 80, aspectRatio: 0.95 },
-        { number: 3, title: 'The View from<br>the Bandstand', imageUrl: 'images/issue3/aspen-letter-item3.png?v=3', size: 170, aspectRatio: 1.1 },
-        { number: 4, title: 'The View from<br>the Critic\'s Desk', imageUrl: 'images/issue3/aspen-letter-item4.png?v=4', size: 75, aspectRatio: 1.0 },
-        { number: 5, title: 'The View from<br>the Dance Floor', imageUrl: 'images/issue3/aspen-letter-item5.png?v=5', size: 180, aspectRatio: 1.2 },
-        { number: 6, title: 'Peter Walker &<br>John Cale Recording', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 85, aspectRatio: 0.9 },
-        { number: 7, title: 'Homeward Bound:<br>The Rand House', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo2.gif', size: 160, aspectRatio: 1.15 },
-        { number: 8, title: 'Art Reproductions', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo3.gif', size: 190, aspectRatio: 1.0 },
-        { number: 9, title: 'Underground Film<br>Flip Book', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo4.gif', size: 70, aspectRatio: 1.3 },
-        { number: 10, title: 'Ten Trip<br>Ticket Book', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo5.gif', size: 175, aspectRatio: 0.85 },
-        { number: 11, title: 'The Plastic Exploding<br>Inevitable', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 195, aspectRatio: 1.1 },
-        { number: 12, title: 'Advertisements', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo2.gif', size: 65, aspectRatio: 1.0 }
+        { number: 2, title: 'Music, Man,<br>That\'s Where It\'s At', imageUrl: 'images/issue3/aspen-letter-item2.png?v=2', size: 80, aspectRatio: 1.0 },
+        { number: 3, title: 'The View from<br>the Bandstand', imageUrl: 'images/issue3/aspen-letter-item3.png?v=3', size: 110, aspectRatio: 1.0 },
+        { number: 4, title: 'The View from<br>the Critic\'s Desk', imageUrl: 'images/issue3/aspen-letter-item4.png?v=4', size: 95, aspectRatio: 1.0 },
+        { number: 5, title: 'The View from<br>the Dance Floor', imageUrl: 'images/issue3/aspen-letter-item5.png?v=5', size: 130, aspectRatio: 1.0 },
+        { number: 6, title: 'Peter Walker &<br>John Cale Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 85, aspectRatio: 1.0 },
+        { number: 7, title: 'Homeward Bound:<br>The Rand House', imageUrl: 'https://www.ubu.com/aspen/aspen3/images/randHouse1.jpg', size: 120, aspectRatio: 1.0 },
+        { number: 8, title: 'Art Reproductions', imageUrl: 'https://www.ubu.com/aspen/aspen3/images/powersLichtenstein.gif', size: 160, aspectRatio: 1.0 },
+        { number: 9, title: 'Underground Film<br>Flip Book', imageUrl: 'https://www.ubu.com/aspen/aspen3/images/flipbookImages/kiss02.gif', size: 90, aspectRatio: 1.0 },
+        { number: 10, title: 'Ten Trip<br>Ticket Book', imageUrl: 'images/issue3/aspen-ticket-item10.png', size: 105, aspectRatio: 1.0 },
+        { number: 11, title: 'The Plastic Exploding<br>Inevitable', imageUrl: 'https://www.ubu.com/aspen/aspen3/images/index3illo5.gif', size: 145, aspectRatio: 1.0 },
+        { number: 12, title: 'Advertisements', imageUrl: 'https://www.ubu.com/aspen/advertisements/images/aspen4Ad_01.jpg', size: 75, aspectRatio: 1.0 }
     ],
     4: [
         // MCLUHAN - Media/technology focus: medium-large with emphasis on key media works
         { number: 1, title: 'Box Container', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 120, aspectRatio: 0.8 },
-        { number: 2, title: 'The Medium Is<br>the Massage', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo2.gif', size: 180, aspectRatio: 1.2 },
-        { number: 3, title: 'The TV Generation', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo3.gif', size: 140, aspectRatio: 0.95 },
-        { number: 4, title: 'Diary', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 100, aspectRatio: 1.1 },
-        { number: 5, title: 'The Electronics<br>of Music', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo2.gif', size: 130, aspectRatio: 0.9 },
-        { number: 6, title: 'A Recorded Sampler<br>of Electronic Music', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo3.gif', size: 150, aspectRatio: 1.0 },
-        { number: 7, title: 'The Braille Trail', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 90, aspectRatio: 1.15 },
-        { number: 8, title: 'Psycles', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo2.gif', size: 160, aspectRatio: 0.85 },
-        { number: 9, title: 'Advertisements<br>Folder', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo3.gif', size: 85, aspectRatio: 1.25 }
+        { number: 2, title: 'The Medium Is<br>the Massage', imageUrl: 'https://www.ubu.com/aspen/aspen4/images/massage1.gif', size: 180, aspectRatio: 1.3 },
+        { number: 3, title: 'The TV Generation', imageUrl: 'https://www.ubu.com/aspen/aspen4/images/tvGeneration.jpg', size: 140, aspectRatio: 0.95 },
+        { number: 4, title: 'Diary', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo3.gif', size: 100, aspectRatio: 1.1 },
+        { number: 5, title: 'The Electronics<br>of Music', imageUrl: ' https://www.ubu.com/aspen/aspen4/images/electronics2.jpg', size: 130, aspectRatio: 0.9 },
+        { number: 6, title: 'A Recorded Sampler<br>of Electronic Music', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 150, aspectRatio: 1.0 },
+        { number: 7, title: 'The Braille Trail', imageUrl: 'https://www.ubu.com/aspen/aspen4/images/brailleCover.jpg', size: 90, aspectRatio: 1.15 },
+        { number: 8, title: 'Psycles', imageUrl: 'https://www.ubu.com/aspen/aspen4/images/psycles1a.gif', size: 160, aspectRatio: 0.85 },
+        { number: 9, title: 'Advertisements<br>Folder', imageUrl: 'https://www.ubu.com/aspen/advertisements/images/aspen5and6Ad.gif', size: 85, aspectRatio: 1.25 }
     ],
     5: [
         // MINIMALISM - Small uniform sizes, maximum white space, clean gallery aesthetic
         { number: 1, title: 'White Two-Piece Box', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo1.gif', size: 65, aspectRatio: 1.15 },
         { number: 2, title: 'Contents', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo2.gif', size: 60, aspectRatio: 1.0 },
         { number: 3, title: 'Three Essays', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo3.gif', size: 70, aspectRatio: 0.95 },
-        { number: 4, title: 'Beckett/Gabo &<br>Pevsner Recording', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo4.gif', size: 65, aspectRatio: 1.1 },
-        { number: 5, title: 'Burroughs/Robbe-<br>Grillet Recording', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo5.gif', size: 60, aspectRatio: 0.9 },
-        { number: 6, title: 'Feldman/Cage<br>Recording', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo6.gif', size: 65, aspectRatio: 1.2 },
+        { number: 4, title: 'Beckett/Gabo &<br>Pevsner Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 65, aspectRatio: 1.1 },
+        { number: 5, title: 'Burroughs/Robbe-<br>Grillet Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 65, aspectRatio: 0.9 },
+        { number: 6, title: 'Feldman/Cage<br>Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 65, aspectRatio: 1.2 },
         { number: 7, title: 'Maze Model Parts', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo7.jpg', size: 70, aspectRatio: 1.0 },
         { number: 8, title: 'Merce Cunningham<br>Recording', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo8.gif', size: 60, aspectRatio: 0.85 },
         { number: 9, title: 'Duchamp and<br>Huelsenbeck Recording', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo9.gif', size: 65, aspectRatio: 1.15 },

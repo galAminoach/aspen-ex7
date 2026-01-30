@@ -81,12 +81,40 @@
 
   <!-- DESKTOP VIEW -->
   <div class="desktop active">
-   <div class="status-bar">
+   <div class="status-bar" id="desktopStatusBar">
     <div class="status-logo" id="logo">
      ASPEN MAGAZINE — THE COMPLETE COLLECTION
     </div>
-    <div>
-     1965–1971 • 10 ISSUES
+    <div class="pane-header-right">
+     <div class="view-mode-container">
+      <button class="view-icon-btn" data-mode="gallery" onclick="setViewModeManual('gallery')" title="Gallery">
+       <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" rx="0"></rect>
+       </svg>
+      </button>
+      <button class="view-icon-btn" data-mode="columns" onclick="setViewModeManual('columns')" title="Columns">
+       <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <line x1="7" x2="7" y1="4" y2="20"></line>
+        <line x1="12" x2="12" y1="4" y2="20"></line>
+        <line x1="17" x2="17" y1="4" y2="20"></line>
+       </svg>
+      </button>
+      <button class="view-icon-btn" data-mode="list" onclick="setViewModeManual('list')" title="List">
+       <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <line x1="4" x2="20" y1="7" y2="7"></line>
+        <line x1="4" x2="20" y1="12" y2="12"></line>
+        <line x1="4" x2="20" y1="17" y2="17"></line>
+       </svg>
+      </button>
+      <button class="view-icon-btn active" data-mode="icons" onclick="setViewModeManual('icons')" title="Icons">
+       <svg fill="currentColor" stroke="none" viewBox="0 0 24 24">
+        <rect x="5" y="5" width="5" height="5" rx="0"></rect>
+        <rect x="14" y="5" width="5" height="5" rx="0"></rect>
+        <rect x="5" y="14" width="5" height="5" rx="0"></rect>
+        <rect x="14" y="14" width="5" height="5" rx="0"></rect>
+       </svg>
+      </button>
+     </div>
     </div>
    </div>
    <div class="desktop-particles">
@@ -112,108 +140,45 @@
   <!-- ISSUE CONTENT PANE - MODAL -->
   <div class="issue-pane" id="issuePane">
    <div class="pane-window">
-    <div class="status-bar">
+    <div class="status-bar issue-header">
      <div class="pane-header-left">
       <div class="pane-title" id="paneTitle">
-       ISSUE
+       ASPEN COLLECTION
       </div>
      </div>
      <div class="pane-header-right">
       <div class="view-mode-container">
-       <!-- Gallery View (filmstrip style) -->
        <button class="view-icon-btn" data-mode="gallery" onclick="setViewModeManual('gallery')" title="Gallery">
-        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
-         <rect height="11" rx="1.5" width="16" x="4" y="4">
-         </rect>
-         <circle cx="7" cy="19" r="1">
-         </circle>
-         <circle cx="11" cy="19" r="1">
-         </circle>
-         <circle cx="15" cy="19" r="1">
-         </circle>
-         <circle cx="19" cy="19" r="1">
-         </circle>
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+         <rect x="4" y="4" width="16" height="16" rx="0"></rect>
         </svg>
        </button>
-       <!-- Columns View (three vertical bars) -->
        <button class="view-icon-btn" data-mode="columns" onclick="setViewModeManual('columns')" title="Columns">
-        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
-         <rect height="14" rx="1" width="4.5" x="4" y="5">
-         </rect>
-         <rect height="14" rx="1" width="4.5" x="9.75" y="5">
-         </rect>
-         <rect height="14" rx="1" width="4.5" x="15.5" y="5">
-         </rect>
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+         <line x1="7" x2="7" y1="4" y2="20"></line>
+         <line x1="12" x2="12" y1="4" y2="20"></line>
+         <line x1="17" x2="17" y1="4" y2="20"></line>
         </svg>
        </button>
-       <!-- List View (lines with dots) -->
        <button class="view-icon-btn" data-mode="list" onclick="setViewModeManual('list')" title="List">
-        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
-         <line x1="10" x2="20" y1="7" y2="7">
-         </line>
-         <line x1="10" x2="20" y1="12" y2="12">
-         </line>
-         <line x1="10" x2="20" y1="17" y2="17">
-         </line>
-         <circle cx="5.5" cy="7" fill="currentColor" r="1.25">
-         </circle>
-         <circle cx="5.5" cy="12" fill="currentColor" r="1.25">
-         </circle>
-         <circle cx="5.5" cy="17" fill="currentColor" r="1.25">
-         </circle>
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+         <line x1="4" x2="20" y1="7" y2="7"></line>
+         <line x1="4" x2="20" y1="12" y2="12"></line>
+         <line x1="4" x2="20" y1="17" y2="17"></line>
         </svg>
        </button>
-       <!-- Icons View (2x2 grid) - the normal view -->
        <button class="view-icon-btn active" data-mode="icons" onclick="setViewModeManual('icons')" title="Icons">
-        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
-         <rect height="6" rx="1" width="6" x="5" y="5">
-         </rect>
-         <rect height="6" rx="1" width="6" x="13" y="5">
-         </rect>
-         <rect height="6" rx="1" width="6" x="5" y="13">
-         </rect>
-         <rect height="6" rx="1" width="6" x="13" y="13">
-         </rect>
+        <svg fill="currentColor" stroke="none" viewBox="0 0 24 24">
+         <rect x="5" y="5" width="5" height="5" rx="0"></rect>
+         <rect x="14" y="5" width="5" height="5" rx="0"></rect>
+         <rect x="5" y="14" width="5" height="5" rx="0"></rect>
+         <rect x="14" y="14" width="5" height="5" rx="0"></rect>
         </svg>
        </button>
       </div>
-      <div class="issue-date-display" id="issueDateDisplay"></div>
      </div>
     </div>
     <div class="pane-content" id="paneContent">
-    </div>
-   </div>
-  </div>
-  <!-- EXPERIENCE VIEW (Popup Window) -->
-  <div class="experience-view" id="experienceView">
-   <div class="window-container">
-    <div class="window-header">
-     <div class="window-title" id="windowTitle">
-      Dream of Goeralegan
-     </div>
-     <div class="window-controls">
-      <div class="window-button close" onclick="closeContent()">
-      </div>
-      <!-- COMMENTED OUT: Yellow minimize and green maximize buttons (not functional)
-      <div class="window-button minimize">
-      </div>
-      <div class="window-button maximize">
-      </div>
-      -->
-     </div>
-    </div>
-    <div class="content-canvas" id="contentCanvas">
-     <div class="color-base" id="colorBase">
-     </div>
-     <div class="content-scroll" id="contentScroll">
-      <div class="header-section" id="headerSection">
-      </div>
-      <div class="content-section" id="contentSection">
-      </div>
-     </div>
-     <div class="scroll-indicator" id="scrollIndicator">
-      0%
-     </div>
     </div>
    </div>
   </div>

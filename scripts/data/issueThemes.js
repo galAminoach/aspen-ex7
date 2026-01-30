@@ -664,6 +664,7 @@ function applyIssueTheme(issueNumber) {
     document.documentElement.style.setProperty('--theme-primary', theme.primaryColor);
     document.documentElement.style.setProperty('--theme-secondary', theme.secondaryColor);
     document.documentElement.style.setProperty('--theme-accent', theme.accentColor);
+    document.documentElement.style.setProperty('--theme-bg', theme.backgroundColor);
     document.documentElement.style.setProperty('--theme-hover-glow', theme.hoverGlow);
     document.documentElement.style.setProperty('--theme-selected-glow', theme.selectedGlow);
 

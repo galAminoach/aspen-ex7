@@ -32,6 +32,7 @@ body.issue-10-active .status-bar > div {
 body.issue-10-active .folder-icon,
 .issue-10-view .folder-icon,
 .desktop .folder-item[data-issue="10"] .folder-icon,
+.pane-column-issue[data-issue="10"] .folder-icon,
 .screensaver .folder-item[data-issue="10"] .folder-icon {
     border-radius: 6px !important;
     border: 1px solid rgba(26, 26, 26, 0.12) !important;
@@ -44,6 +45,7 @@ body.issue-10-active .folder-icon,
 body.issue-10-active .folder-icon::after,
 .issue-10-view .folder-icon::after,
 .desktop .folder-item[data-issue="10"] .folder-icon::after,
+.pane-column-issue[data-issue="10"] .folder-icon::after,
 .screensaver .folder-item[data-issue="10"] .folder-icon::after {
     background:
         repeating-linear-gradient(
@@ -67,6 +69,7 @@ body.issue-10-active .folder-icon::after,
 body.issue-10-active .folder-item:hover .folder-icon::before,
 .issue-10-view .folder-item:hover .folder-icon::before,
 .desktop .folder-item[data-issue="10"]:hover .folder-icon::before,
+.pane-column-issue[data-issue="10"]:hover .folder-icon::before,
 .screensaver .folder-item[data-issue="10"] .folder-icon::before {
     content: '';
     position: absolute;
@@ -240,4 +243,50 @@ body.issue-10-active .folder-item.selected .folder-icon {
 body.issue-10-active .pane-folders-container.mode-list .folder-item.selected,
 body.issue-10-active .pane-folders-container.mode-columns .folder-item.selected {
     background: rgba(74, 85, 104, 0.2) !important;
+}
+
+/* Apply selected background to file-list-tree and tree-file-items when parent is selected */
+body.issue-10-active .pane-folders-container.mode-list .folder-item.selected + .file-list-tree {
+    background: transparent !important;
+}
+
+body.issue-10-active .pane-folders-container.mode-list .folder-item.selected + .file-list-tree .tree-file-item {
+    background: rgba(74, 85, 104, 0.2) !important;
+}
+
+/* Accordion panel styling for Issue 10 - transparent background and uses theme text color */
+body.issue-10-active .accordion-panel {
+    background: rgba(74, 85, 104, 0.2) !important;
+    color: #1A1A1A !important;
+}
+
+body.issue-10-active .accordion-panel .panel-content,
+body.issue-10-active .accordion-panel .panel-content p,
+body.issue-10-active .accordion-panel .panel-content h1,
+body.issue-10-active .accordion-panel .panel-content h2,
+body.issue-10-active .accordion-panel .panel-content h3 {
+    color: #1A1A1A !important;
+}
+
+/* === VIEW BUTTONS - Japanese / Zen Calligraphy === */
+/* Washi paper texture, ink brush aesthetic, vermilion seal, meditative calm */
+body.issue-10-active .view-mode-container .view-icon-btn {
+    background: #FAF8F5 !important;
+    border: 1px solid rgba(26, 26, 26, 0.2) !important;
+    color: #1A1A1A !important;
+    border-radius: 4px !important;
+    transition: all 0.3s ease !important;
+}
+
+body.issue-10-active .view-mode-container .view-icon-btn:hover {
+    background: #E8DCC8 !important;
+    border-color: rgba(26, 26, 26, 0.3) !important;
+    box-shadow: 0 2px 6px rgba(26, 26, 26, 0.1) !important;
+}
+
+body.issue-10-active .view-mode-container .view-icon-btn.active {
+    background: #1A1A1A !important;
+    border-color: #1A1A1A !important;
+    color: #FAF8F5 !important;
+    box-shadow: 0 2px 8px rgba(26, 26, 26, 0.2) !important;
 }

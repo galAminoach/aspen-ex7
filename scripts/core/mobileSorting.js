@@ -71,11 +71,6 @@ function handleMobileDragMove(item, deltaX, deltaY, absoluteX, absoluteY) {
     item.style.top = `${newTop}px`;
 }
 
-// Placeholder to match API calling expectation (no-op for free drag)
-function swapGridItems(fromIndex, toIndex) {
-    // No-op
-}
-
 // Called when drag ends
 function endMobileDrag(item) {
     if (!mobileGridState.isActive || !mobileGridState.draggedItem) return;

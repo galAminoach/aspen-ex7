@@ -22,27 +22,31 @@ body.issue-2-active .list-header {
 }
 
 /* === FOLDER FRAMES === */
-/* body.issue-2-active .folder-icon,
-.issue-2-view .folder-icon,
 .desktop .folder-item[data-issue="2"] .folder-icon,
+.pane-column-issue[data-issue="2"] .folder-icon,
 .screensaver .folder-item[data-issue="2"] .folder-icon {
-    border-radius: 12px !important;
-    border: 1px solid rgba(0, 0, 0, 0.08) !important;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04),
-                0 2px 6px rgba(0, 0, 0, 0.02),
-                inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
-} */
+    /* border-radius: 12px !important; */
+    /* border: 1px solid rgba(0, 0, 0, 0.08) !important; */
+    /* box-shadow: 0 1px 3px rgba(231, 231, 231, 0.04),
+                0 2px 6px rgba(242, 242, 242, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8) !important; */
+}
+
+/* Remove outer border from folder icons inside Issue 2 pane - keep only inner styling */
+body.issue-2-active .pane-folders-container .folder-item .folder-icon {
+    border: none !important;
+    box-shadow: none !important;
+}
 
 /* Inner emboss on hover */
-/* body.issue-2-active .folder-item:hover .folder-icon,
-.issue-2-view .folder-item:hover .folder-icon,
 .desktop .folder-item[data-issue="2"]:hover .folder-icon,
-.screensaver .folder-item[data-issue="2"] .folder-icon {
+.pane-column-issue[data-issue="2"]:hover .folder-icon,
+.screensaver .folder-item[data-issue="2"]:hover .folder-icon {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04),
                 0 2px 6px rgba(0, 0, 0, 0.02),
                 inset 0 2px 4px rgba(0, 0, 0, 0.06),
                 inset 0 -1px 0 rgba(255, 255, 255, 0.9);
-} */
+}
 
 /* === GALLERY THUMBNAILS === */
 /* body.issue-2-active .gallery-thumbnail-item,
@@ -139,17 +143,25 @@ body.issue-2-active .pane-folders-container.mode-columns .folder-item:hover {
 
 /* Selected folder-icon styling for Issue 2 - warm gray accent */
 body.issue-2-active .folder-item.selected .folder-icon {
-    border-color: #B8B8B0 !important;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08),
-                0 1px 3px rgba(0, 0, 0, 0.04),
+    /* border-color: #B8B8B0 !important; */
+    /* box-shadow: 0 2px 6px rgba(242, 242, 242, 0.08),
+                0 1px 3px rgba(231, 231, 231, 0.04),
                 0 0 0 3px #B8B8B0,
-                inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+                inset 0 1px 0 rgba(255, 255, 255, 0.8) !important; */
 }
 
 body.issue-2-active .pane-folders-container.mode-list .folder-item.selected,
 body.issue-2-active .pane-folders-container.mode-columns .folder-item.selected {
-    background: rgba(184, 184, 176, 0.25) !important;
+    background: rgba(107, 107, 107, 0.25) !important;
 }
+
+/* Apply selected background to file-list-tree and tree-file-items when parent is selected */
+body.issue-2-active .pane-folders-container.mode-list .folder-item.selected + .file-list-tree,
+body.issue-2-active .pane-folders-container.mode-list .folder-item.selected + .file-list-tree .tree-file-item  {
+    background: transparent !important;
+}
+
+
 
 /* ========================================
    LONG FORM PANEL - Issue 2 Theme
@@ -290,3 +302,24 @@ body.issue-2-active .long-form-footnotes h4,
                 0 4px 12px rgba(0, 0, 0, 0.03),
                 inset 0 1px 0 rgba(255, 255, 255, 0.8);
 } */
+
+/* === VIEW BUTTONS - Archival Index Card === */
+/* Paper white, subtle graphite border, scholarly librarian aesthetic */
+body.issue-2-active .view-mode-container .view-icon-btn {
+    background: #FAFAF8 !important;
+    border: 1.5px solid rgba(0, 0, 0, 0.15) !important;
+    color: #4A4A4A !important;
+    border-radius: 2px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+body.issue-2-active .view-mode-container .view-icon-btn:hover {
+    background: #F0F0EE !important;
+    border-color: rgba(0, 0, 0, 0.25) !important;
+}
+
+body.issue-2-active .view-mode-container .view-icon-btn.active {
+    background: #4A4A4A !important;
+    border-color: #4A4A4A !important;
+    color: #FFFFFF !important;
+}

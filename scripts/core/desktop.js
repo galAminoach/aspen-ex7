@@ -7,8 +7,8 @@
 let currentItem = null;
 let selectedFolderNumber = null;
 
-// Generate positions for small screens (≤768px) - messy but non-overlapping
-// Uses a grid to prevent overlap, but adds jitter for organic feel
+// Generate positions for small screens (≤768px) - clean grid layout
+// Uses a responsive grid that adapts to screen size
 function generateMobileGridPositions(items) {
     const positions = new Array(items.length).fill(null);
 
@@ -23,15 +23,17 @@ function generateMobileGridPositions(items) {
         }
     });
 
-    // Define usable area with generous padding
-    const paddingTop = 0.10;
-    const paddingBottom = 0.05;
-    const paddingLeft = 0.05;
-    const paddingRight = 0.05;
-
-    // Create a 3x5 grid (15 cells for 13 items)
+    // Responsive grid: 3 columns for wider screens, 3 columns for all mobile
     const cols = 3;
-    const rows = 5;
+    // Calculate rows needed: 10 issues + 3 docs = 13 items, need 5 rows for 3 cols
+    const totalItems = items.length;
+    const rows = Math.ceil(totalItems / cols);
+
+    // Define usable area with padding that accounts for header
+    const paddingTop = 0.12;    // Space for header
+    const paddingBottom = 0.08;
+    const paddingLeft = 0.06;
+    const paddingRight = 0.06;
 
     const usableWidth = 1 - paddingLeft - paddingRight;
     const usableHeight = 1 - paddingTop - paddingBottom;
@@ -39,63 +41,43 @@ function generateMobileGridPositions(items) {
     const cellWidth = usableWidth / cols;
     const cellHeight = usableHeight / rows;
 
-    // Helper to get cell position with jitter for messy feel
-    // Jitter is constrained to stay within cell bounds to prevent overlap
+    // Helper to get cell position - centered in cell, minimal jitter for clean look
     function getCellPosition(row, col) {
-        const jitterX = (Math.random() - 0.5) * cellWidth * 0.4;
-        const jitterY = (Math.random() - 0.5) * cellHeight * 0.3;
+        // Very small jitter for slight organic feel without messiness
+        const jitterX = (Math.random() - 0.5) * cellWidth * 0.1;
+        const jitterY = (Math.random() - 0.5) * cellHeight * 0.1;
         return {
             x: paddingLeft + (col + 0.5) * cellWidth + jitterX,
             y: paddingTop + (row + 0.5) * cellHeight + jitterY
         };
     }
 
-    // Place about files in horizontal center row (row 2) - spread across all 3 columns
-    // doc1 (About ASPEN) should always be leftmost so it's read first
-    const centerCells = [
-        { row: 2, col: 0 },  // Center-left (reserved for doc1)
-        { row: 2, col: 1 },  // Center-middle
-        { row: 2, col: 2 }   // Center-right
-    ];
-
-    // Sort aboutItems to ensure doc1 is first
-    aboutItems.sort((a, b) => {
-        if (a.item.number === 'doc1') return -1;
-        if (b.item.number === 'doc1') return 1;
-        return Math.random() - 0.5; // Random order for doc2 and doc3
-    });
-
-    // Shuffle only the middle and right cells for doc2/doc3
-    const remainingCells = [centerCells[1], centerCells[2]];
-    remainingCells.sort(() => Math.random() - 0.5);
-
-    // Place about files in center cells (doc1 gets leftmost, others get shuffled middle/right)
-    aboutItems.forEach((aboutItem, i) => {
-        let cell;
-        if (i === 0) {
-            cell = centerCells[0]; // doc1 always gets leftmost
-        } else {
-            cell = remainingCells[i - 1]; // doc2/doc3 get random middle/right
+    // Create all grid cells
+    const allCells = [];
+    for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+            allCells.push({ row: r, col: c });
         }
-        positions[aboutItem.index] = getCellPosition(cell.row, cell.col);
+    }
+
+    // Sort issues by number to maintain order (Issue 1 at top-left, etc.)
+    issueItems.sort((a, b) => a.item.number - b.item.number);
+
+    // Place issues first (1-10) in order from top-left
+    issueItems.forEach((issueItem, i) => {
+        if (i < allCells.length) {
+            const cell = allCells[i];
+            positions[issueItem.index] = getCellPosition(cell.row, cell.col);
+        }
     });
 
-    // Define outer cells for issue folders (all rows except center row 2)
-    const outerCells = [
-        { row: 0, col: 0 }, { row: 0, col: 1 }, { row: 0, col: 2 },  // Top row
-        { row: 1, col: 0 }, { row: 1, col: 1 }, { row: 1, col: 2 },  // Second row
-        { row: 3, col: 0 }, { row: 3, col: 1 }, { row: 3, col: 2 },  // Fourth row
-        { row: 4, col: 0 }, { row: 4, col: 1 }, { row: 4, col: 2 }   // Bottom row
-    ];
-
-    // Shuffle outer cells for randomness
-    outerCells.sort(() => Math.random() - 0.5);
-
-    // Place issue folders in outer cells
-    issueItems.forEach((issueItem, i) => {
-        if (i < outerCells.length) {
-            const cell = outerCells[i];
-            positions[issueItem.index] = getCellPosition(cell.row, cell.col);
+    // Place about files after the issues
+    const startIndex = issueItems.length;
+    aboutItems.forEach((aboutItem, i) => {
+        const cellIndex = startIndex + i;
+        if (cellIndex < allCells.length) {
+            const cell = allCells[cellIndex];
+            positions[aboutItem.index] = getCellPosition(cell.row, cell.col);
         }
     });
 
@@ -109,40 +91,72 @@ function generateMobileGridPositions(items) {
 // 3. Overlapping is prevented but positions look organic/messy
 function generateRandomFolderPositions(items, containerWidth, containerHeight, scaleFactor) {
     const positions = [];
+    const isMobileView = isMobile();
 
-    // Padding values - generous margins to prevent folder cutoff
+    // Padding values - adjust for mobile
     // paddingTop accounts for header AND description panel (positioned at top: 80px, ~200px tall)
-    const paddingTop = 0.32;    // 32% from top (below header + description panel + space)
-    const paddingBottom = 0.18; // 18% from bottom (account for folder labels)
-    const paddingLeft = 0.08;   // 8% from left edge
-    const paddingRight = 0.08;  // 8% from right edge
+    const paddingTop = isMobileView ? 0.08 : 0.32;    // Less top padding on mobile (no desc panel)
+    const paddingBottom = isMobileView ? 0.08 : 0.18;
+    const paddingLeft = isMobileView ? 0.06 : 0.08;
+    const paddingRight = isMobileView ? 0.06 : 0.08;
 
     // Define zones for issue folders - distributed around the about files
-    // Zones overlap slightly to allow folders to cluster naturally
-    // About files are at x: 0.32-0.68, y: 0.50-0.65 - zones keep large distance from them
-    const issueZones = [
-        // Top row - 3 overlapping zones (below the description panel, stay above about files)
-        { minX: paddingLeft, maxX: 0.35, minY: paddingTop, maxY: 0.42 },        // Top-left
-        { minX: 0.25, maxX: 0.75, minY: paddingTop, maxY: 0.40 },               // Top-center
-        { minX: 0.65, maxX: 1 - paddingRight, minY: paddingTop, maxY: 0.42 },   // Top-right
-        // Middle row - 2 side zones (keep far from center horizontally)
-        { minX: paddingLeft, maxX: 0.18, minY: 0.38, maxY: 0.76 },              // Middle-left
-        { minX: 0.82, maxX: 1 - paddingRight, minY: 0.38, maxY: 0.76 },         // Middle-right
-        // Bottom row - 3 overlapping zones (stay well below about files)
-        { minX: paddingLeft, maxX: 0.35, minY: 0.74, maxY: 1 - paddingBottom }, // Bottom-left
-        { minX: 0.25, maxX: 0.75, minY: 0.78, maxY: 1 - paddingBottom },        // Bottom-center
-        { minX: 0.65, maxX: 1 - paddingRight, minY: 0.74, maxY: 1 - paddingBottom }, // Bottom-right
-        // Corner zones (diagonal from about files)
-        { minX: 0.12, maxX: 0.26, minY: 0.36, maxY: 0.48 },                     // Upper-inner-left
-        { minX: 0.74, maxX: 0.88, minY: 0.66, maxY: 0.78 }                      // Lower-inner-right
-    ];
+    // On mobile, use a more vertical distribution with more rows
+    let issueZones;
+
+    if (isMobileView) {
+        // Mobile zones: 3 columns x 5 rows to spread items vertically
+        issueZones = [
+            // Row 1
+            { minX: paddingLeft, maxX: 0.35, minY: paddingTop, maxY: 0.22 },
+            { minX: 0.35, maxX: 0.65, minY: paddingTop, maxY: 0.22 },
+            { minX: 0.65, maxX: 1 - paddingRight, minY: paddingTop, maxY: 0.22 },
+            // Row 2
+            { minX: paddingLeft, maxX: 0.35, minY: 0.22, maxY: 0.38 },
+            { minX: 0.35, maxX: 0.65, minY: 0.22, maxY: 0.38 },
+            { minX: 0.65, maxX: 1 - paddingRight, minY: 0.22, maxY: 0.38 },
+            // Row 3
+            { minX: paddingLeft, maxX: 0.35, minY: 0.38, maxY: 0.54 },
+            { minX: 0.35, maxX: 0.65, minY: 0.38, maxY: 0.54 },
+            { minX: 0.65, maxX: 1 - paddingRight, minY: 0.38, maxY: 0.54 },
+            // Row 4
+            { minX: paddingLeft, maxX: 0.35, minY: 0.54, maxY: 0.70 },
+            { minX: 0.35, maxX: 0.65, minY: 0.54, maxY: 0.70 },
+            { minX: 0.65, maxX: 1 - paddingRight, minY: 0.54, maxY: 0.70 },
+            // Row 5
+            { minX: paddingLeft, maxX: 0.35, minY: 0.70, maxY: 1 - paddingBottom },
+            { minX: 0.35, maxX: 0.65, minY: 0.70, maxY: 1 - paddingBottom },
+            { minX: 0.65, maxX: 1 - paddingRight, minY: 0.70, maxY: 1 - paddingBottom }
+        ];
+    } else {
+        // Desktop zones - original layout
+        // Zones overlap slightly to allow folders to cluster naturally
+        // About files are at x: 0.32-0.68, y: 0.50-0.65 - zones keep large distance from them
+        issueZones = [
+            // Top row - 3 overlapping zones (below the description panel, stay above about files)
+            { minX: paddingLeft, maxX: 0.35, minY: paddingTop, maxY: 0.42 },        // Top-left
+            { minX: 0.25, maxX: 0.75, minY: paddingTop, maxY: 0.40 },               // Top-center
+            { minX: 0.65, maxX: 1 - paddingRight, minY: paddingTop, maxY: 0.42 },   // Top-right
+            // Middle row - 2 side zones (keep far from center horizontally)
+            { minX: paddingLeft, maxX: 0.18, minY: 0.38, maxY: 0.76 },              // Middle-left
+            { minX: 0.82, maxX: 1 - paddingRight, minY: 0.38, maxY: 0.76 },         // Middle-right
+            // Bottom row - 3 overlapping zones (stay well below about files)
+            { minX: paddingLeft, maxX: 0.35, minY: 0.74, maxY: 1 - paddingBottom }, // Bottom-left
+            { minX: 0.25, maxX: 0.75, minY: 0.78, maxY: 1 - paddingBottom },        // Bottom-center
+            { minX: 0.65, maxX: 1 - paddingRight, minY: 0.74, maxY: 1 - paddingBottom }, // Bottom-right
+            // Corner zones (diagonal from about files)
+            { minX: 0.12, maxX: 0.26, minY: 0.36, maxY: 0.48 },                     // Upper-inner-left
+            { minX: 0.74, maxX: 0.88, minY: 0.66, maxY: 0.78 }                      // Lower-inner-right
+        ];
+    }
 
     // Shuffle zones for randomness
     const shuffledZones = [...issueZones].sort(() => Math.random() - 0.5);
 
     // Track all placed positions with their sizes
     const placedFolders = []; // { pos: {x, y}, size: number }
-    const minFolderDistance = 0.03; // Base minimum distance
+    // Increase minimum distance on mobile to prevent overlap
+    const minFolderDistance = isMobileView ? 0.08 : 0.03;
 
     // Separate items into about files and issue folders
     const aboutItems = [];
@@ -201,15 +215,22 @@ function generateRandomFolderPositions(items, containerWidth, containerHeight, s
     }
 
     // Place about files in center region with random positions
-    // Centered roughly in x: 0.30-0.70, y: 0.50-0.65 (pushed down to account for description panel)
+    // On mobile, place them in the bottom rows; on desktop, in center area
     const aboutPositionsTemp = [];
-    const aboutBounds = {
+    const aboutBounds = isMobileView ? {
+        // Mobile: place about files in bottom area
+        minX: 0.15,
+        maxX: 0.85,
+        minY: 0.78,
+        maxY: 0.92
+    } : {
+        // Desktop: centered roughly in x: 0.30-0.70, y: 0.50-0.65
         minX: 0.32,
         maxX: 0.68,
         minY: 0.50,
         maxY: 0.65
     };
-    const aboutMinDistance = 0.12; // Minimum distance between about files
+    const aboutMinDistance = isMobileView ? 0.25 : 0.12; // More distance on mobile
 
     // Helper to check distance from other about files
     function isTooCloseToAbout(pos, placedAbout) {
@@ -304,13 +325,15 @@ function initDesktop() {
         scaleFactor = Math.max(0.35, currentWidth / 1400);
     }
 
-    // Generate random positions for folders on each page load
-    // Rules:
-    // 1. About files (doc1, doc2, doc3) are placed relatively in the center
-    // 2. Issue folders (1-10) surround the about files
-    // 3. Some overlap is allowed to create a "messy desktop" feel
-
-    const positions = generateRandomFolderPositions(items, containerWidth, containerHeight, scaleFactor);
+    // Generate positions for folders on each page load
+    // On mobile: use clean grid layout for better usability
+    // On desktop: use messy organic layout
+    let positions;
+    if (isMobile()) {
+        positions = generateMobileGridPositions(items);
+    } else {
+        positions = generateRandomFolderPositions(items, containerWidth, containerHeight, scaleFactor);
+    }
 
     // Pre-calculate all icon bounds for description panel positioning
     const iconBounds = items.map((item, i) => {
@@ -439,14 +462,21 @@ function initDesktop() {
                 <span class="folder-title" style="font-size: ${0.9 * baseFontSize}rem;">${titleParts}</span>
             `;
         } else {
-            // Wrap each part between <br> tags in a span to prevent unwanted line breaks
-            const titleParts = item.title.split('<br>').map(part => `<span>${part}</span>`).join('<br>');
+            // On mobile, show only "Issue X" - on desktop show full label
+            if (isMobile()) {
+                folderLabel.innerHTML = `
+                    <span class="folder-number" style="font-size: ${0.9 * baseFontSize}rem;">Issue ${item.number}</span>
+                `;
+            } else {
+                // Wrap each part between <br> tags in a span to prevent unwanted line breaks
+                const titleParts = item.title.split('<br>').map(part => `<span>${part}</span>`).join('<br>');
 
-            folderLabel.innerHTML = `
-                <span class="folder-number" style="font-size: ${0.8 * baseFontSize}rem;">ISSUE ${item.number}</span>
-                <span class="folder-title" style="font-size: ${1.0 * baseFontSize}rem;">${titleParts}</span>
-                ${item.subtitle ? `<span class="folder-subtitle" style="font-size: ${0.8 * baseFontSize}rem;">${item.subtitle}</span>` : ''}
-            `;
+                folderLabel.innerHTML = `
+                    <span class="folder-number" style="font-size: ${0.8 * baseFontSize}rem;">ISSUE ${item.number}</span>
+                    <span class="folder-title" style="font-size: ${1.0 * baseFontSize}rem;">${titleParts}</span>
+                    ${item.subtitle ? `<span class="folder-subtitle" style="font-size: ${0.8 * baseFontSize}rem;">${item.subtitle}</span>` : ''}
+                `;
+            }
         }
 
         folderItem.appendChild(folderIcon);
@@ -529,11 +559,8 @@ function initDesktop() {
                     endMobileDrag(folderItem);
                 }
 
-                // Save folder position after drag (use 'desktop' for main page folders)
-                // Note: With grid sorting, we might want to save the new order instead of coordinates.
-                // But for now, we keep existing logic (though mobileSorting snaps to grid).
-                const folderId = `folder-desktop-${item.number}`;
-                savePosition('folder', folderId, folderItem.style.left, folderItem.style.top);
+                // Save folder position after drag
+                savePosition('desktop-icon', item.number, folderItem.offsetLeft, folderItem.offsetTop);
                 return;
             }
 
@@ -626,6 +653,8 @@ function initDesktop() {
             if (isDragging) {
                 isDragging = false;
                 folderItem.classList.remove('dragging');
+                // Save folder position after drag
+                savePosition('desktop-icon', item.number, folderItem.offsetLeft, folderItem.offsetTop);
             }
         });
 

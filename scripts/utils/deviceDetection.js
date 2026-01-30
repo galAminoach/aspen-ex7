@@ -14,6 +14,11 @@ const isTablet = () => {
     return window.innerWidth >= 769 && window.innerWidth <= 1024;
 };
 
+// Check if should use mobile/tablet layout (touch device OR small screen)
+const shouldUseMobileLayout = () => {
+    return isMobile() || isTablet() || (hasTouchCapability() && window.innerWidth <= 1200);
+};
+
 // Check if device has touch capability
 const hasTouchCapability = () => {
     return ('ontouchstart' in window) ||

@@ -105,24 +105,8 @@
 body.issue-1-active .folder-item.file-item.audio .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 97 125'%3E%3Cpath d='M12 3 L55 3 Q60 3 64 7 L90 33 Q94 37 94 42 L94 113 C94 119 90 123 84 123 L12 123 C6 123 2 119 2 113 L2 13 C2 7 6 3 12 3 Z' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M36 52 L36 90 L66 71 Z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
 }
-
-/* Issue 2 - White Box (black icon) - default */
-
-/* Issue 3 - Pop Art (vinyl record from Aspen archive with spinning overlay) */
-body.issue-3-active .folder-item.file-item.audio .folder-icon {
-    background-image: url('../images/issue3/audio3a.gif') !important;
-    background-size: 85% !important;
-    background-position: center !important;
-    background-repeat: no-repeat !important;
-    background-color: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    clip-path: none !important;
-    position: relative !important;
-}
-
 /* Spinning vinyl overlay for pop art effect */
-body.issue-3-active .folder-item.file-item.audio .folder-icon::before {
+/* body.issue-3-active .folder-item.file-item.audio .folder-icon::before {
     content: '' !important;
     display: block !important;
     position: absolute !important;
@@ -131,11 +115,11 @@ body.issue-3-active .folder-item.file-item.audio .folder-icon::before {
     width: 75% !important;
     height: 75% !important;
     transform: translate(-50%, -50%) !important;
-    background:
+    background: */
         /* Center hole */
-        radial-gradient(circle at center, transparent 0%, transparent 8%, rgba(0,0,0,0.8) 8%, rgba(0,0,0,0.8) 10%, transparent 10%),
+        /* radial-gradient(circle at center, transparent 0%, transparent 8%, rgba(0,0,0,0.8) 8%, rgba(0,0,0,0.8) 10%, transparent 10%), */
         /* Grooves */
-        radial-gradient(circle at center, transparent 25%, rgba(255,255,255,0.1) 25.5%, transparent 26%),
+        /* radial-gradient(circle at center, transparent 25%, rgba(255,255,255,0.1) 25.5%, transparent 26%),
         radial-gradient(circle at center, transparent 40%, rgba(255,255,255,0.08) 40.5%, transparent 41%),
         radial-gradient(circle at center, transparent 55%, rgba(255,255,255,0.1) 55.5%, transparent 56%),
         radial-gradient(circle at center, transparent 70%, rgba(255,255,255,0.08) 70.5%, transparent 71%),
@@ -145,10 +129,10 @@ body.issue-3-active .folder-item.file-item.audio .folder-icon::before {
     pointer-events: none !important;
     z-index: 2 !important;
     mix-blend-mode: overlay !important;
-}
+} */
 
 /* Pop art color flash on the vinyl */
-body.issue-3-active .folder-item.file-item.audio .folder-icon::after {
+/* body.issue-3-active .folder-item.file-item.audio .folder-icon::after {
     content: '' !important;
     display: block !important;
     position: absolute !important;
@@ -171,17 +155,17 @@ body.issue-3-active .folder-item.file-item.audio .folder-icon::after {
     animation: popArtSpin 3s linear infinite !important;
     pointer-events: none !important;
     z-index: 3 !important;
-}
+} */
 
-@keyframes popArtSpin {
+/* @keyframes popArtSpin {
     from { transform: translate(-50%, -50%) rotate(0deg); }
     to { transform: translate(-50%, -50%) rotate(360deg); }
-}
+} */
 
 /* Issue 4 - McLuhan Tech (green icon) */
-body.issue-4-active .folder-item.file-item.audio .folder-icon {
+/* body.issue-4-active .folder-item.file-item.audio .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M2 9C2 4.58172 5.58172 1 10 1H56.3431C58.4653 1 60.5004 1.84285 61.9569 3.34315L86.6569 28.3431C88.1571 29.8434 89 31.9348 89 34.1213V107C89 111.418 85.4183 115 81 115H10C5.58172 115 2 111.418 2 107V9Z' stroke='%2300ff41' stroke-width='4'/%3E%3Cpath d='M35 75.5V43.5L62 59.5L35 75.5Z' stroke='%2300ff41' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
-}
+} */
 
 /* Issue 5 - Minimalist (black icon) - default */
 
@@ -241,12 +225,12 @@ body.issue-9-active .folder-item.file-item.audio .folder-icon {
 }
 
 /* Issue-specific video icon colors */
-body.issue-1-active .folder-item.file-item.video .folder-icon {
+/* body.issue-1-active .folder-item.file-item.video .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M2 9C2 4.58172 5.58172 1 10 1H56.3431C58.4653 1 60.5004 1.84285 61.9569 3.34315L86.6569 28.3431C88.1571 29.8434 89 31.9348 89 34.1213V107C89 111.418 85.4183 115 81 115H10C5.58172 115 2 111.418 2 107V9Z' stroke='%23ffffff' stroke-width='4'/%3E%3Crect x='18' y='42' width='54' height='40' rx='3' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cpath d='M38 52 L38 72 L54 62 Z' fill='%23ffffff'/%3E%3C/svg%3E") !important;
-}
-body.issue-3-active .folder-item.file-item.video .folder-icon {
+} */
+/* body.issue-3-active .folder-item.file-item.video .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M2 9C2 4.58172 5.58172 1 10 1H56.3431C58.4653 1 60.5004 1.84285 61.9569 3.34315L86.6569 28.3431C88.1571 29.8434 89 31.9348 89 34.1213V107C89 111.418 85.4183 115 81 115H10C5.58172 115 2 111.418 2 107V9Z' stroke='%23ff1493' stroke-width='4'/%3E%3Crect x='18' y='42' width='54' height='40' rx='3' fill='none' stroke='%23ff1493' stroke-width='3'/%3E%3Cpath d='M38 52 L38 72 L54 62 Z' fill='%23ff1493'/%3E%3C/svg%3E") !important;
-}
+} */
 body.issue-4-active .folder-item.file-item.video .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M2 9C2 4.58172 5.58172 1 10 1H56.3431C58.4653 1 60.5004 1.84285 61.9569 3.34315L86.6569 28.3431C88.1571 29.8434 89 31.9348 89 34.1213V107C89 111.418 85.4183 115 81 115H10C5.58172 115 2 111.418 2 107V9Z' stroke='%2300ff41' stroke-width='4'/%3E%3Crect x='18' y='42' width='54' height='40' rx='3' fill='none' stroke='%2300ff41' stroke-width='3'/%3E%3Cpath d='M38 52 L38 72 L54 62 Z' fill='%2300ff41'/%3E%3C/svg%3E") !important;
 }
@@ -296,9 +280,9 @@ body.issue-9-active .folder-item.file-item.video .folder-icon {
 body.issue-1-active .folder-item.file-item.form .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M2 9C2 4.58172 5.58172 1 10 1H56.3431C58.4653 1 60.5004 1.84285 61.9569 3.34315L86.6569 28.3431C88.1571 29.8434 89 31.9348 89 34.1213V107C89 111.418 85.4183 115 81 115H10C5.58172 115 2 111.418 2 107V9Z' stroke='%23ffffff' stroke-width='4'/%3E%3Crect x='16' y='38' width='13' height='13' rx='2' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cline x1='34' y1='44' x2='74' y2='44' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='16' y='58' width='13' height='13' rx='2' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cpath d='M19 64 L22 68 L27 61' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='34' y1='64' x2='74' y2='64' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='16' y='78' width='13' height='13' rx='2' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cline x1='34' y1='84' x2='56' y2='84' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") !important;
 }
-body.issue-3-active .folder-item.file-item.form .folder-icon {
+/* body.issue-3-active .folder-item.file-item.form .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M2 9C2 4.58172 5.58172 1 10 1H56.3431C58.4653 1 60.5004 1.84285 61.9569 3.34315L86.6569 28.3431C88.1571 29.8434 89 31.9348 89 34.1213V107C89 111.418 85.4183 115 81 115H10C5.58172 115 2 111.418 2 107V9Z' stroke='%23ff1493' stroke-width='4'/%3E%3Crect x='16' y='38' width='13' height='13' rx='2' fill='none' stroke='%23ff1493' stroke-width='3'/%3E%3Cline x1='34' y1='44' x2='74' y2='44' stroke='%23ff1493' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='16' y='58' width='13' height='13' rx='2' fill='none' stroke='%23ff1493' stroke-width='3'/%3E%3Cpath d='M19 64 L22 68 L27 61' fill='none' stroke='%23ff1493' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='34' y1='64' x2='74' y2='64' stroke='%23ff1493' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='16' y='78' width='13' height='13' rx='2' fill='none' stroke='%23ff1493' stroke-width='3'/%3E%3Cline x1='34' y1='84' x2='56' y2='84' stroke='%23ff1493' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") !important;
-}
+} */
 body.issue-4-active .folder-item.file-item.form .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M2 9C2 4.58172 5.58172 1 10 1H56.3431C58.4653 1 60.5004 1.84285 61.9569 3.34315L86.6569 28.3431C88.1571 29.8434 89 31.9348 89 34.1213V107C89 111.418 85.4183 115 81 115H10C5.58172 115 2 111.418 2 107V9Z' stroke='%2300ff41' stroke-width='4'/%3E%3Crect x='16' y='38' width='13' height='13' rx='2' fill='none' stroke='%2300ff41' stroke-width='3'/%3E%3Cline x1='34' y1='44' x2='74' y2='44' stroke='%2300ff41' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='16' y='58' width='13' height='13' rx='2' fill='none' stroke='%2300ff41' stroke-width='3'/%3E%3Cpath d='M19 64 L22 68 L27 61' fill='none' stroke='%2300ff41' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='34' y1='64' x2='74' y2='64' stroke='%2300ff41' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='16' y='78' width='13' height='13' rx='2' fill='none' stroke='%2300ff41' stroke-width='3'/%3E%3Cline x1='34' y1='84' x2='56' y2='84' stroke='%2300ff41' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") !important;
 }
@@ -372,15 +356,15 @@ body.issue-8-active .folder-item.file-item.form .folder-icon {
 }
 
 /* Issue-specific text icon colors */
-body.issue-1-active .folder-item.file-item.text .folder-icon {
+/* body.issue-1-active .folder-item.file-item.text .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M10 2 L52 2 L89 39 L89 105 L79 115 L10 115 L2 107 L2 10 Z' stroke='%23ffffff' stroke-width='4'/%3E%3Cline x1='18' y1='50' x2='72' y2='50' stroke='%23ffffff' stroke-width='4'/%3E%3Cline x1='18' y1='66' x2='72' y2='66' stroke='%23ffffff' stroke-width='4'/%3E%3Cline x1='18' y1='82' x2='72' y2='82' stroke='%23ffffff' stroke-width='4'/%3E%3Cline x1='18' y1='98' x2='50' y2='98' stroke='%23ffffff' stroke-width='4'/%3E%3C/svg%3E") !important;
-}
+} */
 body.issue-2-active .folder-item.file-item.text .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M10 1 C5 1 1 5 1 10 L1 107 C1 112 5 116 10 116 L81 116 C86 116 90 112 90 107 L90 34 C90 31 89 29 87 28 L63 4 C61 2 59 1 56 1 Z' stroke='%23333333' stroke-width='1'/%3E%3Cline x1='18' y1='50' x2='72' y2='50' stroke='%23333333' stroke-width='1' stroke-linecap='round'/%3E%3Cline x1='18' y1='66' x2='72' y2='66' stroke='%23333333' stroke-width='1' stroke-linecap='round'/%3E%3Cline x1='18' y1='82' x2='72' y2='82' stroke='%23333333' stroke-width='1' stroke-linecap='round'/%3E%3Cline x1='18' y1='98' x2='50' y2='98' stroke='%23333333' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") !important;
 }
-body.issue-3-active .folder-item.file-item.text .folder-icon {
+/* body.issue-3-active .folder-item.file-item.text .folder-icon { */
     /* Issue 3: Pop Art - explosion burst with document and text lines */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none'%3E%3Crect x='20' y='15' width='60' height='70' fill='%23FFFEF5' stroke='%23000000' stroke-width='3'/%3E%3Cline x1='28' y1='35' x2='72' y2='35' stroke='%23000000' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='28' y1='48' x2='72' y2='48' stroke='%23000000' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='28' y1='61' x2='72' y2='61' stroke='%23000000' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='28' y1='74' x2='55' y2='74' stroke='%23000000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+    /* background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none'%3E%3Crect x='20' y='15' width='60' height='70' fill='%23FFFEF5' stroke='%23000000' stroke-width='3'/%3E%3Cline x1='28' y1='35' x2='72' y2='35' stroke='%23000000' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='28' y1='48' x2='72' y2='48' stroke='%23000000' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='28' y1='61' x2='72' y2='61' stroke='%23000000' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='28' y1='74' x2='55' y2='74' stroke='%23000000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") !important;
     background-size: 75% !important;
     background-position: center !important;
     clip-path: polygon(
@@ -394,9 +378,10 @@ body.issue-3-active .folder-item.file-item.text .folder-icon {
     ) !important;
     border: 5px solid #000000 !important;
     box-shadow: 0 6px 0 #DC143C, 0 6px 15px rgba(0, 0, 0, 0.3) !important;
-}
+} */
+
 /* Pop Art red-white gradient overlay for text icons */
-body.issue-3-active .folder-item.file-item.text .folder-icon::before {
+/* body.issue-3-active .folder-item.file-item.text .folder-icon::before {
     content: '' !important;
     display: block !important;
     position: absolute !important;
@@ -418,7 +403,7 @@ body.issue-3-active .folder-item.file-item.text .folder-icon::before {
         2% 58%, 8% 48%, 5% 35%, 12% 22%,
         20% 12%, 30% 15%, 35% 5%, 44% 8%
     ) !important;
-}
+} */
 body.issue-4-active .folder-item.file-item.text .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M2 9C2 4.58172 5.58172 1 10 1H56.3431C58.4653 1 60.5004 1.84285 61.9569 3.34315L86.6569 28.3431C88.1571 29.8434 89 31.9348 89 34.1213V107C89 111.418 85.4183 115 81 115H10C5.58172 115 2 111.418 2 107V9Z' stroke='%2300ff41' stroke-width='4'/%3E%3Cline x1='18' y1='50' x2='72' y2='50' stroke='%2300ff41' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='18' y1='66' x2='72' y2='66' stroke='%2300ff41' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='18' y1='82' x2='72' y2='82' stroke='%2300ff41' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='18' y1='98' x2='50' y2='98' stroke='%2300ff41' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") !important;
 }
@@ -651,12 +636,12 @@ body.issue-10-active .folder-item.file-item.letterprint .folder-icon::after {
 }
 
 /* Issue-specific registration icon colors */
-body.issue-1-active .folder-item.file-item.registration .folder-icon {
+/* body.issue-1-active .folder-item.file-item.registration .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M2 9C2 4.58172 5.58172 1 10 1H56.3431C58.4653 1 60.5004 1.84285 61.9569 3.34315L86.6569 28.3431C88.1571 29.8434 89 31.9348 89 34.1213V107C89 111.418 85.4183 115 81 115H10C5.58172 115 2 111.418 2 107V9Z' stroke='%23ffffff' stroke-width='4'/%3E%3Ccircle cx='45' cy='45' r='12' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cpath d='M26 85 Q26 68 45 68 Q64 68 64 85' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='20' y1='95' x2='70' y2='95' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") !important;
-}
-body.issue-3-active .folder-item.file-item.registration .folder-icon {
+} */
+/* body.issue-3-active .folder-item.file-item.registration .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M2 9C2 4.58172 5.58172 1 10 1H56.3431C58.4653 1 60.5004 1.84285 61.9569 3.34315L86.6569 28.3431C88.1571 29.8434 89 31.9348 89 34.1213V107C89 111.418 85.4183 115 81 115H10C5.58172 115 2 111.418 2 107V9Z' stroke='%23ff1493' stroke-width='4'/%3E%3Ccircle cx='45' cy='45' r='12' fill='none' stroke='%23ff1493' stroke-width='3'/%3E%3Cpath d='M26 85 Q26 68 45 68 Q64 68 64 85' fill='none' stroke='%23ff1493' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='20' y1='95' x2='70' y2='95' stroke='%23ff1493' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") !important;
-}
+} */
 body.issue-4-active .folder-item.file-item.registration .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M2 9C2 4.58172 5.58172 1 10 1H56.3431C58.4653 1 60.5004 1.84285 61.9569 3.34315L86.6569 28.3431C88.1571 29.8434 89 31.9348 89 34.1213V107C89 111.418 85.4183 115 81 115H10C5.58172 115 2 111.418 2 107V9Z' stroke='%2300ff41' stroke-width='4'/%3E%3Ccircle cx='45' cy='45' r='12' fill='none' stroke='%2300ff41' stroke-width='3'/%3E%3Cpath d='M26 85 Q26 68 45 68 Q64 68 64 85' fill='none' stroke='%2300ff41' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='20' y1='95' x2='70' y2='95' stroke='%2300ff41' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") !important;
 }
@@ -1107,7 +1092,7 @@ body.issue-9-active .folder-item.file-item.registration .folder-icon {
    ======================================== */
 
 /* Issue 1 - Black Box (white icons) */
-body.issue-1-active .folder-item[data-icon-type="info"] .folder-icon {
+/* body.issue-1-active .folder-item[data-icon-type="info"] .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 97 125'%3E%3Cpath d='M12 3 L55 3 Q60 3 64 7 L90 33 Q94 37 94 42 L94 113 C94 119 90 123 84 123 L12 123 C6 123 2 119 2 113 L2 13 C2 7 6 3 12 3 Z' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cline x1='20' y1='50' x2='76' y2='50' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='20' y1='66' x2='76' y2='66' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='20' y1='82' x2='76' y2='82' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='20' y1='98' x2='52' y2='98' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") !important;
 }
 body.issue-1-active .folder-item[data-icon-type="audio"] .folder-icon {
@@ -1118,26 +1103,25 @@ body.issue-1-active .folder-item[data-icon-type="video"] .folder-icon {
 }
 body.issue-1-active .folder-item[data-icon-type="form"] .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 97 125'%3E%3Cpath d='M12 3 L55 3 Q60 3 64 7 L90 33 Q94 37 94 42 L94 113 C94 119 90 123 84 123 L12 123 C6 123 2 119 2 113 L2 13 C2 7 6 3 12 3 Z' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Crect x='20' y='48' width='12' height='12' rx='2' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cline x1='38' y1='54' x2='76' y2='54' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='20' y='68' width='12' height='12' rx='2' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cpath d='M23 74 L26 77 L30 71' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='38' y1='74' x2='76' y2='74' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='20' y='88' width='12' height='12' rx='2' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cline x1='38' y1='94' x2='60' y2='94' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") !important;
-}
+} */
 
 /* Issue 2 - White Box (black icons - default, no override needed) */
 
 /* Issue 3 - Pop Art (pink/magenta icons) */
-body.issue-3-active .folder-item[data-icon-type="info"] .folder-icon {
+/* body.issue-3-active .folder-item[data-icon-type="info"] .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 97 125'%3E%3Cpath d='M12 3 L55 3 Q60 3 64 7 L90 33 Q94 37 94 42 L94 113 C94 119 90 123 84 123 L12 123 C6 123 2 119 2 113 L2 13 C2 7 6 3 12 3 Z' fill='none' stroke='%23ff1493' stroke-width='4'/%3E%3Cline x1='20' y1='50' x2='76' y2='50' stroke='%23ff1493' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='20' y1='66' x2='76' y2='66' stroke='%23ff1493' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='20' y1='82' x2='76' y2='82' stroke='%23ff1493' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='20' y1='98' x2='52' y2='98' stroke='%23ff1493' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") !important;
-}
-body.issue-3-active .folder-item[data-icon-type="audio"] .folder-icon {
-    background-image: url('../images/issue3/audio3a.gif') !important;
+} */
+/* body.issue-3-active .folder-item[data-icon-type="audio"] .folder-icon {
     background-size: contain !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
-}
-body.issue-3-active .folder-item[data-icon-type="video"] .folder-icon {
+} */
+/* body.issue-3-active .folder-item[data-icon-type="video"] .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 97 125'%3E%3Cpath d='M12 3 L55 3 Q60 3 64 7 L90 33 Q94 37 94 42 L94 113 C94 119 90 123 84 123 L12 123 C6 123 2 119 2 113 L2 13 C2 7 6 3 12 3 Z' fill='none' stroke='%23ff1493' stroke-width='4'/%3E%3Crect x='22' y='50' width='52' height='38' rx='3' fill='none' stroke='%23ff1493' stroke-width='3'/%3E%3Cpath d='M42 60 L42 78 L58 69 Z' fill='%23ff1493'/%3E%3C/svg%3E") !important;
 }
 body.issue-3-active .folder-item[data-icon-type="form"] .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 97 125'%3E%3Cpath d='M12 3 L55 3 Q60 3 64 7 L90 33 Q94 37 94 42 L94 113 C94 119 90 123 84 123 L12 123 C6 123 2 119 2 113 L2 13 C2 7 6 3 12 3 Z' fill='none' stroke='%23ff1493' stroke-width='4'/%3E%3Crect x='20' y='48' width='12' height='12' rx='2' fill='none' stroke='%23ff1493' stroke-width='3'/%3E%3Cline x1='38' y1='54' x2='76' y2='54' stroke='%23ff1493' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='20' y='68' width='12' height='12' rx='2' fill='none' stroke='%23ff1493' stroke-width='3'/%3E%3Cpath d='M23 74 L26 77 L30 71' fill='none' stroke='%23ff1493' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='38' y1='74' x2='76' y2='74' stroke='%23ff1493' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='20' y='88' width='12' height='12' rx='2' fill='none' stroke='%23ff1493' stroke-width='3'/%3E%3Cline x1='38' y1='94' x2='60' y2='94' stroke='%23ff1493' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") !important;
-}
+} */
 
 /* Issue 4 - McLuhan Tech (green icons) */
 body.issue-4-active .folder-item[data-icon-type="info"] .folder-icon {
@@ -1213,7 +1197,7 @@ body.issue-9-active .folder-item[data-icon-type="form"] .folder-icon {
    ======================================== */
 
 /* Issue 1 - Black Box */
-body.issue-1-active {
+/* body.issue-1-active {
     --theme-file-text-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.04) 100%);
     --theme-file-text-border: rgba(255, 255, 255, 0.35);
     --theme-file-text-line: rgba(255, 255, 255, 0.4);
@@ -1236,10 +1220,10 @@ body.issue-1-active {
     --theme-file-pdf-text: rgba(255, 255, 255, 0.7);
     --theme-file-pdf-glow: rgba(255, 255, 255, 0.2);
     --file-icon-radius: 0px;
-}
+} */
 
 /* Issue 2 - White Box */
-body.issue-2-active {
+/* body.issue-2-active {
     --theme-file-text-bg: linear-gradient(135deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.02) 100%);
     --theme-file-text-border: rgba(0, 0, 0, 0.2);
     --theme-file-text-line: rgba(0, 0, 0, 0.25);
@@ -1261,11 +1245,11 @@ body.issue-2-active {
     --theme-file-pdf-text: rgba(0, 0, 0, 0.6);
     --theme-file-pdf-glow: rgba(0, 0, 0, 0.1);
     --file-icon-radius: 3px;
-}
+} */
 
 /* Issue 3 - Pop Art */
-body.issue-3-active {
-    --theme-file-text-bg: linear-gradient(135deg, rgba(255, 20, 147, 0.12) 0%, rgba(220, 20, 60, 0.08) 100%);
+/* body.issue-3-active { */
+    /* --theme-file-text-bg: linear-gradient(135deg, rgba(255, 20, 147, 0.12) 0%, rgba(220, 20, 60, 0.08) 100%);
     --theme-file-text-border: rgba(255, 20, 147, 0.5);
     --theme-file-text-line: rgba(255, 20, 147, 0.6);
     --theme-file-audio-bg: linear-gradient(135deg, rgba(255, 20, 147, 0.12) 0%, rgba(220, 20, 60, 0.08) 100%);
@@ -1286,10 +1270,10 @@ body.issue-3-active {
     --theme-file-pdf-text: rgba(0, 0, 0, 0.85);
     --theme-file-pdf-glow: rgba(255, 20, 147, 0.3);
     --file-icon-radius: 0px;
-}
+} */
 
 /* Issue 4 - McLuhan Tech */
-body.issue-4-active {
+/* body.issue-4-active {
     --theme-file-text-bg: linear-gradient(135deg, rgba(0, 255, 65, 0.08) 0%, rgba(0, 220, 55, 0.04) 100%);
     --theme-file-text-border: rgba(0, 255, 65, 0.4);
     --theme-file-text-line: rgba(0, 255, 65, 0.45);
@@ -1315,10 +1299,10 @@ body.issue-4-active {
 
 body.issue-4-active .file-icon-wrapper {
     box-shadow: inset 0 0 0 1px rgba(0, 255, 65, 0.3), 0 0 8px rgba(0, 255, 65, 0.3);
-}
+} */
 
 /* Issue 5 - Minimalist */
-body.issue-5-active {
+/* body.issue-5-active {
     --theme-file-text-bg: transparent;
     --theme-file-text-border: rgba(0, 0, 0, 0.85);
     --theme-file-text-line: rgba(0, 0, 0, 0.9);
@@ -1345,10 +1329,10 @@ body.issue-5-active {
 
 body.issue-5-active .file-icon-wrapper {
     box-shadow: none;
-}
+} */
 
 /* Issue 6 - Performance Art */
-body.issue-6-active {
+/* body.issue-6-active {
     --theme-file-text-bg: linear-gradient(135deg, rgba(217, 48, 37, 0.08) 0%, rgba(66, 133, 244, 0.06) 100%);
     --theme-file-text-border: rgba(217, 48, 37, 0.4);
     --theme-file-text-line: rgba(217, 48, 37, 0.5);
@@ -1370,10 +1354,10 @@ body.issue-6-active {
     --theme-file-pdf-text: rgba(217, 48, 37, 0.85);
     --theme-file-pdf-glow: rgba(66, 133, 244, 0.3);
     --file-icon-radius: 2px;
-}
+} */
 
 /* Issue 7 - British */
-body.issue-7-active {
+/* body.issue-7-active {
     --theme-file-text-bg: linear-gradient(135deg, rgba(230, 51, 42, 0.08) 0%, rgba(0, 114, 206, 0.06) 100%);
     --theme-file-text-border: rgba(230, 51, 42, 0.5);
     --theme-file-text-line: rgba(230, 51, 42, 0.6);
@@ -1395,10 +1379,10 @@ body.issue-7-active {
     --theme-file-pdf-text: rgba(230, 51, 42, 0.9);
     --theme-file-pdf-glow: rgba(0, 114, 206, 0.3);
     --file-icon-radius: 3px;
-}
+} */
 
 /* Issue 8 - Fluxus/Conceptual */
-body.issue-8-active {
+/* body.issue-8-active {
     --theme-file-text-bg: linear-gradient(135deg, rgba(0, 0, 0, 0.06) 0%, rgba(217, 48, 37, 0.04) 100%);
     --theme-file-text-border: rgba(0, 0, 0, 0.5);
     --theme-file-text-line: rgba(0, 0, 0, 0.6);
@@ -1420,10 +1404,10 @@ body.issue-8-active {
     --theme-file-pdf-text: rgba(0, 0, 0, 0.85);
     --theme-file-pdf-glow: rgba(217, 48, 37, 0.2);
     --file-icon-radius: 0px;
-}
+} */
 
 /* Issue 9 - Psychedelic */
-body.issue-9-active {
+/* body.issue-9-active {
     --theme-file-text-bg: linear-gradient(135deg, rgba(255, 0, 255, 0.12) 0%, rgba(0, 255, 255, 0.08) 100%);
     --theme-file-text-border: rgba(255, 0, 255, 0.6);
     --theme-file-text-line: rgba(0, 255, 255, 0.7);
@@ -1444,8 +1428,8 @@ body.issue-9-active {
     --theme-file-pdf-highlight: rgba(255, 255, 255, 0.1);
     --theme-file-pdf-text: rgba(0, 255, 255, 0.9);
     --theme-file-pdf-glow: rgba(255, 0, 255, 0.4);
-}
-
+} */
+/* 
 body.issue-9-active .file-icon-wrapper {
     border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
     animation: issue9Morph 6s ease-in-out infinite;
@@ -1456,7 +1440,7 @@ body.issue-9-active .file-icon-wrapper {
     0%, 100% { border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%; }
     33% { border-radius: 48% 52% 42% 58% / 60% 45% 55% 40%; }
     66% { border-radius: 55% 45% 62% 38% / 43% 57% 43% 57%; }
-}
+} */
 
 /* ========================================
    ISSUE-SPECIFIC ICON SHAPES
@@ -1468,7 +1452,7 @@ body.issue-9-active .file-icon-wrapper {
    ISSUE 1 - BRUTALIST CORNER CUTS
    Square corners with diagonal cuts, thick 4px strokes
    ======================================== */
-body.issue-1-active .folder-item[data-icon-type="info"] .folder-icon {
+/* body.issue-1-active .folder-item[data-icon-type="info"] .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 97 125'%3E%3Cpath d='M12 2 L55 2 L95 42 L95 113 L83 125 L12 125 L2 115 L2 12 Z' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cline x1='20' y1='50' x2='76' y2='50' stroke='%23ffffff' stroke-width='4'/%3E%3Cline x1='20' y1='66' x2='76' y2='66' stroke='%23ffffff' stroke-width='4'/%3E%3Cline x1='20' y1='82' x2='76' y2='82' stroke='%23ffffff' stroke-width='4'/%3E%3Cline x1='20' y1='98' x2='52' y2='98' stroke='%23ffffff' stroke-width='4'/%3E%3C/svg%3E") !important;
 }
 body.issue-1-active .folder-item[data-icon-type="audio"] .folder-icon {
@@ -1491,28 +1475,28 @@ body.issue-1-active .folder-item.file-item.form .folder-icon {
 }
 body.issue-1-active .folder-item.file-item.registration .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M10 2 L52 2 L89 39 L89 105 L79 115 L10 115 L2 107 L2 10 Z' stroke='%23ffffff' stroke-width='4'/%3E%3Ccircle cx='45' cy='45' r='12' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cpath d='M26 85 Q26 68 45 68 Q64 68 64 85' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cline x1='20' y1='95' x2='70' y2='95' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E") !important;
-}
+} */
 
 /* ========================================
    ISSUE 2 - SOFT ROUNDED HAIRLINE
    12px rounded corners, thin 1px strokes, gentle
    ======================================== */
-body.issue-2-active .folder-item[data-icon-type="info"] .folder-icon {
+/* body.issue-2-active .folder-item[data-icon-type="info"] .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 97 125'%3E%3Cpath d='M12 3 C6 3 2 7 2 13 L2 113 C2 119 6 123 12 123 L84 123 C90 123 94 119 94 113 L94 42 C94 37 94 37 90 33 L64 7 C60 3 60 3 55 3 Z' fill='none' stroke='%23333333' stroke-width='1'/%3E%3Cline x1='20' y1='50' x2='76' y2='50' stroke='%23333333' stroke-width='1' stroke-linecap='round'/%3E%3Cline x1='20' y1='66' x2='76' y2='66' stroke='%23333333' stroke-width='1' stroke-linecap='round'/%3E%3Cline x1='20' y1='82' x2='76' y2='82' stroke='%23333333' stroke-width='1' stroke-linecap='round'/%3E%3Cline x1='20' y1='98' x2='52' y2='98' stroke='%23333333' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") !important;
-}
-body.issue-2-active .folder-item[data-icon-type="audio"] .folder-icon {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 97 125'%3E%3Cpath d='M12 3 C6 3 2 7 2 13 L2 113 C2 119 6 123 12 123 L84 123 C90 123 94 119 94 113 L94 42 C94 37 94 37 90 33 L64 7 C60 3 60 3 55 3 Z' fill='none' stroke='%23333333' stroke-width='1'/%3E%3Cpath d='M36 52 L36 90 L66 71 Z' fill='none' stroke='%23333333' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
-}
-body.issue-2-active .folder-item[data-icon-type="video"] .folder-icon {
+} */
+/* body.issue-2-active .folder-item[data-icon-type="audio"] .folder-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none'%3E%3Cpath d='M20 10 L20 90 L80 50 Z' stroke='%23333333' stroke-width='1.5' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") !important;
+} */
+/* body.issue-2-active .folder-item[data-icon-type="video"] .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 97 125'%3E%3Cpath d='M12 3 C6 3 2 7 2 13 L2 113 C2 119 6 123 12 123 L84 123 C90 123 94 119 94 113 L94 42 C94 37 94 37 90 33 L64 7 C60 3 60 3 55 3 Z' fill='none' stroke='%23333333' stroke-width='1'/%3E%3Crect x='22' y='50' width='52' height='38' rx='6' fill='none' stroke='%23333333' stroke-width='1'/%3E%3Cpath d='M42 60 L42 78 L58 69 Z' fill='%23333333'/%3E%3C/svg%3E") !important;
 }
 body.issue-2-active .folder-item[data-icon-type="form"] .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 97 125'%3E%3Cpath d='M12 3 C6 3 2 7 2 13 L2 113 C2 119 6 123 12 123 L84 123 C90 123 94 119 94 113 L94 42 C94 37 94 37 90 33 L64 7 C60 3 60 3 55 3 Z' fill='none' stroke='%23333333' stroke-width='1'/%3E%3Crect x='20' y='48' width='12' height='12' rx='3' fill='none' stroke='%23333333' stroke-width='1'/%3E%3Cline x1='38' y1='54' x2='76' y2='54' stroke='%23333333' stroke-width='1' stroke-linecap='round'/%3E%3Crect x='20' y='68' width='12' height='12' rx='3' fill='none' stroke='%23333333' stroke-width='1'/%3E%3Cpath d='M23 74 L26 77 L30 71' fill='none' stroke='%23333333' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='38' y1='74' x2='76' y2='74' stroke='%23333333' stroke-width='1' stroke-linecap='round'/%3E%3Crect x='20' y='88' width='12' height='12' rx='3' fill='none' stroke='%23333333' stroke-width='1'/%3E%3Cline x1='38' y1='94' x2='60' y2='94' stroke='%23333333' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") !important;
-}
+} */
 body.issue-2-active .folder-item.file-item.audio .folder-icon {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M10 1 C5 1 1 5 1 10 L1 107 C1 112 5 116 10 116 L81 116 C86 116 90 112 90 107 L90 34 C90 31 89 29 87 28 L63 4 C61 2 59 1 56 1 Z' stroke='%23333333' stroke-width='1'/%3E%3Cpath d='M35 75.5V43.5L62 59.5L35 75.5Z' stroke='%23333333' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none'%3E%3Crect x='10' y='10' width='100' height='100' rx='12' stroke='%23333333' stroke-width='1'/%3E%3Cpath d='M45 80V40L80 60L45 80Z' stroke='%23333333' stroke-width='1' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") !important;
 }
-body.issue-2-active .folder-item.file-item.video .folder-icon {
+/* body.issue-2-active .folder-item.file-item.video .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M10 1 C5 1 1 5 1 10 L1 107 C1 112 5 116 10 116 L81 116 C86 116 90 112 90 107 L90 34 C90 31 89 29 87 28 L63 4 C61 2 59 1 56 1 Z' stroke='%23333333' stroke-width='1'/%3E%3Crect x='18' y='42' width='54' height='40' rx='6' fill='none' stroke='%23333333' stroke-width='1'/%3E%3Cpath d='M38 52 L38 72 L54 62 Z' fill='%23333333'/%3E%3C/svg%3E") !important;
 }
 body.issue-2-active .folder-item.file-item.form .folder-icon {
@@ -1520,17 +1504,16 @@ body.issue-2-active .folder-item.file-item.form .folder-icon {
 }
 body.issue-2-active .folder-item.file-item.registration .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M10 1 C5 1 1 5 1 10 L1 107 C1 112 5 116 10 116 L81 116 C86 116 90 112 90 107 L90 34 C90 31 89 29 87 28 L63 4 C61 2 59 1 56 1 Z' stroke='%23333333' stroke-width='1'/%3E%3Ccircle cx='45' cy='45' r='12' fill='none' stroke='%23333333' stroke-width='1'/%3E%3Cpath d='M26 85 Q26 68 45 68 Q64 68 64 85' fill='none' stroke='%23333333' stroke-width='1'/%3E%3Cline x1='20' y1='95' x2='70' y2='95' stroke='%23333333' stroke-width='1'/%3E%3C/svg%3E") !important;
-}
+} */
 
 /* ========================================
    ISSUE 3 - POP ART THICK BOLD
    6px thick black strokes, high contrast
    ======================================== */
-body.issue-3-active .folder-item[data-icon-type="info"] .folder-icon {
+/* body.issue-3-active .folder-item[data-icon-type="info"] .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 97 125'%3E%3Cpath d='M12 3 L55 3 Q60 3 64 7 L90 33 Q94 37 94 42 L94 113 C94 119 90 123 84 123 L12 123 C6 123 2 119 2 113 L2 13 C2 7 6 3 12 3 Z' fill='none' stroke='%23000000' stroke-width='6'/%3E%3Cline x1='20' y1='50' x2='76' y2='50' stroke='%23000000' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='20' y1='66' x2='76' y2='66' stroke='%23000000' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='20' y1='82' x2='76' y2='82' stroke='%23000000' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='20' y1='98' x2='52' y2='98' stroke='%23000000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") !important;
-}
-body.issue-3-active .folder-item[data-icon-type="audio"] .folder-icon {
-    background-image: url('../images/issue3/audio3a.gif') !important;
+} */
+/* body.issue-3-active .folder-item[data-icon-type="audio"] .folder-icon {
     background-size: contain !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
@@ -1540,22 +1523,31 @@ body.issue-3-active .folder-item[data-icon-type="video"] .folder-icon {
 }
 body.issue-3-active .folder-item[data-icon-type="form"] .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 97 125'%3E%3Cpath d='M12 3 L55 3 Q60 3 64 7 L90 33 Q94 37 94 42 L94 113 C94 119 90 123 84 123 L12 123 C6 123 2 119 2 113 L2 13 C2 7 6 3 12 3 Z' fill='none' stroke='%23000000' stroke-width='6'/%3E%3Crect x='20' y='48' width='12' height='12' rx='2' fill='none' stroke='%23000000' stroke-width='4'/%3E%3Cline x1='38' y1='54' x2='76' y2='54' stroke='%23000000' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='20' y='68' width='12' height='12' rx='2' fill='%23DC143C' stroke='%23000000' stroke-width='4'/%3E%3Cpath d='M23 74 L26 77 L30 71' fill='none' stroke='%23000000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='38' y1='74' x2='76' y2='74' stroke='%23000000' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='20' y='88' width='12' height='12' rx='2' fill='none' stroke='%23000000' stroke-width='4'/%3E%3Cline x1='38' y1='94' x2='60' y2='94' stroke='%23000000' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") !important;
-}
+} */
 body.issue-3-active .folder-item.file-item.audio .folder-icon {
-    background-image: url('../images/issue3/audio3a.gif') !important;
-    background-size: contain !important;
-    background-position: center !important;
-    background-repeat: no-repeat !important;
+    background-image: url('../images/issue3/aspen-audio-item6.png') !important;
 }
-body.issue-3-active .folder-item.file-item.video .folder-icon {
+/* body.issue-3-active .folder-item.file-item.video .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M2 9C2 4.58172 5.58172 1 10 1H56.3431C58.4653 1 60.5004 1.84285 61.9569 3.34315L86.6569 28.3431C88.1571 29.8434 89 31.9348 89 34.1213V107C89 111.418 85.4183 115 81 115H10C5.58172 115 2 111.418 2 107V9Z' stroke='%23000000' stroke-width='6'/%3E%3Crect x='18' y='42' width='54' height='40' rx='3' fill='none' stroke='%23000000' stroke-width='4'/%3E%3Cpath d='M38 52 L38 72 L54 62 Z' fill='%23DC143C'/%3E%3C/svg%3E") !important;
 }
 body.issue-3-active .folder-item.file-item.form .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M2 9C2 4.58172 5.58172 1 10 1H56.3431C58.4653 1 60.5004 1.84285 61.9569 3.34315L86.6569 28.3431C88.1571 29.8434 89 31.9348 89 34.1213V107C89 111.418 85.4183 115 81 115H10C5.58172 115 2 111.418 2 107V9Z' stroke='%23000000' stroke-width='6'/%3E%3Crect x='16' y='38' width='13' height='13' rx='2' fill='none' stroke='%23000000' stroke-width='4'/%3E%3Cline x1='34' y1='44' x2='74' y2='44' stroke='%23000000' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='16' y='58' width='13' height='13' rx='2' fill='%23DC143C' stroke='%23000000' stroke-width='4'/%3E%3Cpath d='M19 64 L22 68 L27 61' fill='none' stroke='%23000000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='34' y1='64' x2='74' y2='64' stroke='%23000000' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='16' y='78' width='13' height='13' rx='2' fill='none' stroke='%23000000' stroke-width='4'/%3E%3Cline x1='34' y1='84' x2='56' y2='84' stroke='%23000000' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") !important;
-}
-body.issue-3-active .folder-item.file-item.registration .folder-icon {
+} */
+/* body.issue-3-active .folder-item.file-item.registration .folder-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 117' fill='none'%3E%3Cpath d='M2 9C2 4.58172 5.58172 1 10 1H56.3431C58.4653 1 60.5004 1.84285 61.9569 3.34315L86.6569 28.3431C88.1571 29.8434 89 31.9348 89 34.1213V107C89 111.418 85.4183 115 81 115H10C5.58172 115 2 111.418 2 107V9Z' stroke='%23000000' stroke-width='6'/%3E%3Ccircle cx='45' cy='45' r='12' fill='%23DC143C' stroke='%23000000' stroke-width='4'/%3E%3Cpath d='M26 85 Q26 68 45 68 Q64 68 64 85' fill='none' stroke='%23000000' stroke-width='4'/%3E%3Cline x1='20' y1='95' x2='70' y2='95' stroke='%23000000' stroke-width='3'/%3E%3C/svg%3E") !important;
+} */
+body.issue-3-active .folder-item.file-item.ticket .folder-icon {
+    background-image: url('../images/issue3/aspen-ticket-item10.png') !important;
 }
+/* body.issue-3-active .folder-item[data-icon-type="ticket"] .folder-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80' fill='none'%3E%3Crect x='5' y='5' width='110' height='70' rx='4' fill='%23FFFFFF' stroke='%23000000' stroke-width='5' stroke-dasharray='0'/%3E%3Cline x1='35' y1='0' x2='35' y2='80' stroke='%23000000' stroke-width='4' stroke-dasharray='0 8'/%3E%3Crect x='42' y='15' width='30' height='10' rx='2' fill='%23DC143C'/%3E%3Crect x='42' y='30' width='50' height='6' rx='1' fill='%23000000'/%3E%3Crect x='42' y='40' width='40' height='6' rx='1' fill='%23000000'/%3E%3Cpath d='M15 25 L15 35 L25 30 Z' fill='%23DC143C' stroke='%23000000' stroke-width='2'/%3E%3Ccircle cx='20' cy='55' r='8' fill='none' stroke='%23000000' stroke-width='3'/%3E%3Cpath d='M17 55 L19 57 L23 53' stroke='%23DC143C' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Crect x='100' y='12' width='8' height='8' fill='%23000000'/%3E%3Crect x='100' y='25' width='8' height='8' fill='%23000000'/%3E%3Crect x='100' y='38' width='8' height='8' fill='%23DC143C'/%3E%3Crect x='100' y='51' width='8' height='8' fill='%23000000'/%3E%3Crect x='100' y='64' width='8' height='8' fill='%23000000'/%3E%3C/svg%3E") !important;
+} */
+/* body.issue-3-active .folder-item.content-type-ticket .folder-icon .file-icon-wrapper {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80' fill='none'%3E%3Crect x='5' y='5' width='110' height='70' rx='4' fill='%23FFFFFF' stroke='%23000000' stroke-width='5' stroke-dasharray='0'/%3E%3Cline x1='35' y1='0' x2='35' y2='80' stroke='%23000000' stroke-width='4' stroke-dasharray='0 8'/%3E%3Crect x='42' y='15' width='30' height='10' rx='2' fill='%23DC143C'/%3E%3Crect x='42' y='30' width='50' height='6' rx='1' fill='%23000000'/%3E%3Crect x='42' y='40' width='40' height='6' rx='1' fill='%23000000'/%3E%3Cpath d='M15 25 L15 35 L25 30 Z' fill='%23DC143C' stroke='%23000000' stroke-width='2'/%3E%3Ccircle cx='20' cy='55' r='8' fill='none' stroke='%23000000' stroke-width='3'/%3E%3Cpath d='M17 55 L19 57 L23 53' stroke='%23DC143C' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Crect x='100' y='12' width='8' height='8' fill='%23000000'/%3E%3Crect x='100' y='25' width='8' height='8' fill='%23000000'/%3E%3Crect x='100' y='38' width='8' height='8' fill='%23DC143C'/%3E%3Crect x='100' y='51' width='8' height='8' fill='%23000000'/%3E%3Crect x='100' y='64' width='8' height='8' fill='%23000000'/%3E%3C/svg%3E") !important;
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+} */
 
 /* ========================================
    ISSUE 10 - JAPANESE CALM PAPER

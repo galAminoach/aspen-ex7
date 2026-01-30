@@ -109,9 +109,10 @@
 }
 
 /* === GENERAL AMBIENT MOVEMENT === */
-/* This is the neutral "Aspen Archive" behavior - organic, alive, like bacteria swimming */
+/* Main desktop icons are now STATIC - no floating animation */
+/* Floating animations only apply inside issue panes (see ambient_behaviors.css) */
 .desktop .folder-item {
-    animation: generalSwim 8s ease-in-out infinite;
+    animation: none;
 }
 
 /* Each folder swims at a different phase for organic feel */

@@ -150,11 +150,11 @@ function animateScreensaver() {
             bounceEnergy = -0.95; // Slight damping
             movementStyle = 'gentle';
             break;
-        case 3: // Pop Art - Fast, snappy, energetic
-            baseSpeed = 6;
-            turbulence = 0.5;
-            bounceEnergy = -1.2; // Extra bounce
-            movementStyle = 'snappy';
+        case 3: // Pop Art - Slow, deliberate, like a Warhol print
+            baseSpeed = 3;
+            turbulence = 0;
+            bounceEnergy = -2; // Exaggerated bounce    
+            movementStyle = 'popart';
             break;
         case 4: // McLuhan - Glitchy, stuttering, digital
             baseSpeed = 4;

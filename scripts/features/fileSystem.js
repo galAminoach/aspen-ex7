@@ -8,6 +8,50 @@
 // FILE SYSTEM - Double-click file opening and preview
 // ============================================
 
+// Global function to scroll to a panel by file ID (used for in-content links on mobile)
+// On mobile, scrolls to the panel; on desktop, clicks the file element to open/focus it
+function scrollToPanel(fileId) {
+    const isMobile = window.innerWidth <= 768;
+
+    if (isMobile) {
+        // On mobile, find the panel in the floating-panels-container and scroll to it
+        // Try multiple selectors to find the panel
+        let panel = document.querySelector(`[data-panel-file-id="${fileId}"]`);
+        if (!panel) {
+            panel = document.querySelector(`[id$="-file${fileId}"]`);
+        }
+        if (!panel) {
+            // Try with the full ID pattern
+            panel = document.querySelector(`[id*="file${fileId}"]`);
+        }
+
+        if (panel) {
+            // Scroll the panel into view
+            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // Add a brief highlight effect
+            panel.style.outline = '3px solid var(--theme-primary, #9370DB)';
+            setTimeout(() => {
+                panel.style.outline = '';
+            }, 1500);
+        } else {
+            console.log('Panel not found for fileId:', fileId);
+            // Log all panels for debugging
+            const allPanels = document.querySelectorAll('.file-panel');
+            console.log('Available panels:', Array.from(allPanels).map(p => p.id));
+        }
+    } else {
+        // On desktop, click the file element to open/focus the panel
+        const fileEl = document.querySelector(`[data-file-id="${fileId}"]`);
+        if (fileEl) {
+            fileEl.click();
+        }
+    }
+    return false; // Prevent default link behavior
+}
+
+// Make it globally available
+window.scrollToPanel = scrollToPanel;
+
 // Helper function to generate consistent panel header HTML
 function getPanelHeaderHTML(options = {}) {
     const { headerName = '', titleHTML = '' } = options;
@@ -53,6 +97,7 @@ function getFileTypeClass(file) {
     if (file.type === 'audio') return 'audio';
     if (file.type === 'video') return 'video';
     if (file.type === 'form') return 'text';
+    if (file.type === 'ticket') return 'ticket';
 
     // Then check panelType for content that uses text type but is actually audio/video
     // if (file.panelType) {
@@ -155,19 +200,23 @@ function navigateToItem(itemNumber) {
         </span>
     `;
 
-    // Re-attach ASPEN listener
+    // Re-attach ASPEN listener (click + touch for mobile)
     const aspenBreadcrumb = paneTitle.querySelector('.pane-breadcrumb-aspen');
     if (aspenBreadcrumb) {
-        aspenBreadcrumb.addEventListener('click', (e) => {
+        const handleAspenClick = (e) => {
+            e.preventDefault();
             e.stopPropagation();
             closeIssuePane();
-        });
+        };
+        aspenBreadcrumb.addEventListener('click', handleAspenClick);
+        aspenBreadcrumb.addEventListener('touchend', handleAspenClick);
     }
 
-    // Attach ISSUE listener
+    // Attach ISSUE listener (click + touch for mobile)
     const breadcrumbIssue = document.getElementById('navBreadcrumbIssue');
     if (breadcrumbIssue) {
-        breadcrumbIssue.addEventListener('click', (e) => {
+        const handleIssueClick = (e) => {
+            e.preventDefault();
             e.stopPropagation();
             if (window.exitItemView) {
                 exitItemView();
@@ -175,7 +224,9 @@ function navigateToItem(itemNumber) {
                 // Fallback if function not found
                 openIssuePane(currentIssueNumber);
             }
-        });
+        };
+        breadcrumbIssue.addEventListener('click', handleIssueClick);
+        breadcrumbIssue.addEventListener('touchend', handleIssueClick);
     }
 
     // Display files in current view mode
@@ -210,19 +261,6 @@ function navigateToItem(itemNumber) {
     currentItemFolder = itemNumber;
 }
 
-// Exit item view and return to issues
-function exitItemView() {
-    const paneTitle = document.getElementById('paneTitle');
-    paneTitle.textContent = 'ISSUE CONTENTS';
-
-    const container = document.getElementById('paneFoldersContainer');
-    container.innerHTML = '';
-
-    // Re-display issues in current view mode
-    displayIssueContents(currentViewMode);
-    currentItemFolder = null;
-}
-
 function closeFilePreview() {
     const panel = document.getElementById('filePreviewPanel');
     panel.classList.remove('active');
@@ -248,8 +286,8 @@ function displayFilesAsIcons(itemNumber, files, container) {
     grid.style.cssText = `
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-        grid-auto-rows: minmax(120px, auto);
-        gap: 16px;
+        grid-auto-rows: minmax(150px, auto);
+        gap: 30px;
         padding: 16px;
         overflow-y: auto;
         flex: 1;
@@ -698,121 +736,6 @@ function exitItemView() {
     if (window.openIssuePane && typeof currentIssueNumber !== 'undefined') {
         openIssuePane(currentIssueNumber, true);
     }
-}
-
-// Display files in columns view (third column) as image folders
-function displayFilesInColumnsMode(itemNumber, containerSelector) {
-    // Get current issue theme
-    const paneTitle = document.getElementById('paneTitle');
-    const issueMatch = paneTitle?.textContent.match(/ISSUE (\d+)/);
-    const currentIssueNumber = issueMatch ? parseInt(issueMatch[1]) : null;
-    const theme = currentIssueNumber && issueThemes[currentIssueNumber] ? issueThemes[currentIssueNumber] : null;
-    const themeColor = theme ? theme.primaryColor : '#FF8C00';
-    const themeSecondary = theme ? theme.secondaryColor : '#FFB400';
-
-    // Get item name from issueContents
-    const issueItems = issueContents[currentIssueNumber] || [];
-    const currentItem = issueItems.find(i => i.number === itemNumber);
-    const itemName = currentItem ? currentItem.title.replace(/<br>/g, ' ') : '';
-    const displayItemName = itemName ? `${itemNumber}. ${itemName}` : `Item ${itemNumber}`;
-
-    const key = `${currentIssueNumber}-${itemNumber}`;
-    const files = itemFiles[key];
-    if (!files) return;
-
-    // Create or get files column
-    let filesColumn = document.querySelector('.files-column.active');
-    if (!filesColumn) {
-        const container = document.querySelector(containerSelector);
-        filesColumn = document.createElement('div');
-        filesColumn.className = 'files-column active';
-        container.appendChild(filesColumn);
-    } else {
-        filesColumn.innerHTML = '';
-    }
-
-    // Add breadcrumb
-    const breadcrumb = document.createElement('div');
-    breadcrumb.className = 'breadcrumb';
-    breadcrumb.innerHTML = `
-        <span class="breadcrumb-item" onclick="clearFilesColumnView()">${displayItemName}</span>
-        <span class="breadcrumb-separator">›</span>
-        <span class="breadcrumb-item">FILES</span>
-    `;
-    filesColumn.appendChild(breadcrumb);
-
-    // Create grid for image folders
-    const fileGrid = document.createElement('div');
-    fileGrid.style.cssText = `
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
-        grid-auto-rows: minmax(100px, auto);
-        gap: 12px;
-        padding: 12px;
-        overflow-y: auto;
-        flex: 1;
-    `;
-
-    // Add files as image folders
-    files.forEach(file => {
-        const folderItem = document.createElement('div');
-        folderItem.className = 'image-folder-item';
-
-        // Set sizing
-        const sizeMap = {
-            small: 80,
-            medium: 100,
-            large: 130
-        };
-        const folderSize = sizeMap[file.size] || 100;
-
-        folderItem.style.cssText = `
-            width: ${folderSize}px;
-            height: ${folderSize}px;
-        `;
-
-        // Set background image for image files using CSS variable
-        if (file.type === 'image') {
-            folderItem.style.setProperty('--folder-bg', `url('${file.url}')`);
-        } else {
-            // For text files, set gradient using theme colors
-            folderItem.style.background = `linear-gradient(135deg, ${themeColor} 0%, ${themeSecondary} 100%)`;
-        }
-
-        // Create label
-        const label = document.createElement('div');
-        label.className = 'image-folder-label';
-        const fileName = file.name.replace(/\.[^/.]+$/, "");
-        label.textContent = fileName;
-        folderItem.appendChild(label);
-
-        // Click handler - mobile: single tap opens, desktop: click selects
-        folderItem.addEventListener('click', (e) => {
-            e.stopPropagation();
-            fileGrid.querySelectorAll('.image-folder-item').forEach(f => {
-                f.classList.remove('selected');
-            });
-            folderItem.classList.add('selected');
-
-            // On mobile: single tap opens directly
-            if (isMobile() || isTouchDevice) {
-                setTimeout(() => {
-                    openAllFilePanes(itemNumber);
-                }, 150);
-            }
-        });
-
-        // Double-click to open ALL files in this item (desktop only)
-        folderItem.addEventListener('dblclick', (e) => {
-            e.stopPropagation();
-            if (isMobile() || isTouchDevice) return;
-            openAllFilePanes(itemNumber);
-        });
-
-        fileGrid.appendChild(folderItem);
-    });
-
-    filesColumn.appendChild(fileGrid);
 }
 
 // Track currently open item number
@@ -1345,6 +1268,8 @@ function createFloatingPanel(file, itemNumber) {
     panel.className = `file-panel${panelTypeClass} panel-animated`;
     // Use consistent ID based on issue, item, and file ID for position saving
     panel.id = `panel-issue${currentIssueNumber}-item${itemNumber}-file${file.id}`;
+    // Add data attribute for easier selection by file ID
+    panel.dataset.panelFileId = file.id;
     panel.style.zIndex = zIndex;
     // Use file's panelSize if specified, otherwise use random size
     const baseSize = file.panelSize || randomSize;
@@ -1368,6 +1293,11 @@ function createFloatingPanel(file, itemNumber) {
     // Track panel for header auto-close behavior
     panel.dataset.itemNumber = itemNumber;
     panel.dataset.isHeaderPanel = file.isHeaderPanel ? 'true' : 'false';
+
+    // Store max panel width if specified (for resize constraints)
+    if (file.maxPanelWidth) {
+        panel.dataset.maxPanelWidth = file.maxPanelWidth;
+    }
 
     // Initialize item panel group if needed
     if (!itemPanelGroups[itemNumber]) {
@@ -1734,11 +1664,6 @@ function openAudioPlayerPanelAtPosition(title, duration, audioUrl, x, y) {
         panel.remove();
     });
 
-    // COMMENTED OUT: Maximize button event listener (not functional)
-    // maxBtn.addEventListener('click', (e) => {
-    //     e.stopPropagation();
-    //     togglePanelFullscreen(panel.id);
-    // });
     // Play/Pause button
     playBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -1879,48 +1804,6 @@ function closeFilePanel(panelId) {
         }
     }
 }
-
-// COMMENTED OUT: togglePanelFullscreen function (green maximize button not functional)
-/*
-function togglePanelFullscreen(panelId) {
-    const panel = document.getElementById(panelId);
-    if (!panel) return;
-
-    panel.classList.toggle('fullscreen');
-
-    // Store original position/size if entering fullscreen
-    if (panel.classList.contains('fullscreen')) {
-        // Save original inline styles
-        panel.dataset.origLeft = panel.style.left;
-        panel.dataset.origTop = panel.style.top;
-        panel.dataset.origWidth = panel.style.width;
-        panel.dataset.origHeight = panel.style.height;
-        panel.dataset.origMaxHeight = panel.style.maxHeight;
-
-        // Clear inline styles so CSS can take over
-        // panel.style.left = '';
-        // panel.style.top = '';
-        // panel.style.width = '';
-        // panel.style.height = '';
-        // panel.style.maxHeight = '';
-    } else {
-        // Restore original position/size when exiting fullscreen
-        // if (panel.dataset.origLeft !== undefined) {
-        //     panel.style.left = panel.dataset.origLeft;
-        //     panel.style.top = panel.dataset.origTop;
-        //     panel.style.width = panel.dataset.origWidth;
-        //     panel.style.height = panel.dataset.origHeight;
-        //     panel.style.maxHeight = panel.dataset.origMaxHeight;
-        // }
-        if (panel.dataset.origLeft) {
-            panel.style.left = panel.dataset.origLeft;
-            panel.style.top = panel.dataset.origTop;
-            panel.style.width = panel.dataset.origWidth;
-            panel.style.maxHeight = panel.dataset.origHeight;
-        }
-    }
-}
-*/
 
 let draggedElement = null;
 let dragOffsetX = 0;
@@ -2129,8 +2012,9 @@ function resizeElement(e) {
     const minWidth = hasTextContent ? 280 : 160;
     const minHeight = hasTextContent ? 200 : 140;
 
-    // Maximum size constraints (viewport boundaries)
-    const maxWidth = window.innerWidth - 40;
+    // Maximum size constraints (viewport boundaries, or custom max if specified)
+    const customMaxWidth = draggedElement.dataset.maxPanelWidth ? parseInt(draggedElement.dataset.maxPanelWidth) : null;
+    const maxWidth = customMaxWidth ? Math.min(customMaxWidth, window.innerWidth - 40) : window.innerWidth - 40;
     const maxHeight = window.innerHeight - 80;
 
     // Apply width change

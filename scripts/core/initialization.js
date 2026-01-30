@@ -138,6 +138,7 @@ function initIssuePage(issueNumber) {
                 if (!itemContentType && firstFile.type) {
                     if (firstFile.type === 'audio') itemContentType = 'audio';
                     else if (firstFile.type === 'video') itemContentType = 'video';
+                    else if (firstFile.type === 'ticket') itemContentType = 'ticket';
                     // 'text' type items show cover images, not file icons
                     else if (firstFile.type === 'image') itemContentType = 'image';
                 }

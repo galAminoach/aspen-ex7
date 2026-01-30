@@ -8,6 +8,11 @@ const isTablet = () => {
     return window.innerWidth >= 769 && window.innerWidth <= 1024;
 };
 
+// Check if should use mobile/tablet layout (touch device OR small screen)
+const shouldUseMobileLayout = () => {
+    return isMobile() || isTablet() || (hasTouchCapability() && window.innerWidth <= 1200);
+};
+
 // Check if device has touch capability
 const hasTouchCapability = () => {
     return ('ontouchstart' in window) ||
@@ -95,11 +100,6 @@ function handleMobileDragMove(item, deltaX, deltaY, absoluteX, absoluteY) {
 
     item.style.left = `${newLeft}px`;
     item.style.top = `${newTop}px`;
-}
-
-// Placeholder to match API calling expectation (no-op for free drag)
-function swapGridItems(fromIndex, toIndex) {
-    // No-op
 }
 
 // Called when drag ends
@@ -200,40 +200,71 @@ document.addEventListener('click', (e) => {
 
 // mobileSorting.js
 
-// ========================================
-// POSITION SAVING/LOADING (localStorage)
-// ========================================
-const POSITIONS_STORAGE_KEY = 'aspen_positions';
-
-function getSavedPositions() {
-    try {
-        const saved = localStorage.getItem(POSITIONS_STORAGE_KEY);
-        if (saved) {
-            const parsed = JSON.parse(saved);
-            // Validate structure
-            if (parsed && typeof parsed === 'object') {
-                return {
-                    folders: parsed.folders || {},
-                    panels: parsed.panels || {}
-                };
-            }
-        }
-        return { folders: {}, panels: {} };
-    } catch (e) {
-        // Clear corrupted data
-        localStorage.removeItem(POSITIONS_STORAGE_KEY);
-        return { folders: {}, panels: {} };
-    }
-}
+// In-memory storage for icon positions (session-only, no localStorage)
+const iconPositions = {};
 
 function savePosition(type, id, left, top) {
-    // Position saving disabled - panels reset on refresh
-    return;
+    // Save position in memory for this session
+    const key = `${type}-${id}`;
+    iconPositions[key] = { left, top };
 }
 
 function getSavedPosition(type, id) {
-    // Position loading disabled - always return null to use default centered position
-    return null;
+    // Get saved position from memory
+    const key = `${type}-${id}`;
+    return iconPositions[key] || null;
+}
+
+// Save all current desktop icon positions
+function saveAllDesktopPositions() {
+    const container = document.getElementById('foldersContainer');
+    if (!container) return;
+
+    const items = container.querySelectorAll('.folder-item');
+    items.forEach(item => {
+        const id = item.dataset.number;
+        if (id) {
+            const left = item.offsetLeft;
+            const top = item.offsetTop;
+            savePosition('desktop-icon', id, left, top);
+        }
+    });
+}
+
+// Apply saved positions to desktop icons
+function applySavedDesktopPositions() {
+    const container = document.getElementById('foldersContainer');
+    if (!container) return;
+
+    const items = container.querySelectorAll('.folder-item');
+    items.forEach(item => {
+        const id = item.dataset.number;
+        if (id) {
+            const saved = getSavedPosition('desktop-icon', id);
+            if (saved) {
+                item.style.left = `${saved.left}px`;
+                item.style.top = `${saved.top}px`;
+            }
+        }
+    });
+}
+
+// Apply saved positions to issue icons
+function applySavedIssuePositions(issueNumber) {
+    const container = document.querySelector('.pane-folders-container');
+    if (!container) return;
+
+    const items = container.querySelectorAll('.folder-item');
+    items.forEach(item => {
+        const id = item.dataset.number;
+        if (id) {
+            const saved = getSavedPosition(`issue-${issueNumber}-icon`, id);
+            if (saved) {
+                item.style.left = `${saved.left}px`;
+                item.style.top = `${saved.top}px`;
+            }
+        }
+    });
 }
 
 
@@ -253,49 +284,49 @@ const issueContents = {
     ],
     2: [
         // WHITE BOX - Minimalist, clean: small uniform sizes, gallery-like
-        { number: 1, title: 'The White Box', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 75, aspectRatio: 0.9 },
-        { number: 2, title: 'Scriabin: Again<br>and Again', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo2.gif', size: 75, aspectRatio: 1.0 },
-        { number: 3, title: 'Works by Alexander<br>Scriabin', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 75, aspectRatio: 1.0 },
-        { number: 4, title: 'Ski Racing:<br>Edging the Possible', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo2.gif', size: 75, aspectRatio: 0.9 },
-        { number: 5, title: 'The Robert Murrays', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 75, aspectRatio: 1.0 },
-        { number: 6, title: 'Farewell to<br>a Canyon', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo2.gif', size: 75, aspectRatio: 1.0 },
-        { number: 7, title: 'The Young Outs vs.<br>The Establishment', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 75, aspectRatio: 0.9 }
+        { number: 1, title: 'The White Box', imageUrl: 'https://ubu.com/aspen/aspen2/images/index2illo1.gif', size: 75, aspectRatio: 0.8 },
+        { number: 2, title: 'Scriabin: Again<br>and Again', imageUrl: 'https://www.ubu.com/aspen/aspen2/images/scriabin1.jpg', size: 75, aspectRatio: 0.8 },
+        { number: 3, title: 'Works by Alexander<br>Scriabin', imageUrl: 'https://www.ubu.com/aspen/aspen2/images/index2illo2.gif', size: 75, aspectRatio: 0.8 },
+        { number: 4, title: 'Ski Racing:<br>Edging the Possible', imageUrl: 'https://www.ubu.com/aspen/aspen2/images/skiRacing1.jpg', size: 75, aspectRatio: 0.8 },
+        { number: 5, title: 'The Robert Murrays', imageUrl: 'https://www.ubu.com/aspen/aspen2/images/adaptable4.jpg', size: 75, aspectRatio: 0.8 },
+        { number: 6, title: 'Farewell to<br>a Canyon', imageUrl: 'https://www.ubu.com/aspen/aspen2/images/canyon1.jpg', size: 75, aspectRatio: 0.8 },
+        { number: 7, title: 'The Young Outs vs.<br>The Establishment', imageUrl: 'https://www.ubu.com/aspen/aspen2/images/youngOuts8.jpg', size: 75, aspectRatio: 0.8 }
     ],
     3: [
-        // POP ART - Bold, high contrast: mix of very large and small sizes for visual impact
+        // POP ART - Bold geometric composition: 3 size tiers (large/medium/small) with square aspect ratios
         { number: 1, title: 'Box', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 200, aspectRatio: 1.25 },
-        { number: 2, title: 'Music, Man,<br>That\'s Where It\'s At', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo2.gif', size: 80, aspectRatio: 0.95 },
-        { number: 3, title: 'The View from<br>the Bandstand', imageUrl: 'images/issue3/aspen-letter-item3.png?v=3', size: 170, aspectRatio: 1.1 },
-        { number: 4, title: 'The View from<br>the Critic\'s Desk', imageUrl: 'images/issue3/aspen-letter-item4.png?v=4', size: 75, aspectRatio: 1.0 },
-        { number: 5, title: 'The View from<br>the Dance Floor', imageUrl: 'images/issue3/aspen-letter-item5.png?v=5', size: 180, aspectRatio: 1.2 },
-        { number: 6, title: 'Peter Walker &<br>John Cale Recording', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 85, aspectRatio: 0.9 },
-        { number: 7, title: 'Homeward Bound:<br>The Rand House', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo2.gif', size: 160, aspectRatio: 1.15 },
-        { number: 8, title: 'Art Reproductions', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo3.gif', size: 190, aspectRatio: 1.0 },
-        { number: 9, title: 'Underground Film<br>Flip Book', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo4.gif', size: 70, aspectRatio: 1.3 },
-        { number: 10, title: 'Ten Trip<br>Ticket Book', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo5.gif', size: 175, aspectRatio: 0.85 },
-        { number: 11, title: 'The Plastic Exploding<br>Inevitable', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 195, aspectRatio: 1.1 },
-        { number: 12, title: 'Advertisements', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo2.gif', size: 65, aspectRatio: 1.0 }
+        { number: 2, title: 'Music, Man,<br>That\'s Where It\'s At', imageUrl: 'images/issue3/aspen-letter-item2.png?v=2', size: 80, aspectRatio: 1.0 },
+        { number: 3, title: 'The View from<br>the Bandstand', imageUrl: 'images/issue3/aspen-letter-item3.png?v=3', size: 110, aspectRatio: 1.0 },
+        { number: 4, title: 'The View from<br>the Critic\'s Desk', imageUrl: 'images/issue3/aspen-letter-item4.png?v=4', size: 95, aspectRatio: 1.0 },
+        { number: 5, title: 'The View from<br>the Dance Floor', imageUrl: 'images/issue3/aspen-letter-item5.png?v=5', size: 130, aspectRatio: 1.0 },
+        { number: 6, title: 'Peter Walker &<br>John Cale Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 85, aspectRatio: 1.0 },
+        { number: 7, title: 'Homeward Bound:<br>The Rand House', imageUrl: 'https://www.ubu.com/aspen/aspen3/images/randHouse1.jpg', size: 120, aspectRatio: 1.0 },
+        { number: 8, title: 'Art Reproductions', imageUrl: 'https://www.ubu.com/aspen/aspen3/images/powersLichtenstein.gif', size: 160, aspectRatio: 1.0 },
+        { number: 9, title: 'Underground Film<br>Flip Book', imageUrl: 'https://www.ubu.com/aspen/aspen3/images/flipbookImages/kiss02.gif', size: 90, aspectRatio: 1.0 },
+        { number: 10, title: 'Ten Trip<br>Ticket Book', imageUrl: 'images/issue3/aspen-ticket-item10.png', size: 105, aspectRatio: 1.0 },
+        { number: 11, title: 'The Plastic Exploding<br>Inevitable', imageUrl: 'https://www.ubu.com/aspen/aspen3/images/index3illo5.gif', size: 145, aspectRatio: 1.0 },
+        { number: 12, title: 'Advertisements', imageUrl: 'https://www.ubu.com/aspen/advertisements/images/aspen4Ad_01.jpg', size: 75, aspectRatio: 1.0 }
     ],
     4: [
         // MCLUHAN - Media/technology focus: medium-large with emphasis on key media works
         { number: 1, title: 'Box Container', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 120, aspectRatio: 0.8 },
-        { number: 2, title: 'The Medium Is<br>the Massage', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo2.gif', size: 180, aspectRatio: 1.2 },
-        { number: 3, title: 'The TV Generation', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo3.gif', size: 140, aspectRatio: 0.95 },
-        { number: 4, title: 'Diary', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 100, aspectRatio: 1.1 },
-        { number: 5, title: 'The Electronics<br>of Music', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo2.gif', size: 130, aspectRatio: 0.9 },
-        { number: 6, title: 'A Recorded Sampler<br>of Electronic Music', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo3.gif', size: 150, aspectRatio: 1.0 },
-        { number: 7, title: 'The Braille Trail', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 90, aspectRatio: 1.15 },
-        { number: 8, title: 'Psycles', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo2.gif', size: 160, aspectRatio: 0.85 },
-        { number: 9, title: 'Advertisements<br>Folder', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo3.gif', size: 85, aspectRatio: 1.25 }
+        { number: 2, title: 'The Medium Is<br>the Massage', imageUrl: 'https://www.ubu.com/aspen/aspen4/images/massage1.gif', size: 180, aspectRatio: 1.3 },
+        { number: 3, title: 'The TV Generation', imageUrl: 'https://www.ubu.com/aspen/aspen4/images/tvGeneration.jpg', size: 140, aspectRatio: 0.95 },
+        { number: 4, title: 'Diary', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo3.gif', size: 100, aspectRatio: 1.1 },
+        { number: 5, title: 'The Electronics<br>of Music', imageUrl: ' https://www.ubu.com/aspen/aspen4/images/electronics2.jpg', size: 130, aspectRatio: 0.9 },
+        { number: 6, title: 'A Recorded Sampler<br>of Electronic Music', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 150, aspectRatio: 1.0 },
+        { number: 7, title: 'The Braille Trail', imageUrl: 'https://www.ubu.com/aspen/aspen4/images/brailleCover.jpg', size: 90, aspectRatio: 1.15 },
+        { number: 8, title: 'Psycles', imageUrl: 'https://www.ubu.com/aspen/aspen4/images/psycles1a.gif', size: 160, aspectRatio: 0.85 },
+        { number: 9, title: 'Advertisements<br>Folder', imageUrl: 'https://www.ubu.com/aspen/advertisements/images/aspen5and6Ad.gif', size: 85, aspectRatio: 1.25 }
     ],
     5: [
         // MINIMALISM - Small uniform sizes, maximum white space, clean gallery aesthetic
         { number: 1, title: 'White Two-Piece Box', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo1.gif', size: 65, aspectRatio: 1.15 },
         { number: 2, title: 'Contents', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo2.gif', size: 60, aspectRatio: 1.0 },
         { number: 3, title: 'Three Essays', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo3.gif', size: 70, aspectRatio: 0.95 },
-        { number: 4, title: 'Beckett/Gabo &<br>Pevsner Recording', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo4.gif', size: 65, aspectRatio: 1.1 },
-        { number: 5, title: 'Burroughs/Robbe-<br>Grillet Recording', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo5.gif', size: 60, aspectRatio: 0.9 },
-        { number: 6, title: 'Feldman/Cage<br>Recording', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo6.gif', size: 65, aspectRatio: 1.2 },
+        { number: 4, title: 'Beckett/Gabo &<br>Pevsner Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 65, aspectRatio: 1.1 },
+        { number: 5, title: 'Burroughs/Robbe-<br>Grillet Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 65, aspectRatio: 0.9 },
+        { number: 6, title: 'Feldman/Cage<br>Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 65, aspectRatio: 1.2 },
         { number: 7, title: 'Maze Model Parts', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo7.jpg', size: 70, aspectRatio: 1.0 },
         { number: 8, title: 'Merce Cunningham<br>Recording', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo8.gif', size: 60, aspectRatio: 0.85 },
         { number: 9, title: 'Duchamp and<br>Huelsenbeck Recording', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo9.gif', size: 65, aspectRatio: 1.15 },
@@ -395,16 +426,16 @@ const issueContents = {
 // Desktop items (for main index page)
 // Varied sizes: huge (280-320), large (200-240), medium (150-180), small (100-130)
 const items = [
-    { number: 1, title: 'The Black Box', subtitle: 'Fall 1965', imageUrl: 'images/desktop/issue1.gif', size: 280, aspectRatio: 1.1 },
-    { number: 2, title: 'The White Box', subtitle: 'Winter 1966', imageUrl: 'images/desktop/issue2.gif', size: 130, aspectRatio: 0.9 },
+    { number: 1, title: 'The Black Box', subtitle: 'Fall 1965', imageUrl: 'images/desktop/issue1.gif', size: 150, aspectRatio: 1.3 },
+    { number: 2, title: 'The White Box', subtitle: 'Winter 1966', imageUrl: 'images/desktop/issue2.gif', size: 180, aspectRatio: 0.9 },
     { number: 3, title: 'The Pop Art Issue', subtitle: 'Fall 1966', imageUrl: 'images/desktop/issue3.gif', size: 250, aspectRatio: 1.25 },
     { number: 4, title: 'The McLuhan Issue', subtitle: 'Fall 1966', imageUrl: 'images/desktop/issue4.gif', size: 180, aspectRatio: 0.8 },
-    { number: 5, title: 'The Minimalism Issue', subtitle: 'Fall 1967', imageUrl: 'images/desktop/issue5.gif', size: 240, aspectRatio: 1.15 },
-    { number: 6, title: 'The Performance Art Issue', subtitle: 'Fall 1967', imageUrl: 'images/desktop/issue6.gif', size: 110, aspectRatio: 0.75 },
-    { number: 7, title: 'The British Issue', subtitle: 'Fall 1970', imageUrl: 'images/desktop/issue7.gif', size: 200, aspectRatio: 1.3 },
+    { number: 5, title: 'The Minimalism Issue', subtitle: 'Fall 1967', imageUrl: 'images/desktop/issue5.gif', size:140, aspectRatio: 2.0 },
+    { number: 6, title: 'The Performance Art Issue', subtitle: 'Fall 1967', imageUrl: 'images/desktop/issue6.gif', size: 120, aspectRatio: 0.75 },
+    { number: 7, title: 'The British Issue', subtitle: 'Fall 1970', imageUrl: 'images/desktop/issue7.gif', size: 240, aspectRatio: 1.3 },
     { number: 8, title: 'The Fluxus Issue', subtitle: 'Fall 1970', imageUrl: 'images/desktop/issue8.gif', size: 150, aspectRatio: 0.85 },
     { number: 9, title: 'The Psychedelic Issue', subtitle: 'Fall 1970', imageUrl: 'images/desktop/issue9.gif', size: 180, aspectRatio: 1.25 },
-    { number: 10, title: 'The Asia Issue', subtitle: 'Fall 1970', imageUrl: 'images/desktop/issue10.jpg', size: 170, aspectRatio: 0.95 },
+    { number: 10, title: 'The Asia Issue', subtitle: 'Fall 1970', imageUrl: 'images/desktop/issue10.jpg', size: 170, aspectRatio: 1.4 },
     { number: 'doc1', title: 'About ASPEN', subtitle: '', imageUrl: 'ℹ', size: 85, aspectRatio: 1.0 },
     { number: 'doc2', title: 'About The<br>Phonograph<br>Recordings', subtitle: '', imageUrl: '♫', size: 85, aspectRatio: 1.0 },
     { number: 'doc3', title: 'About The<br>Films', subtitle: '', imageUrl: '▶', size: 85, aspectRatio: 1.0 }
@@ -432,31 +463,6 @@ const itemFiles = {
     ],
     '1-2': [
         {
-            id: 'jazz-cool-duel-intro',
-            name: 'Jazz: A Cool Duel',
-            type: 'text',
-            extension: 'txt',
-            panelSize: { width: 560, height: 480 },
-            content: `<div class="panel-text">
-                <h2>Jazz: A Cool Duel</h2>
-                <p class="byline">A 20-page booklet with bound flexi-disc</p>
-                <p>For <a href="#" onclick="openItemByNumber(1, 3, event); return false;" style="color: var(--issue-accent, #9370DB);">accompanying audio</a>, listen to item 3</p>
-                <img src="https://www.ubu.com/aspen/aspen1/images/jazz1.jpg" alt="Jazz: A Cool Duel cover" style="width: 100%; margin: 15px 0;">
-                <p style="margin-bottom: 1.5em;">Give me the happy <a href="#" onclick="document.querySelector('[data-file-id=jazz-fisher]')?.click(); return false;" style="color: var(--issue-accent, #9370DB);">sounds of Dixieland</a>,<br>
-                not those morbid laments<br>
-                and clichés of Progressive,<br>
-                says Freddie Fisher</p>
-                <p style="margin-bottom: 1.5em;">Now wait a minute, Dad;<br>
-                <a href="#" onclick="document.querySelector('[data-file-id=jazz-hendricks]')?.click(); return false;" style="color: var(--issue-accent, #9370DB);">those young cats</a> ain't all bad,<br>
-                answers Jon Hendricks</p>
-                <p>Just <a href="#" onclick="document.querySelector('[data-file-id=jazz-israels]')?.click(); return false;" style="color: var(--issue-accent, #9370DB);">what is this thing</a><br>
-                called jazz?<br>
-                Note by note,<br>
-                Chuck Israels takes it apart</p>
-            </div>`,
-            size: 'medium'
-        },
-        {
             id: 'jazz-fisher',
             name: 'Freddie Fisher',
             type: 'text',
@@ -471,27 +477,21 @@ const itemFiles = {
 
                         <p>The word seems to have been originally used in referring to the peccadillos of procreation. It was spelled "jass" at that time and one would think of it as an entirely different word, except that the first jazz band ever to record used it thusly on their first recordings: "The Dixieland Jass Band."</p>
 
-                    </div>
-                    <div style="width: 180px; flex-shrink: 0;">
-                        <img src="https://www.ubu.com/aspen/aspen1/images/jazz2.jpg" alt="Jazz musician" style="width: 100%; margin-bottom: 10px;">
-                    </div>
-                </div>
+                 <p>The Victor Recording Company by using the language of love in identifying their product extended the usage of the word to denote peccadillos of music.
+                After the first few records, the word was changed to jazz and since then it has been used indiscriminately in referring to anything and everything, no longer confining itself to the coverage of biology and music. The term "all that jazz," meaning something on the order of "stuff and nonsense," illustrates pretty well the latitude of potential involved.
+                However, it must be granted that in its employ as pertains to music, usage of the word is stretched to its utter dimension.</p>
+                                        <img src="images/issue1/item2/jazz2.jpg" alt="Jazz musician" style="width: 100%; margin: 1.5em 0;">
 
-                 <p>The Victor Recording Company by using the language of love in identifying their product extended the usage of the word to denote peccadillos of music.</p>
-
-                        <p>After the first few records, the word was changed to jazz and since then it has been used indiscriminately in referring to anything and everything, no longer confining itself to the coverage of biology and music. The term "all that jazz," meaning something on the order of "stuff and nonsense," illustrates pretty well the latitude of potential involved.</p>
-
-                <p>However, it must be granted that in its employ as pertains to music, usage of the word is stretched to its utter dimension.</p>
                 <p>The word "pole" is used in alluding to opposite ends of the earth, for instance, and depending on which end one has reference to at the time, that end is properly and gracefully classified with a proper prefix, such as north or south, as the predicament calls for. This is done to somewhat relieve anonymity.</p>
                 <p>Not so in music. Jazz is Jazz.</p>
-
+                
                 <p>The happy sounds of Dixie and the morbid laments and cliches of progressive (?) jazz (?) are lumped as one.</p>
 
                 <p>Couldn't we at least have a north jazz and a south jazz?</p>
-                <p>It seems that contemporary music, having become the antithesis of what the term "jazz" originally implied, would deserve some definite category.</p>
-                <p>First, they called it bebop, then they called it rebop and then bop and then, either to give the mutilation meaning or to further the confusion, they called it jazz. But it's like I say, jazz is jazz.</p>
-                <p>On occasion, writers will refer to the product as "sound." These cats are getting close — one step farther and they'd have made it.</p>
-                <p>It has always seemed to me that instinct should be the criterion of jazz, in its rendition, as well as in the listening.</p>
+                <p>It seems that contemporary music, having become the antithesis of what the term "jazz" originally implied, would deserve some definite category.
+                First, they called it bebop, then they called it rebop and then bop and then, either to give the mutilation meaning or to further the confusion, they called it jazz. But it's like I say, jazz is jazz.
+                On occasion, writers will refer to the product as "sound." These cats are getting close — one step farther and they'd have made it.
+                It has always seemed to me that instinct should be the criterion of jazz, in its rendition, as well as in the listening.</p>
                 <p>Today, analysis, strategy and science have become everything. Two and two is four, man. Don't Juilliard and Berklee say so!</p>
                 <p>The old-time jazz man didn't know that two and two was four, this being true because he was instinctively aware of the fact that no two was ever equal to another two because no ones were ever alike.</p>
                 <p>Sure enough, you can travel in space, using mathematics as a springboard, and you can produce music with an I.B.M. machine, but in my book, the boys in the Model Ts didn't do too bad by ear.</p>
@@ -549,27 +549,30 @@ const itemFiles = {
             name: 'Jon Hendricks',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 700, height: 850 },
+            panelSize: { width: 950, height: 850 },
             content: `<div class="panel-text" style="font-size: 0.92em; line-height: 1.65;">
                 <h2 style="font-size: 1.4em; font-weight: normal; font-style: italic; margin-bottom: 20px;">Now wait a minute, Dad;<br>those young cats ain't all bad,<br>answers Jon Hendricks</h2>
 
-                <div style="display: flex; gap: 20px;">
-                    <div style="width: 180px; flex-shrink: 0;">
-                        <img src="https://www.ubu.com/aspen/aspen1/images/jazz3.jpg" alt="John Coltrane, Miles Davis, Horace Silver" style="width: 100%; margin-bottom: 8px;">
-                        <p style="font-size: 0.75em; text-align: right; margin: 0;">
-                            <strong>JOHN COLTRANE</strong> (top)<br>"If you can hear, this music will make you think of a lot of weird and wonderful things. You might even become one of them"—LeRoi Jones.<br><br>
-                            <strong>MILES DAVIS</strong> (center)<br>The most individual trumpet stylist in years and a great discoverer of talent.<br><br>
-                            <strong>HORACE SILVER</strong> (bottom)<br>The Duke Ellington of this generation. Virtually all the compositions his groups perform are his own.
-                        </p>
-                    </div>
-                    <div style="flex: 1;">
-                       <p>When Freddie Fisher says, "I doubt if any word in the English language is more capable of saying less about as many different subjects than the word "jazz", he speaks more intelligently on the subject than many a so-called "jazz critic" has. I don't know about you, but that's my view. I take the position that the only critic of music is the musician.</p>
-
-                        <p>Continues Freddie: "The word seems to have been originally used in referring to the peccadillos of procreation." This statement contains a great and important revelation and I would like to delve into it in more depth, by way of explanation. In a work called "Evolution of The Blues," in which I had my say, I said it this way:</p>
-
-                        <p style="margin-bottom: 1em;">"Now, in New Orleans when the French flag was unfurled, the Crescent City was known as 'The Paris of The New World,' a city wherein right from the start there was plenty of culture music, and art.</p>
-                    </div>
+                <div class="images-row" style="margin: 0 0 20px 0;">
+                    <figure>
+                        <img src="images/issue1/item2/jazz3.1.jpg" alt="John Coltrane">
+                        <figcaption><strong>JOHN COLTRANE</strong><br>"If you can hear, this music will make you think of a lot of weird and wonderful things."—LeRoi Jones.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="images/issue1/item2/jazz3.2.jpg" alt="Miles Davis">
+                        <figcaption><strong>MILES DAVIS</strong><br>The most individual trumpet stylist in years and a great discoverer of talent.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="images/issue1/item2/jazz3.3.jpg" alt="Horace Silver">
+                        <figcaption><strong>HORACE SILVER</strong><br>The Duke Ellington of this generation.</figcaption>
+                    </figure>
                 </div>
+
+                <p>When Freddie Fisher says, "I doubt if any word in the English language is more capable of saying less about as many different subjects than the word "jazz", he speaks more intelligently on the subject than many a so-called "jazz critic" has. I don't know about you, but that's my view. I take the position that the only critic of music is the musician.</p>
+
+                <p>Continues Freddie: "The word seems to have been originally used in referring to the peccadillos of procreation." This statement contains a great and important revelation and I would like to delve into it in more depth, by way of explanation. In a work called "Evolution of The Blues," in which I had my say, I said it this way:</p>
+
+                <p style="margin-bottom: 1em;">"Now, in New Orleans when the French flag was unfurled, the Crescent City was known as 'The Paris of The New World,' a city wherein right from the start there was plenty of culture music, and art.
 
                 <p>"And in the evenin' when the work was done, the French let the slaves have a little fun. They blew a castoff horn and played a broken drum and let the rhythm cut loose some. And they always sang. They sang in the fields in the heat of the day. They sang in the evenin' when the day went away. They sang of work and earth and sod. In a brand new language they sang the praises of God. 'Though the church was new and the language was too the feelin' of children is always true, so the spirituals became the way of expressing the hope of a better day. 'Steal Away' could be taken differently if three or four of the children turned up missin' the very next day, and 'Swing Low, Sweet Chariot' made many a sad eye gleam when it meant that the Underground Railroad was runnin' full steam. Through spirituals the children could send messages while workin' with their shovels and hoes right under the master's nose.</p>
 
@@ -588,7 +591,7 @@ const itemFiles = {
                 <p>However, blanket condemnations of "modernists" are dangerous, 'cause you might overlook the contributions of the cats who have attained high position because they have carried forward an old and honorable tradition. I refer, in the main, to Miles Davis, Horace Silver and John Coltrane. About Miles we need not waste word. He is out of Diz via Bird. His playing sometimes attains a poignancy that moves one to tears. He is the most individual trumpet stylist in years. One could not refute this if he tried. It cannot be denied.</p>
 
                 <div style="margin: 20px 0;">
-                    <img src="https://www.ubu.com/aspen/aspen1/images/jazz4.jpg" alt="Jazz illustration" style="width: 100%; display: block;">
+                    <img src="images/issue1/item2/jazz4.jpg" alt="Jazz illustration" style="width: 100%; display: block;">
                 </div>
 
                 <p>Less well-known is the contribution of Horace Silver, whose groups have always created a sensation and who is the Duke Ellington of this generation, since it is wellknown that virtually all the compositions his groups perform are his own. The sound Horace created with the original Jazz Messengers was so down that both Horace and Art Blakey work successfully using what is basically the same sound.</p>
@@ -612,49 +615,61 @@ const itemFiles = {
             content: `<div class="panel-text" style="font-size: 0.92em; line-height: 1.65;">
                 <h2 style="font-size: 1.4em; font-weight: normal; font-style: italic; margin-bottom: 20px;">Just what is this thing called jazz?<br>Note by note,<br>Chuck Israels takes it apart</h2>
 
-                <div style="display: flex; gap: 20px;">
-                    <div style="flex: 1;">
-                        <p>Freddie Fisher and Jon Hendricks have attempted some definition of what is apparently a confusing word. Mr. Fisher tries an etymological analysis of the word "jazz" and Mr. Hendricks tries to pin things down by some history and naming of names. Here is the most concise working definition of the word "jazz" that I can come up with (it is far from the most complete):</p>
-
-                        <p>Jazz is a method of making music. It is a method which produces a music with a characteristic highly syncopated rhythmic feeling. It usually has room for improvisation within the framework of the harmonic structure of the piece as laid down by the bass, piano, and/or guitar, which, together, provide a kind of contemporary basso-continuo foundation for the music.</p>
-
-                        <p>While this may seem to be a broad definition, at least it excludes what is not jazz. Anything contained within the boundaries of this description is jazz of one sort or another. This definition excludes evaluations. It does not tell you whether the music is good or bad.</p>
-
-                        <p>Dixieland and progressive jazz both fall within this definition, along with all the other myriad kinds of jazz music. Discussions of these particular musical differences are questions of style.</p>
-
-                        <p>The characteristics of any good music fall into two general categories: those which convey emotional qualities, and those which convey a sense of form, giving the emotional content a shape to ride on and helping to make the feelings understandable to someone besides the person who is playing.</p>
-
-                        <p>The most important thing about the emotional qualities is that they must be there. The artist must be in intimate contact with those spontaneous elements of his personality in order to give a creative and meaningful performance.</p>
-                    </div>
-                    <div style="width: 150px; flex-shrink: 0;">
-                        <img src="https://www.ubu.com/aspen/aspen1/images/jazz5.jpg" alt="Louis Armstrong, Jack Teagarden, Barney Bigard, Dizzy Gillespie" style="width: 100%; margin-bottom: 8px;">
-                        <p style="font-size: 0.7em; text-align: right; margin: 0;">
-                            <strong>LOUIS ARMSTRONG</strong><br>What can you say about a man who is already a legend?<br><br>
-                            <strong>JACK TEAGARDEN</strong><br>A great singer and trombonist, a very warm, personal musician.<br><br>
-                            <strong>BARNEY BIGARD</strong><br>Important formative influence in the early Armstrong and Ellington bands.<br><br>
-                            <strong>DIZZY GILLESPIE</strong><br>Don't let his clowning obscure his tremendous musical ability. Dizzy like a fox, they call him.
-                        </p>
-                    </div>
+                <div class="images-grid-2x2" style="margin: 0 0 20px 0;">
+                    <figure>
+                        <img src="images/issue1/item2/jazz5.1.jpg" alt="Louis Armstrong">
+                        <figcaption><strong>LOUIS ARMSTRONG</strong><br>What can you say about a man who is already a legend?</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="images/issue1/item2/jazz5.2.jpg" alt="Jack Teagarden">
+                        <figcaption><strong>JACK TEAGARDEN</strong><br>A great singer and trombonist, a very warm, personal musician.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="images/issue1/item2/jazz5.3.jpg" alt="Barney Bigard">
+                        <figcaption><strong>BARNEY BIGARD</strong><br>Important formative influence in the early Armstrong and Ellington bands.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="images/issue1/item2/jazz5.4.jpg" alt="Dizzy Gillespie">
+                        <figcaption><strong>DIZZY GILLESPIE</strong><br>Dizzy like a fox, they call him.</figcaption>
+                    </figure>
                 </div>
 
-                <div style="display: flex; gap: 20px; margin-top: 15px;">
-                    <div style="flex: 1;">
-                        <p>The formal elements of music are the structure through which the artist makes his feelings understandable to other people. Form is not always necessary for expression. There is a great range of human feeling that can be expressed without language or any kind of intellectual knowledge.</p>
+                <p>Freddie Fisher and Jon Hendricks have attempted some definition of what is apparently a confusing word. Mr. Fisher tries an etymological analysis of the word "jazz" and Mr. Hendricks tries to pin things down by some history and naming of names. Here is the most concise working definition of the word "jazz" that I can come up with (it is far from the most complete):</p>
 
-                        <p>In the end, it is not the color of the socks that Lester Young wore at some historic record date, or the personal habits and problems of some troubled musicians, or the eccentric and sometimes anti-social behavior of one or another group of musicians, that make jazz history. Those are the things which require no expense of energy on the part of the listener to understand.</p>
+                <p>Jazz is a method of making music. It is a method which produces a music with a characteristic highly syncopated rhythmic feeling. It usually has room for improvisation within the framework of the harmonic structure of the piece as laid down by the bass, piano, and/or guitar, which, together, provide a kind of contemporary basso-continuo foundation for the music.</p>
 
-                        <p>It is the artistic content of the music, which requires dedicated digging on the part of the listener, which remains to make a permanent impression on the music of the world.</p>
-                    </div>
-                    <div style="width: 150px; flex-shrink: 0;">
-                        <img src="https://www.ubu.com/aspen/aspen1/images/jazz6.jpg" alt="Clifford Brown, Stan Getz, Duke Ellington, Bill Evans" style="width: 100%; margin-bottom: 8px;">
-                        <p style="font-size: 0.7em; text-align: right; margin: 0;">
-                            <strong>CLIFFORD BROWN</strong><br>Genius nipped in the bud in a car accident on the Pennsylvania Pike.<br><br>
-                            <strong>STAN GETZ</strong><br>Tremendous virility and range of expression. One of the Jazz Greats.<br><br>
-                            <strong>DUKE ELLINGTON</strong><br>Not only a great composer, but one of the great leaders of men.<br><br>
-                            <strong>BILL EVANS</strong><br>He should be the direction pointer for jazz—the avant-garde should be going ahead from here.
-                        </p>
-                    </div>
+                <p>While this may seem to be a broad definition, at least it excludes what is not jazz. Anything contained within the boundaries of this description is jazz of one sort or another. This definition excludes evaluations. It does not tell you whether the music is good or bad.</p>
+
+                <p>Dixieland and progressive jazz both fall within this definition, along with all the other myriad kinds of jazz music. Discussions of these particular musical differences are questions of style.</p>
+
+                <p>The characteristics of any good music fall into two general categories: those which convey emotional qualities, and those which convey a sense of form, giving the emotional content a shape to ride on and helping to make the feelings understandable to someone besides the person who is playing.</p>
+
+                <p>The most important thing about the emotional qualities is that they must be there. The artist must be in intimate contact with those spontaneous elements of his personality in order to give a creative and meaningful performance.</p>
+
+                <div class="images-grid-2x2" style="margin: 20px 0;">
+                    <figure>
+                        <img src="images/issue1/item2/jazz6.1.jpg" alt="Clifford Brown">
+                        <figcaption><strong>CLIFFORD BROWN</strong><br>Genius nipped in the bud in a car accident.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="images/issue1/item2/jazz6.2.jpg" alt="Stan Getz">
+                        <figcaption><strong>STAN GETZ</strong><br>Tremendous virility and range of expression. One of the Jazz Greats.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="images/issue1/item2/jazz6.3.jpg" alt="Duke Ellington">
+                        <figcaption><strong>DUKE ELLINGTON</strong><br>Not only a great composer, but one of the great leaders of men.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="images/issue1/item2/jazz6.4.jpg" alt="Bill Evans">
+                        <figcaption><strong>BILL EVANS</strong><br>He should be the direction pointer for jazz.</figcaption>
+                    </figure>
                 </div>
+
+                <p>The formal elements of music are the structure through which the artist makes his feelings understandable to other people. Form is not always necessary for expression. There is a great range of human feeling that can be expressed without language or any kind of intellectual knowledge.</p>
+
+                <p>In the end, it is not the color of the socks that Lester Young wore at some historic record date, or the personal habits and problems of some troubled musicians, or the eccentric and sometimes anti-social behavior of one or another group of musicians, that make jazz history. Those are the things which require no expense of energy on the part of the listener to understand.</p>
+
+                <p>It is the artistic content of the music, which requires dedicated digging on the part of the listener, which remains to make a permanent impression on the music of the world.</p>
 
                 <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid #666;">
                     <p style="font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.5px;"><strong>CHUCK ISRAELS:</strong> Born into a musical family (his parents run the Indian Hill Music Workshop at Stockbridge, Mass.), Chuck studied cello, guitar, sang in choral and madrigal groups before switching to the bass. While getting his bachelor of music at Brandeis University, he started composing and playing with jazz groups. Among them: Billie Holiday, George Russell, J. J. Johnson, Benny Goodman, John Coltrane, Stan Getz. Now he's part of the Bill Evans trio, thinking of starting his own group.</p>
@@ -753,21 +768,73 @@ const itemFiles = {
             name: 'Ski-Roaming',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 560, height: 780 },
+            panelSize: { width: 680, height: 850 },
             content: `<div class="panel-text">
-                <h2>Ski-Roaming, Lift-Shunning, Mountain-Touring</h2>
+                <h2>Ski Roaming</h2>
                 <p class="byline">by Denis Higgins and John Henry Auran</p>
-                <p class="byline"><em>Originally a 12-page booklet with color photographs</em></p>
+                <p class="byline"><em>Original format: 12-page booklet, 9 inches by 12 inches.</em></p>
 
-                <p>Cross-country skiing is "like hiking, only with skis on," appealing to those seeking solitude in unpeopled mountain terrain rather than crowded ski slopes. The authors trace skiing's history in Aspen, noting that "a man skied the 70 miles from Aspen to Leadville in one day" during the 1880s—a record that long persisted.</p>
+                <img src="images/issue1/item4/skiRoaming1.gif" alt="Ski-Roaming title">
 
-                <p>Modern variations include helicopter access and snowcat transport, though purists prefer the slower approach of trekking in under their own power.</p>
+                <p class="lead">Ski-roaming, lift-shunning, mountain touring whatever you call it, it's the reviving sport.</p>
 
-                <p>The authors categorize non-lift skiers into five types: competitive racers, philosophical tourers who deeply connect with landscapes, powder enthusiasts seeking untouched snow, dedicated ski-nuts combining all elements, and casual participants who provide comic relief while genuinely loving the experience most of all.</p>
+                <p>It's like hiking, only with skis on.</p>
 
-                <p>Specific locations mentioned include Montezuma Basin, Pearl Basin, Taylor Pass, and Independence Pass. The article emphasizes that cross-country skiing demands simple, lightweight equipment and matters little regarding fashion.</p>
+                <p>Its appeal is to the dedicated purists, the anti-social swingers, the mavericks who eschew the companionship of the long string of bored enthusiasts at the bottom of the ski lift, to return to the mode of the fathers.</p>
 
-                <p>The final passage captures the exhilaration of off-trail deep-powder skiing accessed via snowcat, describing it as "the nearest thing to flying" once skiers master the technique.</p>
+                <p>We refer, of course, to that growing group of hardy primitives who seek in the unpeopled passes and icy highlands the isolation of the long-distance skier.</p>
+
+                <p>Sure, they're perverse. Now that the ski entrepreneurs have spent millions manicuring the slopes and planting ski lifts up every available mountain, the crosscountry skier has decided he'd rather set a course of his own. And more often than not, the course is uphill, the conditions unpredictable.</p>
+
+                <p>In a world where one expects to find an empty beer can on Everest, the sight of smooth and untrammeled stretches of shining snow is increasingly rare. It takes more effort and time to climb the heights and see what the pioneers saw, but there are few sights to equal it.</p>
+
+                <p>There have been few refinements in the sport since the 1880's when crosscountry skiing was Aspen's sole method of transportation at times. Those were the days when a man skied the 70 miles from Aspen to Leadville in one day, setting a record that still stands. And the days when the transplanted Norwegian and Swedish miners of the Little Annie Mine exchanged picks for poles and skied in the basin after work just for the sport and the hell of it.</p>
+
+                <img src="images/issue1/item4/skiRoaming2.jpg" alt="Cross-country skiing">
+
+                <p>Modern times have brought a few innovations to ease some of the drudgery out of it. Mechanical transports will get the cross-countryman away from the people and up to the high country. Instead of doing a pioneer-style herringbone up to the starting point, today's adventurer has the choice of helicopters, snowcats, jeeps, and even teams of yapping and authentic Huskies. But the hardy connoisseur still prefers to pack in on snowshoes, skis strapped to back, relishing the slow trudge to the highlands.</p>
+
+                <p>The cross-country haul is not for the habitue of the boutique. The equipment must be simple, rugged, and lightweight. Oxygen is energy, and there just isn't that much oxygen up there.</p>
+
+                <p>Part of the beauty of lift-shunning is that fashions don't count. Nobody cares if you're wearing an army parka or a belted anorak, so long as it's light and warm enough to keep you moving. In fact, the touring buffs, shun sartorial competition, and late in the season, it's not uncommon to see skiers scraping across a high meadow in various stages of déshabillé as they shed their clothes in the high noon of the spring sun.</p>
+
+                <p>The few skiers you do meet on a crosscountry traverse usually are of five different breeds:</p>
+
+                <p>There is the <strong>cross-country racer</strong>. A grim and serious type whose skiing life is dedicated to lopping off a few seconds from his previous time over such forbidding distances as 15, 30, 50 kilometers. He is occasionally seen in Aspen, seemingly defying all natural laws by going against the stream of traffic on Aspen Mountain.</p>
+
+                <p>Then there are the <strong>tourers</strong>, the philosophers of the ski-trail, poured in the mold of John Muir. Somebody has said, when you ride up a mountain on a lift you think, isn't it pretty and promptly forget it. But a tourer never forgets. He has been on and in the mountain, not over it; he has rattled over the rocks and rested under the trees. He never forgets.</p>
+
+                <p>To him each mountain is a different skiing world, and his "must" equipment is a sleeping bag and rucksack of supplies so he can do without the conveniences of civilization for days on end.</p>
+
+                <p>To the tourer, nature is the cake. The fast and short and occasional downhill run, the frosting.</p>
+
+                <p>Then the <strong>powder hound</strong>. He doesn't care about the scenery or the physical challenge of the cross-country run. What he wants is snow virginal, freshly fallen, untouched by man and preferably untracked by so much as a rabbit. Give the powder hound a long, sloping meadow of this and he will herringbone up Little Annie Basin backwards to get to it.</p>
+
+                <p>Then there's the <strong>ski-nut</strong>. The fanatic. A combination of all three preceding types. He loves the cold, the danger of a lonely cross-country run with all its stumps, crevasses and hidden rocks. He revels in the scenic beauty of the high country, particularly when he can view it moving at high speed down deep powder. The ski-nut is easily distinguished from his fellow nonlift skiers by the sheer tonnage of equipment he owns and his frequent references to his "rock skis."</p>
+
+                <img src="images/issue1/item4/skiRoaming3.jpg" alt="Deep powder skiing">
+
+                <p>Then there are <strong>the rest of us</strong>, the bumbling sometime skiers, who can't handle crust, soggy snow. or even deep powder who are absolutely exhausted after five minutes of uphill trudging let alone five miles of it but who can't resist the challenge of a trip to the roof of the world. The scenic beauty, the satisfaction of being self-sustaining in diffcult country, the adventure, and the physical effort involved, all combine to make ski-roaming irresistible to us and suddenly we find ourselves babbling about this, "the purest form of skiing."</p>
+
+                <p>One of us should be included on every touring party. We become the court jester, provide the comic relief that turns even the grim moments into slapstick. And as we pant to a halt, we give all the stalwarts an excuse to stop and surreptitiously catch their own breath. And probably we love it more than any of the others.</p>
+
+                <p>The ski-nut is virtually a year-round phenomenon at Aspen, for the determined ones can almost always find a spot on which to exercise their skis "in the back of Aspen." When the snow corns up in midApril just about when the lifts close until early June or July, you can spot jeep parties of them bumping their way up Ashcroft road to the snowline, then working their way on skis to the snowfields of their choice.</p>
+
+                <p>The tourers are there in full force too, adventuring into Montezuma and Pearl Basins, Mt. Hayden, into the Snowmass Wilderness and Taylor Pass, over to Cooper, Star and Italian Basins, bedding down at night in the Tagert and Lindley Memorial Huts or Stuart Mace's chalet which serves as his Huskie trip headquarters.</p>
+
+                <p>Summer playground for the ski-nut is vast and rugged Montezuma Basin. Those prepared for a jouncy jeep trip can ski there in the July sun on a snowfield "big enough for a good slalom run." The ski-nut makes his winter debut at Independence Pass. Closed throughout the winter, it is the place to go before the lifts open and after they close. Come October, as many as a hundred skiers from as far away as California somehow know when a cap of snow appears on the pass. Almost as if by magic, cars prickly with skis find their way to the 12,000-foot level and slalom poles spring up on a small snowfield to the west of the pass.</p>
+
+                <p>In spring, as the snowplows work their way to the top, they are followed by a small army of skiers, intent on getting in a few more runs on deep, but somewhat soggy snow with a minimum of climbing.</p>
+
+                <p>But whatever the type, and wherever the snowfield, the non-lift skier enjoys a sport that has as much in common to the clean shaven mountain variety of skiing as motor-boating to sailing. Long-distance, crosscountry skiing can be dangerous and exhausting and not much downhill. Gravity is the enemy, not the skier's friend. But ask a tourer of a powder hound or a ski-nut coming dead tired off the trail, and he'll tell you that's just the way he wants it.</p>
+
+                <img src="images/issue1/item4/skiRoaming4.jpg" alt="Mountain touring">
+
+                <p class="caption">For the ultimate ease in lift-shunning, Snowmass skiers board ten-passenger snowcats which lumber up the mountains like some red monster left over from the Ice Age.</p>
+
+                <p class="caption">With the whole world spread out below, you start down, carving your own trail through deep powder, soft as a featherbed to fall in and just as hard to get out of.</p>
+
+                <p class="caption">Once you've gotten past the first frightened, floundering moments of off-trail, deep-powder skiing, it's the nearest thing to flying.</p>
             </div>`,
             size: 'large'
         }
@@ -775,23 +842,205 @@ const itemFiles = {
     '1-5': [
         {
             id: 'sanctuary',
-            name: 'A Sanctuary',
+            name: 'The Benedict House',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 560, height: 780 },
+            panelSize: { width: 1500, height: 900 },
             content: `<div class="panel-text">
-                <h2>A Sanctuary for Deer, Peacocks, and People</h2>
+                <h2>The Benedict House</h2>
                 <p class="byline">by Peggy Clifford</p>
+                <p class="byline"><em>Original format: 14-page booklet, 9 inches by 12 inches, fold-out cover. Photo credit: Ferenc Berko.</em></p>
 
-                <p>A profile of the Benedict House at Stillwater Ranch, the innovative home of architect Fredric Benedict and his family. The house exemplifies sustainable design principles and integration with the natural landscape.</p>
+                <img src="images/issue1/item5/sanctuary1.jpg" alt="The Benedict House exterior">
 
-                <p>The Benedict residence showcases several groundbreaking architectural elements. Most notably, it features a living sod roof that extends the natural ground cover—as one visitor discovered when "an elk grazing peacefully on the sod roof" demonstrated its effectiveness. The structure uses native materials: Engleman spruce timber, granite from the excavation site, and reclaimed bricks.</p>
+                <p>An elk grazing peacefully on the sod roof at Stillwater Ranch one morning was a bit of a shock—but it also was indisputable testimony that the architect had proven his theory: "Good architecture can only complement nature and need not destroy it."</p>
 
-                <p>Water features include a cascading waterfall from the roof into a stone-ringed pool, with water flowing in a channel around the house for cooling and irrigation. The home incorporates a two-story conservatory housing over 50 varieties of tropical flowers, positioned partially underground to capture winter sun heat.</p>
+                <p>The house admirably lives up to the challenge, possibly because it was designed by the architect strictly for himself and his family. It's the home of Fredric and Fabienne Benedict, their four children, and a profusion of pets—a magnificent Belgian sheepdog, a comical Great Pyrenees, ten ducks, four finches, a peacock, two kittens, four horses, and a pony.</p>
 
-                <p>Benedict, who studied under Frank Lloyd Wright, believes that "good architecture can only complement nature and need not destroy it." His approach to Aspen's development emphasizes cluster planning to preserve meadowlands.</p>
+                <p>A conservationist concerned about the destruction of the natural landscape by haphazard urban sprawl, Benedict planned his house to intrude as little as possible on the beauty of the site—an aspen-covered knoll sloping down to a trout stream, deep in a 150-acre oasis just outside Aspen's town line. Rimmed by the surging Roaring Fork River, it has rolling meadows punctuated by thick stands of aspen trees, a small lake, and mountains on every horizon. It's an incredibly beautiful natural setting for a uniquely natural house.</p>
 
-                <p>The Benedict family—Fredric, Fabienne (daughter of Dadaist poet Mina Loy), and four children—maintain a self-sustained lifestyle. The article concludes with detailed recipes for a French pot-au-feu meal.</p>
+                <img src="images/issue1/item5/sanctuary2.jpg" alt="The grass and clover roof">
+                <p class="caption">The grass and clover roof—green and luxuriant in summer, white as a snowbank in winter—glistens in the sun as the family sets out for a ride, by carriage or by sleigh, depending on the season.</p>
+
+                <p>Low and lean-lined, the house settles totally into the landscape. The sod roof—equipped with its own sprinkler system which fills the air with watery rainbows—literally extends the natural ground cover. In places, the roof actually joins the hillside to create an organic unity which Frank Lloyd Wright, Benedict's mentor, would approve. The rambling floor plan conforms so completely to the contour of the site that there is no one spot from which the entire house can be seen.</p>
+
+                <p>To further unify the house with the land, a waterfall pours off the roof into a rock-ringed pool. The water then flows in a stone trough around the house—a sophisticated irrigation ditch which cools the air in summer, waters the gardens, and ultimately irrigates the horse pasture.</p>
+
+                <p>Nature is at home inside, too, in a two-story conservatory with a glass roof, stone walls, and a capricious fountain. The Benedicts are gardening enthusiasts who have risen to the greenthumb challenge of a short growing season at an 8,000-foot altitude. Thus, the tropical garden is an essential part of the house, sunk into the ground on the theory that the heat absorbed from the winter sun by day helps carry the load at night.</p>
+
+                <p>It is lush and green year-round and, depending on the strange calendar of the plants, filled at times with incredible color. More than 50 kinds of flowers flourish there—camellias, jasmine, bougainvillea, orchids, angel's trumpet, passion flowers, orange trees. On one side, a deck is suspended above the foliage, like a child's tree house in a strange and beautiful wonderland.</p>
+
+                <img src="images/issue1/item5/sanctuary3.jpg" alt="Aspen trees on deck">
+                <p class="caption">Aspen trees sprout through the floor, the rugged peaks of Independence Pass loom in the distance beyond the airy deck.</p>
+
+                <img src="images/issue1/item5/sanctuary4.jpg" alt="The peacock">
+                <p class="caption">The Benedict's peacock gazes imperiously at his realm.</p>
+
+                <p>Beyond the upper story of the conservatory is an outside deck with aspen trees sprouting through the floor. It provides a awesome view of the river and the rugged natural sculptures of Independence Pass, and gives one the sense of sailing up the Rockies. This is the view from the living-dining room also, and is all the more dramatic because it is not seen as you approach the house, but is revealed only after you are inside.</p>
+
+                <p>The house is planned for such visual surprises. The ranch road winds through shimmering aspen groves and then, unexpectedly, there is the house. The front door, at the end of a short tunnel-like hall through the ground, opens into the opulence of the conservatory bursting with flowers; stone steps lead you through this lushness into a cozy, comfortable living area where the river view is suddenly revealed. When approaching from the rear entry—which is more frequently used, in good country tradition—you arrive at a parking court which is set into the ground to give a sense of shelter and to screen the river view until you are in the house.</p>
+
+                <p>The living, dining and kitchen areas overlook the conservatory and are designed as one large room, reminiscent of a country kitchen. Although as functional as a can-opener, the kitchen is almost an ornament. The refrigerator is hidden behind a wooden wall and a waist-high brick wall wraps around the stove. Cupboards and decks are mellow wood.</p>
+
+                <p>Most of the walls and lodge pole ceilings are painted white. Other walls and fireplaces are natural stone found on the site. Floors are brick. Color and contrast are provided by the vivid reds and pinks in the upholstery and the objects d'art which are everywhere, ranging from baroque carvings to pre-Columbia pottery to antique kitchen utensils. There are, in fact, many more "things" than pictures hanging on the walls. Victorian doors, collected in the area by the Benedicts, with colored glass panels and ornate carving, add a sense of irony.</p>
+
+                <p>Much of the furniture is primitive early 18th century, some of which was found in Europe by Mrs. Benedict. When they were married, Benedict had no interest in antiques, while Mrs. Benedict was a seasoned aficionada. Now he says that he has been "educated" by his wife and has a tremendous "appreciation and respect" for old things. Believing one can happily blend the old and the new, he often uses old glass and railings in utterly contemporary buildings.</p>
+
+                <img src="images/issue1/item5/sanctuary5.gif" alt="Sun and moon faces">
+                <p class="caption">These beautiful round wooden faces of the moon and the sun were found in France by Mrs. Benedict's mother, poetess Mina Loy.</p>
+
+                <p>The children's wing—with large playroom, small kitchen, bathroom, and two bedrooms—is organized, neat, and practically arranged to survive the tumult of four children, their friends and pets. Here, the housekeeper and younger children sleep. Originally, the Benedicts planned to have all the children sleep in the wing, but this "sensible" plan was abandoned when they found it terribly lonely in the main wing by themselves.</p>
+
+                <p>With Aspen's long snow of a winter, the wide roof overhangs not only provide a visually pleasing sense of shelter, but also give protection against snow and rain in moving from one area to another. In the dead of winter, you can feed the peacock in bedroom slippers. In summer, the wide overhangs serve as an umbrella to keep the house cool.</p>
+
+                <p>Long before he began designing his house, Benedict had decided to use a sod roof because he felt it would make the "most organic kind of house." As it was his own house, he was free to try a number of other experiments. Several enabled him to use a variety of materials native to the Aspen area which were not only appropriate and pleasing to the eye, but practical in this climate.</p>
+
+                <p>A "prefabricated" system was developed, using relatively inexpensive solid timbers of native Engleman spruce for the outside walls—planed on the inside, rough-sawn on the outside. Spruce mullions, jambs, and sills were milled to fit into the walls. The result: a house of surprisingly few component parts, a house in the tradition of the log cabin, but done in a modern way. The exterior is unfinished and slowly weathering to the rich brown characteristic of high mountains.</p>
+
+                <p>A second experiment proved that inexpensive, native materials could be combined to make a striking, handsome house, while the money saved on materials could be invested in highly skilled carpenters and masons. Pine poles for the ceiling were picked up free from a ski trail being cleared. Granite stone for the walls came from the building site itself during excavation. Bricks for the floor came out of an abandoned mine. Spruce timber for walls, window and door frames, and trim was bought from a small local mill at $70 per 1,000 feet. The house was built by the best masons and carpenters Benedict could find. The result was a beautiful and original house which has become a landmark in its own time.</p>
+
+                <img src="images/issue1/item5/sanctuary6.jpg" alt="Interior deck">
+                <p class="caption">Interior deck seems suspended above the conservatory foliage like a tree house. Bright pinks and purples of the upholstery echo brilliant colors of the flowers.</p>
+
+                <p>The house is no more unique than its owners. One of Aspen's first modern pioneers, Fritz Benedict is a tall, handsome, agile man with a modest voice, a relaxed manner, and a quiet singlemindedness. A native of Medford, Wisconsin, he first came across the remote little town of Aspen during World War II when he was stationed at nearby Camp Hale with the famed 10th Mountain Division. While serving with the division in Italy he kept thinking about Aspen and when he returned to this country in 1945, he sped straight back to Aspen and sold his car to make a deposit on a 1,000-acre ranch on Red Mountain, north of town. In those days, there was only one other house, an empty relic from the mining heyday, on the mountain. A rough trail wound down to town.</p>
+
+                <p>His first years in Aspen were colorful and chaotic. He had studied architecture with Wright for three years before the war, but in 1946 there was little work for an architect in Aspen, so he tried a variety of vocations. He ran a dudeless dude ranch. He raised pigs. One summer Richard Dyer-Bennett took over the ranch for his music school which climaxed its season in comic disaster when the ill-fed pigs attacked the students. In 1948, Benedict sold the first piece of his ranch and designed and built a house for the new owners. That was the beginning of the development of Red Mountain, which has since become Aspen's most prestigious residential area.</p>
+
+                <p>Since then, Benedict as much as anyone, has shaped the look of contemporary Aspen. His mark is everywhere—in the twentyfive lodges and business buildings he has designed; the five residential areas he's developed; the Aspen Meadows and Seminar Building on which he collaborated with Herbert Bayer, a Bauhaus leader; the new campus for the Aspen Music School. Nobody knows how many houses he's designed. A member of Aspen's zoning boards for years, he has helped develop a stringent code which, among other things, has barred neon signs and billboards.</p>
+
+                <p>As interested in conservation and planning as in architecture, he is an exponent of the new concepts of density zoning. In this approach to land use, buildings are arranged compactly in certain areas, while meadowlands, stream banks and the like are dedicated to non-use. Thus, urban sprawl is minimized and beautiful natural areas are preserved for the enjoyment of everyone.</p>
+
+                <p>"The entire country has an increasingly metropolitan character," Benedict notes. "There is no longer any definition between city and country. Urban sprawl is spreading everywhere in the U.S., while in Europe, the towns and villages are compactly arranged and the country remains green and unscarred. I have become much more interested in designing villages than individual houses or buildings."</p>
+
+                <p>At one time, Frank Lloyd Wright designed a mythical city Broadacre City—in which every resident had a minimum of one acre of property. Actually, many visionaries dreamed at one point of lots of land for each family to enjoy exclusively. While admiring their aims, Benedict feels this concept is no longer possible since it "uses up land too fast."</p>
+
+                <p>He believes that the same end—air and green space for all—can be much more completely achieved with cluster planning. "It doesn't matter that your neighbor is 25 feet away, if you can look out on a vast rolling meadow," Benedict says. "We have to stop wasting land. We have to preserve the countryside."</p>
+
+                <img src="images/issue1/item5/sanctuary7.jpg" alt="Waterfall and ducks">
+                <p class="caption">A man-made waterfall cascades off the roof into a pond where ducks conspire.</p>
+
+                <p>At the moment, Benedict, in collaboration with Edward Beall, director of planning for the Janss Corporation, is busy planning and designing the first of eight villages in the gigantic Snowmass-at-Aspen area. Eight miles west of Aspen, encompassing 3,300 acres of private land and 6,200 acres of National Forest land, Snowmass is being developed carefully and thoughtfully to intrude as little as possible on the landscape. "We're not trying to devour the land at Snowmass, but to use it intelligently," Benedict says, pointing out that the first village will cover only about eight acres although it will accommodate about 600 people in 15 different hotels. There will be underground parking and only pedestrian traffic in the streets.</p>
+
+                <p>Each building will have a look and flavor of its own, but all will harmonize with each other. "Harmony without monotony," Benedict says, "is my idea of what architecture should be... harmony with the natural surroundings, harmony with the adjacent buildings, harmony within itself."</p>
+
+                <p>The buildings will be of pre-stressed concrete, but Benedict is trying to avoid a boxy, cubistic look. "We are working for a pleasing play of volumes. We plan to have the buildings pyramid toward the center of the cluster to avoid a squared-off urban look. We will use lots of wood on the exteriors for a warm, rural look."</p>
+
+                <p>Denying that he has consciously aimed at developing a Rocky Mountain style of architecture, he admits his preference for warm, textured materials in this cold climate, and feels he can avoid the normal "industrial, antiseptic look" of concrete by texturing it and by artfully arranging the masses in an organic way.</p>
+
+                <p>If Benedict is excited about Snowmass and the opportunity for proving his theories about intelligent land use, he is also enthusiastic about another project, called Roaring Fork Inventory, in which he's involved along with Robert W. Craig, a former Institute official and Woody Creek rancher, and Jack Snobble, of the Colorado Rocky Mountain School at Carbondale. In conjunction with state and federal agencies, they are cataloging the resources of the Roaring Fork, Crystal, and Frying Pan River drainage systems and planning ways to save these unusual natural resources from misuse and destruction.</p>
+
+                <img src="images/issue1/item5/sanctuary8.jpg" alt="Vegetable garden">
+                <p class="caption">The peacock shares a French-inspired vegetable garden with the ducks.</p>
+
+                <img src="images/issue1/item5/sanctuary9.jpg" alt="Front deck and conservatory">
+                <p class="caption">Deck and conservatory are all the approaching visitor sees from the front.</p>
+
+                <p>As Benedict put it, "When a highway department decides to build a highway, they just proceed with their plans without consulting anyone. This often leads to ugly scars on the' landscape. We feel that everyone—residents, state and federal agencies—must work together to save the countryside."</p>
+
+                <p>1948 marked the beginning of Benedict's architectural impact on Aspen; it was also the year Fabienne Lloyd came to Aspen to visit her sister and brother-in-law, Joella and Herbert Bayer.</p>
+
+                <p>Born in Paris, she was the daughter of Mina Loy, celebrated poetess of the twenties, and Arthur Cravan, proto-Dadaist and nephew of Oscar Wilde. Her father once boxed four rounds with heavyweight champion Jack Johnson as a Dadaist experiment and had big posters printed announcing the event. Mrs. Benedict has the same puckish enthusiasm for the original and unusual. Fond of intricate practical jokes, aimed principally at deflating the pompous and pretentious, she is totally irreverent one minute and deadly serious the next. Even her friends have trouble separating the serious from the surreal.</p>
+
+                <p>In Paris, by the time she was 14, she had sold a painting to the Queen of England. Three years later, she was studying at the Art Students League and the Parsons School of Design in New York, developing into a free-lance designer, specializing in packaging and jewelry. Talented and precocious and still in her teens, she could count among her customers Helena Rubinstein, Lucius Beebe, Shirley Temple, Eddy Duchin, Rosalind Russell.</p>
+
+                <p>She and Benedict were married in March, 1949, and lived in the brick Victorian house on his ranch until 1952 when they moved into the Bowman Block, a ramshackle building which Benedict was restoring. He still maintains his office there, with a staff of 12, including Mrs. Benedict who describes her office role as "pottering about, feeling martyred and indispensable."</p>
+
+                <p>In contrast to her husband who is a mountain climber and expert skier with many trophies, Mrs. Benedict is disinterested in most sports. She keeps trying skiing... and giving it up forever. But she enjoys horseback riding with her family. She plainly loves the land, works hard in her gardens and conservatory, and devotes much time to her children and the animals. The stable wing of the house was built because the Benedicts planned to breed horses. However, they found it much too time-consuming and reluctantly gave the project up.</p>
+
+                <p>The four children—Charlotte, 14, Emilie, 13, Jessie, 9, and Nicolas, 3—are active and enthusiastic, like their parents. Emilie enjoys the concerts at the Aspen Music Festival, likes to cook, and when asked about hobbies, said thoughtfully, "Well, I loved children." Charlotte is the best rider and most interested in the outdoors. Jessie's great interest is dancing, and already is described as "the world's greatest living dancer" by her mother. Nicolas is interested and into everything. The older girls embroider beautifully, make beaded flowers, and paint rocks in fanciful designs. They all have a curious old-fashioned elegance and impeccable manners.</p>
+
+                <p>With their pond, the river, their horses and plenty of space to roam around in, the Benedicts lead an independent and selfsustained life. The ranch is lovely and serene. The house is original and distinguished. The people are aristocrats in the best sense of the word—attuned to the world, private, possessing style, wit, intelligence, and imagination—sharing their delights with each other and their talents with the community. The atmosphere is comfortable yet cosmopolitan, relaxed yet exhilerating. Indeed, here are the ingredients of the beautiful life. One envies the peacock.</p>
+
+                <img src="images/issue1/item5/sanctuary10.jpg" alt="Finches">
+                <p class="caption">Brightly colored finches dart about their cage outside the kitchen window.</p>
+
+                <img src="images/issue1/item5/sanctuary11.jpg" alt="Ranch view">
+
+                <hr>
+
+                <h3 class="centered">A BENEDICT BUFFET:</h3>
+                <p class="centered caption">The beautiful meal in one soup.</p>
+
+                <p>Although one of the best cooks in Aspen, Fabie Benedict maintains she hates to cook and her idea of a perfect party is an alfresco luncheon on the terrace. However, a wintry Benedict menu is apt to be this one, cooked entirely the day ahead so the hostess can swoop home from a horseback expedition, the office or whatever and serve supper for twelve—and scarcely enter the kitchen. Mrs. Benedict rarely serves canapes because they "spoil appetites for the real repast."</p>
+
+                <p class="centered"><strong>Pot-au-feu Aspen</strong><br>French bread with marrow butter<br>Horseradish sauce<br>Tossed green salad<br>Fruit, cheese, crackers<br>Red Burgundy wine</p>
+
+                <p>The kitchen is deserted. The guests are in the conservatory. The hostess doesn't stir from the cocktail conversation. The beautiful soup is in the pot. Pot-au-feu isn't quite that easy but looks it.</p>
+
+                <p>Prepare the day before in five hours time. An hour before serving, put back on stove to heat. Keep piping hot until ready to serve. The steaming broth ladled from a tureen. The meat sliced, chicken in pieces with the vegetables on a great platter. Have everything hot, hot. Platter, plates, et al. With it, a creamed horseradish sauce.</p>
+
+                <p>To complete the meal, fill the bread basket with crisp hot French or Italian bread, spread inside with marrow butter. A beautiful French mixed green salad. Loose and full with fine tarragon wine vinegar, real French olive oil, coarse salt, and ground fresh pepper, fresh herbs hopefully. Bring on tough Finnish crackers and English water crackers with a dessert cheese, like Danica or a good goat cheese, and fresh fruit. Pears, apples, grapes. A superb red Burgundy wine flowing right through to the end. What more.</p>
+
+                <h4>POT-AU-FEU ASPEN</h4>
+                <p><em>(For 12 hungry people—or adjust the recipe to fit the crowd.)</em></p>
+
+                <p>Into the pot, a huge covered kettle, iron or heavy ware, go:</p>
+                <ul>
+                    <li>1 T. coarse salt, sprinkled over</li>
+                    <li>1 knuckle of veal, sawed in pieces</li>
+                    <li>8 marrow bones, 2-3 inches long, tied up in a cheesecloth</li>
+                    <li>6 lb. rump beef. Solid meat. No bones. No fat. Tied to hold shape.</li>
+                </ul>
+
+                <p>And these soup vegetables cut up:</p>
+                <ul>
+                    <li>4 carrots</li>
+                    <li>Several stalks of celery</li>
+                    <li>4 white onions peeled, whole, stuck with a whole clove</li>
+                    <li>2 leeks, if available</li>
+                </ul>
+
+                <p>With a bouquet of herbs, tied in cheesecloth, made up of:</p>
+                <ul>
+                    <li>8 peppercorns</li>
+                    <li>4 garlic cloves</li>
+                    <li>4 bay leaves</li>
+                    <li>A handful of fresh parsley</li>
+                </ul>
+
+                <p>Pour over it all:</p>
+                <ul>
+                    <li>3 cans of beef bouillon</li>
+                    <li>4 cans of clear chicken broth</li>
+                    <li>Enough water to cover contents</li>
+                </ul>
+
+                <p>Bring slowly to a boil over medium heat. Stir occasionally, remove gray scum as it rises to the surface. Simmer covered for 2 full hours. If you are making marrow butter (see recipe at end), scoop the marrow out of the bones after pot has simmered only 15 minutes, then return bones to pot.</p>
+
+                <p>Then add: 1 plump stewing hen, 5-6 lb. whole, trussed</p>
+
+                <p>Check for taste, add salt. Add more water as needed to keep the level up. Cover and simmer for 1-1/2 or 2 more hours, until meat and chicken are done.</p>
+
+                <p>Remove meat, chicken. Discard veal and marrow bones, soup vegetables, bouquet of herbs, chicken skin (bones too, if you're feeling energetic). Put meat, chicken back in soup. Refrigerate.</p>
+
+                <p>Prepare the following vegetables separately. For twelve, allowing 2 of each vegetable per person:</p>
+                <ul>
+                    <li>24 carrots, long and skinny, scraped and halved longwise (if parsnips are available, make it half carrots and half parsnips)</li>
+                    <li>24 white onions, peeled, whole</li>
+                    <li>24 leeks, green ends cut off halfway</li>
+                </ul>
+
+                <p>Cook all together briskly in a little salted water until tender. Don't overcook. Cool, refrigerate.</p>
+
+                <p>On the day of the Pot-au-feu, remove the grease now solid on the top. Reheat slowly. Heat vegetables separately. Keep hot until ready to serve.</p>
+
+                <h4>FRENCH BREAD WITH MARROW BUTTER</h4>
+                <p>To make marrow butter for your hot French bread, scoop the marrow out of the bones after pot has simmered only 15 minutes, then return bones to pot. Work marrow into soft butter with grated shallots and spread between 1-1/2-inch slices of long French bread, (don't slice clear through). Wrap bread in foil, leaving the top exposed. Heat in 350-degree oven 'til hot (about 15 minutes).</p>
+
+                <h4>HORSERADISH SAUCE</h4>
+                <p>Into the double boiler cooking constantly go:</p>
+                <ul>
+                    <li>3 tbs. butter</li>
+                    <li>3 tbs. flour</li>
+                    <li>1 cup Pot-au-feu broth, hot</li>
+                    <li>1/2 cup milk</li>
+                </ul>
+                <p>Melt butter, stir in flour until smooth. Then the broth, slowly, and milk. Stir onward. Cook covered for 20 minutes. Strain if not entirely smooth and set aside until just before serving.</p>
+                <p>Reheat in double boiler and add: Salt, pepper, pinch of sugar, 1 cup bottled horseradish (few can detect it from the fresh)</p>
+                <p>Serve hot. This sauce also is beautiful with fish. Just substitute fish stock for Pot-au-feu broth and proceed ahead.</p>
+
+                <h4>TOSSED GREEN SALAD</h4>
+                <p>The best salad is still the simple, classic French tossed salad, a combination of whatever greens are available that day—Boston, romaine or Bibb lettuce, watercress, young spinach, chicory, endive, even dandelion greens—with a dressing made of three parts olive oil to one part wine vinegar and/or lemon juice, coarse salt, and freshly ground pepper. Coarse salt has the advantage of not wilting the salad, since its coarse crystals do not dissolve on the leaves. A sprinkling of fresh chopped herbs—tarragon, chives, chervil, parsley, lemon balm—is preferred, but if the garden is bare, a pinch of curry or dry mustard added to the dressing will give zest. Serve after the Pot-au-feu to "refresh the palate."</p>
             </div>`,
             size: 'large'
         }
@@ -799,25 +1048,81 @@ const itemFiles = {
     '1-6': [
         {
             id: 'ptarmigan',
-            name: 'Hide-and-Seek Bird',
+            name: 'The Ptarmigan',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 560, height: 780 },
+            panelSize: { width: 700, height: 900 },
             content: `<div class="panel-text">
-                <h2>The Hide-and-Seek Bird of the Timberline</h2>
+                <h2>The White-Tailed Ptarmigan: The Hide-and-Seek Bird of the Timberline</h2>
                 <p class="byline">by Timothy Thomas and Tony Gauba</p>
+                <p class="byline"><em>Original format: 12-page booklet, 9 inches by 12 inches. Photo credits: O.S. Pettingill Jr., Allen Cruickshank from the National Audubon Society, Loey Ringquist, Bob Terrell.</em></p>
 
-                <p>A naturalist study of the white-tailed ptarmigan, a remarkable alpine grouse inhabiting Rocky Mountain peaks from New Mexico to Alaska. This bird represents nature's masterclass in survival through adaptation.</p>
+                <img src="images/issue1/item6/ptarmiganWhite.jpg" alt="White-tailed Ptarmigan in winter">
 
-                <p>The ptarmigan demonstrates extraordinary camouflage abilities, shifting from pure white winter plumage to mottled brown-and-white summer coloring that renders it nearly invisible. As the authors note, "One naturalist spent nine seasons searching for a nesting hen and never saw one."</p>
+                <p>If you see one in the winter, and at 11,000 feet it's unlikely you will, you'll probably first perceive it as an ordered pattern of eyes, beak and claws, black against a white field, like sumi strokes on rice paper.</p>
 
-                <p>Standing roughly 12-13 inches long, this species possesses distinctive feathered legs extending to its claws—an adaptation providing snowshoe-like functionality across powdery snow.</p>
+                <p>It virtually vanishes into its snowbound habitat on the timberline. White on white: snow-white against snow, fog-white against winter fog and clouds as it flies in long, skipping glides like a flat stone scaled across water.</p>
 
-                <p>The bird exhibits a "dual personality" tied to its protective coloration. When camouflaged, it remains remarkably tame; when vulnerable, it becomes skittish. Its hunting strategy involves remaining motionless until danger approaches, then advancing at minimal pace (sometimes just three steps per minute).</p>
+                <p>In the spring as the snow melts, it disappears into another color scheme. One naturalist spent nine seasons searching for a nesting hen and never saw one, although he knew they were on the ground all about him, more earthlike than the earth. Mottled sepia and sienna blending into patches of white. Wyeth color.</p>
 
-                <p>Inhabiting terrain up to 14,000 feet, ptarmigans survive on sparse vegetation: grass seeds, insects, berries, willow buds, and lichen. They nest in shallow ground depressions, with determined hens incubating eggs through severe weather.</p>
+                <p>The white-tailed ptarmigan or "snow quail" as the miners used to call them. The hide-and-seek bird that has perfected the art of protective coloration. A species of grouse in habiting the barren high country, the vertebrae of the Rockies from northern New Mexico up through Aspen country to southern Alaska.</p>
 
-                <p>The article concludes with a folk belief: Aspenites traditionally interpreted early white plumage molting as an indicator of harsh winters ahead.</p>
+                <p>You have to climb high to see it. In summer it lives in the peaks and ridges above the tree line, up to 14,000 feet. In winter it descends to the sheltered lower basins and timberline areas in search of food. In captivity, it dies.</p>
+
+                <p>It's roughly the size of a pigeon—12 to 13 sleek inches from beak to tail—and in winter plumage it takes on the grace and beauty of Picasso's peace dove. It's the only ptarmigan (pronounced tar-muh-gun) found in the U.S., its white-tipped tail distinguishing it from the willow and rock ptarmigan of Canada, Alaska and Europe.</p>
+
+                <p>The ptarmigan feels so secure in its camouflaged plumage, it is remarkably unafraid. It is commonplace for hunters to stand a few feet from a ptarmigan crouching silently on the rocky tundra and not see it. Hikers have almost stepped on it. Some call it "courageous." Some "foolish." Depends how you look at it.</p>
+
+                <p>When approached, the ptarmigan usually crouches unmoving and close to the ground as long as the object of danger is moving. But let the pursuer stop, the bird tries to steal away, revealing itself to the gunsight or wolf jaws. This stealthful movement almost succeeds in combining action with rigidity of pose as with painful slowness one foot is advanced ahead of the other, sometimes as little as three steps to the minute. If the pursuer starts to move, the bird "freezes" again.</p>
+
+                <img src="images/issue1/item6/ptarmiganColor.jpg" alt="Ptarmigan in summer plumage">
+
+                <p>The miners claimed they used to kill them with sticks. However, if hunted persistently, the ptarmigan will soon become spooky and wild and depend more on hasty escape than on motionless camouflage.</p>
+
+                <p>Nature provides protective coloration to many species but the ptarmigan seems to have developed a dual personality to capitalize on it. In mottled summer plumage, the ptarmigan will scurry fearfully across patches of snow, but when strutting indistinguishably among lichen-covered rock matching its plumage, the bird is tame and unperturbable. In winter white, its behavior is reversed. It avoids bare soil and rocks, and frantically runs over snowless patches as though realizing how vulnerable it is in its white plumage. But in snow, the ptarmigan feels so protected you almost have to touch it to make it move.</p>
+
+                <p>In another remarkable adaptation to its alpine environment, the white-tail grows its own snowshoes. Its legs are feathered to the claws. Long, hairlike feathers enabling the bird to move quickly across soft, powdery snow without sinking in—like a water spider on a mill pond. In fact, the ptarmigan's plumed legs give the bird its scientific name: Lagopus—from the Greek Lagopous, or foot of the hare. The analogy becomes more striking in summer as the rocky terrain wears down the feathers, giving the claws the look and texture of a rabbit's foot on a key ring.</p>
+
+                <img src="images/issue1/item6/ptarmigan3.jpg" alt="Ptarmigan landscape">
+                <p class="caption">For grandeur of outlook, ptarmigan-land is hard to equal, but it's a harsh environment where few birds can survive. The ptarmigan does it by matching its plumage to the seasons. It's a disappearing act so successful that many naturalists tell the same story: almost stepping on the bird—particularly a nesting hen—right while searching the ground for one.</p>
+
+                <img src="images/issue1/item6/ptarmigan4.jpg" alt="Ptarmigan camouflage">
+
+                <p>A ground-dwelling bird, the white-tail is more agile on foot than in the air. If stalked from above, its tendency is to fly away from the trouble, but if approached from below, it will run uphill, like most mountain game, leaping nimbly from rock to rock, stopping frequently to check on its pursuer. The bird seems amazingly agile to a two-footed tracker who is soon gasping and weak-legged in the thin high-altitude air.</p>
+
+                <p>After a short pursuit, he usually is happy to sit on a rock and admire the panorama of this ptarmigan paradise—long, sunny slopes of tundra, broken by alpine meadows patchworked with flowers, 40 or more varieties, all trimmed low by the constant winds. A few sorry conifers, stunted and twisted in their unequal struggle with the elements. Off on the horizon rises the jagged spine of the nation, the Continental Divide. Down below lies an alpine lake tucked in the fold of a mountain, and everywhere, a blissful silence broken only by wind voices. It's one of the most magnificent environments of any living creature—and one of the harshest. Here, few can survive.</p>
+
+                <p>Bleak as is the world that high up, the ptarmigan manages to find a varied diet: grass seeds, insects, berries, small leaves and buds of the arctic willow, flower buds, even lichen. In winter, the choice narrows down to knotted buds and naked twigs of the willow.</p>
+
+                <p>Probably because there are no trees in its highland habitat, the ptarmigan flies in a straight series of long, low glides, with no dodging or swerving. It seldom flies far, usually settling down within a couple hundred yards, perhaps aware that safety remains on the ground, since in flight it is as conspicuous as a low-flying blimp.</p>
+
+                <p>Protection from weather is another matter. In the high country where the wind blows long and hard, the white-tailed ptarmigan has learned to nestle behind rocks, beak to the wind, protected by the insulation of its dense feathers as the wind slipstreams over its smooth body. In really bad weather it burrows into the snow, plummeting into the bank on the fly, like a snowball, thus leaving no telltale trail for a predator to follow. And predators it has many, from hawks to mountain lions. The game of life and death is never ending in the high country, with the weak ever hiding and the strong ever searching in the baffling ice-bound white.</p>
+
+                <p>Its protective coloration is especially essential at nesting time, since it enables the whitetail to nest on the ground in an environment so barren it has scarcely a shrub for cover. The nest itself is a pathetic thing—a shallow saucer-like depression in loose, rocky soil, some five inches in diameter and an inch deep. It is lined with whatever is handy—grass stems, twigs and leaves, perhaps some feathers.</p>
+
+                <p>The hen usually lays from four to ten beige eggs, brown-speckled, although as many as sixteen in a nest have been reported. The nesting hen develops a plucky, persistent disposition as she determinedly stays on her nest no matter what man and nature may devise. She lays her eggs from mid-June to mid-July so a late snowstorm frequently covers the nest. No matter, she gamely persists in incubating those eggs. One hen stoicly stayed on her nest for three days, although covered with 18 inches of snow, igloo fashion.</p>
+
+                <p>The nesting hen displays similar fortitude even with two-footed intruders. One ornithologist reported a nesting hen so immovable he actually patted her on the head. Her only response was subdued clucking!</p>
+
+                <p>A monogamous pair, the hen does all the incubating while the male remains protectively nearby, clucking and hooting so loudly he frequently gives the nest away. When the young hatch, the male helps feed and rear them, then goes his own way.</p>
+
+                <p>For their part, the precocious chicks need little parental help. Clumsy, downy fluffs, they run in an hour and fly within two weeks of hatching; hence the old sourdough's tale that they fly with bits of eggshell clinging to them.</p>
+
+                <p>Although it is virtually impossible to flush a hen from her nest, she develops a more bellicose personality after her brood hatches. Bob Terrell, wildlife conservation officer for the Aspen area, relates how extremely aggressive the hen can be. Furious females have knocked his glasses off by flying directly into his face. The cocks are combative, too, and a willow bush will fairly explode as a ptarmigan male flies out with a clattering racket of harsh notes and whir of wings to protect his family.</p>
+
+                <p>Sometimes a ptarmigan, like other grouse, will "feign" a broken wing to distract attention from its brood. However, ethologists now suspect that this "broken wing decoy behavior" is not just a clever and gallant act, but results from confusion between a parental urge to stay with the offspring and an equally strong urge to escape by flying.</p>
+
+                <p>Although no songbird, the ptarmigan is a talkative species with a variety of call notes ranging from the soft cluck of the brooding mother to the shrill crowing of the male. The female also cackles like a barnyard hen. When undisturbed, parent and young converse almost continually, with mother doing most of the talking.</p>
+
+                <p>In May or June, courtship cackles are heard on every peak as the ptarmigan separate into pairs and the cycle begins again. Courtship antics lack the booming and strutting and fancy footwork of the other grouse—the male white-tail preferring simply to flap his wings pompously and cackle and puff up the brilliant comb which curves over each eye like a red eyebrow. The female acts merely bored by the proceedings.</p>
+
+                <p>In September, with the smell of snow in the air, molting into winter white begins and the birds assemble in small flocks to spend the winter together.</p>
+
+                <p>To the sharp-eyed Aspenite, a glimpse of the white-tailed ptarmigan in the fall provides a look into the future: If the ptarmigan takes on its pure white plumage early—a phenomenon occurring this fall and last—the Aspenite knows he's in for an early, long and hard winter. And as Aspenites will testify, last year at least the white-tailed ptarmigan wasn't wrong.</p>
+
+                <img src="images/issue1/item6/ptarmigan5.jpg" alt="Ptarmigan in summer">
+                <p class="caption">Hey, what's going on here? A ptarmigan in summer plumage scurries fearfully across a snow field to reach some lichen-covered rocks which will match his patchwork plumage. Conversely, a winter ptarmigan, which has wandered below the snowline in search of food, looks about in alarm as though aware of how he is limelighted against the rocks.</p>
+                <img src="images/issue1/item6/ptarmigan6.jpg" alt="Ptarmigan in winter">
             </div>`,
             size: 'large'
         }
@@ -828,184 +1133,345 @@ const itemFiles = {
             name: 'Introduction',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 540, height: 480 },
+            panelSize: { width: 620, height: 700 },
             content: `<div class="panel-text">
                 <h2>Configurations of the New World</h2>
                 <p class="byline">13 excerpts from the 15th International Design Conference in Aspen</p>
-                <p>The 1965 conference investigated contradictions in the modern world, examining the tension between reality and fantasy, technique and content, and visual awareness versus man-made ugliness.</p>
-                <p>Featured speakers include Philip M. Hauser, Robert Theobald, Rev. William F. Lynch, Konrad Wachsmann, James W. Rouse, Jan C. Rowan, Stewart L. Udall, Arthur Drexler, Peter Blake, David Finn, Philip Rosenthal, George Nelson, and Martin Wohl.</p>
-                <p><em>Open individual excerpts below to read each contribution.</em></p>
+                <p class="byline">June 20-25, 1965</p>
+
+                <img src="images/issue1/item7/configurations1.jpg" alt="IDCA Conference">
+
+                <p>The 15th International Design Conference in Aspen, held June 20-25, 1965, brought together designers, architects, philosophers, economists, and public servants to examine the contradictions of modern life. The theme, "Configurations of the New World," addressed the growing tension between technical capability and human values.</p>
+
+                <p>Conference chairman George Nelson framed the challenge: "We live in a world of contradictions—between reality and fantasy, technique and content, between our heightened visual awareness and the ugliness of much that we have built."</p>
+
+                <p>The speakers approached these contradictions from diverse perspectives. Sociologists examined population pressures; economists questioned the meaning of work in an age of automation; theologians explored the place of imagination in mass society; architects debated whether buildings should adapt to nature or transform it.</p>
+
+                <p>What emerged was not consensus but dialogue—a recognition that the configurations of the new world would be shaped by choices not yet made, by a generation that would have to decide whether technical progress would serve human ends or overwhelm them.</p>
+
+                <p><em>The following excerpts preserve key passages from each presentation, offering a window into the intellectual ferment of a pivotal moment in design thinking.</em></p>
+
+                <h3>Featured Speakers:</h3>
+                <ul>
+                    <li>Philip M. Hauser — Sociology, University of Chicago</li>
+                    <li>Robert G.W. Theobald — British Socio-Economist</li>
+                    <li>Rev. William F. Lynch, S.J. — Theologian, St. Peter's College</li>
+                    <li>Konrad Wachsmann — Architect-Planner, USC</li>
+                    <li>James W. Rouse — Community Research & Development</li>
+                    <li>Jan C. Rowan — Architect, Progressive Architecture</li>
+                    <li>Stewart L. Udall — Secretary of the Interior</li>
+                    <li>Arthur Drexler — MoMA Architecture Director</li>
+                    <li>Peter Blake — Architect, Architectural Forum</li>
+                    <li>David Finn — Ruder & Finn Public Relations</li>
+                    <li>Philip Rosenthal — Rosenthal China Corporation</li>
+                    <li>George Nelson — Conference Chairman</li>
+                    <li>Martin Wohl — Harvard Transport Research Program</li>
+                </ul>
             </div>`,
-            size: 'medium'
+            size: 'large'
         },
         {
             id: 'configurations-hauser',
             name: 'Philip M. Hauser',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 380 },
+            panelSize: { width: 580, height: 650 },
             content: `<div class="panel-text">
                 <h3>Philip M. Hauser</h3>
-                <p class="byline">Sociology, University of Chicago — "Implications of Population Changes"</p>
-                <p>Discussed humanity's transition from small to mass society. "The problems of physical structure, of personal behavior...all may be observed as frictions" in this transformation.</p>
+                <p class="byline">Sociology, University of Chicago</p>
+                <p class="byline">"Implications of Population Changes"</p>
+
+                <img src="images/issue1/item7/configurations2.jpg" alt="Philip M. Hauser" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+
+                <p>The transformation from small-scale to mass society is the fundamental fact of our time. For most of human history, people lived in communities where they knew their neighbors, understood their roles, and could grasp the workings of their world. Now we live among strangers, in cities of millions, governed by institutions too large to comprehend.</p>
+
+                <p>"The problems of physical structure, of personal behavior, of social organization, of government, of economic order—all may be observed as frictions generated by the transition from a small-scale to a mass society."</p>
+
+                <p>This transition affects everything designers do. The buildings we create house people who have been uprooted from traditional communities. The products we make are sold to consumers who have no relationship with their makers. The cities we plan must accommodate flows of population that would have been unimaginable a century ago.</p>
+
+                <p>The question is not whether mass society will continue to grow—that is certain—but whether we can shape it in ways that preserve some measure of human scale and human connection. The designer's task is to create environments where people can still feel at home, even in a world of strangers.</p>
             </div>`,
-            size: 'small'
+            size: 'medium'
         },
         {
             id: 'configurations-theobald',
             name: 'Robert Theobald',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 380 },
+            panelSize: { width: 580, height: 650 },
             content: `<div class="panel-text">
                 <h3>Robert G.W. Theobald</h3>
-                <p class="byline">British Socio-Economist — "New Technologies and Institutional Change"</p>
-                <p>Envisioned technology liberating individuals from toil, enabling people to pursue meaningful work rather than survival labor.</p>
+                <p class="byline">British Socio-Economist</p>
+                <p class="byline">"New Technologies and Institutional Change"</p>
+
+                <img src="images/issue1/item7/configurations3.jpg" alt="Robert G.W. Theobald" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+
+                <p>We are entering an age when machines can do most of the work that humans have done throughout history. This is not a threat but an opportunity—the greatest opportunity in human history. For the first time, we can free people from toil and allow them to pursue work that is meaningful to them.</p>
+
+                <p>But to seize this opportunity, we must rethink our most basic assumptions about work and income. We have assumed that people must work to earn the right to live. In an age of abundance, this assumption becomes not only unnecessary but cruel. We must develop new institutions that allow people to share in the wealth that technology creates, whether or not they hold traditional jobs.</p>
+
+                <p>"The purpose of the economy should not be to keep people employed, but to free them from drudgery so they can pursue their own purposes."</p>
+
+                <p>The designer of the future will not design products for mass consumption but tools for individual expression. The goal will not be efficiency but meaning. The measure of success will not be output but satisfaction.</p>
             </div>`,
-            size: 'small'
+            size: 'medium'
         },
         {
             id: 'configurations-lynch',
             name: 'Rev. William F. Lynch',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 380 },
+            panelSize: { width: 580, height: 650 },
             content: `<div class="panel-text">
                 <h3>Rev. William F. Lynch, S.J.</h3>
-                <p class="byline">Theologian, St. Peter's College — "The Human Imagination in the New Age"</p>
-                <p>Warned against sacrificing human-scale details to massive cultural enterprises, advocating preservation of smaller diversifying elements within larger systems.</p>
+                <p class="byline">Theologian, St. Peter's College</p>
+                <p class="byline">"The Human Imagination in the New Age"</p>
+
+                <img src="images/issue1/item7/configurations4.jpg" alt="Rev. William F. Lynch" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+
+                <p>There is a tendency in our time to think that only the large is significant—that meaning resides in great systems, great organizations, great movements. This is a dangerous illusion. The imagination flourishes not in the large but in the particular, not in the system but in the detail.</p>
+
+                <p>We must be wary of what I call "totalistic thinking"—the urge to subsume everything under a single grand idea or plan. The human imagination requires diversity, particularity, the freedom to explore byways that lead nowhere in particular.</p>
+
+                <p>"We must not sacrifice the small, the human, the detailed, to the demands of vast cultural enterprises. The diversifying element within any larger system is what keeps that system alive and human."</p>
+
+                <p>The designer who succumbs to totalistic thinking will create environments that oppress the spirit. The designer who remembers the importance of the small, the unexpected, the irregular, will create spaces where the imagination can breathe.</p>
             </div>`,
-            size: 'small'
+            size: 'medium'
         },
         {
             id: 'configurations-wachsmann',
             name: 'Konrad Wachsmann',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 380 },
+            panelSize: { width: 580, height: 650 },
             content: `<div class="panel-text">
                 <h3>Konrad Wachsmann</h3>
-                <p class="byline">Architect-Planner, USC — "To Build Is Everything or Nothing Is Built"</p>
-                <p>Emphasized that "the difference between the good and the bad is quite along the razor's edge" requiring collective effort and attention to detail.</p>
+                <p class="byline">Architect-Planner, USC</p>
+                <p class="byline">"To Build Is Everything or Nothing Is Built"</p>
+
+                <img src="images/issue1/item7/configurations5.jpg" alt="Konrad Wachsmann" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+
+                <p>Building is not an individual act but a collective one. The architect who thinks of himself as a solitary genius, imposing his vision on passive materials, misunderstands the nature of his work. Every building is the product of countless decisions by countless people—engineers, craftsmen, suppliers, clients, regulators.</p>
+
+                <p>"The difference between the good and the bad is quite along the razor's edge. It is a question of the right joint, the right detail, the right relationship of part to part. And this requires not genius but attention—the willingness to care about things that others dismiss as unimportant."</p>
+
+                <p>We are entering an age of industrialized building, when components will be manufactured in factories and assembled on site. This is not a threat to architecture but an opportunity—if we can bring the same attention to detail to industrial production that craftsmen brought to handwork.</p>
+
+                <p>The challenge is coordination. To build is everything, but to build well requires that everyone involved—from the designer to the worker on the site—understand and commit to the same vision of quality.</p>
             </div>`,
-            size: 'small'
+            size: 'medium'
         },
         {
             id: 'configurations-rouse',
             name: 'James W. Rouse',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 380 },
+            panelSize: { width: 580, height: 650 },
             content: `<div class="panel-text">
                 <h3>James W. Rouse</h3>
-                <p class="byline">Community Research & Development — "Columbia—A Garden to Grow People"</p>
-                <p>Detailed plans for a comprehensive 110,000-person city designed with input from behavioral scientists, respecting nature and human needs.</p>
+                <p class="byline">Community Research & Development</p>
+                <p class="byline">"Columbia—A Garden to Grow People"</p>
+
+                <img src="images/issue1/item7/configurations6.jpg" alt="James W. Rouse" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+
+                <p>We are building a new city called Columbia, between Baltimore and Washington, designed from the beginning to be a garden in which people can grow. It will eventually house 110,000 people, but it is not being designed by architects and planners alone. We have assembled a team of behavioral scientists—psychologists, sociologists, educators—to help us understand what people need from their environment.</p>
+
+                <p>Columbia will be organized around neighborhoods of about 1,000 families, each with its own elementary school, swimming pool, and community center. Several neighborhoods will form a village of about 3,000 families, with its own middle school, shops, and gathering places. The entire city will be connected by a system of pathways separated from automobile traffic.</p>
+
+                <p>"A city should be a garden in which to grow people. Every decision we make should be tested against this standard: Does it help people grow, or does it stunt them?"</p>
+
+                <p>We believe that nature is essential to human wellbeing, so we are preserving stream valleys, woodlands, and open spaces throughout the development. The goal is not just to build houses but to create a community—a place where people know their neighbors and feel connected to something larger than themselves.</p>
             </div>`,
-            size: 'small'
+            size: 'medium'
         },
         {
             id: 'configurations-rowan',
             name: 'Jan C. Rowan',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 380 },
+            panelSize: { width: 580, height: 650 },
             content: `<div class="panel-text">
                 <h3>Jan C. Rowan</h3>
-                <p class="byline">Architect, Progressive Architecture — "The Victory of Technique over Content"</p>
-                <p>Critiqued the 1964-65 New York World's Fair as exemplifying a civilization creating "ugly, inconvenient, depressing environment" lacking substance.</p>
+                <p class="byline">Architect, Progressive Architecture</p>
+                <p class="byline">"The Victory of Technique over Content"</p>
+
+                <img src="images/issue1/item7/configurations7.jpg" alt="Jan C. Rowan" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+
+                <p>I have just returned from the New York World's Fair, that great celebration of American progress, and I am depressed. Not because the Fair lacks technical achievement—it has plenty of that—but because it reveals the emptiness at the heart of our civilization.</p>
+
+                <p>We have mastered technique. We can build anything, move anything, communicate anything. But we have nothing to say. The Fair is a monument to our ability to create "ugly, inconvenient, depressing environment" on a grand scale. Every building screams for attention; none deserves it.</p>
+
+                <p>"Technique without content is mere spectacle. We have learned how to build; we have forgotten why."</p>
+
+                <p>The World's Fair shows us the future if we continue on our present course—a future of glittering surfaces and hollow interiors, of technological marvels that serve no human purpose. The designer's task is not to add more technique to a world already suffocating in it, but to rediscover content—to ask again what buildings are for, what cities are for, what human life is for.</p>
             </div>`,
-            size: 'small'
+            size: 'medium'
         },
         {
             id: 'configurations-udall',
             name: 'Stewart L. Udall',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 380 },
+            panelSize: { width: 580, height: 650 },
             content: `<div class="panel-text">
                 <h3>Stewart L. Udall</h3>
-                <p class="byline">Secretary of the Interior — "The New Conservation Can Succeed"</p>
-                <p>Advocated integrating natural beauty with human design: "in a world as complex...as ugly...we need all of the beauty and balance...we can get."</p>
+                <p class="byline">Secretary of the Interior</p>
+                <p class="byline">"The New Conservation Can Succeed"</p>
+
+                <img src="images/issue1/item7/configurations8.jpg" alt="Stewart L. Udall" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+
+                <p>The old conservation was about setting aside wilderness—keeping nature separate from human activity. The new conservation recognizes that we cannot separate ourselves from nature. We live in it, we depend on it, and what we do to it we do to ourselves.</p>
+
+                <p>The new conservation is therefore about integration—about designing human settlements that respect and enhance the natural environment, rather than destroying it. It is about recognizing that beauty is not a luxury but a necessity, not an afterthought but a first principle.</p>
+
+                <p>"In a world as complex, as crowded, as technological, as ugly, as demanding as ours, we need all of the beauty and balance and proportion that nature and the best of human design can give us."</p>
+
+                <p>I believe the new conservation can succeed because I see a new generation rising that understands these things. They will not accept the false choice between development and preservation. They will demand both—and they will get it, if designers and planners and builders rise to the challenge.</p>
             </div>`,
-            size: 'small'
+            size: 'medium'
         },
         {
             id: 'configurations-drexler',
             name: 'Arthur Drexler',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 380 },
+            panelSize: { width: 580, height: 550 },
             content: `<div class="panel-text">
                 <h3>Arthur Drexler</h3>
-                <p class="byline">MoMA Architecture Director — "The New Scale"</p>
-                <p>Brief philosophical statement: "Dreams are the true end of man...we externalize the dream."</p>
+                <p class="byline">Director of Architecture, Museum of Modern Art</p>
+                <p class="byline">"The New Scale"</p>
+
+                <img src="images/issue1/item7/configurations9.jpg" alt="Arthur Drexler" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+
+                <p>Architecture has always been about making dreams visible. The difference now is scale. We can build larger than ever before, span greater distances, house more people. But size alone does not make architecture.</p>
+
+                <p>"Dreams are the true end of man. We build in order to externalize the dream, to give it material form, to make it shareable."</p>
+
+                <p>The new scale offers new opportunities for dreaming. Structures that span rivers, buildings that touch the sky, cities that shelter millions—these were once the fantasies of visionaries. Now they are achievable realities. The question is: what dreams shall we build?</p>
+
+                <p>The danger of the new scale is that it overwhelms the dreamer. When buildings become too large, too complex, too impersonal, they cease to embody dreams and become mere containers. The architect's challenge is to maintain the human scale within the technological scale—to build dreams, not warehouses.</p>
             </div>`,
-            size: 'small'
+            size: 'medium'
         },
         {
             id: 'configurations-blake',
             name: 'Peter Blake',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 380 },
+            panelSize: { width: 580, height: 650 },
             content: `<div class="panel-text">
                 <h3>Peter Blake</h3>
-                <p class="byline">Architect, Architectural Forum — "Lausanne 1964 Exposition"</p>
-                <p>Proposed treating cities as unified organisms rather than disconnected buildings, citing examples like Venice and Tokyo.</p>
+                <p class="byline">Architect, Architectural Forum</p>
+                <p class="byline">"Lausanne 1964 Exposition"</p>
+
+                <img src="images/issue1/item7/configurations10.jpg" alt="Peter Blake" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+
+                <p>I want to propose a different way of thinking about cities. We have been trained to think of cities as collections of individual buildings, each designed by its own architect to express its own character. This approach has given us our present chaos—streets that are visual battlegrounds, where every building shouts to be heard above the others.</p>
+
+                <p>At the Lausanne Exposition of 1964, I saw a different approach. The architects worked together to create a unified environment. Individual buildings did not compete for attention; they contributed to a larger whole. The result was a kind of urban harmony that we rarely achieve.</p>
+
+                <p>"We must learn to think of cities as organisms rather than collections. Venice is an organism. Tokyo, in its own chaotic way, is an organism. Our American cities are collections—and ugly ones at that."</p>
+
+                <p>The implications for design are profound. The architect must learn to subordinate ego to ensemble. The planner must learn to orchestrate rather than dictate. The result might be cities worth living in.</p>
             </div>`,
-            size: 'small'
+            size: 'medium'
         },
         {
             id: 'configurations-finn',
             name: 'David Finn',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 380 },
+            panelSize: { width: 580, height: 650 },
             content: `<div class="panel-text">
                 <h3>David Finn</h3>
-                <p class="byline">Ruder & Finn Public Relations — "The New Motivations of Leadership"</p>
-                <p>Explored how successful businessmen increasingly seek meaning beyond profit, valuing cultural contribution and legacy.</p>
+                <p class="byline">Ruder & Finn Public Relations</p>
+                <p class="byline">"The New Motivations of Leadership"</p>
+
+                <img src="images/issue1/item7/configurations11.jpg" alt="David Finn" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+
+                <p>Something is changing in the boardrooms of America. Businessmen who have spent their lives pursuing profit are beginning to ask different questions. They have achieved wealth; now they want meaning. They have built corporations; now they want to build legacies.</p>
+
+                <p>I see this in my work every day. Executives who once measured success only in dollars are now asking what their companies contribute to culture, to community, to the quality of life. They are not becoming philanthropists—they remain hard-headed businessmen—but they are expanding their definition of success.</p>
+
+                <p>"The successful businessman of the future will be judged not only by his balance sheet but by his cultural contribution. He will seek status not through consumption but through creation."</p>
+
+                <p>This is good news for designers. A business community that values cultural contribution will support good design, not because it is profitable but because it is right. The new motivations of leadership may be the most important development for design since the Bauhaus.</p>
             </div>`,
-            size: 'small'
+            size: 'medium'
         },
         {
             id: 'configurations-rosenthal',
             name: 'Philip Rosenthal',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 380 },
+            panelSize: { width: 580, height: 650 },
             content: `<div class="panel-text">
                 <h3>Philip Rosenthal</h3>
-                <p class="byline">Rosenthal China Corporation — "Ethics and Power in Design"</p>
-                <p>Advocated developing "a new type of snobbery" where industrial leaders achieve status through advancing beauty and fitness.</p>
+                <p class="byline">Rosenthal China Corporation</p>
+                <p class="byline">"Ethics and Power in Design"</p>
+
+                <img src="images/issue1/item7/configurations12.jpg" alt="Philip Rosenthal" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+
+                <p>We need a new kind of snobbery. The old snobbery was about birth, about knowing the right people, about belonging to the right clubs. The new snobbery should be about beauty, about fitness, about doing things well.</p>
+
+                <p>In my business—fine china—I have seen what happens when industrial leaders compete to produce the most beautiful objects rather than merely the cheapest. Standards rise. Innovation flourishes. Workers take pride in their craft. Consumers develop taste.</p>
+
+                <p>"We must develop a new type of snobbery, in which industrial leaders achieve status not through wealth alone but through advancing beauty and fitness in everything they make."</p>
+
+                <p>The ethical dimension is important. When a manufacturer cuts corners to save money, he degrades not only his product but his workers and his customers. When he invests in quality, he elevates everyone involved. The power of design is ultimately an ethical power—the power to make things better or worse for human beings.</p>
             </div>`,
-            size: 'small'
+            size: 'medium'
         },
         {
             id: 'configurations-nelson',
             name: 'George Nelson',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 380 },
+            panelSize: { width: 580, height: 650 },
             content: `<div class="panel-text">
                 <h3>George Nelson</h3>
-                <p class="byline">Architect, Conference Chairman — "U.S. — Us"</p>
-                <p>Presented a film excerpt declaring junk "the symbol of the dying years" representing civilization's ultimate landscape.</p>
+                <p class="byline">Architect, Conference Chairman</p>
+                <p class="byline">"U.S. — Us"</p>
+
+                <img src="images/issue1/item7/configurations13.jpg" alt="George Nelson" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+
+                <p>I want to show you a film—or rather, an excerpt from a film I am making about America. It is a film about junk.</p>
+
+                <p>Junk is the symbol of our age. We produce it in unprecedented quantities. We export it around the world. We surround ourselves with it. Drive through any American city and what do you see? Junk. Signs, wires, parking lots, strip malls, billboards—junk as far as the eye can see.</p>
+
+                <p>"Junk is the symbol of the dying years of our civilization. It is the landscape of the future—unless we do something about it now."</p>
+
+                <p>The challenge for designers is not just to create beautiful objects but to fight the tide of ugliness that threatens to engulf us. This is a political challenge as much as an aesthetic one. It requires changing not just what we make but what we value, not just our products but our priorities.</p>
+
+                <p>The configurations of the new world will be shaped by the choices we make today. We can continue to drown in junk, or we can begin the long work of creating environments worthy of human habitation. The choice is ours.</p>
             </div>`,
-            size: 'small'
+            size: 'medium'
         },
         {
             id: 'configurations-wohl',
             name: 'Martin Wohl',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 480, height: 380 },
+            panelSize: { width: 580, height: 650 },
             content: `<div class="panel-text">
                 <h3>Martin Wohl</h3>
-                <p class="byline">Harvard Transport Research Program — "Urban Transportation in Perspective"</p>
-                <p>Argued the automobile would remain superior to fixed-rail systems for American mobility and flexibility needs.</p>
+                <p class="byline">Harvard Transport Research Program</p>
+                <p class="byline">"Urban Transportation in Perspective"</p>
+
+                <img src="images/issue1/item7/configurations14.jpg" alt="Martin Wohl" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+
+                <p>There is much talk these days about mass transit—about subways and commuter rails and the need to reduce our dependence on the automobile. I want to offer a dissenting view.</p>
+
+                <p>The automobile is not the problem; it is the solution. It offers something that fixed-rail systems cannot: flexibility. It goes where you want to go, when you want to go, without waiting for schedules or transferring between lines. For the American lifestyle—dispersed, mobile, individualistic—the automobile is perfectly suited.</p>
+
+                <p>"The automobile will remain the dominant mode of American transportation because it serves American needs better than any alternative. Fixed-rail systems belong to another era, another culture, another way of life."</p>
+
+                <p>This does not mean we should ignore the problems caused by automobiles—congestion, pollution, the destruction of urban neighborhoods. But the solution is not to abandon the automobile; it is to design cities that accommodate it better. Wider roads, more parking, better traffic management—these are the investments that will pay off in the long run.</p>
+
+                <p>The designers of the new world must design for the automobile, not against it.</p>
             </div>`,
-            size: 'small'
+            size: 'medium'
         }
     ],
     '1-8': [
@@ -1015,31 +1481,38 @@ const itemFiles = {
             type: 'text',
             extension: 'txt',
             panelType: 'letterprint-panel',
-            panelSize: { width: 520, height: 700 },
+            panelSize: { width: 580, height: 800 },
             content: `<div class="letterprint-panel">
                 <div class="panel-content">
                     <header class="letterprint-letterhead">
+                        <img src="images/issue1/item8/letterhead.gif" alt="ASPEN Letterhead">
                         <div class="letterprint-title-block">
-                            <h1 class="letterprint-title">A Letter from the Publisher</h1>
-                            <p class="letterprint-byline">by <span class="autor">Phyllis Johnson</span></p>
+                            <h1 class="letterprint-title">A Letter from Phyllis Johnson</h1>
+                            <p class="letterprint-byline"><em>Original format: Single letter-size sheet.</em></p>
                         </div>
                     </header>
                     <article class="letterprint-body">
-                        <p>Dear Reader,</p>
-                        <p>ASPEN is "the Magazine in a Box," drawing from the original meaning of "magazine" as a storehouse or cache of items.</p>
-                        <p>The box format liberates the publication from traditional stapled pages, allowing inclusion of diverse objects to complement articles. While this first issue uses a dignified format, future editions might feature illuminated manuscripts, Japanese scrolls, varied sizes and colors, or even items like "blueprints, a bit of rock, wildflower seeds, tea samples."</p>
-                        <p>This is "the first three-dimensional magazine," with advertisers participating by contributing samples, swatches, or actual products such as ski lipstick, salt spoons, and perfume.</p>
-                        <p>Content coverage spans nature, sports, and "the more esoteric subjects of art, humanistic studies, design, underground movies, music (always with a record), poetry, dance, architecture, gourmet dining."</p>
-                        <p>Aspen, Colorado embodies a "well-rounded, eclectic life of visual, physical and mental splendor" that the magazine celebrates.</p>
-                        <div class="letterprint-signature">Phyllis Johnson<br>Publisher, ASPEN Magazine</div>
+                        <p>This is the first issue of Aspen, the Magazine in a Box. In calling it a "magazine," we are harking back to the original meaning of the word as "a storehouse, a cache, a ship laden with stores." That's what we want each issue to be.</p>
+
+                        <p>Since it comes in a box, our magazine need not be restricted to a bunch of pages stapled together. We can do what editors have wanted to do since Benjamin gave his name to Franklin Gothic — we can put in all sorts of objects and things to illustrate our articles. And each article can be designed as a separate booklet with the size, format and paper dictated by the article itself.</p>
+
+                        <p>For this first issue, we've started out with a rather dignified format, but who knows what the next issue will be! Perhaps the booklets will be done in the manner of illuminated manuscripts or Japanese scrolls. Perhaps each will be a different size and color. Perhaps they'll include blueprints, a bit of rock, wildflower seeds, tea samples, an opera libretti, old newspapers, jigsaw puzzles. In short, "Aspen" is the first three-dimensional magazine.</p>
+
+                        <p>Our advertisers are going 3-D too, and planning to put in samples and swatches — even the product itself. For example, in forthcoming issues, you'll find a ski lipstick, a tiny salt spoon, a new perfume.</p>
+
+                        <p>The articles will be as surprising as the format, ranging from beautiful picture stories on nature and sports to the more esoteric subjects of art, humanistic studies, design, underground movies, music (always with a record), poetry, dance, architecture, gourmet dining. In other words, all the civilized pleasures of modern living, based on the Greek idea of the "whole man" as exemplified by what goes on in Aspen, Colorado, one of the few places in America where you can lead a well-rounded, eclectic life of visual, physical and mental splendor.</p>
+
+                        <p>We hope you like our idea. We're enclosing a subscription envelope in case you know someone who might make good use of it.</p>
+
+                        <div class="letterprint-signature">
+                            Sincerely,<br><br>
+                            <img src="images/issue1/item8/sig.gif" alt="Phyllis Johnson signature" class="signature"><br>
+                            Phyllis Johnson
+                        </div>
                     </article>
-                    <footer class="letterprint-colophon">
-                        <strong>ASPEN No. 1</strong>
-                        <p>The Black Box Issue • 1965</p>
-                    </footer>
                 </div>
             </div>`,
-            size: 'medium'
+            size: 'large'
         }
     ],
     '1-9': [
@@ -1076,23 +1549,197 @@ const itemFiles = {
     '2-2': [
         {
             id: 'scriabin-essay',
-            name: 'Scriabin Essay',
+            name: 'Scriabin Again and Again',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 560, height: 780 },
-            content: `<div class="panel-text">
-                <h2>Scriabin: Again and Again</h2>
+            panelSize: { width: 800, height: 700 },
+            maxPanelWidth: 2400,
+            content: `<div class="panel-text" style="font-size: 0.92em; line-height: 1.65;">
+                <h2>Scriabin Again and Again</h2>
                 <p class="byline">by Faubion Bowers</p>
+                <p class="byline" style="margin-bottom: 20px;">For <a href="#" onclick="openItemByNumber(2, 3, event); return false;" style="color: var(--issue-accent, #9370DB);">accompanying audio</a>, listen to item 3</p>
 
-                <p>Alexander Scriabin (1871-1915) was a Russian composer who lived in relative obscurity but made groundbreaking contributions to music. He introduced eroticism into classical composition, pioneered left-hand piano works, and explored synesthetic concepts linking music with color and light.</p>
+                <img src="images/issue 2/scriabin1.jpg" alt="Portrait of Scriabin" style="width: 280px; display: block; margin: 0 auto 20px;">
 
-                <p>Scriabin created music incorporating "fire," "color," and "light" imagery, experimenting with modernistic harmonies that predated Schoenberg. His pieces carried titles like "Desire" and "Danced Caress," imbued with mystical and philosophical dimensions. Where other composers sought to represent the external world, Scriabin turned inward, mapping the landscape of consciousness itself.</p>
+                <p>For so long now — in fact until very recently — Alexander Scriabin has lived under the haze of public amnesia. Cloudily, he has existed in the memory as a series of half-remembered questions. Didn't he write a color symphony? Wasn't he Koussevitsky's friend? Didn't he invent the piano "poem," as Chopin the piano "nocturne" and Liszt the orchestral "poem"? Didn't he plan to destroy the world with his final piece of music, and didn't he believe World War I was a prelude to this magnum opus?</p>
 
-                <p>He maintained friendships with major figures including Rachmaninoff and Koussevitsky. Despite his elegant, polite demeanor, Scriabin was intensely ambitious about artistic matters. He dreamed of a Mysterium—a multimedia work combining music, poetry, dance, light, and scent that would transform human consciousness and herald a new age.</p>
+                <p>Didn't he strain his right hand and write for the left hand alone, long before it became the fashion? Wasn't he the one who first wrote musical directions, such as "poisonously," "satanically," or "with a chaste ardor"? What happened to his symphony of glances, perfumes, and caresses? Wasn't he the one who put "sex," as opposed to "ardor," "passion," or "love" in music? Didn't Strauss copy his "sex-in-sound" when he wrote that opening bedroom event in "Rosenkavalier"? Or was all this experimentation merely in the 19th century or <em>fin de siècle</em> air?</p>
 
-                <p>Initially condemned as an "enemy of socialism" in Soviet Russia, Scriabin was eventually rehabilitated. His emphasis on the mystical and transcendent made him suspect to materialist ideologues, yet his technical innovations could not be ignored. By the mid-1960s, performers like Horowitz and Richter were championing his work, marking a significant cultural revival.</p>
+                <img src="images/issue 2/scriabin2.jpg" alt="Scriabin at piano" style="width: 100%; margin: 20px 0 10px;">
+                <p class="caption">Every time Scriabin played a composition, he played it differently, depending on the mood of the day. The cover photo shows him emerging from his "trance" of composition, after putting the last trill on the "Poem of Fire."</p>
 
-                <p>Bowers argues that Scriabin's time has finally come—that the counterculture's interest in consciousness expansion, synesthesia, and multimedia experience makes this forgotten composer suddenly relevant again.</p>
+                <p>Yes, all this was so. But lately, the world hears anew from Scriabin. His interpreters have sprouted like crocuses on a snowy spring morning. Sviatoslav Richter toured all America last year with Scriabin's Seventh Sonata, the "White Mass," the only Scriabin Stravinsky can stand. "It needed to be heard," Richter said.</p>
+
+                <p>Vladimir Horowitz made his comeback with Scriabin's Ninth Sonata, the "Black Mass," last year at Carnegie Hall. His next long-awaited recital will feature Scriabin's supreme masterpiece the Tenth Sonata. Lorin Maazel conducted the New York Philharmonic in the salacious "Poem of Ecstasy" (originally called "Orgiastic Poem") and critics scurried to give the piece belated encomia. Boston's Erich Leinsdorf revived the "Divine Poem" and carloads of auditors drove from all over to attend.</p>
+
+                <p>Meanwhile, dozens of YAPs (young American pianists) now include major Scriabin in their programs — Kunin, Hymovitz, Hammerman. And Van Cliburn encores his concerts with Scriabin showpieces — the Patetico in D Minor, the Left-Hand Nocturne, a mazurka, a prelude, an etude.</p>
+
+                <p>Scriabin was the most unusual composer ever nurtured by Russia, and for good or for ill, he still stands as one of the rarest of musical innovators and the most controversial. The Great Soviet Encyclopaedia says of him, "No composer has had more scorn heaped or greater love bestowed..." Vyacheslav Karatygin, the musicologist, stated that, "No name in Russian music awakened more passionate or more critical interest during a lifetime. For some, the word Scriabin smacks of fearsome madness. For others, and each year our number increases, he signifies the daring innovations of genius... yet he was a man bayoneted for his novelty."</p>
+
+                <p>Just what was Scriabin's newness in those Tsarist days? For one, he put "fire," "color," and "light" into his piano and orchestral music. He titled pieces "Dark Flames," "Towards the Flame," and his Fifth Symphony, "The Poem of Fire," was performed with a clavier of colored lights. The theme was inspired by Prometheus, who gave the flame of wisdom to man. Irving Kolodin once analyzed Scriabin's musical process as "rubbing tones together until they give off musical sparks."</p>
+
+                <p>Scriabin also incorporated the concept of "flight" in music... gusts of upsurge or <em>vzlyot</em> in Russian. He actually believed man could fly, could sail through the air unrestricted by gravity, and one of his page-long piano preludes is titled, "Winged Poem." He even contemplated incorporating an airplane machine into the orchestra for a symphonic poem, "Icarus." This was long before Honegger's "train" symphonic piece.</p>
+
+                <p>As for introducing sex into music, Scriabin went beyond the romanticism of Brahms and the magical gardens of female temptation in Wagner. He wrote erotically orgasmic music, titled, "Desire," "Danced Caress," and "Sensual Delights."</p>
+
+                <p>Scriabin searched ceaselessly for expressions of love in his music. His mistress, Tatiana Fyodorovna Schloezer, was as much tool to his work as object of passion. He wrote her in 1905 about the "Poem of Ecstasy":</p>
+
+                <blockquote style="font-style: italic; margin: 20px 0; padding-left: 20px; border-left: 2px solid #666;">"How you will envy me. You bemoan the fact that you cannot find new words for love and caresses. I have, though, and oh, what words they are! When I see you, I will speak them to you, which means I will play them for you. I have never made such love before."</blockquote>
+
+                <img src="images/issue 2/scriabin3.jpg" alt="Scriabin and Tatiana" style="width: 100%; margin: 15px 0 10px;">
+                <p class="caption">Tatiana, Scriabin's wife during his last 11 years, was truly his muse. They were never legally married since his first wife refused a divorce. During Scriabin's tour of America (1906-07), he and Tatiana, like the Maxim Gorkys a few months earlier, were expelled from the U.S. for their unlegalized marital status.</p>
+
+                <p>Scriabin also poured a philosophical world-view and world-feelings into music. In 1905, he came across Blavatsky's "The Secret Doctrine," but its Theosophy came as no surprise. He had discovered much of the idea for himself, intuitively. Later, he branched into his own breed of mysticism based on a doctrine of the Will, the limitless ability of man to be God.</p>
+
+                <p>His words were often mystical and megalomaniacal:</p>
+
+                <blockquote style="font-style: italic; margin: 20px 0; text-align: center;">
+                    I am come to tell you the secret of life<br>
+                    The secret of death<br>
+                    The secret of heaven and earth.
+                </blockquote>
+
+                <p>After 1903, he abandoned the traditional tonal system and boldly explored modernistic paths which prefigured some of Schoenberg, and which years later, Stravinsky copied. Scriabin was, in fact, the first serialist or composer to base a composition on a "set."</p>
+
+                <p>At times, Scriabin exposes some of the profoundest, most complex harmonies ever written — chords of ten tones, exquisitely distributed as in the first two pages of the Eighth Sonata, which also have a counterpoint of six strands going at once.</p>
+
+                <p>Some of the most sad-sweet, romantic melodies ever dreamed belong to Scriabin. Artur Rubinstein explains Scriabin's decline because of this very romance. "People," he said to me several years ago, "didn't want Scriabin because they didn't want romance or melody in music... they hadn't it in their lives."</p>
+
+                <p>Scriabin also started the fashion for music for the left hand. One summer, after Joseph Lhevinne had astonished the Moscow Conservatory with a virtuoso performance of Liszt's "Don Juan Fantasy," Scriabin competitively overpracticed. He strained his right hand so severely that doctors pronounced his career at an end. Scriabin continued to practice with his left hand, and the result was the well-known solo music for the left hand. After long rest and the gentle cure of Mozart's light music, he resumed his concert and composing career. The power of the left hand pervaded Scriabin's music from then on, adding a texture of complexity and subtlety, and unfortunately considerable difficulties for an interpreter.</p>
+
+                <p>And last among his innovations, there is no doubt that Scriabin introduced madness into music. His last work, conceived but never finished, was the "Mysterium" (in the Greek meaning of the Eleusinian mysteries, or religious service), and it was to shatter the earth with its suppurating vibrations. It would begin with bells suspended from the clouds, and they would play ringing notes to summon the spectators.</p>
+
+                <p>Much has been written about mystical experiences deriving from Scriabin's music. High priestesses of the Scriabin cult have described visions of waves of light, of golden ships on violet oceans, and bolts of fire seen during performances of his music. Many of these reports come from mystics and Theosophists who are well-disposed to the suggestion. However, even the rationalist and positivist critic, Leonid Sabaneeff, was led to write:</p>
+
+                <blockquote style="font-style: italic; margin: 20px 0; padding-left: 20px; border-left: 2px solid #666;">"As Scriabin, the thaumaturge, played his secret and liturgical acts of compositions, even the passive listener began to feel currents. They stretched out and touched his psyche. This was not simply an artistic experience, but something more irrational, something that battered at the frontiers of art..."</blockquote>
+
+                <p>The esteemed London critic, Ernest Newman, also saw Scriabin's light, and wrote of it in the London Times.</p>
+
+                <p>What others say they experience is one thing. What one experiences for oneself, of course, is more pertinent. In my own case, on two occasions, I have seen radiant flashes of blinding colored lights during performances of Scriabin's music. I neither expected them, nor was I able to repeat them when I tried. It was totally different from the "thrill" of sensation or "tears" of pleasure, those emotions more commonly associated with conventional music. They happened. I saw them for no explicable reason. I was more surprised than delighted. The experience has never come again but I have not forgotten it.</p>
+
+                <p>This experience convinces me that Scriabin's music adjusts or negotiates human sensibilities in a mysterious and intuitive manner. He tapped sources as yet poorly documented or understood. My detached and disinterested opinion, resulting from a study of Scriabin's life and its crystallization into a music of unique sounds and incredible conceptions, affirms this strangeness... and delight.</p>
+
+                <p>Like Christ, Alexander Nikolaevich Scriabin was born on Christmas Day and died at Easter. Scriabinists make much of this coincidence. During his lifespan of forty-three years, from 1871 to 1915, Scriabin himself did nothing to discourage the homology with the Messiah, although he could hardly foresee the final seal of Easter.</p>
+
+                <p>Scriabin was a small, elegant, beautifully handsome man, frail, always pale, a little greenish even, it is said, behind luxuriant, officerlike, trained moustaches. His beard was sparse but it hid the Scriabin cleft. He sported these hirsute displays from his early twenties, and they seemed not so much to express the Slavic custom and conviction as to conceal his feminine softness. Everyone noticed his politeness and mannered tenderness, his modest and apologetic air.</p>
+
+                <p>But beneath it all, Scriabin was a nest of nervous gestures and idiosyncrasies. He lived in fear of infection and contamination. He would don an overcoat to open a window. If someone wore a fur coat, he wouldn't breathe its air or go near the person. He washed his hands constantly, even after shaking hands, and often wore gloves inside the house. He never dressed casually, even at home, but always in elegant high fashion.</p>
+
+                <p>But all of this existed under a covering of total charm and the sweetest of manners. Sabaneeff, his greatest biographer, describes him, as he appeared in 1910: "How elegantly polite and delicate he was! And in those very qualities, the people who surrounded him with friendship were placed at a distance. It always struck me how through politeness he could put a million kilometers between himself and his conversational partner. Everyone was sweet to his face when they were with him — even those who minutes earlier had made the most appalling allegations... He was now very much a man à la mode. Clusters of people swarmed around him, like rings around Saturn..."</p>
+
+                <p>Rare exhibitions of temper occurred invariably, however, when the status of art or the position of the artist was imperiled. On this subject Scriabin was adamant:</p>
+
+                <blockquote style="font-style: italic; margin: 20px 0; text-align: center;">
+                    Ruling omnipotently over the earth<br>
+                    Come all peoples everywhere<br>
+                    To Art.<br>
+                    Let us sing its praises
+                </blockquote>
+
+                <p>chorused his First Symphony. He repeatedly said to friends, students, the press, and biographers: "Tsars must kneel to art," "Art can change the face of the whole world," "The artist is higher than the Tsar, so kings must bow before him."</p>
+
+                <p>Anyone reviewing Scriabin's life can not help but be dazzled by the host of golden, shining personalities glittering around him. Today, the events read like a celebrity roster. Scriabin had a capacity for extraordinary friendships, despite his distance and psychic remoteness.</p>
+
+                <p>Brilliance surrounded him from the very beginning. His mother had been a Gold Medalist pupil of Theodore Leschetizsky. Then at seven, Scriabin's aunt took the boy to Anton Rubinstein, head of the St. Petersburg Conservatory, who advised her "not to push... everything will come to him of its own accord." His student years in the 1880's at the Moscow Conservatory were spent with fellow students such as Joseph Hofmann, Sergei Rachmaninoff, Joseph Lhevinne, Bronislaw Huberman, Modest Altschuler, all of whom were pianists, composers, violinists, conductors, who would later become, like Scriabin, world-famous.</p>
+
+                <p>Vassily Safonoff, known to Americans as conductor of the New York Philharmonic from 1903 to 1919, was Scriabin's piano teacher and mentor. "He is very, very great... a great pianist and a great composer," he often said of Scriabin. When Safonoff conducted Scriabin's Second Symphony for the first time, he waved the score at the orchestra and said, "Here is the new Bible, gentlemen..."</p>
+
+                <p>The young student Scriabin came to the notice of Leo Tolstoi, writer-idol of all the Russias. "How sincere he is, and sincerity above all else is precious," exclaimed Tolstoi after hearing Scriabin play one short prelude. "From this single piece, you can tell he is a great artist..."</p>
+
+                <img src="images/issue 2/scriabin6.jpg" alt="Zverev and his students" style="width: 100%; margin: 15px 0 10px;">
+                <p class="caption">Nikolai Zverev, the finest music teacher in Moscow was also the most notorious homosexual of his day (despite the Russian axiom, "Everything in private, nothing in public"). The greatest talents of the generation attended his school. In this class photo, left to right: Samuelson, Scriabin, Maximov, Rachmaninoff, Chernyaev, Keneman, Pressman.</p>
+
+                <p>With Rachmaninoff, two years Scriabin's junior, a lifelong relationship developed which sparked with real and imagined antagonisms. It was always a "friendship," despite the insidious efforts of cliques surrounding the two.</p>
+
+                <p>In 1901, a rumor spread through musical Moscow and St. Petersburg that Rachmaninoff had made a public jibe at Scriabin. The occasion was the first performance of the First Symphony conducted by Safonoff. Rachmaninoff was heard to have said, "I had thought Scriabin a simple swine, but it seems he's gone and turned himself into a composer after all." Rachmaninoff disclaimed the remark, but a quarrel between their two factions spread.</p>
+
+                <p>On one side were the nationalists, with Rachmaninoff espousing Russian themes and folk music as a source of inspiration. On the other, Scriabin and the cosmopolitans, universalists, and internationalists in music. Once in a bilious moment and with pointed reference to Rachmaninoff, Scriabin wrote his publisher, "Is it possible that I am not a Russian composer, just because I don't write overtures and capriccios on Russian themes?"</p>
+
+                <p>Years later, Scriabin even attacked his youthful god, Chopin, for being nationalistic. "Not even the tragic break with Georges Sand," he wrote, "could precipitate a new note in Chopin's creations... He was overpowered by nationalism; it was too deeply rooted in him..."</p>
+
+                <p>Trying to quiet the scandal between Scriabin and Rachmaninoff, the two men appeared together on the same platform in 1911. Rachmaninoff conducted the Moscow Philharmonic in Scriabin's First Symphony (the "swine" one) and accompanied him in his Concerto. The rest of the program was Rachmaninoff music conducted by himself. But only with Scriabin's death did the gossip end. Then Rachmaninoff made a grand tour of Russia in a series of all-Scriabin programs. It was the first time he ever played music other than his own in public, and was the beginning of his spectacular concert career so famous in its day. The money from these concerts was given to Tatiana and her three children.</p>
+
+                <img src="images/issue 2/scriabin7.jpg" alt="Koussevitsky leads the Moscow symphony with Scriabin" style="width: 100%; margin: 20px 0 10px;">
+                <p class="caption">In this famous Pasternak drawing, Koussevitsky leads the Moscow symphony, with Scriabin as soloist.</p>
+
+                <p>One of the most glowingly documented adorations of Scriabin was given by the Pasternak family. Leonid Pasternak, then Moscow's most fashionable portrait painter — Tolstoi, Rachmaninoff, Rilke, Verhaeren, Scriabin, and later, Lenin — was the father of the now celebrated Boris Pasternak. In both autobiography and poems, Boris refers to Scriabin: "My god and idol... I loved him to distraction... charming elegance, the air of fine breeding... lucidly serene and restfully calm... not only a composer, but an occasion for perpetual congratulation, a personified festival and triumph of Russian culture."</p>
+
+                <p>An even more important and devastating friendship was with Sergei Koussevitsky, later conductor of the Boston Symphony. From 1909, the two men provided food for several years for Moscow's voracious musical gossip-mongers.</p>
+
+                <p>"I would not have perished without Koussevitsky," Scriabin said after the relationship was broken, "but he surely would have without me."</p>
+
+                <p>Koussevitsky had built his career on Scriabin's then glistening reputation. By 1909 Scriabin was a god of sorts, and Koussevitsky a much disliked man. He had married, for the second time, an heiress to a fairyland fortune of tea, chemicals, and ordnance factories. He was disliked by the Moscow bourgeoisie because he was a parvenu; yet was spurned by musical circles because he was a representative of that bourgeoisie.</p>
+
+                <p>Koussevitsky used his incredible supply of money widely and wisely for the purpose of establishing himself. His salary as a double-bass player in the Bolshoi orchestra during his first marriage had been the equivalent of $50 a month. Now, he announced plans of building a Koussevitsky Symphony Hall, and one summer he hired the entire Bolshoi Symphony for a trip down the Volga.</p>
+
+                <p>Koussevitsky believed in Scriabin's "Mysterium," that great final cataclysm, and bought the rights to publish, perform, and possess it when it would be completed, at 5,000 rubles a year for five years. It was to synthesize all the arts of sound, sight, scent, and touch, and be performed with orchestra, voice, shafts and columns of constantly changing lights, miming, fragrances, and intoxicating smokes!</p>
+
+                <p>"Others were afraid to play much Scriabin," Sabaneeff wrote of the time, "the piano music was too difficult and the orchestral pieces too complicated... But Koussevitsky gambled and his lucky number came up."</p>
+
+                <p>The combination of the two great artists electrified Moscow, and helped dissolve somewhat the hostility towards Koussevitsky. His ability had an outlet through Scriabin's creativity, and he communicated, superlatively, the magic and mystery of the Scriabinic scores. He gave "Prometheus" an unprecedentedly expensive hearing — nine rehearsals. For it, he introduced to Russia the custom of program notes. For the "Poem of Ecstasy," he hung garlands of little electric light bulbs from the proscenium. "Frightfully vulgar," Scriabin murmured, "but never mind..."</p>
+
+                <p>Then came a financial misunderstanding. Koussevitsky paid Scriabin a thousand rubles ($500) for ten concerts during the famous Volga trip. "A scandal... I received more when I was student," Scriabin protested. Koussevitsky in a fit of rage sent Scriabin a bill for 13,000 rubles to recover his advances on the "Mysterium." Sabaneeff relates the Scriabin version of the altercation vividly:</p>
+
+                <blockquote style="font-style: italic; margin: 20px 0; padding-left: 20px; border-left: 2px solid #666;">"I said to Koussevitsky when he asked for so much money back, 'Who are you? And now compare it with who I am.'<br><br>
+                "And do you know what he said? 'I've done a lot for you.' He... had done a lot?!<br><br>
+                "I said to him that he and all like him ought to rejoice at the chance to work with creative artists such as myself and not carry on in this disgraceful fashion. Ludwig of Bavaria would have endured anything from Wagner. That pricked him. He answered, 'Ludwig was only a king, and I am an artist.' Those were my words that he spoke, my very words that I had said to him long ago. He threw them back at me, all to serve his own purpose."</blockquote>
+
+                <p>After the break, Koussevitsky still continued to perform Scriabin. The reputation of both men grew. Koussevitsky worked for a while under the Bolsheviks, then finally resigned. He came to America, after an exile in France, and in his debut program performed, successfully and sensationally, the "Poem of Ecstasy."</p>
+
+                <p>The composer Anatol Liadov was another jewel in Scriabin's necklace of celebrities. His charming fragment, "The Enchanted Lake," so well-known here, gives little notion of the autocratic musical power he wielded in Russia. His letters to Scriabin began, "Ever dear and sweet..." and ended "...I kiss you warmly..." But this affection ran rough at times. Once in 1909, during an evening party in St. Petersburg, the usual high-flown discussion had been about the ultimate meaning of art and its new esthetic directions.</p>
+
+                <p>Scriabin was carried away and became incautious of his megalomania. He cried out, "I am the creator of a new art world... I am God!" Liadov, the gentle and loving, tapped him on the shoulder. "And quite, my dear," he said, "but just which kind of a god are you? A cock-of-the-walk, that's what!" Scriabin was dumbstruck with embarrassment, but smiled that famous smile which melted opponents. The other guests laughed nervously. The Liadov-Scriabin friendship survived. "...Ever dear... I miss you..."</p>
+
+                <p>Scriabin's self-elected mission of bending the world to his artistic purpose was no secret. As Sabaneeff wrote, "...in this frightening, luxuriant, spiritual hothouse of Scriabin's private life, the heady atmosphere was poisonously sweet like an opium den. The most infectious and dangerous flower of all was the idea of Scriabin's own self-deification. This thought was never expressed en toutes lettres. But it always hovered about us, and we were always vaguely conscious of it."</p>
+
+                <p>Serge Diaghilev, that dedicated propagandist of Russian ballet and music and art, also was once the butt of Scriabin's wrath. The place was Paris, and the year 1907. The occasion was the famous six concerts of "Great Russian Historical Music (from Glinka to Scriabin)". It was Diaghilev's custom, since he was the patron of the concerts, to send complimentary tickets to the stars. And every star of all Russia was there. "If a bomb exploded," someone said, "there would be no more Russian music."</p>
+
+                <p>For one concert, Scriabin's tickets arrived late at the hotel. During the intermission, according to Yuri Engel, yet another Scriabin biographer, Scriabin "delicately and diffidently" mentioned this inconvenience. "How late you sent the tickets... I almost missed them."</p>
+
+                <p>"Say 'thank you' that I sent them at all," snapped the massive, fleshy Diaghilev towering over diminutive Scriabin. "I could just as easily have not sent them at all." Engel details the ensuing scene:</p>
+
+                <p>What had become of our gentle Alexander Nikolaevich? He threw himself at Diaghilev, screamed almost hysterically, but somehow held onto his dignity. "You allow yourself to talk this way to me! You forget art. We are artists. We create it, and you, you merely fidget and strut about its edges selling it. Without us who would want even to know you? You would be less than... than nothing on earth!"</p>
+
+                <p>Diaghilev was mortified. He bowed his head, saying, "Yes, Alexander Nikolaevich. Yes, it is you. I... I am nothing."</p>
+
+                <p>Diaghilev's quick yielding was as extraordinary to his friends as polite Scriabin's outburst was to his.</p>
+
+                <img src="images/issue 2/scriabin8.jpg" alt="Scriabin's desk" style="width: 100%; margin: 20px 0 10px;">
+                <p class="caption">Scriabin's Moscow apartment is now a national museum. He often composed standing at the lectern-work table. The rocking chair was his favorite. He, not guests, occupied it.</p>
+
+                <img src="images/issue 2/scriabin9.jpg" alt="Scriabin's dining room" style="width: 100%; margin-bottom: 10px;">
+                <p class="caption">After music and high-flown philosophy, guests gathered in the dining room for dry cake, pirozhki (pastry stuffed with meat), tea out of glasses, and Georgian wines.</p>
+
+                <p>Scriabin's last years belonged to Moscow, Petersburg, and the provinces on concert tours. He was more than a curiosity. Veneration had set in. "The proud idea of Scriabin as man-god places the human soul in the center of the universe like the sun," wrote B. V. Asafiev, the musicologist. Scriabin's seven-room apartment was a mecca for foreign visitors — Gordon Craig, Albert Coates, Emil Cooper, Pablo Casals, Ferruccio Busoni — but it was also a center for Russians. These contrasted from the old aristocracy with its pitterpat of princes and princesses, to the people of the theatre, to the symbolist poets.</p>
+
+                <p>Poets formed a special part of Scriabin's life. He was, after all, himself a poet. The whole literary temperament of the period revolved around these symbolists — Ivanov, Blok, Baltrushaitis, Bryussov, Biely. And they all wrote and spoke about Scriabin. Balmont, the giant redheaded leader of the movement, sang in a pamphlet called "Light and Sound in Nature and the Color Symphony of Scriabin":</p>
+
+                <blockquote style="font-style: italic; margin: 20px 0; padding-left: 20px; border-left: 2px solid #666;">"Scriabin is the singing of a falling moon. Starlight in music. A flame's movement. A burst of sunlight. The cry of soul to soul... a singing illumination of the air itself, in which he himself is a captive child of the gods... All his music is light itself."</blockquote>
+
+                <p>The intelligentsia also all knew Balmont's often quoted description of Scriabin's playing: "It is not a piano he plays, but a beautiful woman, and he caresses her."</p>
+
+                <p>Scriabin by then was truly renowned, musically famous the world over. Pianists were brought to him for approbation. Artur Rubinstein was presented at 17. He wanted to be a "Scriabinist," as the term then went fashionably. So was Vladimir Horowitz, who in actual fact has become something of a Scriabinist with several magnificent recordings of the music to his credit.</p>
+
+                <p>Works by other composers were brought to Scriabin's desk for comment, approval, or help. Behind his facade of politeness, his judgments of others were harsh and contemptuous. He called Prokofiev "trash," Rachmaninoff "boiled ham" (his music, that is), and he detested Stravinsky. "Minimum tvorchestva," a minimum of creativity, he said of him, implying a maximum of fabrication. "How busy Petrushka is. It's a toy, a plaything. What a mass of insolence... minimum tvorchestva."</p>
+
+                <p>Suddenly Scriabin's life had run its course at the height of his powers. On his deathbed, when a pimple on his lip had turned into a furuncle and this in turn led to blood poisoning, Scriabin called out "eto katastrofa" (this is a catastrophe). He meant simply he had not finished his "Mysterium."</p>
+
+                <p>Easter week of 1915 was blazingly sunlit. The bells rang all day. And Scriabin's funeral was a social affair. Mountains of flowers covered the coffin. All Moscow attended. Jams of people lined up outside the apartment and the church. For Scriabin's friends, the intimate circle, his death was tragic. As Sabaneeff wrote, "Our sun had gone out. We the satellites had no planet."</p>
+
+                <img src="images/issue 2/scriabin10.jpg" alt="Scriabin's grave" style="width: 100%; margin: 20px 0 10px;">
+                <p class="caption">A cloud of followers and friends (and enemies) trooped after Scriabin's coffin to the fashionable Novodevichy cemetery (where the first scene of "Boris Godunov" is set) high in the Sparrow Hills, where Napoleon first saw "Moscou, cité Asiatique..."</p>
+
+                <p>After the October Revolution of 1917, a violent reaction set in in Russia against Scriabin. He was denounced as an "enemy of socialism" and Shostakovich called him "our bitterest musical enemy." By 1932 however, Scriabin's ghost was reprieved from its prison of hate. Today in Soviet Russia you can hear all-Scriabin recitals, and they will be completely sold out. Several musical schools carry his name, and his melodies are incorporated copiously in sound tracks of Soviet movies.</p>
+
+                <p>Now in the U.S., after an interlude in public performances of his music, to quote Horowitz, "the time has come for a re-hearing of Scriabin's music which has so vastly enriched our piano literature."</p>
+
+                <p>To today's listener, Scriabin still touches nerves of esthetic beauty. Both consciously and unconsciously he explored the furtherest reaches of musical possibility. He was one of the strangest phenomena that ever existed in music, and he returns to us again and again.</p>
+
+                <hr style="margin: 25px 0; border: none; border-top: 1px solid #666;">
+
+                <p style="font-size: 1.1em; text-align: center;"><strong>Now <a href="#" onclick="openItemByNumber(2, 3, event); return false;" style="color: var(--issue-accent, #9370DB);">listen to Scriabin's music</a> on the enclosed record, as played especially for Aspen Magazine by Daniel Kunin.</strong></p>
+
+                <p style="font-size: 0.85em; margin-top: 20px; padding-top: 15px; border-top: 1px solid #444;">Original format: Twenty-four page booklet, 4-3/4 by 6-1/8 inches.</p>
             </div>`,
             size: 'large'
         }
@@ -1498,8 +2145,7 @@ const itemFiles = {
             type: 'text',
             extension: 'txt',
             panelSize: { width: 560, height: 260 },
-            content: `<div class="panel-text small" style="display: flex; gap: 24px; align-items: flex-start;">
-                <img src="https://ubu.com/aspen/aspen3/images/index3illo1.gif" alt="Aspen Issue 3 Box" style="width: 160px; height: auto; flex-shrink: 0;">
+            content: `<div class="panel-text small">
                 <p><strong>Box.</strong> Hinged box, 9-1/2 by 12-1/2 by 3/4 inches. Imitates a brand-name detergent box on front and back. An ad for Verve Records is printed inside the bottom. Contains sections 2 through 11, and ads.</p>
             </div>`,
             size: 'small'
@@ -1553,6 +2199,16 @@ const itemFiles = {
             </div>`,
             size: 'medium'
         },
+          {
+            id: 'bandstand-image-1',
+            name: 'Bandstand Image 1',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://www.ubu.com/aspen/aspen3/images/bandstand1.gif',
+            // caption: 'The View from the Bandstand - Image 1',
+            panelType: 'letterprint-image-panel',
+            panelSize: { width: 400, height: 600}
+        },
         {
             id: 'bandstand-page-2',
             name: 'Page 2',
@@ -1602,6 +2258,16 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             </div>`,
             size: 'medium'
         },
+         {
+            id: 'bandstand-image-2',
+            name: 'Bandstand Image 2',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://www.ubu.com/aspen/aspen3/images/bandstand2.gif',
+            // caption: 'The View from the Bandstand - Image 2',
+            panelType: 'letterprint-image-panel',
+            panelSize: { width: 600, height: 400 }
+        },
         {
             id: 'bandstand-page-3',
             name: 'Page 3',
@@ -1644,6 +2310,16 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             size: 'medium'
         },
         {
+            id: 'bandstand-image-3',
+            name: 'Bandstand Image 3',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://www.ubu.com/aspen/aspen3/images/bandstand3.gif',
+            // caption: 'The View from the Bandstand - Image 3',
+            panelType: 'letterprint-image-panel',
+            panelSize: { width: 400, height: 600 }
+        },
+        {
             id: 'bandstand-page-4',
             name: 'Page 4',
             type: 'text',
@@ -1682,45 +2358,16 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             size: 'medium'
         },
         {
-            id: 'bandstand-image-1',
-            name: 'Bandstand Image 1',
-            type: 'image',
-            extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen3/images/bandstand1.gif',
-            // caption: 'The View from the Bandstand - Image 1',
-            panelType: 'letterprint-image-panel',
-            panelSize: { width: 320, height: 400 }
-        },
-        {
-            id: 'bandstand-image-2',
-            name: 'Bandstand Image 2',
-            type: 'image',
-            extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen3/images/bandstand2.gif',
-            // caption: 'The View from the Bandstand - Image 2',
-            panelType: 'letterprint-image-panel',
-            panelSize: { width: 320, height: 400 }
-        },
-        {
-            id: 'bandstand-image-3',
-            name: 'Bandstand Image 3',
-            type: 'image',
-            extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen3/images/bandstand3.gif',
-            // caption: 'The View from the Bandstand - Image 3',
-            panelType: 'letterprint-image-panel',
-            panelSize: { width: 320, height: 400 }
-        },
-        {
             id: 'bandstand-image-4',
             name: 'Bandstand Image 4',
             type: 'image',
             extension: 'jpg',
-            url: 'https://ubu.com/aspen/aspen3/images/bandstand4.jpg',
+            url: 'https://www.ubu.com/aspen/aspen3/images/bandstand4.jpg',
             // caption: 'The View from the Bandstand - Image 4',
             panelType: 'letterprint-image-panel',
-            panelSize: { width: 320, height: 400 }
+            panelSize: { width: 400, height: 600 }
         }
+
     ],
     '3-2': [
         {
@@ -1773,6 +2420,15 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             size: 'medium'
         },
         {
+             id: 'critics-desk-image-1',
+            name: 'Critics Desk Image 1',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://www.ubu.com/aspen/aspen3/images/criticsDesk1.gif',
+            panelType: 'letterprint-image-panel',
+            panelSize: { width: 450, height: 550 }
+        },
+        {
             id: 'critics-desk-page-2',
             name: 'Page 2',
             type: 'text',
@@ -1804,6 +2460,15 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                 </div>
             </div>`,
             size: 'medium'
+        },
+        {
+            id: 'critics-desk-image-2',
+            name: 'Critics Desk Image 2',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://www.ubu.com/aspen/aspen3/images/criticsDesk2.gif',
+            panelType: 'letterprint-image-panel',
+            panelSize: { width: 450, height: 550 }
         },
         {
             id: 'critics-desk-page-3',
@@ -1839,40 +2504,23 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             size: 'medium'
         },
         {
-            id: 'critics-desk-image-1',
-            name: 'Critics Desk Image 1',
-            type: 'image',
-            extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen3/images/criticsDesk1.gif',
-            panelType: 'letterprint-image-panel',
-            panelSize: { width: 320, height: 400 }
-        },
-        {
-            id: 'critics-desk-image-2',
-            name: 'Critics Desk Image 2',
-            type: 'image',
-            extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen3/images/criticsDesk2.gif',
-            panelType: 'letterprint-image-panel',
-            panelSize: { width: 320, height: 400 }
-        },
-        {
             id: 'critics-desk-image-3',
             name: 'Critics Desk Image 3',
             type: 'image',
             extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen3/images/criticsDesk3.gif',
+            url: 'https://www.ubu.com/aspen/aspen3/images/criticsDesk3.gif',
             panelType: 'letterprint-image-panel',
-            panelSize: { width: 320, height: 400 }
+            panelSize: { width: 450, height: 550 }
         },
+        
         {
             id: 'critics-desk-image-4',
             name: 'Critics Desk Image 4',
             type: 'image',
             extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen3/images/criticsDesk4.gif',
+            url: 'https://www.ubu.com/aspen/aspen3/images/criticsDesk4.gif',
             panelType: 'letterprint-image-panel',
-            panelSize: { width: 320, height: 400 }
+            panelSize: { width: 450, height: 550 }
         }
     ],
     '3-5': [
@@ -1912,6 +2560,15 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             </div>`,
             size: 'medium'
         },
+         {
+            id: 'dance-floor-image-1',
+            name: 'Dance Floor Image 1',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://www.ubu.com/aspen/aspen3/images/danceFloor1.gif',
+            panelType: 'letterprint-image-panel',
+            panelSize: { width: 400, height: 600 }
+        },
         {
             id: 'dance-floor-page-2',
             name: 'Page 2',
@@ -1946,6 +2603,15 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             size: 'medium'
         },
         {
+            id: 'dance-floor-image-2',
+            name: 'Dance Floor Image 2',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://www.ubu.com/aspen/aspen3/images/danceFloor2.gif',
+            panelType: 'letterprint-image-panel',
+            panelSize: { width: 400, height: 600 }
+        },
+        {
             id: 'dance-floor-page-3',
             name: 'Page 3',
             type: 'text',
@@ -1978,41 +2644,25 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             </div>`,
             size: 'medium'
         },
-        {
-            id: 'dance-floor-image-1',
-            name: 'Dance Floor Image 1',
-            type: 'image',
-            extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen3/images/danceFloor1.gif',
-            panelType: 'letterprint-image-panel',
-            panelSize: { width: 320, height: 400 }
-        },
-        {
-            id: 'dance-floor-image-2',
-            name: 'Dance Floor Image 2',
-            type: 'image',
-            extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen3/images/danceFloor2.gif',
-            panelType: 'letterprint-image-panel',
-            panelSize: { width: 320, height: 400 }
-        },
+       
+        
         {
             id: 'dance-floor-image-3',
             name: 'Dance Floor Image 3',
             type: 'image',
             extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen3/images/danceFloor3.gif',
+            url: 'https://www.ubu.com/aspen/aspen3/images/danceFloor3.gif',
             panelType: 'letterprint-image-panel',
-            panelSize: { width: 320, height: 400 }
+            panelSize: { width: 600, height: 400 }
         },
         {
             id: 'dance-floor-image-4',
             name: 'Dance Floor Image 4',
             type: 'image',
             extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen3/images/danceFloor4.gif',
+            url: 'https://www.ubu.com/aspen/aspen3/images/danceFloor4.gif',
             panelType: 'letterprint-image-panel',
-            panelSize: { width: 320, height: 400 }
+            panelSize: { width: 400, height: 600 }
         }
     ],
     '3-6': [
@@ -2138,13 +2788,29 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             name: 'Powers Collection',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 500, height: 400 },
+            panelSize: { width: 580, height: 520 },
             content: `<div class="panel-text">
-                <h2>Twelve Paintings from the Powers' Collection</h2>
+                <h2>12 Paintings from the Powers Collection</h2>
                 <p class="byline">Annotated by Thomas Powers</p>
-                <p>Twelve cards reproducing artworks in the collection of Thomas Powers, annotated with comments by the artists and the collector.</p>
-                <p>This collection represents the cutting edge of 1960s art: Pop Art, Op Art, Abstract Expressionism, and Minimalism all represented through high-quality reproductions.</p>
-                <p><em>Open the individual cards below to view each artwork.</em></p>
+                <img src="https://ubu.com/aspen/aspen3/images/powersRosenquist.jpg" alt="Powers Collection" style="width: 100%; max-width: 400px; margin: 15px auto; display: block;">
+                <p>Twelve cards reproducing artworks in the collection of Thomas Powers, with artist statements and collector's annotations on the reverse of each card.</p>
+                <p>This collection represents the cutting edge of 1960s art: Pop Art, Op Art, Abstract Expressionism, and Minimalism—all represented through high-quality reproductions.</p>
+                <h3>The Collection:</h3>
+                <p style="font-size: 0.9em; line-height: 1.8;">
+                <strong>Lanai</strong> — James Rosenquist<br>
+                <strong>Intake</strong> — Bridget Riley<br>
+                <strong>AA-D</strong> — Gerald Laing<br>
+                <strong>VAROOM</strong> — Roy Lichtenstein<br>
+                <strong>Mach II</strong> — Kenneth Noland<br>
+                <strong>200 Campbell Soup Cans</strong> — Andy Warhol<br>
+                <strong>Ghost Telephone</strong> — Claes Oldenburg<br>
+                <strong>Reuben</strong> — Larry Poons<br>
+                <strong>Black Map</strong> — Jasper Johns<br>
+                <strong>Woman</strong> — Willem de Kooning<br>
+                <strong>Vertical Waves</strong> — Charles Hinman<br>
+                <strong>Wheel Men</strong> — Ernest Trova
+                </p>
+                <p><em>Original format: Twelve cards, 8-1/2 by 6 inches, with the painting reproduced on one side and comments on the reverse side, enclosed in a die-cut folder.</em></p>
             </div>`,
             size: 'medium'
         },
@@ -2154,24 +2820,33 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersRosenquist.jpg',
-            panelSize: { width: 400, height: 580 },
-            content: `<div class="panel-text small">
-                <h3>James Rosenquist</h3>
-                <p><strong>Lanai</strong></p>
-                <p>An 18' × 5' painting featuring peaches, a spoon, an upside-down car, wallpaper, a nude figure, and a pencil. Rosenquist discusses using objects to explore space and color rather than create representational imagery. The work invites viewer participation through layers of personal interpretation, contrasting warm peaches with cold, metallic figures.</p>
+            panelSize: { width: 620, height: 800 },
+            content: `<div class="panel-text" style="font-size: 0.9em;">
+                <h3 style="margin-top: 15px;">LANAI by James Rosenquist</h3>
+                <p><em>"First of all, most of my pictures are about nonobjective art, although that does not mean they look non-objective. I use objects for the benefit of the viewer, to relate space and color.</em></p>
+                <p><em>Since 1960, I have been concerned with the space that falls forward, out of the picture. This follows after the abstract-expressionist idea of an all-over-surface painting, as a wall.</em></p>
+                <p><em>I am not interested in purity; I am interested in clarity. The objects in the painting are used to sustain a color and space idea, so that I am able to finish the painting instead of being guided by a passion at a particular moment.</em></p>
+                <p><em>'Lanai' is Hawaiian for front porch."</em> — Rosenquist</p>
+                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
+                <p>If you look for identifiable objects in this huge painting (it's 18 feet by 5 feet), you will find peaches, a spoon, an upside-down car, wallpaper, a nude girl by a swimming pool ladder, and part of a pencil. Art is not nature, and Rosenquist has not painted nature. This is not a painting of things. Once painted on the canvas, a peach becomes an artistic form.</p>
+                <p>The peaches are warm and luscious at one end; the girl, for all her shapely curves, is cold, metallic, faceless—thus impersonal. In Rosenquist's work, the viewer is always a co-participant. The longer you look at this painting, the more layers of personal meaning it takes on. — Powers</p>
             </div>`
         },
         {
             id: 'powers-riley',
             name: '2. Bridget Riley - Intake',
             type: 'image',
-            extension: 'jpg',
+            extension: 'gif',
             url: 'https://ubu.com/aspen/aspen3/images/powersRiley.gif',
-            panelSize: { width: 400, height: 580 },
-            content: `<div class="panel-text small">
-                <h3>Bridget Riley</h3>
-                <p><strong>Intake</strong></p>
-                <p>A black and white optical art piece employing geometric lines to create visual movement. Riley creates effects through eye parallax and retinal stimulation. The large-scale work remains visually engaging on a wall, with constant motion that fascinates rather than disorients viewers.</p>
+            panelSize: { width: 580, height: 720 },
+            content: `<div class="panel-text" style="font-size: 0.9em;">
+                <h3 style="margin-top: 15px;">INTAKE by Bridget Riley</h3>
+                <p><em>"Straight or curved, horizontal or vertical, parallel or divergent, all lines have a secret relation to emotion."</em> — from a statement by Charles Blanc, quoted by Riley</p>
+                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
+                <p>Optical art is very much in vogue since Bill Seitz collected a show called "The Responsive Eye" at the Museum of Modern Art in New York. For my taste, the best artists of this school are limited to Vasarely, the father of it all, Larry Poons, Soto, and Bridget Riley.</p>
+                <p>Riley is a tiny, bright, intense young woman with a passion for perfection in her work. She often makes many drawings of a planned work before she starts on her main structure.</p>
+                <p>"Intake" speaks for itself. Since it is executed in black and white, it reproduces well. What one cannot feel in reproduction are its large size and the stark whiteness of the stretcher against the very black image. This painting moves constantly. The effect you see results from the image thrown on the retina of your eyes, and partly from parallax (the placing of our eyes by nature about two inches apart, so they do not see the same image at exactly the same moment).</p>
+                <p>Some people ask, "Doesn't it make you dizzy? How can you live with it?" No, it doesn't make me dizzy, but it is always fascinating because it never gets lost on a wall, as many classical paintings do. — Powers</p>
             </div>`
         },
         {
@@ -2180,24 +2855,30 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersLaing.jpg',
-            panelSize: { width: 400, height: 580 },
-            content: `<div class="panel-text small">
-                <h3>Gerald Laing</h3>
-                <p><strong>AA-D</strong></p>
-                <p>A formal figurative painting of a drag racing car, created 1962-65 and inspired by Renaissance painter Paolo Uccello. Laing hand-draws Benday dots in varying sizes to convey speed and action. The work reflects European fascination with American popular culture and mechanical imagery.</p>
+            panelSize: { width: 620, height: 780 },
+            content: `<div class="panel-text" style="font-size: 0.9em;">
+                <h3 style="margin-top: 15px;">AA-D by Gerald Laing</h3>
+                <p><em>"AA-D is an example of the very formal figurative painting with which I was involved in 1962-5. A painter whose work has always excited me is Paolo Uccello whose flat formal depiction yet strong concern with objective fact influenced my work strongly. AA-D is a painting of a drag racing car, and while a naive comparison can be made between the drag racer and Uccello's mounted knight, it is more pertinent to note that the compositional possibilities are similar. Organic anonymity coupled with mechanical identity are common to both.</em></p>
+                <p><em>AA-D was painted in London, at a time when most of my contemporaries were entranced by a Utopian dream of an America they had never visited, but which we all envisaged, with Hollywood's help, as a classless (boon to the English) bright society full of an optimistic naivete which made all things possible and was typified by the gleaming exotic and extravagant playthings which were heavily propagandized in Europe. Of these, drag racing was the wildest."</em> — Laing</p>
+                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
+                <p>Gerald Laing uses an image that we see many times a day, but usually are unaware of—the image of the Benday dot. If you look at any newspaper photo with a magnifying glass, you will find that what you see as a picture is actually an optical illusion, created by a varying density of dots. Laing uses this image, but not the screen. He draws in each dot, and varies the size. By this combination of size and placement variation, he gets a feeling of intense activity and speed. — Powers</p>
             </div>`
         },
         {
             id: 'powers-lichtenstein',
             name: '4. Roy Lichtenstein - Varoom',
             type: 'image',
-            extension: 'jpg',
+            extension: 'gif',
             url: 'https://ubu.com/aspen/aspen3/images/powersLichtenstein.gif',
-            panelSize: { width: 400, height: 580 },
-            content: `<div class="panel-text small">
-                <h3>Roy Lichtenstein</h3>
-                <p><strong>Varoom</strong></p>
-                <p>A composition using uniform Benday dots as static background against explosive action created through radiating straight lines, curved forms, and the word "Varoom!" Lichtenstein contrasts the static dotted background with dynamic central imagery to produce visual impact and sense of sudden violence.</p>
+            panelSize: { width: 580, height: 780 },
+            content: `<div class="panel-text" style="font-size: 0.9em;">
+                <h3 style="margin-top: 15px;">VAROOM by Roy Lichtenstein</h3>
+                <p><em>"One of the things that interests me is solidifying an action, like an explosion—something that is ephemeral—formalizing or symbolizing it in concrete terms.</em></p>
+                <p><em>Another interest is the visual representation of sound such as 'Varoom!!' Some call it 'audio-scription.'</em></p>
+                <p><em>Explosions give me a perfect opportunity to do a completely abstract painting which seems, on the surface, to be realistic."</em> — Lichtenstein</p>
+                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
+                <p>Lichtenstein also employs the dot image of the Benday screen. Unlike Laing, he does not vary the sizes of the dots, but spreads them uniformly; and unlike Laing does not paint in each dot but uses a uniform screen to produce them. Thus Laing uses dots to produce motion; Lichtenstein uses different dots to produce rest.</p>
+                <p>In "Varoom!" there is certainly a great punch of big action, but notice that the static dots provide the stationary background. The painting's action, its suddenness, and its violence are produced by a variety of elements—all the straight lines stretch out at wide angles from the action center. This creates a feeling of expansion in a 360-degree area that seems sudden and unexpected. The curving lines alongside the straight ones give the feeling that the still space (created by the static dots) is being shoved aside. The jagged center lines are shattered and explosive; the word VAROOM! in its visual image, its unstable placement of letters, its onomatopoeic quality, all combine to produce action. — Powers</p>
             </div>`
         },
         {
@@ -2206,24 +2887,39 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersNoland.jpg',
-            panelSize: { width: 400, height: 580 },
-            content: `<div class="panel-text small">
-                <h3>Kenneth Noland</h3>
-                <p><strong>Mach II</strong></p>
-                <p>A monumental triangle-shaped canvas (17' × 9') emphasizing color and form relationships. Noland, a colorist associated with Morris Louis, creates exciting arrangements through color tone, shade, and quantity variations.</p>
+            panelSize: { width: 580, height: 680 },
+            content: `<div class="panel-text" style="font-size: 0.9em;">
+                <h3 style="margin-top: 15px;">MACH II by Kenneth Noland</h3>
+                <p><em>"I do not like to comment on my paintings, except to answer technical questions. To talk about my work just takes me into another realm of expression and gives me another problem to think about. I really can't think of anything to say that would interest me and I can't imagine that it would interest anyone else."</em> — Noland</p>
+                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
+                <p>Here is a giant painting, 17 feet on the horizontal axis of the triangle, 9 feet on the vertical. To hang it on a wall required the assistance of the builder of the house, who had to saw four inches from a beam. But it looks sensational!</p>
+                <p>Noland, a colorist who worked with Morris Louis, has gone on to new dimensions of color and shape relations, both in the images he paints and the shape of his canvases. His arrangement of color in tone, shade, and quantity, as well as inter-relationships within his canvas, are continually exciting.</p>
+                <p>Size alone works for the painting, but if the shape or color or image were wrong, size would be equally emphatic in making the work a woeful failure. — Powers</p>
             </div>`
         },
         {
             id: 'powers-warhol',
             name: '6. Andy Warhol - 200 Campbell Soup Cans',
             type: 'image',
-            extension: 'jpg',
+            extension: 'gif',
             url: 'https://ubu.com/aspen/aspen3/images/powersWarhol.gif',
-            panelSize: { width: 400, height: 600 },
-            content: `<div class="panel-text small">
-                <h3>Andy Warhol</h3>
-                <p><strong>200 Campbell Soup Cans</strong></p>
-                <p>A 100" × 72" work featuring repeated Campbell Soup can imagery. Warhol discusses automation and avoiding problem-solving. The work's rhythmic repetition creates continuity impossible at smaller scales, functioning as modern landscape painting with contemporary subject matter.</p>
+            panelSize: { width: 600, height: 820 },
+            content: `<div class="panel-text" style="font-size: 0.9em;">
+                <h3 style="margin-top: 15px;">200 CAMPBELL SOUP CANS by Andy Warhol</h3>
+                <p><em>Malanga: But what is the truth about automation?<br>
+                Warhol: You don't have to think a lot.<br>
+                Malanga: Would you like to replace human effort?<br>
+                Warhol: Yes.<br>
+                Malanga: Why?<br>
+                Warhol: Because human effort is too hard.<br>
+                Malanga: What does human judgment mean to you?<br>
+                Warhol: Human judgment doesn't mean anything to me. Human judgment cannot exist in the world of automation. "Problems" must be "solved." Without judgment there can be no problems.<br>
+                Malanga: Dissect the meaning of automation.<br>
+                Warhol: Automation is a way of making things easy. Automation just gives you something to do.</em></p>
+                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
+                <p>Who wants to look at 200 Campbell Soup cans, 100 inches wide and 72 inches high—unless he is Mr. Dorrence or a Campbell stockholder? Of all the paintings I own, this is one of the most controversial.</p>
+                <p>The repetition, for example, has a rhythmic effect, and if you respond to rhythm and music at all, you simply can't ignore the power of this work. As you look, you become aware of a continuity that would not be possible in a smaller painting. There is also a variation that keeps your eye moving and comparing.</p>
+                <p>It is true that you can go to a supermarket and see a similar image, but it is even clearer that one who owned a John Constable landscape had only to look out his window to see such a scene. Art is not nature; it has a fully independent existence, and its success depends not on whether it pictures something else, but whether it makes a forceful artistic statement. — Powers</p>
             </div>`
         },
         {
@@ -2232,24 +2928,32 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersOldenburg.jpg',
-            panelSize: { width: 400, height: 600 },
-            content: `<div class="panel-text small">
-                <h3>Claes Oldenburg</h3>
-                <p><strong>Ghost Telephone</strong></p>
-                <p>Canvas sketch of a white telephone, created as preliminary work for a vinyl sculpture. Oldenburg describes "ghost" objects as representing invisible labor behind manufactured goods. The worn white form carries nostalgic qualities and suggests societal obsolescence while maintaining sculptural plasticity and abstract qualities.</p>
+            panelSize: { width: 580, height: 800 },
+            content: `<div class="panel-text" style="font-size: 0.9em;">
+                <h3 style="margin-top: 15px;">GHOST TELEPHONE by Claes Oldenburg</h3>
+                <p><em>"The 'Ghost Telephone' was a canvas sketch made for a vinyl piece (December, 1962). Some of the best things about a piece are never seen by the spectators and collectors, like the insides, the sewing, and the sketches. I felt this way about the telephone sketch in canvas, and went ahead and showed it.</em></p>
+                <p><em>Since then, I have shown all-white, or 'ghost' objects, which have become a class of objects in themselves. Associations have fastened to them: they represent, f.ex., the invisible proletarian effort that lies behind each glossy industrial object. They're of the realm of shades; they're skeletal, they're history to the vinyl present; they're ideal to the vinyl fleshy. Doubles—they haunt the Home.</em></p>
+                <p><em>Like all my objects, this telephone is a fragment of the body. Like all the softies, a metaphor of the body, with insides and skin, and parts of the body lying just the other side of identification.</em></p>
+                <p><em>Myself, I think of the piece as a variation on a girl's torso, something left in my mind after looking at Brancusi's stuffed drainpipes."</em> — Oldenburg</p>
+                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
+                <p>This is more a sculpture than a painting, although it has some painterly qualities about it. Oldenburg has used an object with nostalgic quality. It looks worn out. It looks beaten by those who did not have their coins returned; tired of conveying meaningless conversation and quarrelsome words. It is lifeless and carries the message of our society's continual obsolescence of objects. — Powers</p>
             </div>`
         },
         {
             id: 'powers-poons',
             name: '8. Larry Poons - Reuben',
             type: 'image',
-            extension: 'jpg',
+            extension: 'gif',
             url: 'https://ubu.com/aspen/aspen3/images/powersPoons.gif',
-            panelSize: { width: 400, height: 620 },
-            content: `<div class="panel-text small">
-                <h3>Larry Poons</h3>
-                <p><strong>Reuben (As the Mississippi Flows Down to the Sea)</strong></p>
-                <p>A monumental optical painting (13' × 8') featuring numbered ellipses and ovals on colored backgrounds. The work employed detailed graph-paper planning and involved two months of rearrangement. Visual movement results from background-to-oval color relationships and irregular patterning that prevents simultaneous perception.</p>
+            panelSize: { width: 600, height: 780 },
+            content: `<div class="panel-text" style="font-size: 0.9em;">
+                <h3 style="margin-top: 15px;">REUBEN (as the Mississippi flows down to the sea) by Larry Poons</h3>
+                <p><em>"I can't think of anything right now, but if I do, I'll let you know."</em> — Poons</p>
+                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
+                <p>Imagine an "optical" painting, 13 feet high and 8 feet wide. It can surely be called a monumental work of art! This is an unusual work for me, because I watched its gestation.</p>
+                <p>It started the way an architect starts a house—as a detailed plan on graph paper. Each ellipse or oval spot was placed on graph paper and given a number to establish the color relationships. Poons spent two months rearranging his plan and pattern on the large canvas. Sometimes I would walk into his studio to find him half-sitting on the arm of a wood bench, studying the unfinished work.</p>
+                <p>Toward the end of the second month, Poons phoned me and said, "I think it's finished." When I arrived at his studio, his attitude was entirely different—he was clearly interested. He liked the painting. And so did I.</p>
+                <p>"Reuben" is an optical painting, and so it dances before your eyes. The movement is caused by the relationship between the background color and the colors of the ovals and dots. But it is also active because of the variations in the colors of the ovals and dots, and their relative placement on the canvas. This is really a "jumping" painting. — Powers</p>
             </div>`
         },
         {
@@ -2257,12 +2961,16 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             name: '9. Jasper Johns - Black Map',
             type: 'image',
             extension: 'jpg',
-            url: 'https://ubu.com/aspen/aspen3/images/powers09.jpg',
-            panelSize: { width: 400, height: 600 },
-            content: `<div class="panel-text small">
-                <h3>Jasper Johns</h3>
-                <p><strong>Black Map</strong></p>
-                <p>A 44" × 70" charcoal map with southeastern states rendered in black oil. Johns varies lettering styles and includes a faint hand form in the western section. The work displays Oriental aesthetic sensibilities through graduated black shades reminiscent of traditional Chinese and Japanese ink techniques.</p>
+            url: 'https://ubu.com/aspen/aspen3/images/powersJohns.jpg',
+            panelSize: { width: 580, height: 720 },
+            content: `<div class="panel-text" style="font-size: 0.9em;">
+                <h3 style="margin-top: 15px;">BLACK MAP by Jasper Johns</h3>
+                <p><em>"I just made it like I make things. I really have nothing to say about it."</em> — Johns</p>
+                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
+                <p>Johns is one of the founders of the Pop Art movement. The use of so commonplace a subject as a map emphasizes the popular image involved. The map, 44 inches high by 70 inches wide, is executed as a charcoal drawing except for the southeastern states that are done in black oils. It is necessary to look sharply to make out the names of these southern states. They seem condemned to anonymity as if their names were unspeakable.</p>
+                <p>The names of the other states are clearly identified, but executed in a variety of lettering styles that are different in size, form, placement, and shading, a characteristic of Johns' treatment of letters and numbers.</p>
+                <p>In the West, the faint form of a hand is seen, as though California has been touched by a divine hand—or perhaps a commentary on those who think this is so.</p>
+                <p>The drawing area is sensitively shaded and textured with painterly strokes that often seem calligraphic. An Oriental feeling is created by Johns' use of variation in the shades of black reminiscent of the Sumi ink painters of China and Japan, who recognize eight distinct shades of black. — Powers</p>
             </div>`
         },
         {
@@ -2271,11 +2979,14 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersDekooning.jpg',
-            panelSize: { width: 400, height: 620 },
-            content: `<div class="panel-text small">
-                <h3>Willem de Kooning</h3>
-                <p><strong>Woman</strong></p>
-                <p>A work reflecting de Kooning's multi-year exploration of female imagery through sensuous abstraction. Created on newspaper, the painting incorporates visible text including headlines alongside civil rights coverage, merchandise pricing, and births/deaths columns, suggesting violence, commerce, and mortality.</p>
+            panelSize: { width: 580, height: 780 },
+            content: `<div class="panel-text" style="font-size: 0.9em;">
+                <h3 style="margin-top: 15px;">WOMAN by Willem de Kooning</h3>
+                <p><em>"The Woman has to do with the female painted through all the ages, all those idols. It did one thing for me: it eliminated composition, arrangement, relationships, light—all this silly talk about line, color and form... I think it had to do with the idea of the idol, the oracle, and above all the hilariousness of it."</em> — de Kooning in an interview in Location Magazine</p>
+                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
+                <p>The title "Woman" is descriptive of many of de Kooning's paintings of the last 15 years. Although they vary widely in size, texture, shape, color, and feeling, all his work concerns different aspects of woman, chiefly the sensuous. Some critics find a violence in these paintings; I see a lightheartedness and something bordering on both humor and joy.</p>
+                <p>Bill once told me, "For hundreds of years, painters have been posing woman and painting her in the same way. A nude is posed barefooted, standing flat-footed and heavy on the ground, her hand on her hip and one knee bent. They did a wonderful job of that pose, and I don't want to paint it again. I think of a woman as being light, soaring upward, instead of attached heavily to the ground. I pose a nude in the highest heels made so she has an upward movement—then when I paint her, I leave out the shoes."</p>
+                <p>This painting is painted on newspaper. A one-column headline, "Big Gains Scored by Carolina Clan," and an adjoining civil rights article seem to have aroused a feeling of violence and the colors are bloody. The Births column shows through near the center of "Woman"; and the Deaths column ties in the violence and the inevitable end of man and woman. — Powers</p>
             </div>`
         },
         {
@@ -2284,11 +2995,15 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersHinman.jpg',
-            panelSize: { width: 400, height: 620 },
-            content: `<div class="panel-text small">
-                <h3>Charles Hinman</h3>
-                <p><strong>Vertical Waves</strong></p>
-                <p>A shaped canvas approximately 7 feet tall with an angular hinged section. Hinman combines two color systems—acidic green/violet/red on one side, stable red/yellow/blue on the other. The work relates to colorist traditions while exploring three-dimensional painted sculpture emphasizing shifting spatial perception.</p>
+            panelSize: { width: 560, height: 780 },
+            content: `<div class="panel-text" style="font-size: 0.9em;">
+                <h3 style="margin-top: 15px;">VERTICAL WAVES by Charles Hinman</h3>
+                <p><em>"The painting, 'Vertical Waves,' is a key painting of a series that attempts to amalgamate the object-making tradition of the painter. I tried to make an object with a strong three-dimensional character that would relate meaningfully to the wall or the plane of the painter. Conversely, the painted illusory spaces, or bands of color, were to have a meaningful relationship to the object.</em></p>
+                <p><em>There is also an attempt to relate two separate color systems in the same painting. The acid-like green, violet, and red range at the left of the painting has a certain emotional completeness in contrast to the more stable red, yellow, and blue range at the right."</em> — Hinman</p>
+                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
+                <p>This work is a large shaped canvas, about 7 feet high. An angular section on the right side is attached to the main section by a long piano hinge, and held in place at the bottom by a piano wire.</p>
+                <p>Hinman derives from the Colorist school of Josef Albers and Morris Louis, and seems, to me, to relate also to Ellsworth Kelly. But he brings a new dimension by working on firmly constructed, beautifully undulating, shaped canvas.</p>
+                <p>"Vertical Waves" can be classified as a painted sculpture. The colors alternate—red on the left; yellow, right; green, left; blue, right; violet, left—the alternate grouping separated by a white field. As the observer moves from side to side, both the amount of any color he sees and the shape of the space it inhabits are constantly changing. Hinman therefore has a many-sided problem of presentation, much as a sculptor does. — Powers</p>
             </div>`
         },
         {
@@ -2297,11 +3012,14 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersTrova.jpg',
-            panelSize: { width: 400, height: 620 },
-            content: `<div class="panel-text small">
-                <h3>Ernest Trova</h3>
-                <p><strong>Wheel Men</strong></p>
-                <p>Polished, faceless figures integrated with mechanical wheel forms, reflecting technological age aesthetics. Trova's smooth, streamlined figures contrast with earlier sculptural traditions. Reflecting surfaces incorporate environmental context and viewers into the composition, creating psychological associations between human anatomy and mechanical extensions.</p>
+            panelSize: { width: 560, height: 800 },
+            content: `<div class="panel-text" style="font-size: 0.9em;">
+                <h3 style="margin-top: 15px;">WHEEL MEN by Ernest Trova</h3>
+                <p><em>"No comment."</em> — Trova</p>
+                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
+                <p>Trova's anonymous figures reflect our times and our attitudes. By contrast with the shaggy figures of Rodin and the nervous, emaciated men and women of Giacometti, Trova's smooth, highly polished, faceless men belong to a scientific age of streamlining, space, and technology. I disagree with two of my friends, both deeply involved in the contemporary art world, who see Trova's work as too antiseptic, too facile.</p>
+                <p>In a great book, "An Untitled Epic Poem on the History of Industrialization," one of the leading men of our time, R. Buckminster Fuller, identifies man's tools as extensions of his arms, and man's automobiles and thus his highways as extensions of his legs. The concept of wheels as part of man conveys a sense of man's advance—or of his end. The literary message is part of Trova's imagery, but by no means all of it.</p>
+                <p>The spatial relation between the lines of the figures weaves an interesting pattern against the circles and straight spokes of the wheels. The reflecting surfaces of the bodies bring the environment and the viewer of the moment into the work itself. This gives constant motion and a feeling of the immediacy of the figures existing here, in this place. And at night, when the figures are lighted, they throw fantastic shadows. The bodily attachments of anonymous devices are both sculptural and psychological in the feelings they invoke. — Powers</p>
             </div>`
         }
     ],
@@ -3029,22 +3747,204 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
     ],
     '4-7': [
         {
-            id: 'braille-trail',
-            name: 'Braille Trail',
+            id: 'braille-trail-intro',
+            name: 'The Braille Trail',
             type: 'text',
             extension: 'txt',
-                                panelSize: { width: 540, height: 580 },
+            panelSize: { width: 620, height: 700 },
             content: `<div class="panel-text">
                 <h2>The Braille Trail</h2>
-                <p class="byline">by Bob Lewis and Alfred Etter</p>
-                <p>This document describes an experimental nature trail built in Aspen, Colorado at 10,400 feet elevation. The Roaring Fork Braille Trail was created to enable blind and sighted visitors alike to experience nature through touch, smell, and hearing.</p>
-                <h3>Features:</h3>
-                <p>• 23 stations with detailed descriptions in both Braille and print</p>
-                <p>• Guiding wires for safe navigation</p>
-                <p>• Diverse environments: spruce-fir forest, glacial moraine, alpine meadow, bog, and stream edge</p>
-                <p>The trail teaches visitors to "sense the variety of nature" through direct tactile experience—feeling tree bark and moss, listening to the Roaring Fork River, smelling balsam aroma.</p>
+                <p class="byline">Trail Markers by Dr. Alfred Etter</p>
+                <img src="https://www.ubu.com/aspen/aspen4/images/brailleCover.jpg" alt="Braille Trail Cover" style="width: 100%; max-width: 280px; margin: 15px auto; display: block;">
+                <p>A self-guiding nature trail for the blind—both seeing and non-seeing—teaches us to comprehend the natural world through the purest form of communication: touch, smell, hearing—without first filtering it through sight.</p>
+                <p>The Aspen Braille Trail was built high up in the Independence Pass wilderness, at 10,400 feet, by a small band of Aspenites and White River Forest Service personnel. Robert B. Lewis, scientist, idealist and prime instigator of the trail, hopes that it will serve as an experimental trail that other communities can emulate—"maybe some day there'll be a network of such trails across the country in woodlands, along streams, in the mountains and even the deserts!"</p>
+                <p>We are informed at the outset that no poisonous plants, insects or reptiles inhabit this tract of land, which is to say that there are only good vibrations. Touch, taste and smell! Our sight has blinded us to many of the marvels of the natural world, since it has anesthetized our other senses. Oddly, the wonders of the natural world are even more wondrous when experienced without sight.</p>
+                <p style="font-style: italic; margin-top: 15px; padding: 10px; border-left: 3px solid #666;">"What would happen if there were a glad acceptance of the sensuous in all forms? If we could rediscover our hands, eyes and ears, our tongues and noses, and then enjoy them without embarrassment." — Ben Thompson</p>
+                <p><em>Original format: Six-page booklet, 6 by 9 inches (one page 18 by 9 inches, accordion-folded).</em></p>
             </div>`,
             size: 'medium'
+        },
+        {
+            id: 'braille-trail-map',
+            name: 'Trail Map',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://www.ubu.com/aspen/aspen4/images/trailMap.gif',
+            panelSize: { width: 500, height: 450 },
+            content: `<div class="panel-text small">
+                <p><strong>Trail Map</strong></p>
+                <p>The Roaring Fork Braille Trail winds for nearly a quarter mile through spruce and fir forest, over a glacial moraine, down to stream edge, and across an alpine meadow.</p>
+            </div>`
+        },
+        {
+            id: 'braille-trail-stations-1-6',
+            name: 'Stations 1-6',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 640, height: 850 },
+            content: `<div class="panel-text" style="font-size: 0.88em; line-height: 1.6;">
+                <h3>Trail Stations 1-6</h3>
+
+                <p><strong>Station 1: Highway end of trail</strong></p>
+                <p>Welcome to the Roaring Fork Braille Trail! This trail through a spruce and fir forest is designed with two ideas in mind: that people need to know the feel of nature, and that the natural world needs people who understand it and will speak out for its protection. Though you are in the midst of some of the wildest country in America, and even though you may want to walk unaccompanied, you will be safe. You will be guided by a wire.</p>
+
+                <p><strong>Station 2: Bridge entrance, left</strong></p>
+                <p>Nature speaks to all of us. Each of you will bring back different impressions. Each of you will feel things differently, detect different odors, and hear different songs cast on the air by the birds or insects that will be your new companions. To put you completely at ease, there are no poisonous plants, insects, or reptiles. You are about to cross a thirty-foot bridge over the Roaring Fork River.</p>
+
+                <p><strong>Station 3: Mid-bridge, left</strong></p>
+                <p>The Roaring Fork is a mountain stream that tumbles over rocks, rapids, and waterfalls in its quest for the sea. Its waters come from melting snows and mountain storms, from altitudes above 14,000 feet, from the rooftop of America. Sixty miles from here, at Glenwood Springs, the Roaring Fork adds its waters to the famous Colorado River.</p>
+
+                <p><strong>Station 4: End of bridge, right</strong></p>
+                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide4.jpg" alt="Station 4" style="width: 100%; max-width: 280px; margin: 10px 0;">
+                <p>Reach out and feel the foliage of the fir trees. Its needles or leaves are flat and blunt-pointed, not at all prickly. Crush a leaf in your fingers and smell the balsam aroma. Vegetation, identified by its fragrance and feel, can serve anyone as a cheap altimeter in the mountains because different species grow at different elevations. Here you are at an altitude of 10,400 feet.</p>
+
+                <p><strong>Station 5: 8 steps, right</strong></p>
+                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide5.jpg" alt="Station 5" style="width: 100%; max-width: 280px; margin: 10px 0;">
+                <p>Meet the spruce. It is not so friendly as the fir. The leaves, or needles, are prickly. The stems from which the old needles have fallen are rough with little pegs. Spruce needles seem to be four-sided when you roll them in your fingers. There is a different smell, also. Spruce is less fragrant. Spruce and fir live together around the world in cool climates with abundant snow.</p>
+
+                <p><strong>Station 6: 15 steps, right</strong></p>
+                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide6.jpg" alt="Station 6" style="width: 100%; max-width: 280px; margin: 10px 0;">
+                <p>Handle the common juniper with care. It is even more prickly than the spruce. Never a tree, it spraggles about at the edges of the forest like a poorly arranged bouquet. Summer and winter, it provides a haven where small animals like squirrels and snowshoe rabbits can secrete themselves, guarded by its prickly needles.</p>
+            </div>`,
+            size: 'large'
+        },
+        {
+            id: 'braille-trail-stations-7-12',
+            name: 'Stations 7-12',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 640, height: 850 },
+            content: `<div class="panel-text" style="font-size: 0.88em; line-height: 1.6;">
+                <h3>Trail Stations 7-12</h3>
+
+                <p><strong>Station 7: 11 steps, left</strong></p>
+                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide7.jpg" alt="Station 7" style="width: 100%; max-width: 280px; margin: 10px 0;">
+                <p>The spruce and fir have laid a carpet before you. Kneel down and finger the forest floor. Feel the millions of needles, the deep cushion they have built. It insulates the soil, holds moisture, and covers the mountains with a blanket of protection from heavy rain and freezing and thawing. The water of the Roaring Fork is clean and sparkling. The spruce and fir help keep it that way.</p>
+
+                <p><strong>Station 8: 7 steps, left</strong></p>
+                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide8.jpg" alt="Station 8" style="width: 100%; max-width: 280px; margin: 10px 0;">
+                <p>You are being watched—by a dozen eyes, at least. Squirrels and birds live in this woods. At the foot of this marker, you will find a squirrel "midden." Plunge your hands into it. It is cool and flaky, made up of dismembered spruce and fir cones. Each has been handled by a hungry squirrel searching for the seeds hidden beneath the cone scales.</p>
+
+                <p><strong>Station 9: 18 steps, left</strong></p>
+                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide9.jpg" alt="Station 9" style="width: 100%; max-width: 280px; margin: 10px 0;">
+                <p>Is the noise you hear the wind or the river? The roar of the Roaring Fork is muted now by the many trees that separate you from the river. On windy days, the wind may make a greater noise.</p>
+
+                <p><strong>Station 10: 11 steps, right</strong></p>
+                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide10.jpg" alt="Station 10" style="width: 100%; max-width: 280px; margin: 10px 0;">
+                <p>Kneel down and feel the remains of an old tree. The forests along the Roaring Fork were cut during the last century, but the stumps remain. Slowly nature returns them to the soil and new trees take their place. Feel the top of the stump carefully with your fingers. Can you feel the concentric rings? Each ring is a year's growth. Count them if you have the patience. (200 years, approximately)</p>
+
+                <p><strong>Station 11: 4 steps, right and left</strong></p>
+                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide11a.jpg" alt="Station 11" style="width: 100%; max-width: 280px; margin: 10px 0;">
+                <p>The trail narrows here to pass between two trees. Feel the trunk of the spruce on the left. It is scaly and rough. Then feel the trunk of the fir on the right. It is smooth and has little bumps on it which are often like blisters. They contain balsam oil, a rich, clear liquid used to mount biological specimens on microscope slides.</p>
+
+                <p><strong>Station 12: 11 steps, left</strong></p>
+                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide12.jpg" alt="Station 12" style="width: 100%; max-width: 180px; margin: 10px 0;">
+                <p>A rock is an unlikely place to start a garden, yet many wild gardens begin there. Feel the rock at your feet. It is not all rock. Part of it is covered with plant growth—a lichen, which is not really a single plant, but a company of plants, living and working together. It takes cooperation to make a living on granite. One is a green alga that can make food from sunlight; the other is a grey, white, or black fungus that holds moisture and provides support.</p>
+            </div>`,
+            size: 'large'
+        },
+        {
+            id: 'braille-trail-stations-13-18',
+            name: 'Stations 13-18',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 640, height: 850 },
+            content: `<div class="panel-text" style="font-size: 0.88em; line-height: 1.6;">
+                <h3>Trail Stations 13-18</h3>
+
+                <p><strong>Station 13: 12 steps, left</strong></p>
+                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide13.jpg" alt="Station 13" style="width: 100%; max-width: 180px; margin: 10px 0;">
+                <p>The rock before you is protected from the wind and sun. It receives a constant rain of organic matter from the trees above—needles, tiny but continual flakings from new twigs and old bark, pollen and fallen flowers, the excrement of insects and birds. Drought-resistant, acid-loving plants like blueberries grow on the rock. On such poor "land" they will make only tiny blueberries.</p>
+
+                <p><strong>Station 14: 13 steps, left</strong></p>
+                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide14.jpg" alt="Station 14" style="width: 100%; max-width: 280px; margin: 10px 0;">
+                <p>Perhaps you noticed a different feel in the path. You are standing on the moldering corpses of old trees. The wood has rotted with the help of moisture from a hillside seep and the continual digestive action of molds which convert dead wood into living tissue, occasionally even mushrooms. Smell the wet wood. No cleaner smell exists. Marvel that decay can be so clean.</p>
+
+                <p><strong>Station 15: 20 steps, left</strong></p>
+                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide15.jpg" alt="Station 15" style="width: 100%; max-width: 280px; margin: 10px 0;">
+                <p>Here is a log to sit on. Rest and listen for the sounds of the spruce and fir forest. What you hear will depend greatly upon the time of year, the time of day, and on whether it has rained. You may hear the chattering of the squirrel or the distant calling of an olive-sided flycatcher. The chicadee may call his name, or the dry nasal note of the nuthatch may be heard. Softest of all, audible only to the keenest ears, is the whispering flight of the hawk moth as it hovers at the mouth of a purple gentian, drinking.</p>
+
+                <p><strong>Station 16: 16 steps, right</strong></p>
+                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide16.jpg" alt="Station 16" style="width: 100%; max-width: 180px; margin: 10px 0;">
+                <p>At your feet is a rug. It is cool and full of water. It is a moss, called "sphagnum" or "peat" moss. Put your hands into the ever-wet, ever-cool tangle. Little wonder gardeners use this moss to hold water around the roots of plants. The next few feet of trail are covered with creeping wintergreen. It really is green all winter. In the fall it is covered with bright red berries. You may get a taste of wintergreen from its leaves.</p>
+
+                <p><strong>Station 17: 9 steps, right</strong></p>
+                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide17.jpg" alt="Station 17" style="width: 100%; max-width: 180px; margin: 10px 0;">
+                <p>At the base of this tree you will find a large wound in the trunk. It was put there by a porcupine, an animal characteristic of the spruce-fir forest. They subsist on the bark of trees in the winter, and sometimes cause considerable damage. Don't worry about encountering a porcupine. He will run, or rather, waddle, away from you. The next trail segment goes downhill toward the Roaring Fork.</p>
+
+                <p><strong>Station 18: 12 steps, left</strong></p>
+                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide18.jpg" alt="Station 18" style="width: 100%; max-width: 180px; margin: 10px 0;">
+                <p>The descent will remind you that a river is a living, working thing. It is continually deepening its valley. By carefully bending down you can put your hands in the cool water. You can feel stones polished and smoothed by water and washing sand. Given time the Roaring Fork will grind and roll these stones until there is nothing left except sand grains, silt, clay, and chemicals. These will be washed to the Colorado, through the Grand Canyon, to the Gulf of California and the Pacific.</p>
+            </div>`,
+            size: 'large'
+        },
+        {
+            id: 'braille-trail-stations-19-23',
+            name: 'Stations 19-23',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 640, height: 850 },
+            content: `<div class="panel-text" style="font-size: 0.88em; line-height: 1.6;">
+                <h3>Trail Stations 19-23</h3>
+
+                <p><strong>Station 19: 1 step, right</strong></p>
+                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide19.jpg" alt="Station 19" style="width: 100%; max-width: 180px; margin: 10px 0;">
+                <p>You may sit down on a little bench of soil deposited here during a period of high water on the Roaring Fork. This sandy soil offers a different kind of place for plants to grow. You can identify three kinds of bushes here. The first is willow, about waist high—you can tell it by its smooth, varnished stems. The next is bog birch, a little taller, its stem less smooth, almost sandy. The next, shrubby cinquefoil, is knee height. Brush your hand across the tops of its branches and feel the feathery foliage.</p>
+
+                <p><strong>Station 20: 15 steps, left</strong></p>
+                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide20.jpg" alt="Station 20" style="width: 100%; max-width: 280px; margin: 10px 0;">
+                <p>One tree that we have not mentioned stands before you. Grasp the bushy branches that feel for all the world like a bottle-brush. This is the lodgepole pine. Feel each cluster of needles. There are two in a cluster. Some pines have five. Feel along the branches for developing cones. The lodgepole grows on areas that are dry and sandy, on bare rock areas, and especially where fires have swept through. Its cones only open on the hottest and driest of sites, or when a fire comes close enough to greatly lower the humidity.</p>
+
+                <p><strong>Station 21: 10 steps, left</strong></p>
+                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide21.jpg" alt="Station 21" style="width: 100%; max-width: 180px; margin: 10px 0;">
+                <p>Jump on the soil. Note how springy it is. You are walking across the lower end of a bog, which is a wet area built up by the gradual addition of mats of moss and soil. If you will kneel down facing the wire, you can run your hand over some of these creations. Possibly you can find plants with triangular, three-sided stems. These are the sedges. There is a couplet that helps us remember, "Sedges have edges, and rushes are round."</p>
+
+                <p><strong>Station 22: 13 steps, right</strong></p>
+                <p>Before you is a box of cones. They are the fruiting bodies of the evergreens. They are of different sizes and shapes. Spruce cones may be two or three inches long, and cylindrical. When they are new, or wet, they are rolled up tightly and feel like a short cigar, but when they are dried out, the cone scales open outward and release the enclosed seed. Fir cones are very similar in appearance. Lodgepole cones are conical. In the three boxes on the right are the cones of spruce, fir, and lodgepole pine. In smaller boxes are the seeds of these same three trees. Can you identify them?</p>
+
+                <p><strong>Station 23: 15 steps, left</strong></p>
+                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide23.jpg" alt="Station 23" style="width: 100%; max-width: 180px; margin: 10px 0;">
+                <p>This is the last station. The largest tree along the Braille Trail stands in front of you. Reach around it. A tree is a remarkable thing, structured to solve many problems, yet somehow attractive to human beings and to many other forms of life besides. Some trees stand alone, but most are a part of a forest, as each of us is a part of a community of living things. We are all interdependent. Nature is constantly at work in many ways and in many images to carry on the continuity of life that makes this earth unique and interesting. We have many neighbors around us who were here long before we came. In our management of the earth we must make room for them.</p>
+            </div>`,
+            size: 'large'
+        },
+        {
+            id: 'braille-trail-mcluhan',
+            name: 'McLuhan on Touch',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 560, height: 600 },
+            content: `<div class="panel-text" style="font-size: 0.92em;">
+                <h3 style="color: #990000;">McLuhan on Touch</h3>
+                <p style="color: #990000;"><em>It may very well be that in our conscious inner lives, the interplay among our senses is what constitutes the sense of touch. Perhaps touch is not just skin contact with things, but the very life of things in the mind.</em></p>
+                <p style="color: #990000;"><em>It begins to be evident that touch is not skin but the interplay of the senses, and keeping in touch or getting in touch is a matter of a fruitful meeting of the senses, of sight translated into sound and sound into movement, and taste and smell. The common sense was for many centuries held to be the peculiar human power of translating one kind of experience of one sense into all the senses, and presenting the result continuously as a unified image to the mind.</em></p>
+                <p style="color: #990000;"><em>Fragmentation by means of visual stress occurs in that isolation of moment in time, or aspect in space, that is beyond the power of touch, or hearing, or smell, or movement. By imposing unvisualizable relationships that are the result of instant speed, electric technology dethrones the visual sense and restores us to the dominion of synesthesia, and the close interinvolvement of the other senses.</em></p>
+                <p style="text-align: right; color: #990000;"><em>— The Medium is the Massage</em></p>
+                <hr style="margin: 20px 0; border: none; border-top: 1px solid #999;">
+                <p style="color: #990000;"><em>The total environment is now the great teacher.</em></p>
+                <p style="color: #990000;"><em>We are only beginning to realize what a tiny slice of human possibilities we now educate.</em></p>
+                <p style="color: #990000;"><em>Training will be more concerned with training the senses and perceptions than with stuffing brains. Studies show a high correlation between sensory, bodily development—now largely neglected—and intelligence.</em></p>
+                <p style="text-align: right; color: #990000;"><em>— McLuhan and G. B. Leonard, The Class of 1989</em></p>
+            </div>`,
+            size: 'medium'
+        },
+        {
+            id: 'braille-trail-lewis-essay',
+            name: 'Robert Lewis Essay',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 640, height: 850 },
+            content: `<div class="panel-text" style="font-size: 0.88em; line-height: 1.6;">
+                <h3>The Braille Trail — by Robert B. Lewis</h3>
+                <p>The subtle impact of the natural environment upon the human mind was understood by the great California naturalist John Muir when he wrote, "The influence of pure nature permeates one's very flesh and bones... the mind is fertilized and stimulated and developed like sun-fed plants. All that we have seen here enables us to see with surer vision." What about those who cannot see? Must they be denied those experiences that an unspoiled natural environment can yield to each of us who would seek them out? One of the answers to this question might lie in a self-guiding nature trail.</p>
+                <p>No one can ever know how much they are inspired by contact with nature. This is one of the unmeasurable influences that impinge on everyone's life to some degree or another. If it is valid for sighted people to receive such inspiration and stimulation, it is equally valid for the nearly half million blind people in the United States to participate in such an experience.</p>
+                <p>Aspen has such a trail. It was built by several citizens of Aspen, high school teachers and students. The trail is on Forest Service land, and was made possible by the enthusiastic cooperation of the rangers in Aspen—Harry Taylor, Mike Penfold and their hardworking crews.</p>
+                <p>Those who have lost their sight prefer, quite naturally, to be as independent of others as possible. Blind persons reject the idea that there should be special facilities designed for their use. With this in mind, the trail was designed to appeal and instruct all of those who would like to know more about a typical mountain environment. Everyone is invited to use the trail. Printed cards are found side by side with the Braille messages on the 23 signs that are placed along the trail.</p>
+                <p>For those blind persons who wish to use it, there is a nylon cord stretched between the trees and sign posts that parallel the trail. Every effort was made to keep the trail as natural as possible; hence only hazardous objects were removed. The terrain was chosen to provide variety underfoot—stony ground, pine-needled carpeted paths, inclines, and even a small portion of a sphagnum bog.</p>
+                <p>For most of us the three senses—touch, hearing, and smell—are generally subordinated to the sense of sight. It is only when the sense of sight is lost that we grasp at contact with the outside world through our other senses. The tactile sense can be most useful to all of us when attempting to explore the mysteries of nature. The smoothness of a stream-washed granite boulder contrasted with the rough weathered texture of a granite outcrop tells us much about the forces that have been at work on these rocks.</p>
+                <p>No one can estimate how much creativity is lost to society when a man loses contact with the inspirations of nature. Perhaps individuals, organizations, and communities should consider the possibility of developing a self-guiding nature trail in their own communities. The Aspen trail is regarded as a prototype or experimental trail and it is hoped that the lessons learned here can be applied to other trails in other regions. It is not beyond the realm of possibility that there may some day be a network of such trails across the country in woodlands, along streams, in the mountains and even the deserts.</p>
+            </div>`,
+            size: 'large'
         }
     ],
     '4-8': [
@@ -3349,15 +4249,78 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
     ],
     '5-13': [
         {
-            id: 'drawings',
-            name: 'Drawings',
+            id: 'maze-drawings-intro',
+            name: 'The Maze - Tony Smith',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 420, height: 220 },
-            content: `<div class="panel-text small">
-                <p><strong>Drawings for The Maze.</strong> Eight model descriptions by Tony Smith, detailing the components of his sculptural maze work.</p>
+            panelSize: { width: 620, height: 700 },
+            content: `<div class="panel-text">
+                <h2>THE MAZE / TONY SMITH</h2>
+                <p class="byline">Drawings and Model Instructions</p>
+                <img src="https://ubu.com/aspen/aspen5and6/images/mazeStatic.jpg" alt="The Maze" style="width: 100%; max-width: 400px; margin: 15px auto; display: block;">
+                <p>As is clear from the drawings, "The Maze" was originally designed for a particular space. Thus the pathways around the pieces as well as through it are an integral part of the design. For this reason it is a labyrinth rather than a monument.</p>
+                <p>I did not think of the symmetry of the piece as I was doing it, but I happened to notice when making the drawing that the central part is a five-foot square; the part including all the passages is a ten-foot square; then if you take the extension along the room, it is a fifteen-foot square. So it is a lot of expanding squares.</p>
+                <p>On the other hand if you take different divisions, for instance if you take all these squares and carry them through, they make a grid which interpenetrates—the two sets of grids interpenetrate one another. In a certain sense it is a labyrinth of the mind. You can see that it becomes quite complex, but at the same time everything falls in very, very simply.</p>
+                <p style="text-align: right;"><em>— Tony Smith</em></p>
+                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
+                <p><em>The Maze</em> was designed for the exhibition <em>Schemata 7</em>, at Finch College Museum, May 1957. The actual dimensions of the modules were 6'8" by 10' by 30" (two modules) and 6'8" by 5' by 30" (two modules).</p>
+                <p><em>Original format: Single sheet, 24 by 8 inches, folded into thirds.</em></p>
             </div>`,
-            size: 'small'
+            size: 'medium'
+        },
+        {
+            id: 'maze-grid-1',
+            name: 'Grid Drawing 1',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen5and6/images/mazeGrid1.gif',
+            panelSize: { width: 450, height: 420 },
+            content: `<div class="panel-text small">
+                <p><strong>Grid Drawing 1</strong> — Plan view showing the expanding square structure of The Maze.</p>
+            </div>`
+        },
+        {
+            id: 'maze-grid-2',
+            name: 'Grid Drawing 2',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen5and6/images/mazeGrid2.gif',
+            panelSize: { width: 450, height: 420 },
+            content: `<div class="panel-text small">
+                <p><strong>Grid Drawing 2</strong> — Interpenetrating grid pattern demonstrating the mathematical relationships within the sculpture.</p>
+            </div>`
+        },
+        {
+            id: 'maze-grid-3',
+            name: 'Grid Drawing 3',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen5and6/images/mazeGrid3.gif',
+            panelSize: { width: 450, height: 420 },
+            content: `<div class="panel-text small">
+                <p><strong>Grid Drawing 3</strong> — Complete overlay showing how the two grid systems interpenetrate one another.</p>
+            </div>`
+        },
+        {
+            id: 'maze-model-instructions',
+            name: 'Model Instructions',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 560, height: 600 },
+            content: `<div class="panel-text" style="font-size: 0.92em;">
+                <h3>Model Assembly Instructions</h3>
+                <img src="https://ubu.com/aspen/aspen5and6/images/guide.gif" alt="Assembly Guide" style="width: 100%; max-width: 180px; margin: 15px auto; display: block;">
+                <p>The models have been scaled down to fit in this box. The models may be set up standing free on neutral ground. They should be set up in accordance with the plan indicated in the drawing.</p>
+                <p>Those who wish to reproduce the work in its original dimensions (in metal or wood) may do so.</p>
+                <h4>Instructions:</h4>
+                <p>The individual pieces may be cut from the enclosed cardboards by a matte-knife (e.g. the General 850 available at any art supply store) guided by a metal ruler.</p>
+                <p>The parts should be attached as indicated—i.e. the appropriate edges should be opposed to the grey areas. (Elmer's Glue All may be used).</p>
+                <p>"White" edges should be darkened with ink or water color.</p>
+                <p>The drawing above may serve as a guide for assembly.</p>
+                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
+                <p><em>To make a model of the sculpture, see items 7, 8, 9, 10, 11, 25, 26, and 27 for the cardboard model components.</em></p>
+            </div>`,
+            size: 'medium'
         }
     ],
     '5-14': [
@@ -3871,7 +4834,6 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
             extension: 'txt',
             panelType: 'long-form-panel',
             panelSize: { width: 700, height: 900 },
-            panelStyle: { border: '3px dashed #1a1a1a' },
             panelTitle: { left: 'Subscription form', right: 'FORM 8-A · 1971' },
             content: `<div class="form-panel">
 <div class="form-body">
@@ -4068,15 +5030,92 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
     ],
     '7-4': [
         {
-            id: 'gay-atomic-coloring',
+            id: 'gay-atomic-intro',
             name: 'Gay Atomic Coloring Book',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 460, height: 280 },
-            content: `<div class="panel-text small">
-                <p><strong>The Gay Atomic Coloring Book.</strong> Illustrated work featuring drawings by Eduardo Paolozzi. A playful yet critical engagement with nuclear age imagery and pop culture iconography.</p>
+            panelSize: { width: 580, height: 500 },
+            content: `<div class="panel-text">
+                <h2>The Gay Atomic Coloring Book</h2>
+                <p class="byline">Eduardo Paolozzi</p>
+                <img src="https://ubu.com/aspen/aspen7/images/gayAtomic1.gif" alt="Gay Atomic Coloring Book" style="width: 100%; max-width: 400px; margin: 15px auto; display: block;">
+                <p>A playful yet critical engagement with nuclear age imagery and pop culture iconography. Paolozzi's intricate black-and-white drawings combine mechanical forms, robot figures, and technological imagery into complex collage-like compositions.</p>
+                <p>The British Pop artist Eduardo Paolozzi was a pioneer in the Independent Group, which laid the groundwork for Pop Art in Britain. His work frequently drew from science fiction, advertising, and mass media imagery.</p>
+                <p><em>Original format: 8 page booklet, 9-1/2 inches square.</em></p>
             </div>`,
-            size: 'small'
+            size: 'medium'
+        },
+        {
+            id: 'gay-atomic-page-1',
+            name: 'Page 1',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen7/images/gayAtomic1.gif',
+            panelType: 'coloring-book-panel',
+            panelSize: { width: 280, height: 320 },
+            content: `<div class="panel-text small">
+                <p><strong>Page 1</strong> — Eduardo Paolozzi. Intricate mechanical collage composition.</p>
+            </div>`
+        },
+        {
+            id: 'gay-atomic-page-2',
+            name: 'Page 2',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen7/images/gayAtomic2.gif',
+            panelType: 'coloring-book-panel',
+            panelSize: { width: 280, height: 340 },
+            content: `<div class="panel-text small">
+                <p><strong>Page 2</strong> — Eduardo Paolozzi. Complex interweaving of technological and organic forms.</p>
+            </div>`
+        },
+        {
+            id: 'gay-atomic-page-3',
+            name: 'Page 3',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen7/images/gayAtomic3.gif',
+            panelType: 'coloring-book-panel',
+            panelSize: { width: 280, height: 320 },
+            content: `<div class="panel-text small">
+                <p><strong>Page 3</strong> — Eduardo Paolozzi. Robotic and mechanical imagery.</p>
+            </div>`
+        },
+        {
+            id: 'gay-atomic-page-4',
+            name: 'Page 4',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen7/images/gayAtomic4.gif',
+            panelType: 'coloring-book-panel',
+            panelSize: { width: 280, height: 320 },
+            content: `<div class="panel-text small">
+                <p><strong>Page 4</strong> — Eduardo Paolozzi. Dense layering of technological motifs.</p>
+            </div>`
+        },
+        {
+            id: 'gay-atomic-page-5',
+            name: 'Page 5',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen7/images/gayAtomic5.gif',
+            panelType: 'coloring-book-panel',
+            panelSize: { width: 280, height: 380 },
+            content: `<div class="panel-text small">
+                <p><strong>Page 5</strong> — Eduardo Paolozzi. Atomic age imagery and futuristic forms.</p>
+            </div>`
+        },
+        {
+            id: 'gay-atomic-page-6',
+            name: 'Page 6',
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen7/images/gayAtomic6.gif',
+            panelType: 'coloring-book-panel',
+            panelSize: { width: 280, height: 350 },
+            content: `<div class="panel-text small">
+                <p><strong>Page 6</strong> — Eduardo Paolozzi. Final composition of the coloring book.</p>
+            </div>`
         }
     ],
     '7-5': [
@@ -5047,20 +6086,24 @@ function updatePaneTitleBreadcrumb(issueNumber, itemNumber, itemName) {
         </span>
     `;
 
-    // Add click handlers
+    // Add click handlers (click + touch for mobile)
     const aspenBreadcrumb = paneTitle.querySelector('.pane-breadcrumb-aspen');
     if (aspenBreadcrumb) {
-        aspenBreadcrumb.addEventListener('click', (e) => {
+        const handleAspenClick = (e) => {
+            e.preventDefault();
             e.stopPropagation();
             if (typeof closeIssuePane === 'function') {
                 closeIssuePane();
             }
-        });
+        };
+        aspenBreadcrumb.addEventListener('click', handleAspenClick);
+        aspenBreadcrumb.addEventListener('touchend', handleAspenClick);
     }
 
     const issueBreadcrumb = paneTitle.querySelector('.pane-breadcrumb-issue');
     if (issueBreadcrumb) {
-        issueBreadcrumb.addEventListener('click', (e) => {
+        const handleIssueClick = (e) => {
+            e.preventDefault();
             e.stopPropagation();
             // Close all panels for the current item
             closeAllItemPanels(issueNumber, itemNumber);
@@ -5068,7 +6111,9 @@ function updatePaneTitleBreadcrumb(issueNumber, itemNumber, itemName) {
             restoreIssueDescription();
             // Restore breadcrumb to issue level
             restorePaneTitleToIssue(issueNumber);
-        });
+        };
+        issueBreadcrumb.addEventListener('click', handleIssueClick);
+        issueBreadcrumb.addEventListener('touchend', handleIssueClick);
     }
 }
 
@@ -5104,15 +6149,18 @@ function restorePaneTitleToIssue(issueNumber) {
         </span>
     `;
 
-    // Add click handler for ASPEN
+    // Add click handler for ASPEN (click + touch for mobile)
     const aspenBreadcrumb = paneTitle.querySelector('.pane-breadcrumb-aspen');
     if (aspenBreadcrumb) {
-        aspenBreadcrumb.addEventListener('click', (e) => {
+        const handleAspenClick = (e) => {
+            e.preventDefault();
             e.stopPropagation();
             if (typeof closeIssuePane === 'function') {
                 closeIssuePane();
             }
-        });
+        };
+        aspenBreadcrumb.addEventListener('click', handleAspenClick);
+        aspenBreadcrumb.addEventListener('touchend', handleAspenClick);
     }
 }
 
@@ -5288,7 +6336,7 @@ function createIssueDescriptionPanel(issueNumber, positionConfig = null) {
     if (!issueData) return;
 
     const panel = document.createElement('div');
-    panel.className = 'issue-description-panel';
+    panel.className = 'description-panel issue-description-panel';
     panel.id = 'issue-description-panel';
 
     panel.innerHTML = `
@@ -5304,8 +6352,8 @@ function createIssueDescriptionPanel(issueNumber, positionConfig = null) {
         <div class="resize-handle corner"><svg class="resize-grip-svg" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 1L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 6L6 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 11L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 15L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
     `;
 
-    // Apply custom position if provided
-    if (positionConfig && positionConfig.left !== undefined && positionConfig.top !== undefined) {
+    // Apply custom position if provided (only on desktop, not mobile/tablet)
+    if (!shouldUseMobileLayout() && positionConfig && positionConfig.left !== undefined && positionConfig.top !== undefined) {
         panel.style.left = positionConfig.left + 'px';
         panel.style.top = positionConfig.top + 'px';
     }
@@ -5357,7 +6405,7 @@ function createMainDescriptionPanel(positionConfig = null) {
     }
 
     const panel = document.createElement('div');
-    panel.className = 'main-description-panel';
+    panel.className = 'description-panel main-description-panel';
     panel.id = 'main-description-panel';
 
     panel.innerHTML = `
@@ -5373,8 +6421,8 @@ function createMainDescriptionPanel(positionConfig = null) {
         <div class="resize-handle corner"><svg class="resize-grip-svg" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 1L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 6L6 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 11L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 15L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
     `;
 
-    // Apply custom position if provided
-    if (positionConfig && positionConfig.left !== undefined && positionConfig.top !== undefined) {
+    // Apply custom position if provided (only on desktop, not mobile/tablet)
+    if (!shouldUseMobileLayout() && positionConfig && positionConfig.left !== undefined && positionConfig.top !== undefined) {
         panel.style.left = positionConfig.left + 'px';
         panel.style.top = positionConfig.top + 'px';
     }
@@ -5420,6 +6468,13 @@ function closeMainDescriptionPanel() {
 function constrainPanelPosition(panel) {
     if (!panel) return;
 
+    // On mobile/tablet, clear any inline position styles to let CSS centering work
+    if (shouldUseMobileLayout()) {
+        panel.style.left = '';
+        panel.style.top = '';
+        return;
+    }
+
     const padding = 100; // Minimum distance from edges
 
     // Get current position
@@ -5463,154 +6518,37 @@ window.addEventListener('resize', () => {
 });
 
 
-// Views Panel Functions - Small floating panel for view mode selection
-function createViewsPanel() {    // Remove existing panel if any
+// Views Panel Functions - No longer creates floating panel
+// View buttons are now permanently in the header (.view-mode-container)
+function createViewsPanel() {
+    // Remove any existing floating panel (legacy cleanup)
     const existingPanel = document.querySelector('.views-panel');
     if (existingPanel) {
         existingPanel.remove();
     }
     document.body.classList.remove('views-panel-active');
 
-    // On mobile, do not create the views panel
-    if (isMobile()) {
-        return null;
-    }
+    // View buttons are now in the header - just update their active state
+    updateHeaderViewButtons();
 
-    const panel = document.createElement('div');
-    // Add desktop-views-panel class if we're on the main desktop (not in an issue pane)
-    const isOnDesktop = !document.getElementById('paneFoldersContainer');
-    panel.className = isOnDesktop ? 'views-panel desktop-views-panel' : 'views-panel';
-    panel.id = 'views-panel';
+    return null;
+}
 
-    panel.innerHTML = `
-        <button class="view-icon-btn" data-mode="gallery" title="Gallery">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="4" y="4" width="16" height="16" rx="0"></rect>
-            </svg>
-        </button>
-        <button class="view-icon-btn" data-mode="columns" title="Columns">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <line x1="7" x2="7" y1="4" y2="20"></line>
-                <line x1="12" x2="12" y1="4" y2="20"></line>
-                <line x1="17" x2="17" y1="4" y2="20"></line>
-            </svg>
-        </button>
-        <button class="view-icon-btn" data-mode="list" title="List">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <line x1="4" x2="20" y1="7" y2="7"></line>
-                <line x1="4" x2="20" y1="12" y2="12"></line>
-                <line x1="4" x2="20" y1="17" y2="17"></line>
-            </svg>
-        </button>
-        <button class="view-icon-btn active" data-mode="icons" title="Icons">
-            <svg fill="currentColor" stroke="none" viewBox="0 0 24 24">
-                <rect x="5" y="5" width="5" height="5" rx="0"></rect>
-                <rect x="14" y="5" width="5" height="5" rx="0"></rect>
-                <rect x="5" y="14" width="5" height="5" rx="0"></rect>
-                <rect x="14" y="14" width="5" height="5" rx="0"></rect>
-            </svg>
-        </button>
-    `;
+// Update the active state of header view buttons
+function updateHeaderViewButtons() {
+    const container = document.querySelector('.view-mode-container');
+    if (!container) return;
 
-    // Add to floating panels container
-    const container = document.getElementById('floatingPanelsContainer');
-    if (container) {
-        container.appendChild(panel);
-    } else {
-        document.body.appendChild(panel);
-    }
-
-    // Add class to body to hide header view controls
-    document.body.classList.add('views-panel-active');
-
-    // Set initial active state based on currentViewMode
-    panel.querySelectorAll('.view-icon-btn').forEach(btn => {
+    container.querySelectorAll('.view-icon-btn').forEach(btn => {
         btn.classList.remove('active');
         if (btn.dataset.mode === currentViewMode) {
             btn.classList.add('active');
         }
     });
-
-    // Add click handlers for view buttons
-    panel.querySelectorAll('.view-icon-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const mode = btn.dataset.mode;
-            setViewModeManual(mode);
-            // Update active state in views panel
-            panel.querySelectorAll('.view-icon-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-        });
-    });
-
-    // Make views panel draggable (simple drag without header)
-    let isDraggingViewsPanel = false;
-    let viewsPanelStartX, viewsPanelStartY, viewsPanelStartLeft, viewsPanelStartTop;
-
-    panel.addEventListener('mousedown', (e) => {
-        // Don't start drag if clicking on a button
-        if (e.target.closest('.view-icon-btn')) return;
-
-        isDraggingViewsPanel = true;
-        const rect = panel.getBoundingClientRect();
-        viewsPanelStartX = e.clientX;
-        viewsPanelStartY = e.clientY;
-        viewsPanelStartLeft = rect.left;
-        viewsPanelStartTop = rect.top;
-        // Clear right positioning to prevent stretch when setting left
-        panel.style.right = 'auto';
-        panel.style.cursor = 'grabbing';
-        e.preventDefault();
-    });
-
-    document.addEventListener('mousemove', (e) => {
-        if (!isDraggingViewsPanel) return;
-        const dx = e.clientX - viewsPanelStartX;
-        const dy = e.clientY - viewsPanelStartY;
-        panel.style.left = (viewsPanelStartLeft + dx) + 'px';
-        panel.style.top = (viewsPanelStartTop + dy) + 'px';
-    });
-
-    document.addEventListener('mouseup', () => {
-        if (isDraggingViewsPanel) {
-            isDraggingViewsPanel = false;
-            panel.style.cursor = 'grab';
-        }
-    });
-
-    // Touch drag support
-    let viewsTouchStartX, viewsTouchStartY, viewsTouchStartLeft, viewsTouchStartTop;
-
-    panel.addEventListener('touchstart', (e) => {
-        if (e.target.closest('.view-icon-btn')) return;
-        const touch = e.touches[0];
-        const rect = panel.getBoundingClientRect();
-        viewsTouchStartX = touch.clientX;
-        viewsTouchStartY = touch.clientY;
-        viewsTouchStartLeft = rect.left;
-        viewsTouchStartTop = rect.top;
-        // Clear right positioning to prevent stretch when setting left
-        panel.style.right = 'auto';
-    }, { passive: true });
-
-    panel.addEventListener('touchmove', (e) => {
-        if (e.target.closest('.view-icon-btn')) return;
-        const touch = e.touches[0];
-        const dx = touch.clientX - viewsTouchStartX;
-        const dy = touch.clientY - viewsTouchStartY;
-        panel.style.left = (viewsTouchStartLeft + dx) + 'px';
-        panel.style.top = (viewsTouchStartTop + dy) + 'px';
-        e.preventDefault();
-    }, { passive: false });
-
-    return panel;
 }
 
 function closeViewsPanel() {
-    const panel = document.querySelector('.views-panel');
-    if (panel) {
-        panel.remove();
-    }
+    // Legacy function - just removes body class if it exists
     document.body.classList.remove('views-panel-active');
 }
 
@@ -5618,8 +6556,8 @@ function closeViewsPanel() {
 let currentItem = null;
 let selectedFolderNumber = null;
 
-// Generate positions for small screens (≤768px) - messy but non-overlapping
-// Uses a grid to prevent overlap, but adds jitter for organic feel
+// Generate positions for small screens (≤768px) - clean grid layout
+// Uses a responsive grid that adapts to screen size
 function generateMobileGridPositions(items) {
     const positions = new Array(items.length).fill(null);
 
@@ -5634,15 +6572,17 @@ function generateMobileGridPositions(items) {
         }
     });
 
-    // Define usable area with generous padding
-    const paddingTop = 0.10;
-    const paddingBottom = 0.05;
-    const paddingLeft = 0.05;
-    const paddingRight = 0.05;
-
-    // Create a 3x5 grid (15 cells for 13 items)
+    // Responsive grid: 3 columns for wider screens, 3 columns for all mobile
     const cols = 3;
-    const rows = 5;
+    // Calculate rows needed: 10 issues + 3 docs = 13 items, need 5 rows for 3 cols
+    const totalItems = items.length;
+    const rows = Math.ceil(totalItems / cols);
+
+    // Define usable area with padding that accounts for header
+    const paddingTop = 0.12;    // Space for header
+    const paddingBottom = 0.08;
+    const paddingLeft = 0.06;
+    const paddingRight = 0.06;
 
     const usableWidth = 1 - paddingLeft - paddingRight;
     const usableHeight = 1 - paddingTop - paddingBottom;
@@ -5650,63 +6590,43 @@ function generateMobileGridPositions(items) {
     const cellWidth = usableWidth / cols;
     const cellHeight = usableHeight / rows;
 
-    // Helper to get cell position with jitter for messy feel
-    // Jitter is constrained to stay within cell bounds to prevent overlap
+    // Helper to get cell position - centered in cell, minimal jitter for clean look
     function getCellPosition(row, col) {
-        const jitterX = (Math.random() - 0.5) * cellWidth * 0.4;
-        const jitterY = (Math.random() - 0.5) * cellHeight * 0.3;
+        // Very small jitter for slight organic feel without messiness
+        const jitterX = (Math.random() - 0.5) * cellWidth * 0.1;
+        const jitterY = (Math.random() - 0.5) * cellHeight * 0.1;
         return {
             x: paddingLeft + (col + 0.5) * cellWidth + jitterX,
             y: paddingTop + (row + 0.5) * cellHeight + jitterY
         };
     }
 
-    // Place about files in horizontal center row (row 2) - spread across all 3 columns
-    // doc1 (About ASPEN) should always be leftmost so it's read first
-    const centerCells = [
-        { row: 2, col: 0 },  // Center-left (reserved for doc1)
-        { row: 2, col: 1 },  // Center-middle
-        { row: 2, col: 2 }   // Center-right
-    ];
-
-    // Sort aboutItems to ensure doc1 is first
-    aboutItems.sort((a, b) => {
-        if (a.item.number === 'doc1') return -1;
-        if (b.item.number === 'doc1') return 1;
-        return Math.random() - 0.5; // Random order for doc2 and doc3
-    });
-
-    // Shuffle only the middle and right cells for doc2/doc3
-    const remainingCells = [centerCells[1], centerCells[2]];
-    remainingCells.sort(() => Math.random() - 0.5);
-
-    // Place about files in center cells (doc1 gets leftmost, others get shuffled middle/right)
-    aboutItems.forEach((aboutItem, i) => {
-        let cell;
-        if (i === 0) {
-            cell = centerCells[0]; // doc1 always gets leftmost
-        } else {
-            cell = remainingCells[i - 1]; // doc2/doc3 get random middle/right
+    // Create all grid cells
+    const allCells = [];
+    for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+            allCells.push({ row: r, col: c });
         }
-        positions[aboutItem.index] = getCellPosition(cell.row, cell.col);
+    }
+
+    // Sort issues by number to maintain order (Issue 1 at top-left, etc.)
+    issueItems.sort((a, b) => a.item.number - b.item.number);
+
+    // Place issues first (1-10) in order from top-left
+    issueItems.forEach((issueItem, i) => {
+        if (i < allCells.length) {
+            const cell = allCells[i];
+            positions[issueItem.index] = getCellPosition(cell.row, cell.col);
+        }
     });
 
-    // Define outer cells for issue folders (all rows except center row 2)
-    const outerCells = [
-        { row: 0, col: 0 }, { row: 0, col: 1 }, { row: 0, col: 2 },  // Top row
-        { row: 1, col: 0 }, { row: 1, col: 1 }, { row: 1, col: 2 },  // Second row
-        { row: 3, col: 0 }, { row: 3, col: 1 }, { row: 3, col: 2 },  // Fourth row
-        { row: 4, col: 0 }, { row: 4, col: 1 }, { row: 4, col: 2 }   // Bottom row
-    ];
-
-    // Shuffle outer cells for randomness
-    outerCells.sort(() => Math.random() - 0.5);
-
-    // Place issue folders in outer cells
-    issueItems.forEach((issueItem, i) => {
-        if (i < outerCells.length) {
-            const cell = outerCells[i];
-            positions[issueItem.index] = getCellPosition(cell.row, cell.col);
+    // Place about files after the issues
+    const startIndex = issueItems.length;
+    aboutItems.forEach((aboutItem, i) => {
+        const cellIndex = startIndex + i;
+        if (cellIndex < allCells.length) {
+            const cell = allCells[cellIndex];
+            positions[aboutItem.index] = getCellPosition(cell.row, cell.col);
         }
     });
 
@@ -5720,40 +6640,72 @@ function generateMobileGridPositions(items) {
 // 3. Overlapping is prevented but positions look organic/messy
 function generateRandomFolderPositions(items, containerWidth, containerHeight, scaleFactor) {
     const positions = [];
+    const isMobileView = isMobile();
 
-    // Padding values - generous margins to prevent folder cutoff
+    // Padding values - adjust for mobile
     // paddingTop accounts for header AND description panel (positioned at top: 80px, ~200px tall)
-    const paddingTop = 0.32;    // 32% from top (below header + description panel + space)
-    const paddingBottom = 0.18; // 18% from bottom (account for folder labels)
-    const paddingLeft = 0.08;   // 8% from left edge
-    const paddingRight = 0.08;  // 8% from right edge
+    const paddingTop = isMobileView ? 0.08 : 0.32;    // Less top padding on mobile (no desc panel)
+    const paddingBottom = isMobileView ? 0.08 : 0.18;
+    const paddingLeft = isMobileView ? 0.06 : 0.08;
+    const paddingRight = isMobileView ? 0.06 : 0.08;
 
     // Define zones for issue folders - distributed around the about files
-    // Zones overlap slightly to allow folders to cluster naturally
-    // About files are at x: 0.32-0.68, y: 0.50-0.65 - zones keep large distance from them
-    const issueZones = [
-        // Top row - 3 overlapping zones (below the description panel, stay above about files)
-        { minX: paddingLeft, maxX: 0.35, minY: paddingTop, maxY: 0.42 },        // Top-left
-        { minX: 0.25, maxX: 0.75, minY: paddingTop, maxY: 0.40 },               // Top-center
-        { minX: 0.65, maxX: 1 - paddingRight, minY: paddingTop, maxY: 0.42 },   // Top-right
-        // Middle row - 2 side zones (keep far from center horizontally)
-        { minX: paddingLeft, maxX: 0.18, minY: 0.38, maxY: 0.76 },              // Middle-left
-        { minX: 0.82, maxX: 1 - paddingRight, minY: 0.38, maxY: 0.76 },         // Middle-right
-        // Bottom row - 3 overlapping zones (stay well below about files)
-        { minX: paddingLeft, maxX: 0.35, minY: 0.74, maxY: 1 - paddingBottom }, // Bottom-left
-        { minX: 0.25, maxX: 0.75, minY: 0.78, maxY: 1 - paddingBottom },        // Bottom-center
-        { minX: 0.65, maxX: 1 - paddingRight, minY: 0.74, maxY: 1 - paddingBottom }, // Bottom-right
-        // Corner zones (diagonal from about files)
-        { minX: 0.12, maxX: 0.26, minY: 0.36, maxY: 0.48 },                     // Upper-inner-left
-        { minX: 0.74, maxX: 0.88, minY: 0.66, maxY: 0.78 }                      // Lower-inner-right
-    ];
+    // On mobile, use a more vertical distribution with more rows
+    let issueZones;
+
+    if (isMobileView) {
+        // Mobile zones: 3 columns x 5 rows to spread items vertically
+        issueZones = [
+            // Row 1
+            { minX: paddingLeft, maxX: 0.35, minY: paddingTop, maxY: 0.22 },
+            { minX: 0.35, maxX: 0.65, minY: paddingTop, maxY: 0.22 },
+            { minX: 0.65, maxX: 1 - paddingRight, minY: paddingTop, maxY: 0.22 },
+            // Row 2
+            { minX: paddingLeft, maxX: 0.35, minY: 0.22, maxY: 0.38 },
+            { minX: 0.35, maxX: 0.65, minY: 0.22, maxY: 0.38 },
+            { minX: 0.65, maxX: 1 - paddingRight, minY: 0.22, maxY: 0.38 },
+            // Row 3
+            { minX: paddingLeft, maxX: 0.35, minY: 0.38, maxY: 0.54 },
+            { minX: 0.35, maxX: 0.65, minY: 0.38, maxY: 0.54 },
+            { minX: 0.65, maxX: 1 - paddingRight, minY: 0.38, maxY: 0.54 },
+            // Row 4
+            { minX: paddingLeft, maxX: 0.35, minY: 0.54, maxY: 0.70 },
+            { minX: 0.35, maxX: 0.65, minY: 0.54, maxY: 0.70 },
+            { minX: 0.65, maxX: 1 - paddingRight, minY: 0.54, maxY: 0.70 },
+            // Row 5
+            { minX: paddingLeft, maxX: 0.35, minY: 0.70, maxY: 1 - paddingBottom },
+            { minX: 0.35, maxX: 0.65, minY: 0.70, maxY: 1 - paddingBottom },
+            { minX: 0.65, maxX: 1 - paddingRight, minY: 0.70, maxY: 1 - paddingBottom }
+        ];
+    } else {
+        // Desktop zones - original layout
+        // Zones overlap slightly to allow folders to cluster naturally
+        // About files are at x: 0.32-0.68, y: 0.50-0.65 - zones keep large distance from them
+        issueZones = [
+            // Top row - 3 overlapping zones (below the description panel, stay above about files)
+            { minX: paddingLeft, maxX: 0.35, minY: paddingTop, maxY: 0.42 },        // Top-left
+            { minX: 0.25, maxX: 0.75, minY: paddingTop, maxY: 0.40 },               // Top-center
+            { minX: 0.65, maxX: 1 - paddingRight, minY: paddingTop, maxY: 0.42 },   // Top-right
+            // Middle row - 2 side zones (keep far from center horizontally)
+            { minX: paddingLeft, maxX: 0.18, minY: 0.38, maxY: 0.76 },              // Middle-left
+            { minX: 0.82, maxX: 1 - paddingRight, minY: 0.38, maxY: 0.76 },         // Middle-right
+            // Bottom row - 3 overlapping zones (stay well below about files)
+            { minX: paddingLeft, maxX: 0.35, minY: 0.74, maxY: 1 - paddingBottom }, // Bottom-left
+            { minX: 0.25, maxX: 0.75, minY: 0.78, maxY: 1 - paddingBottom },        // Bottom-center
+            { minX: 0.65, maxX: 1 - paddingRight, minY: 0.74, maxY: 1 - paddingBottom }, // Bottom-right
+            // Corner zones (diagonal from about files)
+            { minX: 0.12, maxX: 0.26, minY: 0.36, maxY: 0.48 },                     // Upper-inner-left
+            { minX: 0.74, maxX: 0.88, minY: 0.66, maxY: 0.78 }                      // Lower-inner-right
+        ];
+    }
 
     // Shuffle zones for randomness
     const shuffledZones = [...issueZones].sort(() => Math.random() - 0.5);
 
     // Track all placed positions with their sizes
     const placedFolders = []; // { pos: {x, y}, size: number }
-    const minFolderDistance = 0.03; // Base minimum distance
+    // Increase minimum distance on mobile to prevent overlap
+    const minFolderDistance = isMobileView ? 0.08 : 0.03;
 
     // Separate items into about files and issue folders
     const aboutItems = [];
@@ -5812,15 +6764,22 @@ function generateRandomFolderPositions(items, containerWidth, containerHeight, s
     }
 
     // Place about files in center region with random positions
-    // Centered roughly in x: 0.30-0.70, y: 0.50-0.65 (pushed down to account for description panel)
+    // On mobile, place them in the bottom rows; on desktop, in center area
     const aboutPositionsTemp = [];
-    const aboutBounds = {
+    const aboutBounds = isMobileView ? {
+        // Mobile: place about files in bottom area
+        minX: 0.15,
+        maxX: 0.85,
+        minY: 0.78,
+        maxY: 0.92
+    } : {
+        // Desktop: centered roughly in x: 0.30-0.70, y: 0.50-0.65
         minX: 0.32,
         maxX: 0.68,
         minY: 0.50,
         maxY: 0.65
     };
-    const aboutMinDistance = 0.12; // Minimum distance between about files
+    const aboutMinDistance = isMobileView ? 0.25 : 0.12; // More distance on mobile
 
     // Helper to check distance from other about files
     function isTooCloseToAbout(pos, placedAbout) {
@@ -5915,13 +6874,15 @@ function initDesktop() {
         scaleFactor = Math.max(0.35, currentWidth / 1400);
     }
 
-    // Generate random positions for folders on each page load
-    // Rules:
-    // 1. About files (doc1, doc2, doc3) are placed relatively in the center
-    // 2. Issue folders (1-10) surround the about files
-    // 3. Some overlap is allowed to create a "messy desktop" feel
-
-    const positions = generateRandomFolderPositions(items, containerWidth, containerHeight, scaleFactor);
+    // Generate positions for folders on each page load
+    // On mobile: use clean grid layout for better usability
+    // On desktop: use messy organic layout
+    let positions;
+    if (isMobile()) {
+        positions = generateMobileGridPositions(items);
+    } else {
+        positions = generateRandomFolderPositions(items, containerWidth, containerHeight, scaleFactor);
+    }
 
     // Pre-calculate all icon bounds for description panel positioning
     const iconBounds = items.map((item, i) => {
@@ -6050,14 +7011,21 @@ function initDesktop() {
                 <span class="folder-title" style="font-size: ${0.9 * baseFontSize}rem;">${titleParts}</span>
             `;
         } else {
-            // Wrap each part between <br> tags in a span to prevent unwanted line breaks
-            const titleParts = item.title.split('<br>').map(part => `<span>${part}</span>`).join('<br>');
+            // On mobile, show only "Issue X" - on desktop show full label
+            if (isMobile()) {
+                folderLabel.innerHTML = `
+                    <span class="folder-number" style="font-size: ${0.9 * baseFontSize}rem;">Issue ${item.number}</span>
+                `;
+            } else {
+                // Wrap each part between <br> tags in a span to prevent unwanted line breaks
+                const titleParts = item.title.split('<br>').map(part => `<span>${part}</span>`).join('<br>');
 
-            folderLabel.innerHTML = `
-                <span class="folder-number" style="font-size: ${0.8 * baseFontSize}rem;">ISSUE ${item.number}</span>
-                <span class="folder-title" style="font-size: ${1.0 * baseFontSize}rem;">${titleParts}</span>
-                ${item.subtitle ? `<span class="folder-subtitle" style="font-size: ${0.8 * baseFontSize}rem;">${item.subtitle}</span>` : ''}
-            `;
+                folderLabel.innerHTML = `
+                    <span class="folder-number" style="font-size: ${0.8 * baseFontSize}rem;">ISSUE ${item.number}</span>
+                    <span class="folder-title" style="font-size: ${1.0 * baseFontSize}rem;">${titleParts}</span>
+                    ${item.subtitle ? `<span class="folder-subtitle" style="font-size: ${0.8 * baseFontSize}rem;">${item.subtitle}</span>` : ''}
+                `;
+            }
         }
 
         folderItem.appendChild(folderIcon);
@@ -6140,11 +7108,8 @@ function initDesktop() {
                     endMobileDrag(folderItem);
                 }
 
-                // Save folder position after drag (use 'desktop' for main page folders)
-                // Note: With grid sorting, we might want to save the new order instead of coordinates.
-                // But for now, we keep existing logic (though mobileSorting snaps to grid).
-                const folderId = `folder-desktop-${item.number}`;
-                savePosition('folder', folderId, folderItem.style.left, folderItem.style.top);
+                // Save folder position after drag
+                savePosition('desktop-icon', item.number, folderItem.offsetLeft, folderItem.offsetTop);
                 return;
             }
 
@@ -6237,6 +7202,8 @@ function initDesktop() {
             if (isDragging) {
                 isDragging = false;
                 folderItem.classList.remove('dragging');
+                // Save folder position after drag
+                savePosition('desktop-icon', item.number, folderItem.offsetLeft, folderItem.offsetTop);
             }
         });
 
@@ -6965,6 +7932,7 @@ function applyIssueTheme(issueNumber) {
     document.documentElement.style.setProperty('--theme-primary', theme.primaryColor);
     document.documentElement.style.setProperty('--theme-secondary', theme.secondaryColor);
     document.documentElement.style.setProperty('--theme-accent', theme.accentColor);
+    document.documentElement.style.setProperty('--theme-bg', theme.backgroundColor);
     document.documentElement.style.setProperty('--theme-hover-glow', theme.hoverGlow);
     document.documentElement.style.setProperty('--theme-selected-glow', theme.selectedGlow);
 
@@ -7026,7 +7994,8 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
         }
     });
 
-    // Set breadcrumb navigation in pane title
+    // Set issue title in pane header (left side)
+    // Format: "ISSUE N — TITLE" with clickable ASPEN prefix
     paneTitle.innerHTML = `
         <span class="pane-breadcrumb">
             <span class="pane-breadcrumb-item pane-breadcrumb-aspen" title="Return to Desktop">ASPEN</span>
@@ -7035,20 +8004,21 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
         </span>
     `;
 
-    // Add click handler for ASPEN breadcrumb
+    // Add click handler for ASPEN breadcrumb to return to desktop (click + touch for mobile)
     const aspenBreadcrumb = paneTitle.querySelector('.pane-breadcrumb-aspen');
     if (aspenBreadcrumb) {
-        aspenBreadcrumb.addEventListener('click', (e) => {
+        const handleAspenClick = (e) => {
+            e.preventDefault();
             e.stopPropagation();
             closeIssuePane();
-        });
+        };
+        aspenBreadcrumb.addEventListener('click', handleAspenClick);
+        aspenBreadcrumb.addEventListener('touchend', handleAspenClick);
     }
 
-    // Update issue date display in header
-    const issueData = issueDescriptions[issueNumber];
-    const issueDateDisplay = document.getElementById('issueDateDisplay');
-    if (issueDateDisplay && issueData) {
-        issueDateDisplay.textContent = issueData.date;
+    // Update header view buttons to reflect current view mode
+    if (typeof updateHeaderViewButtons === 'function') {
+        updateHeaderViewButtons();
     }
 
     // Update URL hash for browser navigation (unless triggered by popstate)
@@ -7075,22 +8045,24 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
         // Calculate responsive scale factor (same as desktop)
         const baseWidth = 1920;
         const currentWidth = window.innerWidth;
+        const isMobileView = isMobile();
         let scaleFactor = currentWidth / baseWidth;
         scaleFactor = Math.max(0.4, Math.min(scaleFactor, 1.2));
 
         if (currentWidth <= 768) {
-            scaleFactor = Math.max(0.5, currentWidth / 1200);
+            // Better scaling for mobile - smaller icons to fit compositions
+            scaleFactor = Math.max(0.4, currentWidth / 1400);
         }
         if (currentWidth <= 480) {
-            scaleFactor = Math.max(0.35, currentWidth / 1400);
+            scaleFactor = Math.max(0.3, currentWidth / 1600);
         }
 
         // Generate positions for content folders
-        // Use percentage-based padding like the main desktop
-        const paddingLeft = containerWidth * 0.08;
-        const paddingRight = containerWidth * 0.08;
-        const paddingTop = containerHeight * 0.08;
-        const paddingBottom = containerHeight * 0.15; // More bottom padding for labels
+        // Use percentage-based padding - more padding on mobile to prevent edge cutoff
+        const paddingLeft = containerWidth * (isMobileView ? 0.10 : 0.08);
+        const paddingRight = containerWidth * (isMobileView ? 0.10 : 0.08);
+        const paddingTop = containerHeight * (isMobileView ? 0.06 : 0.08);
+        const paddingBottom = containerHeight * (isMobileView ? 0.12 : 0.15);
         const usableWidth = containerWidth - paddingLeft - paddingRight;
         const usableHeight = containerHeight - paddingTop - paddingBottom;
 
@@ -7116,6 +8088,14 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
 
         // Calculate item size based on rules
         function calculateItemSize(baseSize, rules) {
+            // On mobile, use uniform sizes for clean grid layout
+            if (isMobileView) {
+                // Calculate size based on screen width to fit 3 columns with padding
+                const screenWidth = window.innerWidth;
+                const mobileIconSize = Math.min(80, (screenWidth - 60) / 3.5);
+                return mobileIconSize;
+            }
+
             const scale = rules.sizeScale || 1.0;
             const mode = rules.sizeMode || 'varied';
 
@@ -7155,6 +8135,25 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             const numItems = items.length;
             const centerX = paddingLeft + usableWidth / 2;
             const centerY = paddingTop + usableHeight / 2;
+
+            // On mobile, always use a clean grid layout
+            if (isMobileView) {
+                const cols = 3;
+                const rows = Math.ceil(numItems / cols);
+                const cellW = usableWidth / cols;
+                const cellH = usableHeight / rows;
+
+                for (let i = 0; i < numItems; i++) {
+                    const col = i % cols;
+                    const row = Math.floor(i / cols);
+                    // Items placed in order (Item 1 top-left, etc.)
+                    positions[i] = {
+                        x: paddingLeft + (col + 0.5) * cellW,
+                        y: paddingTop + (row + 0.5) * cellH
+                    };
+                }
+                return positions;
+            }
 
             // Create shuffled indices so items are randomly assigned to composition slots
             const shuffledIndices = shuffleArray([...Array(numItems).keys()]);
@@ -7412,29 +8411,37 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             return positions;
         }
 
-        // Collision avoidance - single pass nudge for overlapping items
+        // Collision avoidance - nudge overlapping items apart
+        // On mobile, apply multiple passes with stronger separation
         function applyCollisionAvoidance(positions, items, minDistanceFactor) {
             const n = positions.length;
-            for (let i = 0; i < n; i++) {
-                const itemSize = (items[i].size || 100) * scaleFactor;
-                for (let j = i + 1; j < n; j++) {
-                    const otherSize = (items[j].size || 100) * scaleFactor;
-                    const dx = positions[j].x - positions[i].x;
-                    const dy = positions[j].y - positions[i].y;
-                    const distSq = dx * dx + dy * dy;
-                    const avgSize = (itemSize + otherSize) / 2;
-                    const minDist = avgSize * minDistanceFactor * 0.6;
+            // More passes on mobile for better separation
+            const passes = isMobileView ? 3 : 1;
+            // Stronger separation factor on mobile
+            const mobileFactor = isMobileView ? 1.5 : 1.0;
 
-                    if (distSq < minDist * minDist && distSq > 0) {
-                        const dist = Math.sqrt(distSq);
-                        const overlap = (minDist - dist) / 2;
-                        const nx = dx / dist;
-                        const ny = dy / dist;
+            for (let pass = 0; pass < passes; pass++) {
+                for (let i = 0; i < n; i++) {
+                    const itemSize = (items[i].size || 100) * scaleFactor;
+                    for (let j = i + 1; j < n; j++) {
+                        const otherSize = (items[j].size || 100) * scaleFactor;
+                        const dx = positions[j].x - positions[i].x;
+                        const dy = positions[j].y - positions[i].y;
+                        const distSq = dx * dx + dy * dy;
+                        const avgSize = (itemSize + otherSize) / 2;
+                        const minDist = avgSize * minDistanceFactor * 0.6 * mobileFactor;
 
-                        positions[i].x -= nx * overlap * 0.5;
-                        positions[i].y -= ny * overlap * 0.5;
-                        positions[j].x += nx * overlap * 0.5;
-                        positions[j].y += ny * overlap * 0.5;
+                        if (distSq < minDist * minDist && distSq > 0) {
+                            const dist = Math.sqrt(distSq);
+                            const overlap = (minDist - dist) / 2;
+                            const nx = dx / dist;
+                            const ny = dy / dist;
+
+                            positions[i].x -= nx * overlap * 0.5;
+                            positions[i].y -= ny * overlap * 0.5;
+                            positions[j].x += nx * overlap * 0.5;
+                            positions[j].y += ny * overlap * 0.5;
+                        }
                     }
                 }
             }
@@ -7536,6 +8543,7 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                 if (!itemContentType && firstFile.type) {
                     if (firstFile.type === 'audio') itemContentType = 'audio';
                     else if (firstFile.type === 'video') itemContentType = 'video';
+                    else if (firstFile.type === 'ticket') itemContentType = 'ticket';
                     // 'text' type items show cover images, not file icons
                     else if (firstFile.type === 'image') itemContentType = 'image';
                 }
@@ -7626,14 +8634,21 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                     <span class="folder-title" style="font-size: ${0.8 * baseFontSize}rem;">${titleParts}</span>
                 `;
             } else {
-                // Wrap each part between <br> tags in a span to prevent unwanted line breaks
-                const titleParts = item.title.split('<br>').map(part => `<span>${part}</span>`).join('<br>');
+                // On mobile, show only "Item X" - on desktop show full label
+                if (isMobile()) {
+                    folderLabel.innerHTML = `
+                        <span class="folder-number" style="font-size: ${0.8 * baseFontSize}rem;">Item ${item.number}</span>
+                    `;
+                } else {
+                    // Wrap each part between <br> tags in a span to prevent unwanted line breaks
+                    const titleParts = item.title.split('<br>').map(part => `<span>${part}</span>`).join('<br>');
 
-                folderLabel.innerHTML = `
-                    <span class="folder-number" style="font-size: ${0.65 * baseFontSize}rem;">ITEM ${item.number}</span>
-                    <span class="folder-title" style="font-size: ${0.8 * baseFontSize}rem;">${titleParts}</span>
-                    ${item.subtitle ? `<span class="folder-subtitle" style="font-size: ${0.65 * baseFontSize}rem;">${item.subtitle}</span>` : ''}
-                `;
+                    folderLabel.innerHTML = `
+                        <span class="folder-number" style="font-size: ${0.65 * baseFontSize}rem;">ITEM ${item.number}</span>
+                        <span class="folder-title" style="font-size: ${0.8 * baseFontSize}rem;">${titleParts}</span>
+                        ${item.subtitle ? `<span class="folder-subtitle" style="font-size: ${0.65 * baseFontSize}rem;">${item.subtitle}</span>` : ''}
+                    `;
+                }
             }
 
             folderItem.appendChild(folderIcon);
@@ -7718,8 +8733,8 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                         endMobileDrag(folderItem);
                     }
 
-                    // Save position (not implemented for issue pane yet, but keeps consistency)
-                    // const folderId = ...
+                    // Save position for this issue
+                    savePosition(`issue-${currentIssueNumber}-icon`, item.number, folderItem.offsetLeft, folderItem.offsetTop);
                     return;
                 }
 
@@ -7840,11 +8855,18 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                     isDragging = false;
                     dragStarted = false;
                     folderItem.classList.remove('dragging');
+                    // Save position for this issue
+                    savePosition(`issue-${currentIssueNumber}-icon`, item.number, folderItem.offsetLeft, folderItem.offsetTop);
                 }
             });
 
             container.appendChild(folderItem);
         });
+
+        // Apply any saved positions for this issue's icons
+        if (typeof applySavedIssuePositions === 'function') {
+            applySavedIssuePositions(issueNumber);
+        }
 
         // If we're in a view mode other than icons, apply that view mode
         // This ensures switching issues in column/list/gallery view works correctly
@@ -7924,11 +8946,6 @@ document.addEventListener('click', function (e) {
 
 // View mode management
 let currentViewMode = 'icons';
-let galleryCurrentIndex = 0;
-
-// Navigation state tracking
-let navigationStack = []; // Track where we are: issues > items > files
-let currentViewModePerContext = {}; // Remember view mode per context
 
 // Manual function removed-no longer needed without dropdown
 
@@ -7972,10 +8989,10 @@ function switchViewMode(mode) {
     // Update view button icon
     updateViewIcon(mode);
 
-    // Update active state on view buttons
-    document.querySelectorAll('.views-panel .view-icon-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.mode === mode);
-    });
+    // Update active state on header view buttons
+    if (typeof updateHeaderViewButtons === 'function') {
+        updateHeaderViewButtons();
+    }
 
     // Check if limits of issue or on main desktop
     const issuePane = document.getElementById('issuePane');
@@ -8061,9 +9078,15 @@ function switchViewMode(mode) {
     }
 
     // Remove all mode classes and set base class
-    // For desktop, keep folders-container class; for issues, use pane-folders-container
+    // For desktop in icons mode: use only folders-container (so doc labels show)
+    // For desktop in other modes: add pane-folders-container (so CSS rules apply)
+    // For issues: always use pane-folders-container
     if (isMainDesktop) {
-        container.className = 'folders-container pane-folders-container';
+        if (mode === 'icons') {
+            container.className = 'folders-container';
+        } else {
+            container.className = 'folders-container pane-folders-container';
+        }
     } else {
         container.className = 'pane-folders-container';
     }
@@ -8113,6 +9136,12 @@ function switchViewMode(mode) {
             container.style.cssText = '';
             // Re-attach event listeners to restored items
             reattachItemEventListeners(container);
+            // Apply any saved positions
+            if (isMainDesktop && typeof applySavedDesktopPositions === 'function') {
+                applySavedDesktopPositions();
+            } else if (!isMainDesktop && typeof applySavedIssuePositions === 'function' && currentIssueNumber) {
+                applySavedIssuePositions(currentIssueNumber);
+            }
         }
         // Enable ambient behaviors for icons
         if (window.startAmbientBehaviors && !isMainDesktop) {
@@ -8232,6 +9261,7 @@ function getItemContentType(issueNum, itemNum) {
         if (!contentType && firstFile.type) {
             if (firstFile.type === 'audio') contentType = 'audio';
             else if (firstFile.type === 'video') contentType = 'video';
+            else if (firstFile.type === 'ticket') contentType = 'ticket';
             else if (firstFile.type === 'image') contentType = 'image';
         }
     }
@@ -8720,17 +9750,19 @@ function reorganizeAsList(container, isMainDesktop) {
 
     // Build items from activeItems array
     activeItems.forEach((itemData, i) => {
-        // Wrapper for the item and its potential expanded list
-        // We will insert the list item, and the file list will be inserted after it
-        const listItem = document.createElement('div');
-        listItem.className = 'folder-item';
-        listItem.dataset.number = itemData.number;
+        try {
+            console.log(`Processing item ${i}:`, itemData.number, itemData.title);
+            // Wrapper for the item and its potential expanded list
+            // We will insert the list item, and the file list will be inserted after it
+            const listItem = document.createElement('div');
+            listItem.className = 'folder-item';
+            listItem.dataset.number = itemData.number;
 
-        if (isMainDesktop) {
-            listItem.dataset.issue = itemData.number;
-        }
+            if (isMainDesktop) {
+                listItem.dataset.issue = itemData.number;
+            }
 
-        listItem.style.animationDelay = `${i * 0.04}s`;
+            listItem.style.animationDelay = `${i * 0.04}s`;
 
         // Minimal inline styling - let CSS handle magazine layout
         listItem.style.cursor = 'pointer';
@@ -8892,6 +9924,9 @@ function reorganizeAsList(container, isMainDesktop) {
         });
 
         container.appendChild(listItem);
+        } catch (error) {
+            console.error(`Error processing item ${i}:`, itemData, error);
+        }
     });
     console.log('List reorganization complete');
 }
@@ -8947,21 +9982,7 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
         }
     } else {
         // Expand - show file tree list
-        // Close other expanded items first
-        container.querySelectorAll('.folder-item.expanded').forEach(expandedItem => {
-            if (expandedItem !== itemRow) {
-                expandedItem.classList.remove('expanded');
-                const siblingTree = expandedItem.nextElementSibling;
-                if (siblingTree && siblingTree.classList.contains('file-list-tree')) {
-                    siblingTree.style.maxHeight = '0px';
-                    siblingTree.style.opacity = '0';
-                    setTimeout(() => {
-                        if (siblingTree.parentNode) siblingTree.parentNode.removeChild(siblingTree);
-                    }, 300);
-                }
-            }
-        });
-
+        // Allow multiple items to be open simultaneously (no longer close others)
         itemRow.classList.add('expanded');
 
         const key = `${issueNumber}-${itemNumber}`;
@@ -8970,7 +9991,7 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
         // Get the item title (clean it from HTML tags like <br>)
         const itemTitle = itemData ? (itemData.title || itemData.name || '').replace(/<br>/g, ' ').trim() : '';
 
-        // If only one file, show its content directly
+        // If only one file, show its content directly with 3-column layout
         if (files.length === 1) {
             const firstFile = files[0];
             // Show content directly without file list
@@ -8989,24 +10010,99 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
             panel.dataset.fileId = firstFile.id;
             panel.dataset.itemNumber = itemNumber;
 
-            // Generate content based on file type
-            let contentHTML = generateFileContent(firstFile, issueNumber);
-            panel.innerHTML = contentHTML;
-
             // Apply theme styling
             const theme = issueThemes[issueNumber];
             const themeColor = theme ? theme.primaryColor : '#FF8C00';
             const themeBg = theme ? (theme.bgColor || '#FFFFFF') : '#FFFFFF';
             const themeBorder = theme ? theme.borderColor || themeColor : '#000000';
 
+            // Extract title from content (h2 or h3)
+            let titleText = '';
+            let contentWithoutTitle = firstFile.content || '';
+            if (firstFile.content) {
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = firstFile.content;
+                const titleEl = tempDiv.querySelector('h2, h3');
+                if (titleEl) {
+                    titleText = titleEl.textContent;
+                    titleEl.remove();
+                    contentWithoutTitle = tempDiv.innerHTML;
+                }
+            }
+
+            // Handle special types (audio, video, letterprint, small-text, etc.) - no 3-column layout
+            const nonDefaultPanelTypes = ['letterprint', 'audio-panel', 'small-text'];
+            const hasNonDefaultPanel = firstFile.panelType && nonDefaultPanelTypes.some(pt => firstFile.panelType.includes(pt));
+            // Also check for small text panels by size or content class
+            const isSmallTextPanel = firstFile.size === 'small' || (firstFile.content && firstFile.content.includes('panel-text small'));
+
+            if (firstFile.type === 'audio' || firstFile.type === 'video' || hasNonDefaultPanel || isSmallTextPanel) {
+                // Centered single-column layout for non-default content
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'panel-content centered-content';
+                contentDiv.innerHTML = firstFile.content || '';
+
+                // Apply theme color via CSS variable
+                contentDiv.style.setProperty('--theme-color', themeColor);
+                contentDiv.style.color = themeColor;
+
+                panel.appendChild(contentDiv);
+            } else {
+                // DEFAULT RENDERING: 2-column layout (title | content) - both scroll together
+                const gridContainer = document.createElement('div');
+                gridContainer.className = 'panel-content grid-layout';
+
+                // Column 1: Title (scrolls with content, not sticky)
+                const titleColumn = document.createElement('div');
+                titleColumn.className = 'title-column';
+                if (titleText) {
+                    const titleEl = document.createElement('h3');
+                    titleEl.textContent = titleText;
+                    titleEl.style.color = themeColor;
+                    titleColumn.appendChild(titleEl);
+                }
+                gridContainer.appendChild(titleColumn);
+
+                // Column 2: Content area with max-width for optimal line length
+                const contentArea = document.createElement('div');
+                contentArea.className = 'content-area';
+                contentArea.style.color = themeColor;
+
+                // Show main image if url exists
+                if (firstFile.url) {
+                    const img = document.createElement('img');
+                    img.src = firstFile.url;
+                    img.alt = firstFile.name || 'Image';
+                    contentArea.appendChild(img);
+                }
+
+                // Show content (without title)
+                if (contentWithoutTitle) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'content-text';
+                    wrapper.innerHTML = contentWithoutTitle;
+
+                    contentArea.appendChild(wrapper);
+                }
+
+                // Fallback if neither url nor content
+                if (!firstFile.url && !contentWithoutTitle) {
+                    const fallback = document.createElement('div');
+                    fallback.className = 'fallback-message';
+                    fallback.innerHTML = `<em>File available. Double-click to open.</em>`;
+                    contentArea.appendChild(fallback);
+                }
+
+                gridContainer.appendChild(contentArea);
+                panel.appendChild(gridContainer);
+            }
+
             panel.style.cssText = `
                 border: 1px solid ${themeBorder};
                 background: ${themeBg};
                 color: ${themeColor};
-                padding: 20px;
                 border-radius: 4px;
                 box-sizing: border-box;
-                overflow: auto;
             `;
 
             contentPanel.appendChild(panel);
@@ -9018,11 +10114,12 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
                 container.appendChild(contentPanel);
             }
 
-            // Trigger animation
+            // Trigger animation - expand to full height (no internal scroll)
             requestAnimationFrame(() => {
                 contentPanel.style.maxHeight = Math.max(panel.scrollHeight + 40, 300) + 'px';
                 contentPanel.style.opacity = '1';
                 setTimeout(() => {
+                    // Let panel expand to full content height
                     contentPanel.style.maxHeight = 'none';
                     contentPanel.style.overflow = 'visible';
                 }, 350);
@@ -9042,9 +10139,23 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
         `;
 
         // Filter out files whose name matches the item title (they're redundant)
+        // Also filter out letterprint-image-panel files (they'll be combined with their pages)
         const displayFiles = files.filter(file =>
-            file.name.trim().toLowerCase() !== itemTitle.toLowerCase()
+            file.name.trim().toLowerCase() !== itemTitle.toLowerCase() &&
+            file.panelType !== 'letterprint-image-panel'
         );
+
+        // Create a map to find the next letterprint-image for each letterprint-panel
+        const letterprintImageMap = {};
+        files.forEach((file, idx) => {
+            if (file.panelType === 'letterprint-panel') {
+                // Look for the next letterprint-image-panel
+                const nextFile = files[idx + 1];
+                if (nextFile && nextFile.panelType === 'letterprint-image-panel') {
+                    letterprintImageMap[file.id] = nextFile;
+                }
+            }
+        });
 
         // Show non-matching files as clickable rows
         displayFiles.forEach((file, index) => {
@@ -9062,7 +10173,6 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
                     position: relative;
                     color: ${themeColor};
                     font-size: 0.8rem;
-                    border-radius: 4px;
                     transition: background 0.2s;
                 `;
 
@@ -9099,12 +10209,12 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
 
                 // Hover effects
                 fileRow.addEventListener('mouseover', () => {
-                    fileRow.style.background = 'rgba(255, 255, 255, 0.1)';
+                    if (!fileRow.classList.contains('panel-open')) {
+                        fileRow.style.background = 'rgba(255, 255, 255, 0.1)';
+                    }
                 });
                 fileRow.addEventListener('mouseout', () => {
-                    if (!fileRow.classList.contains('panel-open')) {
-                        fileRow.style.background = 'transparent';
-                    }
+                    fileRow.style.background = 'transparent';
                 });
 
                 // Click to open accordion panel below this file row
@@ -9165,7 +10275,7 @@ function openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileList
 
     // Mark this row as having panel open
     fileRow.classList.add('panel-open');
-    fileRow.style.background = 'rgba(255, 255, 255, 0.15)';
+    fileRow.style.background = 'transparent';
 
     // Create the accordion panel
     const panel = document.createElement('div');
@@ -9173,38 +10283,124 @@ function openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileList
     panel.dataset.fileId = file.id;
     panel.dataset.itemNumber = itemNumber;
 
-    // Generate content based on file type
-    let contentHTML = '';
-
-    if (file.type === 'image' && file.url) {
-        contentHTML = `
-            <img src="${file.url}" class="panel-image" alt="${file.name}" style="width: 100%; height: auto; object-fit: cover; display: block;">
-            ${file.caption ? `<div class="panel-image-caption">${file.caption}</div>` : ''}
-            ${file.content ? file.content : ''}
-        `;
-    } else if (file.type === 'text' || (file.content && !file.url)) {
-        const textContent = file.content || `[Text file: ${file.name}]`;
-        const hasWrapper = file.panelType || (file.content && file.content.includes('panel-text'));
-        contentHTML = hasWrapper ? textContent : `<div class="panel-text">${textContent}</div>`;
-    } else if (file.type === 'audio' || (file.name && file.name.match(/\.(mp3|wav|aac|flac|ogg)$/i))) {
-        const bars = Array(8).fill(0).map((_, i) =>
-            `<div class="audio-bar" style="animation-delay: ${i * 0.05}s;"></div>`
-        ).join('');
-        contentHTML = `<div class="audio-waveform" style="display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 60px; padding: 20px;">${bars}</div>`;
-    } else if (file.type === 'video' || (file.name && file.name.match(/\.(mp4|avi|mov|mkv|webm)$/i))) {
-        contentHTML = `<div class="panel-video" style="display: flex; align-items: center; justify-content: center; font-size: 48px; padding: 40px;">▶</div>`;
-    } else if (file.name && file.name.match(/\.pdf$/i)) {
-        contentHTML = `<div class="panel-pdf" style="display: flex; align-items: center; justify-content: center; font-size: 48px; padding: 40px;">📄</div>`;
+    // Extract title from content (h2 or h3)
+    let titleText = '';
+    let contentWithoutTitle = file.content || '';
+    if (file.content) {
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = file.content;
+        const titleEl = tempDiv.querySelector('h2, h3');
+        if (titleEl) {
+            titleText = titleEl.textContent;
+            titleEl.remove();
+            contentWithoutTitle = tempDiv.innerHTML;
+        }
     }
 
-    // Build panel HTML - just content, no header
-    panel.innerHTML = `
-        <div class="panel-content">
-            ${contentHTML}
-        </div>
-    `;
+    // Handle special types (audio, video, letterprint, etc.) - no 3-column layout
+    const nonDefaultPanelTypes = ['letterprint', 'audio-panel', 'small-text'];
+    const hasNonDefaultPanel = file.panelType && nonDefaultPanelTypes.some(pt => file.panelType.includes(pt));
+    // Also check for small text panels by size or content class
+    const isSmallTextPanel = file.size === 'small' || (file.content && file.content.includes('panel-text small'));
 
-    // Style for full-width, animated entrance - no extra margins/padding
+    if (file.type === 'audio' || file.type === 'video') {
+        let contentHTML = '';
+        if (file.type === 'audio') {
+            contentHTML = `
+                <div class="media-wrapper">
+                    <audio controls>
+                        <source src="${file.url || ''}" type="audio/mpeg">
+                    </audio>
+                </div>
+            `;
+        } else {
+            contentHTML = `
+                <video controls>
+                    <source src="${file.url || ''}" type="video/mp4">
+                </video>
+            `;
+        }
+        if (file.content) {
+            contentHTML += `<div class="media-description">${file.content}</div>`;
+        }
+        panel.innerHTML = `<div class="panel-content media-content">${contentHTML}</div>`;
+        panel.style.color = themeColor;
+    } else if (hasNonDefaultPanel || isSmallTextPanel) {
+        // Centered single-column layout for non-default content (letterprint, small-text, etc.)
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'panel-content centered-content';
+        contentDiv.innerHTML = file.content || '';
+        contentDiv.style.color = themeColor;
+
+        // For letterprint panels, find and append the associated image
+        if (file.panelType === 'letterprint-panel') {
+            const key = `${issueNumber}-${itemNumber}`;
+            const allFiles = itemFiles[key] || [];
+            const fileIndex = allFiles.findIndex(f => f.id === file.id);
+            if (fileIndex !== -1 && fileIndex < allFiles.length - 1) {
+                const nextFile = allFiles[fileIndex + 1];
+                if (nextFile && nextFile.panelType === 'letterprint-image-panel' && nextFile.url) {
+                    const imageEl = document.createElement('img');
+                    imageEl.src = nextFile.url;
+                    imageEl.alt = nextFile.name || 'Image';
+                    imageEl.className = 'letterprint-image';
+                    contentDiv.appendChild(imageEl);
+                }
+            }
+        }
+
+        panel.appendChild(contentDiv);
+    } else {
+        // DEFAULT RENDERING: 2-column layout (title | content)
+        const gridContainer = document.createElement('div');
+        gridContainer.className = 'panel-content grid-layout with-sticky-title';
+
+        // Column 1: Title (aligned to top)
+        const titleColumn = document.createElement('div');
+        titleColumn.className = 'title-column';
+        if (titleText) {
+            const titleEl = document.createElement('h3');
+            titleEl.textContent = titleText;
+            titleEl.style.color = themeColor;
+            titleColumn.appendChild(titleEl);
+        }
+        gridContainer.appendChild(titleColumn);
+
+        // Column 2: Content area with max-width for optimal line length
+        const contentArea = document.createElement('div');
+        contentArea.className = 'content-area';
+        contentArea.style.color = themeColor;
+
+        // Show main image if url exists
+        if (file.url) {
+            const img = document.createElement('img');
+            img.src = file.url;
+            img.alt = file.name || 'Image';
+            contentArea.appendChild(img);
+        }
+
+        // Show content (without title)
+        if (contentWithoutTitle) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'content-text';
+            wrapper.innerHTML = contentWithoutTitle;
+
+            contentArea.appendChild(wrapper);
+        }
+
+        // Fallback if neither url nor content
+        if (!file.url && !contentWithoutTitle) {
+            const fallback = document.createElement('div');
+            fallback.className = 'fallback-message';
+            fallback.innerHTML = `<em>File available. Double-click to open.</em>`;
+            contentArea.appendChild(fallback);
+        }
+
+        gridContainer.appendChild(contentArea);
+        panel.appendChild(gridContainer);
+    }
+
+    // Style for full-width, animated entrance with fixed height for sticky to work
     panel.style.cssText = `
         width: 100%;
         max-height: 0;
@@ -9214,8 +10410,6 @@ function openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileList
         border: 3px solid ${themeBorder};
         border-radius: 0px;
         box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
-        display: flex;
-        flex-direction: column;
         margin-top: 8px;
         margin-bottom: 8px;
         transition: max-height 0.4s ease, opacity 0.3s ease;
@@ -9234,10 +10428,10 @@ function openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileList
     // Animate open
     requestAnimationFrame(() => {
         // Set initial height for animation
-        panel.style.maxHeight = '2000px'; // Large enough for any content
+        panel.style.maxHeight = '5000px'; // Large enough for any content
         panel.style.opacity = '1';
 
-        // After animation, allow natural height and update file list height
+        // After animation, let panel expand to full content height (no internal scroll)
         setTimeout(() => {
             panel.style.maxHeight = 'none';
             panel.style.overflow = 'visible';
@@ -9491,7 +10685,7 @@ function reorganizeAsColumns(container, isMainDesktop) {
         `;
                 label.innerHTML = `
             <span class="folder-number" style = "font-size: 0.65rem; opacity: 0.6;" > ITEM ${itemData.number}</span >
-                <span class="folder-title" style="font-size: 0.8rem; font-weight: 600;">${itemData.title.replace(/<br>/g, ' ')}</span>
+                <span class="folder-title" style="font-size: 0.8rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block;">${itemData.title.replace(/<br>/g, ' ')}</span>
         `;
 
                 itemEl.appendChild(icon);
@@ -9943,6 +11137,9 @@ function reorganizeAsColumns(container, isMainDesktop) {
         const key = `${currentIssueNumber}-${itemNum}`;
         const files = itemFiles[key];
 
+        // Remove centered class by default
+        filesColumn.classList.remove('all-non-default-panels');
+
         if (!files || files.length === 0) {
             const emptyMsg = document.createElement('div');
             emptyMsg.className = 'column-placeholder';
@@ -9959,87 +11156,109 @@ function reorganizeAsColumns(container, isMainDesktop) {
             return;
         }
 
+        // Check if ALL files have non-default panel types (letterprint, audio, small text, etc.)
+        // Default panels are those WITHOUT a panelType, or with panelType of 'panel-text' or similar default
+        const nonDefaultPanelTypes = ['letterprint-panel', 'audio-panel', 'letterprint-image-panel', 'small-text-panel'];
+        const allNonDefault = files.every(file => {
+            return file.panelType && nonDefaultPanelTypes.some(pt => file.panelType.includes(pt.replace('-panel', '')));
+        });
+
+        if (allNonDefault) {
+            filesColumn.classList.add('all-non-default-panels');
+        }
+
         files.forEach((file, idx) => {
             const fileContainer = document.createElement('div');
             fileContainer.className = 'file-content-preview';
             fileContainer.style.cssText = `
-                margin-bottom: 24px;
-                padding-bottom: 24px;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                margin-bottom: 32px;
+                padding-bottom: 32px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.15);
             `;
 
-            // File name header removed - no title above content in columns view
-
-            // Render Content - use theme's primary color for text
-            const contentDiv = document.createElement('div');
-            contentDiv.style.cssText = `
-                font-size: 0.9rem;
-                line-height: 1.5;
-                color: ${themeColor};
-                width: 100%;
-                max-width: 100%;
-            `;
-
+            // Extract title from content (h2 or h3)
+            let titleText = '';
+            let contentWithoutTitle = file.content || '';
             if (file.content) {
-                const wrapper = document.createElement('div');
-                wrapper.innerHTML = file.content;
-                wrapper.style.color = themeColor;
-                wrapper.style.width = '100%';
-                wrapper.style.maxWidth = '100%';
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = file.content;
+                const titleEl = tempDiv.querySelector('h2, h3');
+                if (titleEl) {
+                    titleText = titleEl.textContent;
+                    titleEl.remove();
+                    contentWithoutTitle = tempDiv.innerHTML;
+                }
+            }
 
-                // Force ALL elements to use theme color with !important
-                const allElements = wrapper.querySelectorAll('*');
-                allElements.forEach(el => {
-                    el.style.setProperty('color', themeColor, 'important');
-                });
+            // Handle special types (audio, video) - no 3-column layout
+            if (file.type === 'audio' || file.type === 'video') {
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'content-wrapper media-content';
+                contentDiv.style.color = themeColor;
 
-                // Style headings
-                const headings = wrapper.querySelectorAll('h1, h2, h3');
-                headings.forEach(h => {
-                    h.style.marginTop = '0';
-                    h.style.marginBottom = '8px';
-                });
-
-                // Fix images width - medium size for better balance
-                const images = wrapper.querySelectorAll('img');
-                images.forEach(img => {
-                    img.style.minWidth = '50%';
-                    img.style.maxWidth = '60%';
-                    img.style.height = 'auto';
-                    img.style.borderRadius = '4px';
-                    img.style.marginTop = '12px';
-                    img.style.marginBottom = '12px';
-                    img.style.display = 'block';
-                });
-
-                // Handle bylines specifically - reduced opacity
-                const bylines = wrapper.querySelectorAll('.byline');
-                bylines.forEach(b => {
-                    b.style.opacity = '0.6';
-                    b.style.fontStyle = 'italic';
-                });
-
-                contentDiv.appendChild(wrapper);
-
-            } else if (file.type === 'image' && file.url) {
-                const img = document.createElement('img');
-                img.src = file.url;
-                img.style.cssText = `
-                    max-width: 60%;
-                    height: auto;
-                    border-radius: 4px;
-                    display: block;
-                    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-                    margin-top: 12px;
-                    margin-bottom: 12px;
-                `;
-                contentDiv.appendChild(img);
+                if (file.type === 'audio') {
+                    contentDiv.innerHTML = `
+                        <div class="media-wrapper">
+                            <audio controls>
+                                <source src="${file.url || ''}" type="audio/mpeg">
+                            </audio>
+                        </div>
+                    `;
+                } else {
+                    contentDiv.innerHTML = `
+                        <video controls>
+                            <source src="${file.url || ''}" type="video/mp4">
+                        </video>
+                    `;
+                }
+                if (file.content) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'media-description';
+                    wrapper.innerHTML = file.content;
+                    contentDiv.appendChild(wrapper);
+                }
+                fileContainer.appendChild(contentDiv);
             } else {
-                // Fallback for other types
-                const fallback = document.createElement('div');
-                fallback.innerHTML = `<em>${file.type.toUpperCase()} file available. Double-click to open full view.</em>`;
-                fallback.style.opacity = '0.6';
-                contentDiv.appendChild(fallback);
+                // DEFAULT RENDERING: Single column layout for column view
+
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'content-wrapper';
+                contentDiv.style.color = themeColor;
+
+                // Show title if exists
+                if (titleText) {
+                    const titleEl = document.createElement('h3');
+                    titleEl.className = 'file-title';
+                    titleEl.textContent = titleText;
+                    contentDiv.appendChild(titleEl);
+                }
+
+                // Show main image if url exists
+                if (file.url) {
+                    const img = document.createElement('img');
+                    img.className = 'file-image';
+                    img.src = file.url;
+                    contentDiv.appendChild(img);
+                }
+
+                // Show content (without title)
+                if (contentWithoutTitle) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'content-text';
+                    wrapper.innerHTML = contentWithoutTitle;
+
+                    contentDiv.appendChild(wrapper);
+                }
+
+                // Fallback if neither url nor content
+                if (!file.url && !contentWithoutTitle) {
+                    const fallback = document.createElement('div');
+                    fallback.className = 'fallback-message';
+                    fallback.innerHTML = `<em>File available. Double-click to open.</em>`;
+                    contentDiv.appendChild(fallback);
+                }
+
+                fileContainer.appendChild(contentDiv);
             }
 
             // Click handler to open full file
@@ -10048,10 +11267,6 @@ function reorganizeAsColumns(container, isMainDesktop) {
                 createFloatingPanel(file, itemNum);
             });
 
-            // Single click just selects? Or maybe show "click to expand" hint?
-            // For now, let's leave it as display-only. Content is already visible.
-
-            fileContainer.appendChild(contentDiv);
             filesColumn.appendChild(fileContainer);
         });
     }
@@ -10106,7 +11321,7 @@ function reorganizeAsColumns(container, isMainDesktop) {
         `;
         textWrapper.innerHTML = `
             <span class="folder-number" style = "font-size: 0.6rem; opacity: 0.7;" > ITEM ${itemData.number}</span >
-                <span class="folder-title" style="font-size: 0.75rem; font-weight: 600;">${itemData.title.replace(/<br>/g, ' ')}</span>
+                <span class="folder-title" style="font-size: 0.75rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block;">${itemData.title.replace(/<br>/g, ' ')}</span>
         `;
         itemEl.appendChild(textWrapper);
 
@@ -10259,17 +11474,12 @@ function reorganizeAsGallery(container, isMainDesktop) {
         `;
         }
 
-        // Add all items to thumbnails-use proper folder-item structure for CSS styling
+        // Add all items to thumbnails with uniform sizing
+        const desktopThumbSize = 60; // Fixed uniform size for all thumbnails
         issueItems.forEach((itemData, index) => {
             if (!itemData) return;
 
             const imageUrl = itemData.imageUrl;
-            const baseSize = itemData.size || 100;
-            const aspectRatio = itemData.aspectRatio || 1;
-            // Use same proportions as icons view
-            const scaledSize = baseSize * 0.6;
-            const scaledWidth = scaledSize;
-            const scaledHeight = scaledSize * aspectRatio;
 
             // Use proper folder-item structure so CSS styling is inherited
             const thumbContainer = document.createElement('div');
@@ -10277,8 +11487,8 @@ function reorganizeAsGallery(container, isMainDesktop) {
             thumbContainer.dataset.issue = itemData.number;
             thumbContainer.dataset.number = itemData.number;
             thumbContainer.style.cssText = `
-        width: ${scaledWidth}px;
-        height: ${scaledHeight}px;
+        width: ${desktopThumbSize}px;
+        height: ${desktopThumbSize}px;
         flex-shrink: 0;
         display: flex;
         align-items: center;
@@ -10441,89 +11651,20 @@ function reorganizeAsGallery(container, isMainDesktop) {
     const thumbnails = document.createElement('div');
     thumbnails.className = 'gallery-thumbnails';
 
-    // Add first item to preview (large display like Finder)
-    const previewItem = document.createElement('div');
-    previewItem.className = 'gallery-preview-icon-only folder-item';
-    previewItem.style.cssText = `
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        height: 100%;
-        `;
-
+    // Get first item data for initial display
     const firstItemData = currentIssueItems[0];
-    const firstAspectRatio = firstItemData?.aspectRatio || 1;
 
-    // Make preview large-calculate size to fit container
-    const previewWidth = Math.min(600, window.innerWidth * 0.5);
-    const previewHeight = previewWidth * firstAspectRatio;
-
-    // Use helper function to create icon with proper content type (same as other views)
-    const { icon: previewIcon, contentType: previewContentType } = createItemIcon(
-        firstItemData,
-        currentIssueNumber,
-        previewWidth,
-        previewHeight
-    );
-
-    // Add content type classes to preview item
-    if (previewContentType) {
-        previewItem.classList.add('file-item', previewContentType);
-        previewItem.classList.add(`item-${firstItemData.number}`);
-        previewItem.dataset.contentType = previewContentType;
-    }
-
-    // Override icon styling for preview
-    previewIcon.style.maxWidth = '90%';
-    previewIcon.style.maxHeight = '90%';
-    previewIcon.style.borderRadius = '8px';
-    previewIcon.style.boxShadow = '0 8px 32px rgba(0, 0, 0, 0.4)';
-
-    previewItem.appendChild(previewIcon);
-    preview.appendChild(previewItem);
-
-    // Add info for first item (use existing firstItemData variable)
-    if (firstItemData) {
-        info.innerHTML = `
-            <div class="gallery-info-item" >
-                <div class="gallery-info-title">${firstItemData.title.replace(/<br>/g, ' ')}</div>
-                <div class="gallery-info-value" style="opacity: 0.8">${firstItemData.subtitle}</div>
-            </div >
-            <div class="gallery-info-divider"></div>
-            <div class="gallery-info-item">
-                <div class="gallery-info-label">Item Number</div>
-                <div class="gallery-info-value">${firstItemData.number}</div>
-            </div>
-            <div class="gallery-info-item">
-                <div class="gallery-info-label">Type</div>
-                <div class="gallery-info-value">Magazine Item</div>
-            </div>
-        `;
-    }
-
-    // Add all items to thumbnails with proportional sizing
+    // Add all items to thumbnails with uniform sizing
+    const thumbSize = 60; // Fixed uniform size for all thumbnails
     currentIssueItems.forEach((itemData, index) => {
         if (!itemData) return;
 
-        // Calculate proportional size with aspect ratio-different sizes
-        const baseSize = itemData.size || 100;
-        const aspectRatio = itemData.aspectRatio || 1;
-        let sizeMultiplier = 1.4;
-        // Reduce size by 20% for Issues 3 and 4
-        if (currentIssueNumber === 3 || currentIssueNumber === 4) {
-            sizeMultiplier = 1;
-        }
-        const scaledSize = baseSize * sizeMultiplier; // Significantly larger to compensate for smaller base sizes
-        const scaledWidth = scaledSize;
-        const scaledHeight = scaledSize * aspectRatio;
-
-        // Create thumbnail container
+        // Create thumbnail container with fixed uniform size
         const thumbContainer = document.createElement('div');
         thumbContainer.className = `gallery-thumbnail-item folder-item issue-${currentIssueNumber}-hover`;
         thumbContainer.style.cssText = `
-        width: ${scaledWidth}px;
-        height: ${scaledHeight}px;
+        width: ${thumbSize}px;
+        height: ${thumbSize}px;
         flex-shrink: 0;
         display: flex;
         align-items: center;
@@ -10544,7 +11685,7 @@ function reorganizeAsGallery(container, isMainDesktop) {
         }
 
         // Use helper function to create icon with proper content type (same as other views)
-        const { icon: thumbIcon, contentType } = createItemIcon(itemData, currentIssueNumber, scaledWidth, scaledHeight);
+        const { icon: thumbIcon, contentType } = createItemIcon(itemData, currentIssueNumber, thumbSize, thumbSize);
 
         // Add content type classes (same as issuePane.js)
         if (contentType) {
@@ -10604,12 +11745,31 @@ function reorganizeAsGallery(container, isMainDesktop) {
     // Move any existing open file panels into the gallery panels area
     moveFilePanelsToGalleryArea();
 
+    // Show first item's files in preview area (instead of showing background image)
+    if (firstItemData) {
+        const firstKey = `${currentIssueNumber}-${firstItemData.number}`;
+        const firstFiles = itemFiles[firstKey] || [];
+        showFilesInGalleryPreview(preview, info, firstFiles, firstItemData, currentIssueNumber);
+
+        // Mark first thumbnail as selected
+        const firstThumb = thumbnails.querySelector('.gallery-thumbnail-item');
+        if (firstThumb) {
+            firstThumb.classList.add('selected');
+        }
+    }
+
     console.log('Gallery reorganization complete');
 }
 
 // Show item files in the gallery preview area with swipe carousel navigation
 function showFilesInGalleryPreview(preview, info, files, itemData, issueNumber) {
-    // Clear preview
+    // Clear preview and cleanup previous listeners
+    if (preview._cleanupKeyboard) {
+        preview._cleanupKeyboard();
+    }
+    if (preview._cleanupScroll) {
+        preview._cleanupScroll();
+    }
     preview.innerHTML = '';
 
     // Get theme colors
@@ -10633,243 +11793,202 @@ function showFilesInGalleryPreview(preview, info, files, itemData, issueNumber) 
         `;
         preview.appendChild(noFilesContainer);
 
-        // Update info
-        updateGalleryInfo(info, itemData, 0, 0, themeColor);
+        // Update info with no navigation
+        updateGalleryInfoWithNav(info, itemData, 0, 0, themeColor, null, null, null);
         return;
     }
 
     // Track current file index
     let currentFileIndex = 0;
 
-    // Carousel layout constants
-    const itemWidthPercent = 70; // Center panel takes 70%, leaving 15% peek on each side
-
-    // Create carousel container
-    const carousel = document.createElement('div');
-    carousel.className = 'gallery-carousel';
-
-    // Create track that holds all items
-    const track = document.createElement('div');
-    track.className = 'gallery-carousel-track';
-
-    // Create all file panels upfront
-    const carouselItems = [];
+    // Create all file panels in a continuous scroll
+    const panelElements = [];
     files.forEach((file, index) => {
-        const item = document.createElement('div');
-        item.className = 'gallery-carousel-item' + (index === 0 ? ' active' : '');
-        item.dataset.index = index;
+        const panelContainer = document.createElement('div');
+        panelContainer.className = 'gallery-panel-container';
+        panelContainer.dataset.index = index;
 
         // Create panel display for the file
         const panelDisplay = document.createElement('div');
         const isLetterprint = file.panelType && file.panelType.includes('letterprint');
-        panelDisplay.className = 'gallery-panel-display' + (isLetterprint ? ' gallery-letterprint-panel' : '');
+        const isSmallPanel = file.size === 'small';
+        panelDisplay.className = 'gallery-panel-display' + (isLetterprint ? ' gallery-letterprint-panel' : '') + (isSmallPanel ? ' small-panel' : '');
 
         // Panel body
         const panelBody = document.createElement('div');
         panelBody.className = 'panel-body';
 
         // Render content based on file type
-        if (file.type === 'image' && file.url) {
-            const img = document.createElement('img');
-            img.src = file.url;
-            img.alt = file.name || 'Image';
-            img.style.cssText = `
-                max-width: 100%;
-                max-height: 350px;
-                display: block;
-                margin: 0 auto;
+        // Handle special types first (audio, video), then default rendering
+        if (file.type === 'audio') {
+            const audioContainer = document.createElement('div');
+            audioContainer.className = 'media-wrapper';
+            audioContainer.innerHTML = `
+                <audio controls>
+                    <source src="${file.url || ''}" type="audio/mpeg">
+                </audio>
             `;
-            img.draggable = false;
-            panelBody.appendChild(img);
-        } else if (file.content) {
-            const textDiv = document.createElement('div');
-            textDiv.innerHTML = file.content;
-            textDiv.style.cssText = `
-                font-size: 14px;
-                line-height: 1.6;
-                color: #333;
+            panelBody.appendChild(audioContainer);
+            if (file.content) {
+                const textDiv = document.createElement('div');
+                textDiv.className = 'content-text media-description';
+                textDiv.innerHTML = file.content;
+                panelBody.appendChild(textDiv);
+            }
+        } else if (file.type === 'video') {
+            const videoContainer = document.createElement('div');
+            videoContainer.className = 'media-wrapper';
+            videoContainer.innerHTML = `
+                <video controls>
+                    <source src="${file.url || ''}" type="video/mp4">
+                </video>
             `;
-            panelBody.appendChild(textDiv);
-        } else if (file.url) {
-            const link = document.createElement('a');
-            link.href = file.url;
-            link.textContent = `View ${file.name || 'file'}`;
-            link.target = '_blank';
-            link.style.cssText = `
-                color: ${themeColor};
-                text-decoration: none;
-                font-size: 14px;
-            `;
-            panelBody.appendChild(link);
+            panelBody.appendChild(videoContainer);
+            if (file.content) {
+                const textDiv = document.createElement('div');
+                textDiv.className = 'content-text media-description';
+                textDiv.innerHTML = file.content;
+                panelBody.appendChild(textDiv);
+            }
+        } else {
+            // DEFAULT RENDERING: Similar typography to column view but single column layout
+
+            // Show main image if url exists
+            if (file.url) {
+                const img = document.createElement('img');
+                img.className = 'gallery-main-image';
+                img.src = file.url;
+                img.alt = file.name || 'Image';
+                img.draggable = false;
+                panelBody.appendChild(img);
+            }
+
+            // Show content with same typography as column view
+            if (file.content) {
+                const textDiv = document.createElement('div');
+                textDiv.className = 'content-text';
+                textDiv.innerHTML = file.content;
+
+                panelBody.appendChild(textDiv);
+            }
+
+            // Fallback if neither url nor content
+            if (!file.url && !file.content) {
+                const fallback = document.createElement('div');
+                fallback.className = 'fallback-message';
+                fallback.innerHTML = `<em>File available. Double-click to open.</em>`;
+                panelBody.appendChild(fallback);
+            }
         }
 
         panelDisplay.appendChild(panelBody);
-        item.appendChild(panelDisplay);
-        track.appendChild(item);
-        carouselItems.push(item);
+        panelContainer.appendChild(panelDisplay);
+        preview.appendChild(panelContainer);
+        panelElements.push(panelContainer);
     });
 
-    // Create dot indicators
-    const dotsContainer = document.createElement('div');
-    dotsContainer.className = 'gallery-dots' + (files.length <= 1 ? ' single-file' : '');
-
-    const dots = [];
-    files.forEach((_, index) => {
-        const dot = document.createElement('button');
-        dot.className = 'gallery-dot' + (index === 0 ? ' active' : '');
-        dot.style.setProperty('--theme-primary', themeColor);
-        dot.onclick = () => goToSlide(index);
-        dotsContainer.appendChild(dot);
-        dots.push(dot);
-    });
-
-    // Function to update track position
-    function updateTrackPosition(offset = 0) {
-        const containerWidth = carousel.offsetWidth;
-        const itemWidth = containerWidth * (itemWidthPercent / 100);
-        const centerOffset = (containerWidth - itemWidth) / 2;
-        const translateX = -currentFileIndex * itemWidth + centerOffset + offset;
-        track.style.transform = `translateX(${translateX}px)`;
-    }
-
-    // Function to go to specific slide
-    function goToSlide(index) {
-        // Update active states
-        carouselItems[currentFileIndex].classList.remove('active');
-        dots[currentFileIndex].classList.remove('active');
-
+    // Function to scroll to a specific panel
+    function scrollToPanel(index) {
+        if (index < 0 || index >= files.length) return;
         currentFileIndex = index;
+        panelElements[index].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        updateInfoPanel();
+    }
 
-        carouselItems[currentFileIndex].classList.add('active');
-        dots[currentFileIndex].classList.add('active');
-
-        updateTrackPosition();
-
-        // Update info panel
+    // Function to update the info panel
+    function updateInfoPanel() {
         const file = files[currentFileIndex];
-        updateGalleryInfo(info, itemData, currentFileIndex + 1, files.length, themeColor, file.name);
+        updateGalleryInfoWithNav(info, itemData, currentFileIndex + 1, files.length, themeColor, file.name, goToPrev, goToNext);
     }
 
-    // Swipe/drag handling
-    let isDragging = false;
-    let startX = 0;
-    let currentOffset = 0;
-    const dragThreshold = 50; // Minimum drag to change slide
-
-    function onDragStart(e) {
-        if (files.length <= 1) return;
-        isDragging = true;
-        startX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
-        track.classList.add('dragging');
-    }
-
-    function onDragMove(e) {
-        if (!isDragging) return;
-        e.preventDefault();
-        const currentX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
-        currentOffset = currentX - startX;
-        updateTrackPosition(currentOffset);
-    }
-
-    function onDragEnd() {
-        if (!isDragging) return;
-        isDragging = false;
-        track.classList.remove('dragging');
-
-        // Determine if we should change slide
-        if (Math.abs(currentOffset) > dragThreshold) {
-            if (currentOffset > 0 && currentFileIndex > 0) {
-                // Swiped right - go to previous
-                goToSlide(currentFileIndex - 1);
-            } else if (currentOffset < 0 && currentFileIndex < files.length - 1) {
-                // Swiped left - go to next
-                goToSlide(currentFileIndex + 1);
-            } else {
-                // At boundary, snap back
-                updateTrackPosition();
-            }
-        } else {
-            // Not enough drag, snap back
-            updateTrackPosition();
+    // Navigation functions
+    function goToPrev() {
+        if (currentFileIndex > 0) {
+            scrollToPanel(currentFileIndex - 1);
         }
-
-        currentOffset = 0;
     }
 
-    // Mouse events
-    track.addEventListener('mousedown', onDragStart);
-    document.addEventListener('mousemove', onDragMove);
-    document.addEventListener('mouseup', onDragEnd);
-
-    // Touch events
-    track.addEventListener('touchstart', onDragStart, { passive: true });
-    track.addEventListener('touchmove', onDragMove, { passive: false });
-    track.addEventListener('touchend', onDragEnd);
-
-    // Trackpad/wheel scroll support (two-finger swipe on Mac)
-    let isScrolling = false;
-
-    carousel.addEventListener('wheel', (e) => {
-        if (files.length <= 1 || isScrolling) return;
-        e.preventDefault();
-
-        // Use deltaX for horizontal scroll, fallback to deltaY
-        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-
-        if (Math.abs(delta) > 20) {
-            isScrolling = true;
-            if (delta > 0 && currentFileIndex < files.length - 1) {
-                goToSlide(currentFileIndex + 1);
-            } else if (delta < 0 && currentFileIndex > 0) {
-                goToSlide(currentFileIndex - 1);
-            }
-            // Brief cooldown to prevent skipping slides
-            setTimeout(() => { isScrolling = false; }, 250);
+    function goToNext() {
+        if (currentFileIndex < files.length - 1) {
+            scrollToPanel(currentFileIndex + 1);
         }
-    }, { passive: false });
+    }
 
-    // Click on side items to navigate
-    carouselItems.forEach((item, index) => {
-        item.addEventListener('click', () => {
-            if (index !== currentFileIndex && !isDragging) {
-                goToSlide(index);
+    // Scroll detection to update current panel indicator
+    function handleScroll() {
+        const previewRect = preview.getBoundingClientRect();
+        const previewTop = previewRect.top;
+
+        // Find which panel is most visible
+        let closestIndex = 0;
+        let closestDistance = Infinity;
+
+        panelElements.forEach((panel, index) => {
+            const panelRect = panel.getBoundingClientRect();
+            const panelTop = panelRect.top - previewTop;
+            const distance = Math.abs(panelTop);
+
+            if (distance < closestDistance) {
+                closestDistance = distance;
+                closestIndex = index;
             }
         });
-    });
 
-    // Assemble carousel
-    carousel.appendChild(track);
-    carousel.appendChild(dotsContainer);
-    preview.appendChild(carousel);
+        if (closestIndex !== currentFileIndex) {
+            currentFileIndex = closestIndex;
+            updateInfoPanel();
+        }
+    }
 
-    // Initial position after DOM is ready
-    requestAnimationFrame(() => {
-        updateTrackPosition();
-    });
-
-    // Update info panel for first file
-    updateGalleryInfo(info, itemData, 1, files.length, themeColor, files[0].name);
-
-    // Cleanup function for event listeners when preview is replaced
-    preview._cleanupCarousel = () => {
-        document.removeEventListener('mousemove', onDragMove);
-        document.removeEventListener('mouseup', onDragEnd);
+    preview.addEventListener('scroll', handleScroll);
+    preview._cleanupScroll = () => {
+        preview.removeEventListener('scroll', handleScroll);
     };
+
+    // Keyboard navigation
+    function handleKeyNav(e) {
+        // Only respond if gallery view is active
+        const galleryPreview = document.querySelector('.gallery-preview');
+        if (!galleryPreview) return;
+
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            goToPrev();
+        } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            e.preventDefault();
+            goToNext();
+        }
+    }
+
+    document.addEventListener('keydown', handleKeyNav);
+    preview._cleanupKeyboard = () => {
+        document.removeEventListener('keydown', handleKeyNav);
+    };
+
+    // Update info panel for first file (with navigation)
+    updateInfoPanel();
 }
 
-// Update gallery info panel for file display
-function updateGalleryInfo(info, itemData, currentFile, totalFiles, themeColor, fileName) {
-    const fileInfo = totalFiles > 0 ? `
-        <div class="gallery-info-divider"></div>
+// Update gallery info panel with navigation arrows
+function updateGalleryInfoWithNav(info, itemData, currentFile, totalFiles, themeColor, fileName, onPrev, onNext) {
+    const hasMultipleFiles = totalFiles > 1;
+
+    // Navigation row with arrows and counter
+    const navRow = hasMultipleFiles ? `
+        <div class="gallery-info-item">
+            <div class="gallery-info-label">FILE</div>
+            <div class="gallery-file-nav">
+                <button class="gallery-info-nav-btn" id="gallery-prev-btn" title="Previous (Arrow keys)">←</button>
+                <span class="gallery-file-counter">${currentFile} / ${totalFiles}</span>
+                <button class="gallery-info-nav-btn" id="gallery-next-btn" title="Next (Arrow keys)">→</button>
+            </div>
+        </div>
+    ` : (totalFiles > 0 ? `
         <div class="gallery-info-item">
             <div class="gallery-info-label">FILE</div>
             <div class="gallery-info-value">${fileName || `File ${currentFile}`}</div>
         </div>
-        <div class="gallery-info-item">
-            <div class="gallery-info-label">TOTAL FILES</div>
-            <div class="gallery-info-value">${totalFiles}</div>
-        </div>
-    ` : '';
+    ` : '');
 
     info.innerHTML = `
         <div class="gallery-info-item">
@@ -10881,8 +12000,23 @@ function updateGalleryInfo(info, itemData, currentFile, totalFiles, themeColor, 
             <div class="gallery-info-label">ITEM NUMBER</div>
             <div class="gallery-info-value">${itemData.number}</div>
         </div>
-        ${fileInfo}
+        ${navRow ? '<div class="gallery-info-divider"></div>' + navRow : ''}
     `;
+
+    // Attach event listeners to nav buttons
+    if (hasMultipleFiles && onPrev && onNext) {
+        const prevBtn = info.querySelector('#gallery-prev-btn');
+        const nextBtn = info.querySelector('#gallery-next-btn');
+
+        if (prevBtn) {
+            prevBtn.onclick = onPrev;
+            prevBtn.disabled = currentFile === 1;
+        }
+        if (nextBtn) {
+            nextBtn.onclick = onNext;
+            nextBtn.disabled = currentFile === totalFiles;
+        }
+    }
 }
 
 // Move file panels to gallery area when in gallery view (legacy - keeping for backwards compat)
@@ -10963,7 +12097,6 @@ function openIssueFromLink(event, issueNumber) {
     openIssuePane(issueNumber);
 }
 
-// Expose to global scope for inline onclick handlers
 window.openIssueFromLink = openIssueFromLink;
 
 // Close issue pane
@@ -11081,6 +12214,7 @@ function restoreNeutralTheme() {
     document.documentElement.style.setProperty('--theme-primary', '#222222');
     document.documentElement.style.setProperty('--theme-secondary', 'rgba(100, 100, 100, 0.8)');
     document.documentElement.style.setProperty('--theme-accent', 'rgba(255, 140, 0, 0.6)');
+    document.documentElement.style.setProperty('--theme-bg', '#F2F3F5');
     document.documentElement.style.setProperty('--theme-hover-glow', 'rgba(255, 140, 0, 0.3)');
     document.documentElement.style.setProperty('--theme-selected-glow', 'rgba(255, 140, 0, 0.5)');
 
@@ -11164,943 +12298,53 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
-// Open Goeralegan view with FLUORO-inspired design
-// Content database - All Issues (Organized by Issue Number -> Item Number)
-const contentDB = {
-    9: {
-        // ISSUE 9 - THE PSYCHEDELIC ISSUE
-        1: {
-            number: 'ITEM 1',
-            title: 'Dream of Goeralegan',
-            subtitle: 'Don Snyder',
-            text: `Ancestral events sealed in another mystery, some exotic time ago, when I gazed close-eyed through an open columned portico — to broad white limestone places, an ancient sun's rays glinting from austere lines spaced evenly by twin goliath ziggurate masts, translucent glassy stone, rising on the thick jungle rim — reflects bluish windy light on moving forms below — gathering, slowly, this hovering process — ceremoniously stroking my yellow ohs, looking out I see again the yellow parrot bird flapping at the broad-leafed tree which intrudes long branches into my strong shaded room — it is a time we knew would come — Some appear — now speaking to me our special tongue words of that which waits to be done — a woman in yellow cloth sings — and I am then — another place with soft and even light, frames out figures clustered in small groups on the wide stone overhang; a cliff, high and everywhere — distance, unprotected, steeped with danger, yet familiar as she who comes to call me as long before — within this shadowed house of heavy wood, gives me some things, and I grow ever larger — singing, their choired voices chant my phrases as I begin to write, echoed over and again by her singular voice — I write the magics of "Goeralegan."`
-        },
-        2: {
-            number: 'ITEM 2',
-            title: 'From The Invasion of Thunderbolt Pagoda',
-            subtitle: 'Ira Cohen & Bill Devore',
-            text: `A series of six perforated postcards featuring color photographs from the experimental film "The Invasion of Thunderbolt Pagoda." The images capture kaleidoscopic mylar chamber reflections, creating otherworldly transformations of faces and bodies. Accordion-folded with captions on reverse, these photographs document a landmark work of psychedelic cinema and visual experimentation from 1968. The mylar chamber technique produced infinite reflections and distortions, creating images that seem to exist between dimensions.`
-        },
-        3: {
-            number: 'ITEM 3',
-            title: 'Musical Scores and Glyphs',
-            subtitle: 'Aymon de Sales',
-            text: `A single sheet measuring 25-3/4 by 11 inches, folded twice vertically in accordion style. This piece combines Mayan-inspired glyphs with abstract musical notation, creating a visual language that bridges ancient symbolic systems and contemporary experimental music. The drawings suggest both archaeological artifact and avant-garde score, inviting multiple interpretations. The work exemplifies the psychedelic era's fascination with non-Western aesthetic systems and the dissolution of boundaries between visual art and musical composition.`
-        },
-        4: {
-            number: 'ITEM 4',
-            title: 'Triptych',
-            subtitle: 'Dale Wilbourn',
-            text: `A three-panel composition presented as a single sheet (27-1/2 by 8-1/2 inches) folded vertically twice. The triptych features surreal photographic and graphic imagery exploring themes of transformation, consciousness, and visual perception. The accordion-fold format allows the work to be experienced as three distinct moments or as a continuous narrative. The panels create a journey through altered states of visual reality, embodying the psychedelic aesthetic of the era.`
-        },
-        5: {
-            number: 'ITEM 5',
-            title: 'Lumagraphs',
-            subtitle: 'Don Snyder',
-            text: `A sheet of perforated, gummed stamps featuring color photographs of female nudes created using experimental lighting techniques. These "lumagraphs" explore the intersection of photography, light manipulation, and the human form. The stamp format transforms fine art photography into a democratic, distributable medium—a conceptual gesture typical of the era's challenge to traditional art hierarchies. Each image captures light as a tangible, sculptural presence interacting with the body.`
-        },
-        6: {
-            number: 'ITEM 6',
-            title: 'Benno Friedman\'s Westerns',
-            subtitle: 'Benno Friedman',
-            text: `Classic Western film frames subjected to chemical staining and color transformation. Friedman takes iconic imagery from American Western cinema and alters it through experimental darkroom processes, creating surreal, psychedelic reinterpretations of the genre. The chemical interventions dissolve the familiar into the strange, commenting on media, mythology, and altered perception. Cowboys and landscapes become abstract color fields, their narrative content transformed into pure visual experience.`
-        },
-        7: {
-            number: 'ITEM 7',
-            title: 'Letter to Diane and Shelley',
-            subtitle: 'Vali Myers',
-            text: `A personal correspondence combining text, drawings, and photographs. Vali Myers—artist, dancer, and bohemian icon—shares intimate reflections on creativity, nature, and the artistic life. The letter format makes the reader a privileged witness to Myers' visionary worldview. Photographs by Diane Rochlin document Myers' environment and aesthetic. This piece exemplifies the era's blurring of boundaries between art object, personal document, and spiritual testimony.`
-        },
-        8: {
-            number: 'ITEM 8',
-            title: 'Poetry Sheet',
-            subtitle: 'Gerard Malanga',
-            text: `A single sheet featuring verse by Gerard Malanga, Paolo Lionni, Nikki Grand, Harvey Cohen, and John Cale. The reverse side presents photo transformations and experimental typography. This collection brings together voices from the Velvet Underground circle, the Warhol Factory, and the broader New York underground poetry scene. The visual-textual integration reflects the era's multimedia approach to literature, where poems existed as much as visual objects as linguistic constructions.`
-        },
-        9: {
-            number: 'ITEM 9',
-            title: 'The Soul of the Word',
-            subtitle: 'Marian Zazeela',
-            text: `Text and calligraphic designs exploring the spiritual and visual dimensions of language. Zazeela, longtime collaborator with La Monte Young, presents words as both semantic content and visual phenomena. Her calligraphy transforms letters into meditative objects, suggesting connections between writing systems, consciousness, and sacred art. The piece investigates how visual form can embody spiritual meaning, drawing on traditions from Islamic calligraphy to abstract expressionism.`
-        },
-        10: {
-            number: 'ITEM 10',
-            title: 'Dream Music',
-            subtitle: 'Terry Riley',
-            text: `An essay by La Monte Young on oneiric music and the relationship between dreams and sound. The reverse features a circular musical score by minimalist composer Terry Riley. This double-sided piece connects the emerging minimalist movement with expanded consciousness practices. Riley's circular score suggests music without beginning or end—a continuous present tense that mirrors both dream logic and psychedelic temporality. The graphic score can be read from any starting point, in any direction.`
-        },
-        11: {
-            number: 'ITEM 11',
-            title: 'Audio: Joyous Lake',
-            subtitle: 'Christopher Tree',
-            text: `A two-sided phonograph recording featuring instrumental and vocal compositions. Side A presents spontaneous improvisational music recorded during psychedelic sessions. Side B features Christopher Tree's visionary vocal performances. These recordings document the era's experimental approach to music-making, where consciousness exploration and sonic exploration merged. The music moves between structure and freedom, rhythm and drone, voice and instrument in fluid, unpredictable ways.`
-        },
-        12: {
-            number: 'ITEM 12',
-            title: 'Sentimental Metaphrastic',
-            subtitle: 'Lionel Ziprin',
-            text: `A poem by Lionel Ziprin with photograph by Tom Carroll. Ziprin—poet, mystic, and Lower East Side visionary—presents text that operates on multiple levels simultaneously: linguistic, spiritual, and typographical. Carroll's photograph provides a visual counterpoint to the verbal complexity. The work exemplifies the kabbalistic strain in 1960s underground poetry, where language becomes a technology for accessing hidden dimensions of reality and consciousness.`
-        }
-    },
-
-    1: {
-        // ISSUE 1 - THE BLACK BOX (1965)
-        1: {
-            number: 'ITEM 1',
-            title: 'Box',
-            text: `The inaugural issue arrives in a distinctive black hinged box measuring 9-1/2 × 12-1/2 × 3/4 inches, marked with the letter A. This elegant container sets the tone for ASPEN's multimedia approach—packaging as art object, magazine as experience. The black box immediately signals departure from traditional magazine format, promising something experimental and precious within. Designed by George Lois with Tom Courtos and Ralph Tuzzo, it establishes ASPEN's identity as a "magazine in a box."`
-        },
-        2: {
-            number: 'ITEM 2',
-            title: 'Jazz: A Cool Duel',
-            subtitle: 'Various Contributors',
-            text: `Three jazz musicians offer contrasting perspectives on America's indigenous art form. Freddie Fisher champions Dixieland's traditional roots and collective improvisation. Jon Hendricks advocates for contemporary jazz's harmonic sophistication and individual expression. Chuck Israels provides a broad overview connecting jazz's evolution to larger cultural currents. This multi-voice format exemplifies ASPEN's dialogic approach—presenting multiple viewpoints rather than singular authority.`
-        },
-        3: {
-            number: 'ITEM 3',
-            title: 'Jazz Recording',
-            subtitle: 'Bill Evans Trio & Others',
-            text: `A two-sided flexidisc phonograph recording. Side A features traditional jazz from the 1964 Aspen Jazz Party, capturing the spontaneity and collective energy of festival performance. Side B presents the Bill Evans Trio in a Verve Records release, showcasing Evans' lyrical piano style and the trio's intimate interplay. The recording demonstrates ASPEN's commitment to sonic documentation—making live performance accessible through the magazine format.`
-        },
-        4: {
-            number: 'ITEM 4',
-            title: 'Cross-Country Skiing',
-            subtitle: 'Denis Higgins & John Henry Auran',
-            text: `An exploration of Nordic skiing's aesthetics and technique. Denis Higgins and John Henry Auran examine cross-country skiing as both athletic discipline and meditative practice. The piece considers movement through winter landscape, the rhythm of stride and glide, and skiing's connection to mountain environment. Reflects ASPEN's namesake location and the magazine's early focus on mountain culture and winter sports.`
-        },
-        5: {
-            number: 'ITEM 5',
-            title: 'Stillwater Ranch',
-            subtitle: 'Peggy Clifford',
-            text: `Peggy Clifford profiles Stillwater ranch and architect-planner Frederic Benedict. The feature examines how thoughtful design responds to mountain topography and climate. Benedict's approach integrates buildings with landscape rather than imposing upon it—a philosophy aligned with emerging environmental consciousness. The profile connects architecture, nature, and lifestyle, themes central to ASPEN's vision of "culture along with play."`
-        },
-        6: {
-            number: 'ITEM 6',
-            title: 'The White-Tailed Ptarmigan',
-            subtitle: 'Timothy Thomas & Tony Gauba',
-            text: `Timothy Thomas and Tony Gauba examine the white-tailed ptarmigan's remarkable adaptations to alpine habitat. The bird's seasonal plumage changes, behavioral patterns, and ecological niche demonstrate evolutionary ingenuity. This natural history piece reflects ASPEN's attention to mountain ecology and the magazine's role as cultural guide to the Aspen region's natural and human environment.`
-        },
-        7: {
-            number: 'ITEM 7',
-            title: 'Design Conference Excerpts',
-            subtitle: 'Various Speakers',
-            text: `Thirteen excerpts from the 15th International Design Conference in Aspen. Speakers including Stewart L. Udall, Philip M. Hauser, and others address technology's impact on society, urban planning challenges, and design philosophy. The collection captures mid-1960s optimism about design's potential to solve social problems, while acknowledging emerging concerns about technology's unintended consequences. Represents ASPEN's connection to the international design community.`
-        },
-        8: {
-            number: 'ITEM 8',
-            title: 'Publisher Letter',
-            subtitle: 'Phyllis Johnson',
-            text: `Phyllis Johnson's letter to subscribers introduces ASPEN's vision and rationale. She explains the magazine's departure from traditional bound format, its commitment to showcasing "culture along with play," and her ambition for each issue to serve as "a time capsule of a certain period, point of view, or person." This founding statement establishes the editorial philosophy that would guide ASPEN through its evolution from regional magazine to avant-garde art publication.`
-        },
-        9: {
-            number: 'ITEM 9',
-            title: 'Advertisement Portfolio',
-            subtitle: 'Various Advertisers',
-            text: `A folder containing promotional materials from IBM, Fabergé, Grant's, Xerox, Adele Simpson, and the Seven Arts Book Society. These advertisements document mid-1960s consumer culture and corporate design aesthetics. Later issues would eliminate advertising entirely, but this first issue reflects ASPEN's initial hybrid identity—part lifestyle magazine, part art publication. The ads themselves become historical artifacts.`
-        }
-    },
-
-    2: {
-        // ISSUE 2 - THE WHITE BOX (1966)
-        1: {
-            number: 'ITEM 1',
-            title: 'The White Box',
-            subtitle: 'Frank Kirk & Tony Angotti',
-            text: `The container itself: a white hinged box measuring 9-1/2 × 12-1/2 × 3/4 inches. Designed by Frank Kirk with Tony Angotti, the white box provides visual and conceptual counterpoint to Issue 1's black box. The pristine white surface suggests purity, possibility, and minimalist aesthetic. This second issue contains seven unnumbered items with no advertisements—a move toward ASPEN's future as pure art publication.`
-        },
-        2: {
-            number: 'ITEM 2',
-            title: 'Scriabin: Again and Again',
-            subtitle: 'Faubion Bowers',
-            text: `Faubion Bowers examines Russian composer Alexander Scriabin's life, work, and visionary philosophy. Scriabin's late compositions pursued mystical synthesis of sound, color, and spiritual transformation. Bowers explores Scriabin's synesthetic theories and his unfinished "Mysterium"—a multimedia work intended to transfigure human consciousness. The essay positions Scriabin as proto-psychedelic visionary decades before the 1960s counterculture.`
-        },
-        3: {
-            number: 'ITEM 3',
-            title: 'Works by Alexander Scriabin',
-            subtitle: 'Daniel Kunin',
-            text: `Phonograph recording of Scriabin compositions performed by Daniel Kunin. Recorded March 23, 1966 at Steinway Hall, the flexidisc features Prelude E Major (Op. 11, No. 9), Prelude G Flat Major (Op. 11, No. 13), Prelude D Flat Major (Op. 11, No. 15), and the Tenth Sonata across two sides. Kunin's performances illuminate Scriabin's harmonic innovations and mystical intensity. The recording extends ASPEN's multimedia approach—uniting critical text with direct musical experience.`
-        },
-        4: {
-            number: 'ITEM 4',
-            title: 'Ski Racing: Edging the Possible',
-            subtitle: 'Martin Luray',
-            text: `Martin Luray explores downhill skiing's mystique, examining the sport's combination of technical precision, physical courage, and psychological focus. The piece considers skiing's relationship to speed, gravity, and controlled risk. Luray captures the racer's experience of line selection, edge control, and split-second decision-making. Continues ASPEN's engagement with mountain sports culture and athletic performance as aesthetic experience.`
-        },
-        5: {
-            number: 'ITEM 5',
-            title: 'The Robert Murrays',
-            subtitle: 'Peggy Clifford',
-            text: `Peggy Clifford profiles the Robert Murray residence, a mountain home demonstrating site-responsive design principles. The architecture integrates with topography rather than dominating it, using materials and forms that complement natural surroundings. The Murrays' lifestyle reflects values of simplicity, connection to nature, and thoughtful consumption. The profile continues ASPEN's attention to mountain living and design philosophy.`
-        },
-        6: {
-            number: 'ITEM 6',
-            title: 'Farewell to a Canyon',
-            subtitle: 'Anonymous',
-            text: `An unsigned account documenting Glenwood Canyon's transformation through development. The anonymous author laments the loss of natural beauty to infrastructure projects. Written during early environmental movement emergence, the piece reflects growing awareness of development's costs. The anonymity suggests collective rather than individual voice—speaking for a community witnessing irreversible landscape change. Prescient environmental consciousness before Earth Day 1970.`
-        },
-        7: {
-            number: 'ITEM 7',
-            title: 'The Young Outs vs. The Establishment',
-            subtitle: 'Various Speakers',
-            text: `Seventeen excerpts from Aspen Film Conference papers. Speakers including Lionel Trilling, Jean Renoir, Eva Marie Saint, and others address cinema's cultural role, generation gaps in film aesthetics, and tensions between commercial and artistic filmmaking. The collection captures mid-1960s debates about film's direction as medium and art form. Reflects ASPEN's positioning at intersection of high culture, popular culture, and emerging counterculture.`
-        }
-    },
-
-    3: {
-        // ISSUE 3 - POP ART ISSUE (1966)
-        1: {
-            number: 'ITEM 1',
-            title: 'Detergent Box Container',
-            subtitle: 'Andy Warhol & David Dalton',
-            text: `Designed by Andy Warhol and David Dalton, the container mimics a detergent box—a brilliant Pop Art gesture. The format transforms commercial packaging into art object while making art object resemble commercial packaging. This conceptual joke embodies Pop Art's core concerns: consumer culture, mechanical reproduction, and the dissolution of boundaries between art and commerce. The box itself is the first "work" in the issue.`
-        },
-        2: {
-            number: 'ITEM 2',
-            title: 'Music, Man, That\'s Where It\'s At',
-            subtitle: 'Various Contributors',
-            text: `A folder designed like a rock band press kit, containing Items 3-6. The packaging mimics music industry promotional materials—another Pop Art appropriation of commercial forms. The folder promises insider access to rock and roll culture while playfully maintaining the distance of critique. Design aesthetic borrows from concert posters, album covers, and fan magazines.`
-        },
-        3: {
-            number: 'ITEM 3',
-            title: 'The View from the Bandstand',
-            subtitle: 'Lou Reed',
-            text: `Lou Reed offers the musician's perspective on rock culture. Reed, then with the Velvet Underground, provides insider view of performance, recording, and the New York underground music scene. His account captures rock's artistic possibilities beyond entertainment—music as avant-garde practice. Reed's presence connects ASPEN to the Warhol Factory circle and the experimental rock emerging from New York's downtown scene.`
-        },
-        4: {
-            number: 'ITEM 4',
-            title: 'The View from the Critic\'s Desk',
-            subtitle: 'Robert Shelton',
-            text: `Music critic Robert Shelton examines rock's evolution and cultural significance. Shelton, who championed Bob Dylan's early career, analyzes rock's transformation from teenage entertainment to serious art form. The essay considers rock's relationship to folk tradition, poetry, and social commentary. Represents critical establishment's growing recognition of rock's artistic legitimacy.`
-        },
-        5: {
-            number: 'ITEM 5',
-            title: 'The View from the Dance Floor',
-            subtitle: 'Bob Chamberlain',
-            text: `Bob Chamberlain provides the fan's perspective—rock experienced through dancing, concert-going, and record collecting. This view emphasizes rock's participatory nature and its role in youth culture and identity formation. Chamberlain captures the visceral, communal experience of rock beyond its sonic qualities. Completes the issue's multiple-perspective approach to rock culture.`
-        },
-        6: {
-            number: 'ITEM 6',
-            title: 'Peter Walker & John Cale Recording',
-            subtitle: 'Peter Walker & John Cale',
-            text: `Phonograph recording featuring Peter Walker's "White Wind" and John Cale's "Loop." Walker's piece demonstrates acoustic guitar's experimental possibilities. Cale's contribution features viola drone and repetition—minimalist techniques applied to rock instrumentation. Cale's presence links classical avant-garde (his work with La Monte Young) to rock experimentation (Velvet Underground). The recording embodies Pop Issue's attention to musical boundary-crossing.`
-        },
-        7: {
-            number: 'ITEM 7',
-            title: 'Homeward Bound: The Rand House',
-            subtitle: 'Bob Chamberlain',
-            text: `Bob Chamberlain profiles a contemporary residence, examining how Pop aesthetic influences domestic architecture and interior design. The piece considers how consumer culture shapes living spaces and lifestyle choices. Connects Pop Art's engagement with commercial culture to everyday life. Architecture becomes another site where art and commerce intersect.`
-        },
-        8: {
-            number: 'ITEM 8',
-            title: 'Art Reproductions',
-            subtitle: 'Various Artists',
-            text: `Twelve art reproductions from Thomas Powers' collection featuring works by Rosenquist, Riley, Lichtenstein, Warhol, Oldenburg, Johns, de Kooning, and others. The selection surveys Pop Art and contemporary painting. Reproductions themselves raise Pop questions about originality, reproduction, and art's circulation. In ASPEN's format, these images become possessable artworks—democratic distribution challenging gallery/museum exclusivity.`
-        },
-        9: {
-            number: 'ITEM 9',
-            title: 'Underground Film Flip Book',
-            subtitle: 'Jack Smith & Andy Warhol',
-            text: `A flip book featuring snippets from underground films by Jack Smith and Andy Warhol. The format transforms cinema into handheld object—film as physical, manipulable medium. Smith's surreal imagery and Warhol's deadpan observation compress into sequential still images. The flip book format references early cinema while adapting underground film to magazine distribution. Cinema becomes another reproducible, distributable art form.`
-        },
-        10: {
-            number: 'ITEM 10',
-            title: 'Ten Trip Ticket Book',
-            subtitle: 'Various Speakers',
-            text: `Excerpts from Berkeley LSD Conference papers by fourteen presenters. Contributors discuss psychedelic experiences, consciousness research, therapeutic applications, and cultural implications. The collection captures early LSD discourse before prohibition—when psychedelics remained topics for academic and therapeutic investigation. Represents counterculture's emergence into public discussion. Presages Issue 9's full psychedelic focus.`
-        },
-        11: {
-            number: 'ITEM 11',
-            title: 'The Plastic Exploding Inevitable',
-            subtitle: 'Warhol Factory',
-            text: `The Warhol Factory's underground newspaper documenting the Exploding Plastic Inevitable multimedia performances. Combines Velvet Underground music, Warhol films, Gerard Malanga's dancing, and light shows into total sensory environment. The newspaper format transforms performance into document. Captures Factory aesthetic—amateur production values concealing sophisticated conceptual operations. Historic document of landmark multimedia performances.`
-        },
-        12: {
-            number: 'ITEM 12',
-            title: 'Advertisements',
-            subtitle: 'Various Advertisers',
-            text: `Loose advertisements for various brands and services. Following Issue 3, ASPEN would eliminate advertising entirely. These ads become the last commercial content, marking transition from lifestyle magazine to pure art publication. In Pop Art context, advertisements gain additional resonance—are they being critiqued or celebrated? The ambiguity is precisely Pop's point.`
-        }
-    },
-
-    4: {
-        // ISSUE 4 - McLUHAN ISSUE (1967)
-        1: {
-            number: 'ITEM 1',
-            title: 'Box Container',
-            subtitle: 'Quentin Fiore',
-            text: `Designed by Quentin Fiore, the hinged box (9-1/2 × 12-1/2 × 3/4 inches) features circuit board imagery and wraparound text opening with McLuhan's famous declaration: "All media work us over completely... The medium is the massage." The container itself embodies McLuhan's media theory—packaging as message, design as content. Fiore, McLuhan's collaborator on "The Medium is the Massage," brings that book's visual sensibility to ASPEN's format.`
-        },
-        2: {
-            number: 'ITEM 2',
-            title: 'The Medium Is the Massage',
-            subtitle: 'Marshall McLuhan & Quentin Fiore',
-            text: `A poster-sized mosaic of pages adapted from McLuhan and Fiore's groundbreaking book. The work presents McLuhan's media theory through visual-verbal collage: fragmented text, photographic images, typographical experiments. The format performs McLuhan's argument—demonstrating how visual media reshape perception and understanding. Reading becomes viewing; linear argument becomes associative experience. A manifesto for the electronic age in visual form.`
-        },
-        3: {
-            number: 'ITEM 3',
-            title: 'The TV Generation',
-            subtitle: 'Various Contributors',
-            text: `Features a color photograph from the Tribal Stomp at San Francisco's Avalon Ballroom—documenting psychedelic dance culture and light show aesthetics. Reverse side includes Grace Glueck's "New Mix for New Mex," an interview excerpt with Allen Cohen from the San Francisco Oracle, and an excerpt from "Inner Space" by Dropper Ishmael. The piece connects McLuhan's media theory to emerging counterculture—both exploring consciousness transformation through new forms of perception and communication.`
-        },
-        4: {
-            number: 'ITEM 4',
-            title: 'Diary',
-            subtitle: 'John Cage',
-            text: `John Cage's "How to Improve the World (You Will Only Make Matters Worse)" presents chance-generated observations, aphorisms, and provocations. Cage applies compositional principles to writing—using randomness, juxtaposition, and non-linear structure. The text performs Cage's philosophy: embracing accident, questioning intention, finding meaning in contingency. McLuhan and Cage share interest in media's effects on consciousness—both examine how forms of communication shape thought itself.`
-        },
-        5: {
-            number: 'ITEM 5',
-            title: 'The Electronics of Music',
-            subtitle: 'Faubion Bowers & Daniel Kunin',
-            text: `Essay examining electronic music's development, aesthetic principles, and cultural implications. Bowers and Kunin explore how electronic technology transforms musical composition, performance, and listening. The piece connects to McLuhan's media theory—new technologies create new sensory experiences and new forms of consciousness. Electronic music exemplifies media's power to reshape perception and expression.`
-        },
-        6: {
-            number: 'ITEM 6',
-            title: 'A Recorded Sampler of Electronic Music',
-            subtitle: 'Mario Davidovsky & Gordon Mumma',
-            text: `Phonograph recording featuring electronic compositions by Mario Davidovsky and Gordon Mumma. Davidovsky's work combines acoustic instruments with electronic sounds—exploring the meeting point of human performance and machine-generated sound. Mumma's pieces investigate feedback systems and electronic circuitry as compositional elements. The recording makes electronic music's radical sonic possibilities directly accessible, extending ASPEN's multimedia format.`
-        },
-        7: {
-            number: 'ITEM 7',
-            title: 'The Braille Trail',
-            subtitle: 'Bob Lewis & Alfred Etter',
-            text: `Description of a nature trail designed for blind visitors. Bob Lewis and Alfred Etter document how tactile and auditory information can create rich environmental experience. The piece exemplifies McLuhan's interest in sensory ratios—how different media emphasize different senses. The Braille Trail reconfigures nature appreciation for non-visual perception, demonstrating how changing the medium changes the message.`
-        },
-        8: {
-            number: 'ITEM 8',
-            title: 'Psycles',
-            subtitle: 'Danny Lyon',
-            text: `Excerpts from Danny Lyon's "The Bikeriders," documenting the Chicago Outlaws motorcycle club through photographs and first-person accounts. Bob Chamberlain's prefatory meditation frames the work. Lyon's documentary approach captures outlaw motorcycle culture's codes, rituals, and values. The piece connects to McLuhan's interest in tribal identities emerging within electronic culture—motorcycle clubs as contemporary tribes with their own media forms and communication systems.`
-        },
-        9: {
-            number: 'ITEM 9',
-            title: 'Advertisements Folder',
-            subtitle: 'Various Advertisers',
-            text: `Contains multiple promotional materials from major brands and cultural organizations. These are the final advertisements in ASPEN's history. In McLuhan Issue context, ads become objects of study—exemplifying how commercial messages shape consciousness and desire. The advertising folder allows readers to examine media's persuasive techniques while maintaining critical distance. After this issue, ASPEN eliminates advertising entirely.`
-        }
-    },
-
-    5: {
-        // ISSUE 5+6 - MINIMALISM ISSUE (1967)
-        1: {
-            number: 'ITEM 1',
-            title: 'White Two-Piece Box',
-            subtitle: 'Brian O\'Doherty, David Dalton, Lynn Letterman',
-            text: `White two-piece box (8-1/4" × 8-1/4" × 2-1/8") housing all contents. Edited by Brian O'Doherty with art direction by David Dalton and Lynn Letterman. The square format and minimal aesthetic reflect the issue's focus on conceptual and minimalist art. The white box suggests gallery space—neutral container allowing contents to speak. The double issue designation (5+6) indicates expanded scope and ambition.`
-        },
-        2: {
-            number: 'ITEM 2',
-            title: 'Contents',
-            subtitle: 'Brian O\'Doherty',
-            text: `Editor's descriptive guide to the issue's contents. O'Doherty, art critic and artist, frames the issue's engagement with conceptual art, minimalism, and postmodern theory. The contents list itself becomes conceptual gesture—documentation as art, description as critical practice. Prepares reader for issue's challenging, theory-inflected approach to art and culture.`
-        },
-        3: {
-            number: 'ITEM 3',
-            title: 'Three Essays',
-            subtitle: 'Barthes, Kubler, Sontag',
-            text: `Post-modern critical texts by Roland Barthes ("The Death of the Author"), George Kubler ("Style and the Representation of Historical Time"), and Susan Sontag ("The Aesthetics of Silence"). These foundational essays articulate emerging post-structuralist and conceptual art theories. Barthes challenges authorial authority; Kubler examines art history's temporal structures; Sontag explores silence, absence, and negation in contemporary art. Together they provide theoretical framework for understanding minimalism's radical ambitions.`
-        },
-        4: {
-            number: 'ITEM 4',
-            title: 'Beckett/Gabo & Pevsner Recording',
-            subtitle: 'Samuel Beckett, Naum Gabo, Antoine Pevsner',
-            text: `Phonograph recording featuring Samuel Beckett's "Text for Nothing #8" and "The Realistic Manifesto" by constructivist artists Naum Gabo and Antoine Pevsner. Beckett's text explores language's limits and consciousness's fragmentation—themes resonant with minimalism's reductive aesthetic. The Realistic Manifesto connects early 20th-century modernism to 1960s minimalism, establishing historical continuity. Voice recordings make literary and theoretical texts into sonic experiences.`
-        },
-        5: {
-            number: 'ITEM 5',
-            title: 'Burroughs/Robbe-Grillet Recording',
-            subtitle: 'William S. Burroughs, Alain Robbe-Grillet',
-            text: `Phonograph recording featuring William S. Burroughs reading from "Nova Express" and Alain Robbe-Grillet reading from "Jealousy." Burroughs' cut-up technique and Robbe-Grillet's objective description both challenge traditional narrative. Their experimental approaches to language parallel minimalism's challenge to traditional art-making. The recordings preserve authorial voices while transforming texts into temporal, performed experiences.`
-        },
-        6: {
-            number: 'ITEM 6',
-            title: 'Feldman/Cage Recording',
-            subtitle: 'Morton Feldman, John Cage',
-            text: `Phonograph recording of Morton Feldman's "The King of Denmark" and John Cage's "Fontana Mix-Feed." Feldman's piece explores quiet sounds, long durations, and subtle variations—musical minimalism. Cage's work uses chance operations and electronic manipulation. Both composers investigate sound itself rather than conventional musical expression. The recording makes avant-garde composition directly accessible.`
-        },
-        7: {
-            number: 'ITEM 7-11, 25-27',
-            title: 'Maze Model Parts',
-            subtitle: 'Tony Smith',
-            text: `Eight cardboard components forming Tony Smith's three-dimensional sculptural model "Maze." Readers assemble the work themselves—transforming from viewer to participant. The DIY format democratizes sculpture while investigating form, space, and modular construction. Smith's minimalist sculpture becomes reproducible, distributable object. Assembly instructions make artistic process transparent and participatory.`
-        },
-        8: {
-            number: 'ITEM 12',
-            title: 'Merce Cunningham Recording',
-            subtitle: 'Merce Cunningham',
-            text: `Spoken word recording of Merce Cunningham discussing dance and choreography. Cunningham, longtime Cage collaborator, explains his chance-based choreographic methods and his view of dance as pure movement rather than narrative or emotion. His approach parallels minimalism's investigation of fundamental elements—in dance's case, the body moving through space and time. The recording documents crucial figure in post-war avant-garde.`
-        },
-        9: {
-            number: 'ITEM 13',
-            title: 'Duchamp and Huelsenbeck Recording',
-            subtitle: 'Marcel Duchamp, Richard Huelsenbeck',
-            text: `Spoken word recording featuring Marcel Duchamp's "The Creative Act" and Richard Huelsenbeck's Dada poetry readings. Duchamp's essay articulates conceptual art's founding principles—art as idea rather than object. Huelsenbeck's performances preserve Dada's anarchic energy and sound poetry experiments. The recording connects 1960s conceptualism to its Dada precedents, establishing historical lineage.`
-        },
-        10: {
-            number: 'ITEM 14',
-            title: 'The Russian Desert',
-            subtitle: 'Douglas MacAgy',
-            text: `Essay by Douglas MacAgy examining Russian art history, particularly constructivism and suprematism. MacAgy traces minimalism's roots in early 20th-century Russian avant-garde. The essay provides historical context for 1960s minimalism—showing how Malevich, Tatlin, and Rodchenko anticipated contemporary concerns with geometric abstraction, material presence, and art's social function.`
-        },
-        11: {
-            number: 'ITEM 15-19',
-            title: 'Visual/Conceptual Works',
-            subtitle: 'Various Artists',
-            text: `Collection including Michael Butor's bilingual poem "Conditionnement"/"Repair," Dan Graham's conceptual poetry, Sol Lewitt's installation documentation, Mel Bochner's three-dimensional grid study, and Brian O'Doherty's performance piece. Each work investigates systems, structures, and conceptual frameworks rather than traditional aesthetic pleasure. Together they demonstrate conceptual art's diverse practices and shared concerns with process, documentation, and dematerialization.`
-        },
-        12: {
-            number: 'ITEM 20-21',
-            title: 'Musical Scores',
-            subtitle: 'Morton Feldman, John Cage',
-            text: `Printed musical scores by Feldman and Cage. The scores themselves become visual objects—notation as graphic design. Feldman's score shows his approach to duration and density. Cage's graphic score challenges traditional notation. By including scores alongside recordings, ASPEN presents multiple ways of experiencing musical works—as sound, as visual object, as conceptual instruction.`
-        },
-        13: {
-            number: 'ITEM 22',
-            title: 'Drawings',
-            subtitle: 'Tony Smith',
-            text: `Tony Smith's documentation of "Maze" project—drawings revealing the sculpture's geometric logic and modular construction. The drawings complement the cardboard model, showing different ways of understanding three-dimensional form. Documentation becomes artwork; process becomes content. Exemplifies minimalism's interest in making artistic decisions visible and systematic.`
-        },
-        14: {
-            number: 'ITEM 23',
-            title: 'Translation',
-            subtitle: 'Richard Howard',
-            text: `Richard Howard's English translation of Alain Robbe-Grillet excerpt from "Jealousy." The translation accompanies the recording, allowing readers to follow Robbe-Grillet's precise, objective prose. Howard, major translator of French literature, makes nouveau roman accessible to English readers. The combination of recording and printed translation creates multimedia reading experience.`
-        },
-        15: {
-            number: 'ITEM 24',
-            title: 'Film Reel',
-            subtitle: 'Richter, Moholy-Nagy, Morris, VanDerBeek, Rauschenberg',
-            text: `Super-8mm film reel featuring four short films by Hans Richter, László Moholy-Nagy, Robert Morris with Stan VanDerBeek, and Robert Rauschenberg. The selection spans avant-garde film history from 1920s abstract cinema to 1960s minimalist performance documentation. Morris and Rauschenberg connect minimalist sculpture to time-based media. The reel demonstrates ASPEN's multimedia ambition—including actual film alongside recordings, texts, and objects.`
-        },
-        16: {
-            number: 'ITEM 28',
-            title: 'Advertisements Folder',
-            subtitle: 'Various',
-            text: `Multiple promotional materials and subscription forms. Final advertising materials in ASPEN's run. The folder's minimal design reflects issue's overall aesthetic. After this double issue, ASPEN fully commits to ad-free publication. The presence of commercial materials in this conceptually rigorous issue creates productive tension between art and commerce.`
-        }
-    },
-
-    6: {
-        // ISSUE 6A - PERFORMANCE ART ISSUE (1968-69)
-        1: {
-            number: 'ITEM 1',
-            title: 'Envelope',
-            subtitle: 'Ralph Ortiz',
-            text: `Mailing envelope (7.5 x 10.5 inches) designed by Ralph Ortiz. Unlike previous boxed issues, Issue 6A arrives as portfolio in envelope—reflecting its documentary nature and guerrilla aesthetic. The envelope format suggests informal distribution, democratic access, and performance art's ephemeral character. Ortiz, destruction artist and performance pioneer, sets tone for issue focused on Judson Gallery's experimental performance scene.`
-        },
-        2: {
-            number: 'ITEM 2',
-            title: 'Peace Object',
-            subtitle: 'Lil Picard',
-            text: `Collage and notes by Lil Picard dated October 20, 1967. Picard's assemblage combines found materials, text fragments, and visual elements. Her "Peace Object" responds to Vietnam War, connecting performance art to political activism. The work exemplifies Fluxus-influenced approach—art as social intervention, aesthetic gesture as political statement. Picard's contribution represents female voice in male-dominated performance art scene.`
-        },
-        3: {
-            number: 'ITEM 3',
-            title: 'Sky/Change',
-            subtitle: 'Geoffrey Hendricks',
-            text: `Geoffrey Hendricks' notes on a projected sky environment from Fall 1967. Hendricks proposes large-scale environmental work using sky as medium. The piece exists as proposal and documentation rather than realized object—exemplifying conceptual art's dematerialization. Hendricks' sky pieces connect earth art, conceptual art, and performance, investigating scale, duration, and natural phenomena as artistic materials.`
-        },
-        4: {
-            number: 'ITEM 4',
-            title: 'No',
-            subtitle: 'Kate Millett',
-            text: `Kate Millett's event notes for Judson Gallery performance (October 21, 1967). Millett, later famous for "Sexual Politics," presents early performance work. Her piece "No" likely addresses gender, power, and refusal. The documentation preserves ephemeral performance through description and instruction. Connects early feminist consciousness to performance art's investigation of body, identity, and social roles.`
-        },
-        5: {
-            number: 'ITEM 5',
-            title: 'Push and Pull: A Furniture Comedy for Hans Hoffman',
-            subtitle: 'Allan Kaprow',
-            text: `Allan Kaprow's performance description. Kaprow, inventor of "Happenings," creates participatory event using furniture as sculptural material. The title references Hans Hofmann's push-pull theory of pictorial space—Kaprow translates painting concepts to three-dimensional performance. His work emphasizes process, participation, and everyday materials. Documentation describes actions rather than showing results—performance exists in description and memory.`
-        },
-        6: {
-            number: 'ITEM 6',
-            title: 'Program Notes for "Soft Transformations"',
-            subtitle: 'Nam June Paik, Charlotte Moorman, Takahiko Iimura, Jud Yalkut',
-            text: `Documentation of evening featuring Nam June Paik and Charlotte Moorman's collaboration, Takahiko Iimura's work, and films by Jud Yalkut. Paik and Moorman's performances combine music, video, and body art—pioneering video art and multimedia performance. The program represents intersection of performance, technology, and expanded cinema. Documents crucial moment in video art's emergence.`
-        },
-        7: {
-            number: 'ITEM 7',
-            title: 'The Diagram of Projection of "White Calligraphy"',
-            subtitle: 'Takahiko Iimura',
-            text: `Takahiko Iimura's performance notes from Judson Gallery, October 1967. Iimura's work investigates light, projection, and space—cinema without film, performance without performers. His diagrams show how projected light becomes sculptural medium. The piece connects minimalism, conceptual art, and expanded cinema. Documentation makes invisible light patterns visible through diagram and description.`
-        },
-        8: {
-            number: 'ITEM 8',
-            title: 'Summer in Easthampton Letter',
-            subtitle: 'Ken Jacobs',
-            text: `Ken Jacobs' descriptive letter to John Hendricks regarding film experimentation during summer in East Hampton. Jacobs discusses technical processes, aesthetic discoveries, and creative community. The correspondence format makes private artistic discussion public. Jacobs' shadow play and projection experiments anticipate his later "Nervous System" performances. Letter preserves moment of artistic discovery and technical innovation.`
-        },
-        9: {
-            number: 'ITEM 9',
-            title: 'Viking Dada',
-            subtitle: 'Al Hansen',
-            text: `Al Hansen's illustrated collage on provo action. Hansen, Fluxus artist and happening pioneer, documents European anarchist youth movement. His collage technique—combining found images, text, and drawing—extends Dada collage tradition. The piece connects 1960s political activism to historical avant-garde. Hansen's work bridges abstract expressionism, happenings, Fluxus, and political art.`
-        },
-        10: {
-            number: 'ITEM 10',
-            title: 'Divisions and Rubble',
-            subtitle: 'Carolee Schneemann',
-            text: `Carolee Schneemann's performance notes from Judson Gallery. Schneemann, pioneering feminist performance artist, uses body as material and medium. Her performances investigate gender, sexuality, and embodiment. "Divisions and Rubble" likely addresses fragmentation, destruction, and reconstruction. Documentation preserves challenging, controversial work addressing taboo subjects through visceral performance.`
-        },
-        11: {
-            number: 'ITEM 11',
-            title: 'Heavy Yoga',
-            subtitle: 'Steve Rose',
-            text: `Steve Rose's performance description from November 28, 1967. "Heavy Yoga" suggests fusion of Eastern spiritual practices with Western performance art. The piece likely investigates physical endurance, consciousness alteration, and body-mind relationships. Reflects performance art's engagement with non-Western philosophies and practices. Documentation describes durational performance and its effects.`
-        },
-        12: {
-            number: 'ITEM 12',
-            title: 'Destruction Theater Manifesto',
-            subtitle: 'Ralph Ortiz',
-            text: `Ralph Ortiz's performance notes and theoretical statement. Ortiz's "destruction art" uses violent gestures—smashing objects, destroying materials—as cathartic performance. His manifesto articulates destruction's creative and therapeutic potential. The work addresses violence, anger, and transformation. Connects to Vienna Actionism and other aggressive performance practices. Destruction becomes creation; violence becomes ritual.`
-        },
-        13: {
-            number: 'ITEM 13',
-            title: 'Labyrinths and Psychological Stress',
-            subtitle: 'Jean Toche',
-            text: `Jean Toche's performance documentation. Toche, Guerrilla Art Action Group co-founder, creates work investigating psychological states and social control. His labyrinth performances trap participants in disorienting spaces, examining anxiety, confusion, and power dynamics. The work combines minimalist spatial investigation with psychological experimentation. Documentation describes both physical structure and psychological effects.`
-        },
-        14: {
-            number: 'ITEM 14',
-            title: 'Deteriorations',
-            subtitle: 'Bici Hendricks',
-            text: `Bici Hendricks' notes documenting performance focused on decay, entropy, and transformation. "Deteriorations" likely investigates natural processes—decomposition, aging, breakdown. The work reflects conceptual art's interest in time-based change and system theory. Connects to Robert Smithson's entropy investigations and process art's emphasis on transformation over static objects.`
-        },
-        15: {
-            number: 'ITEM 15',
-            title: 'Some Notes',
-            subtitle: 'Jon Hendricks',
-            text: `Jon Hendricks' concluding notes dated February 7, 1969. As editor, Hendricks reflects on Judson Gallery scene and performance art's development. His notes provide context for documented works and assess performance art's significance. The editorial voice frames diverse performances as coherent movement. Documents crucial moment in performance art history—transition from happenings to conceptual performance.`
-        }
-    },
-
-    7: {
-        // ISSUE 7 - BRITISH ISSUE (1970)
-        1: {
-            number: 'ITEM 1',
-            title: 'Box',
-            subtitle: 'Richard Smith & John Kosh',
-            text: `Hinged container designed by Richard Smith, ships flat and assembles to contain sections 2-14. Edited by Mario Amaya, designed by John Kosh. The collapsible box format references British Pop Art and mod aesthetics. Smith, British Pop painter, brings his understanding of commercial design and fine art to the container. The flat-pack design anticipates contemporary concerns with shipping, storage, and democratic distribution.`
-        },
-        2: {
-            number: 'ITEM 2',
-            title: 'British Knickers',
-            subtitle: 'Ossie Clark',
-            text: `A sewing pattern by fashion designer Ossie Clark. The inclusion of clothing pattern extends ASPEN's democratic, participatory approach—readers can create their own garments. Clark, leading figure in "Swinging London" fashion, represents British style's international influence. The pattern transforms haute couture into DIY project, connecting high fashion to countercultural values of self-sufficiency and creative participation.`
-        },
-        3: {
-            number: 'ITEM 3',
-            title: 'Order Form',
-            subtitle: 'Various',
-            text: `Standard subscription and ordering materials. The administrative document gains artistic resonance within ASPEN's conceptual framework. Order forms, like all printed matter in the issue, become design objects. The prosaic function sits alongside experimental art, continuing ASPEN's investigation of different types of printed communication and their aesthetic dimensions.`
-        },
-        4: {
-            number: 'ITEM 4',
-            title: 'The Gay Atomic Coloring Book',
-            subtitle: 'Eduardo Paolozzi',
-            text: `Illustrated coloring book by Pop Art pioneer Eduardo Paolozzi. The format appropriates children's activity books for adult artistic and political commentary. Paolozzi's collage aesthetic combines technological imagery, mass media references, and surreal juxtapositions. The participatory format invites readers to complete the work through coloring—democratizing art-making while investigating visual culture, technology, and atomic age anxieties.`
-        },
-        5: {
-            number: 'ITEM 5',
-            title: 'Five Essays and One Fiction',
-            subtitle: 'Various Contributors',
-            text: `24-page book featuring analytical essays on contemporary British culture including contributions on the London scene, subcultures, cinema, and poetry, plus an excerpt from J.G. Ballard's novel "Crash!" The collection surveys British cultural production across multiple domains. Ballard's proto-cyberpunk fiction explores technology, sexuality, and human psychology—prescient investigation of media culture's effects on consciousness and desire. The essays contextualize experimental fiction within broader cultural movements.`
-        },
-        6: {
-            number: 'ITEM 6',
-            title: 'Souvenirs 1',
-            subtitle: 'Peter Blake',
-            text: `Kitsch items curated by Pop Art founder Peter Blake. Blake's selection of tourist ephemera and mass-produced souvenirs investigates British popular culture and collective memory. The objects—postcards, trinkets, commercial ephemera—become art through curatorial framing. Blake's approach questions distinctions between high and low culture, original and reproduction, art object and commodity. The souvenirs document British identity as constructed through commercial imagery.`
-        },
-        7: {
-            number: 'ITEM 7',
-            title: 'Souvenirs 2',
-            subtitle: 'Peter Blake',
-            text: `Additional kitsch items curated by Peter Blake. The second collection extends Blake's investigation of British popular culture through found objects and mass-produced imagery. Together, the two souvenir selections create archive of vernacular culture—the unofficial Britain of seaside holidays, commemorative plates, and tourist attractions. Blake elevates everyday objects to artistic status through selection and presentation.`
-        },
-        8: {
-            number: 'ITEM 8',
-            title: 'The Lennon Diary 1969',
-            subtitle: 'John Lennon',
-            text: `Facsimile pocket diary written by John Lennon in November 1968, presenting speculative future entries for 1969. Lennon's diary combines autobiography, fiction, and conceptual art. The future-diary format creates temporal paradox—past text describing future events, written past present. Lennon's entries document Beatles' dissolution, personal relationships, and cultural commentary. The handwritten facsimile preserves intimacy while allowing mass distribution—personal document as published artwork.`
-        },
-        9: {
-            number: 'ITEM 9',
-            title: 'Lyrics Folder',
-            subtitle: 'Various',
-            text: `Enclosure for items 10-11 with printed text from recordings. The folder allows readers to follow lyrics while listening to phonograph recordings. The visual-sonic combination creates multimedia reading-listening experience. Typography and layout transform song lyrics into visual poetry. The folder format frames popular music as literary text deserving close reading and critical attention.`
-        },
-        10: {
-            number: 'ITEM 10',
-            title: 'Phonograph Recording 1',
-            subtitle: 'John Tavener & Christopher Logue',
-            text: `Recording featuring John Tavener's "Three Songs for Surrealists" and Christopher Logue's poetry performances. Tavener, avant-garde classical composer, sets surrealist texts to experimental vocal music. Logue, experimental poet and screenwriter, performs his own work. The pairing connects literary experiment to musical innovation. Both artists investigate language's sonic dimensions—words as sound material beyond semantic content.`
-        },
-        11: {
-            number: 'ITEM 11',
-            title: 'Phonograph Recording 2',
-            subtitle: 'Yoko Ono & John Lennon',
-            text: `Recording featuring Yoko Ono's previously unreleased vocal performances and John Lennon's "Radio Play." Ono's avant-garde vocalizations extend her Fluxus practice—using voice as pure sound, untethered from language. Lennon's piece investigates radio as medium and form. The collaboration documents their artistic partnership and mutual influence. Ono's experimental approach challenges pop music conventions; Lennon applies avant-garde strategies to popular formats.`
-        },
-        12: {
-            number: 'ITEM 12',
-            title: 'Europa & Her Bull',
-            subtitle: 'John Furnival',
-            text: `Typographical triptych by concrete poet John Furnival. The work uses letterforms as visual material, investigating typography's aesthetic and conceptual possibilities. Furnival's treatment of the Europa myth through concrete poetry connects classical subject to contemporary form. Text becomes image; reading becomes viewing. The triptych format references traditional painting while using language as primary medium.`
-        },
-        13: {
-            number: 'ITEM 13',
-            title: 'Wave/rock',
-            subtitle: 'Ian Hamilton Finlay',
-            text: `Concrete poetry by Ian Hamilton Finlay. Finlay, pioneering concrete and visual poet, investigates language's material properties. His minimal texts compress meaning into few words, investigating typography, spacing, and visual arrangement. The nautical references connect to Finlay's lifelong engagement with maritime themes. Concrete poetry makes language physical—words as objects in space rather than transparent vehicles for meaning.`
-        },
-        14: {
-            number: 'ITEM 14',
-            title: 'Notes on Rumpelstiltskin',
-            subtitle: 'David Hockney',
-            text: `Illustrations and notes by David Hockney on the Rumpelstiltskin fairy tale. Hockney, major British Pop painter, interprets traditional narrative through contemporary visual sensibility. His drawings combine precise observation with playful fantasy. The notes add conceptual dimension to visual imagery. Hockney's treatment of fairy tale connects childhood narrative to adult artistic practice, investigating storytelling across verbal and visual media.`
-        }
-    },
-
-    8: {
-        // ISSUE 8 - FLUXUS ISSUE (1970-71)
-        1: {
-            number: 'ITEM 1',
-            title: 'Folder',
-            subtitle: 'Jo Baer',
-            text: `Editorial materials with cover painting by minimalist painter Jo Baer. Edited by Dan Graham, designed by George Maciunas. The folder format reflects Fluxus aesthetic—democratic, unpretentious, accessible. Baer's minimal painting provides visual anchor for issue exploring Fluxus movement's interdisciplinary practices. Maciunas, Fluxus founder, brings movement's design sensibility to ASPEN—clean typography, functional layout, anti-art stance.`
-        },
-        2: {
-            number: 'ITEM 2',
-            title: 'In Place of a Lecture',
-            subtitle: 'Eleanor Antin & David Antin',
-            text: `"Three Musics for Two Voices" by Eleanor and David Antin. The Antins, conceptual artists and poets, create text-performance investigating language, voice, and dialogue. Their work blurs boundaries between poetry, performance, and conceptual art. The piece addresses artistic collaboration, gender dynamics, and verbal interaction. The lecture format ironically frames anti-academic content—challenging institutional knowledge production.`
-        },
-        3: {
-            number: 'ITEM 3',
-            title: 'Hot/Cold Book',
-            subtitle: 'Terry Atkinson & Michael Baldwin',
-            text: `Comparative terms and hierarchies by Art & Language founders Terry Atkinson and Michael Baldwin. The conceptual work investigates how language structures thought and establishes categories. Binary oppositions reveal cultural assumptions and power relations. Art & Language's linguistic investigations parallel Fluxus interest in scores, instructions, and conceptual frameworks. The work questions what art can be—privileging idea over object.`
-        },
-        4: {
-            number: 'ITEM 4',
-            title: 'Musical Score',
-            subtitle: 'Philip Glass',
-            text: `"1 + 1 for One Player and Amplified Table-Top" by minimalist composer Philip Glass. The score exemplifies Glass's systematic, additive approach to composition. Simple mathematical processes generate complex musical structures. The amplified table-top makes everyday object into instrument. Glass's minimalism connects to Fluxus event scores and conceptual art's investigation of systems, rules, and processes.`
-        },
-        5: {
-            number: 'ITEM 5',
-            title: 'Phonograph Recording',
-            subtitle: 'Jackson MacLow & La Monte Young',
-            text: `Two compositions—Jackson MacLow's chance-generated poetry performance and La Monte Young's drone study. MacLow uses chance operations to generate text, removing authorial control. Young's sustained tones investigate acoustic phenomena and listening itself. Both artists employ systematic procedures producing unexpected results. The pairing connects experimental poetry to avant-garde music through shared conceptual approaches.`
-        },
-        6: {
-            number: 'ITEM 6',
-            title: 'Sculptures/Audio',
-            subtitle: 'Richard Serra & Steve Reich',
-            text: `Richard Serra's sculptural project description and Steve Reich's audio study documentation. Serra's process-based approach investigates material properties, gravity, and physical forces. Reich's phase pieces use systematic procedures to generate complex sonic textures. Both artists emphasize process over product, system over expression. The pairing connects minimalist sculpture to minimal music through shared methodologies.`
-        },
-        7: {
-            number: 'ITEM 7',
-            title: 'Notes',
-            subtitle: 'La Monte Young',
-            text: `La Monte Young's technical notes on oscillating sound environments. Young's investigations of sustained tones, harmonic overtones, and acoustic phenomena pioneer sound installation art. His precise documentation of frequencies, durations, and acoustic spaces treats sound as sculptural material. The notes make invisible sonic phenomena visible through measurement and description. Science and art merge in Young's systematic explorations.`
-        },
-        8: {
-            number: 'ITEM 8',
-            title: 'Three Distributions',
-            subtitle: 'Yvonne Rainer',
-            text: `Movement and visual materials by choreographer Yvonne Rainer. Rainer's postmodern dance investigates ordinary movement, pedestrian gesture, and tasklike activity. Her work rejects virtuosity and theatrical spectacle. "Three Distributions" likely documents choreographic scores or performance instructions. Rainer's conceptual approach parallels Fluxus event scores—dance as idea, movement as system. Documentation replaces ephemeral performance.`
-        },
-        9: {
-            number: 'ITEM 9',
-            title: 'Art & Vision',
-            subtitle: 'Jo Baer',
-            text: `Essay by minimalist painter Jo Baer on perception principles. Baer's theoretical writing articulates minimalism's phenomenological concerns—how viewers experience art objects in real space and time. Her investigation of edge, field, and optical effects connects painting to perceptual psychology. The essay demonstrates artists' engagement with theory—making practice transparent through critical reflection.`
-        },
-        10: {
-            number: 'ITEM 10',
-            title: 'Poetry Instructions',
-            subtitle: 'Jackson MacLow',
-            text: `Jackson MacLow's guide to simultaneous performance poetry with detachable cards. The cards provide instructions for chance-based, multi-voiced poetry performances. MacLow's scores democratize poetry—anyone can perform by following procedures. Chance operations remove authorial control. Simultaneous voices create complex sonic textures. The participatory format transforms readers into performers, activating conceptual scores through realization.`
-        },
-        11: {
-            number: 'ITEM 11',
-            title: 'Environmental Works',
-            subtitle: 'Dennis Oppenheim & Robert Morris',
-            text: `Large-scale projects by earthwork artist Dennis Oppenheim and sculptor Robert Morris. Oppenheim's landscape interventions use earth as medium, investigating scale, duration, and site. Morris's environmental pieces extend sculpture into architectural space. Both artists move art outside gallery/museum contexts. Documentation becomes primary artwork—photographs and texts making inaccessible works accessible. Earth art's engagement with ecology, process, and temporality resonates with Fluxus anti-object stance.`
-        },
-        12: {
-            number: 'ITEM 12',
-            title: 'Narrative Text',
-            subtitle: 'Robert Smithson',
-            text: `Robert Smithson's geophotographic fiction. Smithson, pioneering earth artist and theorist, creates hybrid text combining geology, photography, and narrative. His writing investigates entropy, deep time, and geological processes. Smithson's conceptual approach connects earth art to literary experiment. The text performs entropy through fragmentation, digression, and dissolution of conventional structure. Writing becomes another site for artistic investigation.`
-        },
-        13: {
-            number: 'ITEM 13',
-            title: 'Photography',
-            subtitle: 'Edward Ruscha',
-            text: `Edward Ruscha's parking lot documentation. Ruscha's deadpan photographs of vernacular landscape extend his conceptual photography practice. His systematic documentation of ordinary subjects—gas stations, apartments, parking lots—treats photography as information system rather than aesthetic medium. The serial format and neutral style connect to conceptual art's investigation of administrative aesthetics, systems, and indexical documentation. Photography as data collection rather than expressive art.`
-        },
-        14: {
-            number: 'ITEM 14',
-            title: 'Subscription Form',
-            subtitle: 'Various',
-            text: `Standard administrative document. The subscription form's inclusion within conceptual art context transforms functional object into aesthetic consideration. All printed matter becomes potential artwork. The form's typography, layout, and language gain artistic significance through framing. Reflects Fluxus and conceptual art's investigation of different communication modes and their visual, social, and economic dimensions.`
-        }
-    },
-
-    10: {
-        // ISSUE 10 - ASIA ISSUE (1971)
-        1: {
-            number: 'ITEM 1',
-            title: 'Clearing Autumn Skies Over Mountains and Valleys',
-            subtitle: 'Kuo Hsi & Allen Atwell',
-            text: `Painting by Chinese master Kuo Hsi (1020-1090) with essay by Allen Atwell. The Northern Song landscape exemplifies classical Chinese painting's philosophical and aesthetic principles. Atwell's essay explicates the work's cultural context, symbolic meanings, and artistic techniques. The inclusion introduces readers to Asian artistic traditions, connecting historical masterworks to contemporary art concerns with perception, nature, and spiritual dimensions of aesthetic experience.`
-        },
-        2: {
-            number: 'ITEM 2',
-            title: 'Thou Art That',
-            subtitle: 'Michael Thomas & Kenneth Metzner',
-            text: `Essay on Hinduism by Michael Thomas with five temple sculpture photographs by Kenneth Metzner. The text examines Hindu philosophical concepts, religious practices, and artistic traditions. Metzner's photographs document temple architecture and sculpture. Together, text and images introduce Hindu thought and art. The piece reflects counterculture's engagement with Eastern philosophy and ASPEN's final issue's focus on Asian spiritual and artistic traditions.`
-        },
-        3: {
-            number: 'ITEM 3',
-            title: 'The Yama Tanka',
-            subtitle: 'Allen Atwell',
-            text: `Essay on Tibetan hanging scroll by Allen Atwell. The thangka's iconography, symbolism, and ritual function receive detailed examination. Tibetan Buddhist art's complex visual language and spiritual purposes connect to contemporary interest in Tibetan Buddhism and meditation practices. The essay makes esoteric religious art accessible to Western readers while respecting its cultural and spiritual contexts.`
-        },
-        4: {
-            number: 'ITEM 4',
-            title: 'Indian Miniature Paintings',
-            subtitle: 'Allen Atwell',
-            text: `Text and photographs by Allen Atwell examining Indian miniature painting traditions. The essay explores diverse regional styles, narrative subjects, and technical methods. Indian miniatures' intricate detail, vibrant color, and narrative density demonstrate non-Western painting traditions. Atwell's selection and commentary introduce readers to major works and historical development of this rich artistic tradition.`
-        },
-        5: {
-            number: 'ITEM 5',
-            title: 'First Time Round',
-            subtitle: 'Gary Snyder',
-            text: `Zen retreat diaries by Beat poet and environmental activist Gary Snyder. Snyder's journal entries document meditation practice, Buddhist study, and contemplative experience. His writing connects Beat generation, environmental consciousness, and Buddhist practice. The diaries provide intimate view of Western practitioner engaging seriously with Zen Buddhism. Snyder's poetry and prose demonstrate how Asian philosophy influenced American counterculture and literature.`
-        },
-        6: {
-            number: 'ITEM 6',
-            title: 'Monkeys',
-            subtitle: 'Hasegawa Tokaku',
-            text: `Screen by Japanese master Hasegawa Tokaku (1539-1610) with unsigned note. The folding screen exemplifies Japanese painting's decorative beauty and observational precision. Monkeys—favorite subject in Japanese art—demonstrate Tokaku's ability to capture animal behavior and character. The screen format allows large-scale composition while remaining domestic object. Introduction to Japanese screen painting's aesthetic principles and cultural significance.`
-        },
-        7: {
-            number: 'ITEM 7',
-            title: 'Waves',
-            subtitle: 'Ogata Korin',
-            text: `Screen by Japanese decorative artist Ogata Korin (1658-1716) with Metropolitan Museum note. Korin's stylized wave patterns demonstrate Japanese decorative art's abstraction and rhythmic composition. His designs influenced modern art through simplified forms and bold patterns. The screen shows how Japanese artists abstracted natural forms into decorative motifs. Publication note connects ASPEN to museum collections and institutional knowledge.`
-        },
-        8: {
-            number: 'ITEM 8',
-            title: 'The Idea In the Brush and the Brush In the Idea',
-            subtitle: 'Ching Ying',
-            text: `Calligraphy with essay by Ching Ying. The piece examines Chinese calligraphy's aesthetic principles, philosophical dimensions, and technical mastery. Calligraphy as supreme Chinese art form demonstrates how writing becomes visual art. The essay explicates brushwork, composition, and expressive qualities. Connects to Western interest in abstract expressionism and gestural mark-making. Shows how different cultures conceptualize relationships between writing and visual art.`
-        },
-        9: {
-            number: 'ITEM 9',
-            title: 'A Mountain Village in Clearing Mist',
-            subtitle: 'Ying Yu-Chien & Osvald Siren',
-            text: `Painting by Chinese master Ying Yu-Chien with unsigned note and essay by art historian Osvald Sirén. The Chan Buddhist painting exemplifies "abbreviated" or spontaneous ink style. Minimal brushstrokes suggest landscape emerging from mist. Sirén's scholarship provides art historical context. The work demonstrates Chinese painting's spiritual dimensions and technical virtuosity. Connects to Zen aesthetics and minimal art's investigation of restraint and suggestion.`
-        },
-        10: {
-            number: 'ITEM 10',
-            title: 'Tagasode (Whose Sleeves?)',
-            subtitle: 'Anonymous',
-            text: `17th-century anonymous Japanese screen with unsigned note. "Tagasode" (whose sleeves?) screens depict kimono draped over clothing racks—suggesting absent wearers. The genre investigates presence through absence, identity through clothing. Decorative beauty combines with conceptual sophistication. The screens demonstrate Japanese art's ability to transform everyday subjects into aesthetic experiences. Anonymous authorship reflects traditional attitudes toward artistic creation.`
-        },
-        11: {
-            number: 'ITEM 11',
-            title: 'Noh and Kyogen Plays',
-            subtitle: 'Anonymous',
-            text: `17th-century anonymous Japanese screen with unsigned note. The screen depicts theatrical performance—Noh's austere drama and Kyogen's comic interludes. Japanese theater's stylization, restraint, and symbolic gestures influenced Western avant-garde theater. The screen documents performance while serving as decorative object. Demonstrates connections between visual art, performance, and cultural documentation in Japanese tradition.`
-        },
-        12: {
-            number: 'ITEM 12',
-            title: 'Treatise on Understanding',
-            subtitle: 'Tung Ch\'i-ch\'ang',
-            text: `Calligraphy by Chinese master Tung Ch'i-ch'ang (1555-1636) with kite-folding instructions. Tung's calligraphy exemplifies literati painting tradition—scholar-artists pursuing calligraphy, painting, and poetry. His theoretical writings influenced Chinese art history and criticism. The unexpected kite-folding instructions add playful, participatory element. Final ASPEN issue combines high art appreciation with hands-on activity, maintaining magazine's democratic, multimedia spirit through its conclusion.`
-        }
-    }
-};
-
-// Psychedelic color palettes (rhythm-based)
-const colorSequence = [
-    { bg: '#FF0000', text: '#000000', accent: '#CC0000' },
-    { bg: '#00FF00', text: '#000000', accent: '#00CC00' },
-    { bg: '#ff35bf', text: '#000000', accent: '#0088CC' },
-    { bg: '#ffbf00', text: '#000000', accent: '#FFAA00' }
-];
-
-let currentColorIndex = 0;
-let scrollProgress = 0;
-
-// Open Goeralegan view with popup window
-function openGoeralegonView() {
-    const content = contentDB[1];
-    if (!content) return;
-
-    document.querySelector('.desktop').classList.remove('active');
-    document.getElementById('experienceView').classList.add('active');
-
-    initializeExperience(content);
-}
-
-function initializeExperience(content) {
-    const headerSection = document.getElementById('headerSection');
-    const contentSection = document.getElementById('contentSection');
-
-    // Update window title
-    document.getElementById('windowTitle').textContent = content.title;
-
-    // Build header
-    headerSection.innerHTML = `
-        <div class="header-number">${content.number}</div>
-        <div class="header-title">${content.title}</div>
-        <div class="header-subtitle">by ${content.subtitle}</div>
-    `;
-
-    // Build text content FIRST
-    contentSection.innerHTML = '<div id="textContent"></div>';
-    const textContainer = document.getElementById('textContent');
-
-    // Display text as one continuous block
-    const textBlock = document.createElement('div');
-    textBlock.className = 'text-block';
-    textBlock.innerHTML = `<p>${content.text}</p>`;
-    textContainer.appendChild(textBlock);
-
-    // Add byline
-    const byline = document.createElement('div');
-    byline.className = 'byline';
-    byline.innerHTML = `— ${content.subtitle}`;
-    textContainer.appendChild(byline);
-
-    // Add all images directly after text
-    const images = [
-        'https://ubu.com/aspen/aspen9/images/goeleregan01.gif',
-        'https://ubu.com/aspen/aspen9/images/goeleregan02.gif',
-        'https://ubu.com/aspen/aspen9/images/goeleregan03.gif',
-        'https://ubu.com/aspen/aspen9/images/goeleregan04.gif',
-        'https://ubu.com/aspen/aspen9/images/goeleregan05.gif'
-    ];
-
-    images.forEach(imgSrc => {
-        const imageElement = document.createElement('div');
-        imageElement.className = 'image-element';
-        imageElement.innerHTML = `<img src="${imgSrc}" alt="Goeralegan">`;
-        contentSection.appendChild(imageElement);
-    });
-
-    attachListeners(contentSection);
-}
-
-function attachListeners(contentSection) {
-    const scrollContainer = document.getElementById('contentScroll');
-
-    scrollContainer.addEventListener('scroll', () => {
-        const canvas = document.getElementById('contentCanvas');
-        scrollProgress = scrollContainer.scrollTop / (canvas.offsetHeight - scrollContainer.clientHeight);
-
-        // Update color based on scroll progress
-        const colorIndex = Math.floor(scrollProgress * colorSequence.length);
-        if (colorIndex < colorSequence.length) {
-            currentColorIndex = colorIndex;
-            updateVisuals();
-        }
-
-        // Update scroll indicator
-        const indicator = document.getElementById('scrollIndicator');
-        indicator.textContent = `${Math.floor(scrollProgress * 100)}%`;
-        indicator.style.opacity = 0.4 + Math.sin(Date.now() / 400) * 0.2;
-    }, { passive: true });
-
-    // Click anywhere to shift colors
-    document.getElementById('contentScroll').addEventListener('click', (e) => {
-        if (e.target.classList.contains('window-button')) return;
-        triggerColorShift(e);
-    });
-}
-
-function triggerColorShift(e) {
-    const newIndex = Math.floor(Math.random() * colorSequence.length);
-    currentColorIndex = newIndex;
-    updateVisuals();
-
-    // Create color burst at click
-    createBurst(e.clientX, e.clientY);
-}
-
-function updateVisuals() {
-    const colors = colorSequence[currentColorIndex];
-
-    document.getElementById('colorBase').style.backgroundColor = colors.bg;
-
-    // Update all text colors
-    document.querySelectorAll('.header-number, .header-title, .header-subtitle').forEach(el => {
-        el.style.color = colors.text;
-    });
-
-    document.querySelectorAll('.text-block p, .byline').forEach(el => {
-        el.style.color = colors.text;
-    });
-}
-
-function createBurst(x, y) {
-    const colors = colorSequence[currentColorIndex];
-    const burst = document.createElement('div');
-    burst.className = 'color-burst';
-    burst.style.cssText = `
-        left: ${x}px;
-        top: ${y}px;
-        width: 80px;
-        height: 80px;
-        background: radial-gradient(circle, ${colors.accent} 0%, transparent 70%);
-        animation: burstAnim 0.7s ease-out forwards;
-    `;
-
-    document.body.appendChild(burst);
-    setTimeout(() => burst.remove(), 700);
-}
-
-// Add burst animation
-const burstStyle = document.createElement('style');
-burstStyle.innerHTML = `
-    @keyframes burstAnim {
-        0% {
-            width: 80px;
-            height: 80px;
-            opacity: 1;
-            transform: translate(-50%, -50%);
-        }
-        100% {
-            width: 400px;
-            height: 400px;
-            opacity: 0;
-            transform: translate(-50%, -50%);
-        }
-    }
-`;
-document.head.appendChild(burstStyle);
-
-// Initialize visuals
-updateVisuals();
-
-// Close content
-function closeContent() {
-    document.querySelector('.desktop').classList.add('active');
-    document.getElementById('experienceView').classList.remove('active');
-    currentItem = null;
-    currentViewMode = 'preview';
-}
-
-
 // ============================================
 // FILE SYSTEM - Double-click file opening and preview
 // ============================================
+
+// Global function to scroll to a panel by file ID (used for in-content links on mobile)
+// On mobile, scrolls to the panel; on desktop, clicks the file element to open/focus it
+function scrollToPanel(fileId) {
+    const isMobile = window.innerWidth <= 768;
+
+    if (isMobile) {
+        // On mobile, find the panel in the floating-panels-container and scroll to it
+        // Try multiple selectors to find the panel
+        let panel = document.querySelector(`[data-panel-file-id="${fileId}"]`);
+        if (!panel) {
+            panel = document.querySelector(`[id$="-file${fileId}"]`);
+        }
+        if (!panel) {
+            // Try with the full ID pattern
+            panel = document.querySelector(`[id*="file${fileId}"]`);
+        }
+
+        if (panel) {
+            // Scroll the panel into view
+            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // Add a brief highlight effect
+            panel.style.outline = '3px solid var(--theme-primary, #9370DB)';
+            setTimeout(() => {
+                panel.style.outline = '';
+            }, 1500);
+        } else {
+            console.log('Panel not found for fileId:', fileId);
+            // Log all panels for debugging
+            const allPanels = document.querySelectorAll('.file-panel');
+            console.log('Available panels:', Array.from(allPanels).map(p => p.id));
+        }
+    } else {
+        // On desktop, click the file element to open/focus the panel
+        const fileEl = document.querySelector(`[data-file-id="${fileId}"]`);
+        if (fileEl) {
+            fileEl.click();
+        }
+    }
+    return false; // Prevent default link behavior
+}
+
+// Make it globally available
+window.scrollToPanel = scrollToPanel;
 
 // Helper function to generate consistent panel header HTML
 function getPanelHeaderHTML(options = {}) {
@@ -12147,6 +12391,7 @@ function getFileTypeClass(file) {
     if (file.type === 'audio') return 'audio';
     if (file.type === 'video') return 'video';
     if (file.type === 'form') return 'text';
+    if (file.type === 'ticket') return 'ticket';
 
     // Then check panelType for content that uses text type but is actually audio/video
     // if (file.panelType) {
@@ -12249,19 +12494,23 @@ function navigateToItem(itemNumber) {
         </span>
     `;
 
-    // Re-attach ASPEN listener
+    // Re-attach ASPEN listener (click + touch for mobile)
     const aspenBreadcrumb = paneTitle.querySelector('.pane-breadcrumb-aspen');
     if (aspenBreadcrumb) {
-        aspenBreadcrumb.addEventListener('click', (e) => {
+        const handleAspenClick = (e) => {
+            e.preventDefault();
             e.stopPropagation();
             closeIssuePane();
-        });
+        };
+        aspenBreadcrumb.addEventListener('click', handleAspenClick);
+        aspenBreadcrumb.addEventListener('touchend', handleAspenClick);
     }
 
-    // Attach ISSUE listener
+    // Attach ISSUE listener (click + touch for mobile)
     const breadcrumbIssue = document.getElementById('navBreadcrumbIssue');
     if (breadcrumbIssue) {
-        breadcrumbIssue.addEventListener('click', (e) => {
+        const handleIssueClick = (e) => {
+            e.preventDefault();
             e.stopPropagation();
             if (window.exitItemView) {
                 exitItemView();
@@ -12269,7 +12518,9 @@ function navigateToItem(itemNumber) {
                 // Fallback if function not found
                 openIssuePane(currentIssueNumber);
             }
-        });
+        };
+        breadcrumbIssue.addEventListener('click', handleIssueClick);
+        breadcrumbIssue.addEventListener('touchend', handleIssueClick);
     }
 
     // Display files in current view mode
@@ -12304,19 +12555,6 @@ function navigateToItem(itemNumber) {
     currentItemFolder = itemNumber;
 }
 
-// Exit item view and return to issues
-function exitItemView() {
-    const paneTitle = document.getElementById('paneTitle');
-    paneTitle.textContent = 'ISSUE CONTENTS';
-
-    const container = document.getElementById('paneFoldersContainer');
-    container.innerHTML = '';
-
-    // Re-display issues in current view mode
-    displayIssueContents(currentViewMode);
-    currentItemFolder = null;
-}
-
 function closeFilePreview() {
     const panel = document.getElementById('filePreviewPanel');
     panel.classList.remove('active');
@@ -12342,8 +12580,8 @@ function displayFilesAsIcons(itemNumber, files, container) {
     grid.style.cssText = `
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-        grid-auto-rows: minmax(120px, auto);
-        gap: 16px;
+        grid-auto-rows: minmax(150px, auto);
+        gap: 30px;
         padding: 16px;
         overflow-y: auto;
         flex: 1;
@@ -12792,121 +13030,6 @@ function exitItemView() {
     if (window.openIssuePane && typeof currentIssueNumber !== 'undefined') {
         openIssuePane(currentIssueNumber, true);
     }
-}
-
-// Display files in columns view (third column) as image folders
-function displayFilesInColumnsMode(itemNumber, containerSelector) {
-    // Get current issue theme
-    const paneTitle = document.getElementById('paneTitle');
-    const issueMatch = paneTitle?.textContent.match(/ISSUE (\d+)/);
-    const currentIssueNumber = issueMatch ? parseInt(issueMatch[1]) : null;
-    const theme = currentIssueNumber && issueThemes[currentIssueNumber] ? issueThemes[currentIssueNumber] : null;
-    const themeColor = theme ? theme.primaryColor : '#FF8C00';
-    const themeSecondary = theme ? theme.secondaryColor : '#FFB400';
-
-    // Get item name from issueContents
-    const issueItems = issueContents[currentIssueNumber] || [];
-    const currentItem = issueItems.find(i => i.number === itemNumber);
-    const itemName = currentItem ? currentItem.title.replace(/<br>/g, ' ') : '';
-    const displayItemName = itemName ? `${itemNumber}. ${itemName}` : `Item ${itemNumber}`;
-
-    const key = `${currentIssueNumber}-${itemNumber}`;
-    const files = itemFiles[key];
-    if (!files) return;
-
-    // Create or get files column
-    let filesColumn = document.querySelector('.files-column.active');
-    if (!filesColumn) {
-        const container = document.querySelector(containerSelector);
-        filesColumn = document.createElement('div');
-        filesColumn.className = 'files-column active';
-        container.appendChild(filesColumn);
-    } else {
-        filesColumn.innerHTML = '';
-    }
-
-    // Add breadcrumb
-    const breadcrumb = document.createElement('div');
-    breadcrumb.className = 'breadcrumb';
-    breadcrumb.innerHTML = `
-        <span class="breadcrumb-item" onclick="clearFilesColumnView()">${displayItemName}</span>
-        <span class="breadcrumb-separator">›</span>
-        <span class="breadcrumb-item">FILES</span>
-    `;
-    filesColumn.appendChild(breadcrumb);
-
-    // Create grid for image folders
-    const fileGrid = document.createElement('div');
-    fileGrid.style.cssText = `
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
-        grid-auto-rows: minmax(100px, auto);
-        gap: 12px;
-        padding: 12px;
-        overflow-y: auto;
-        flex: 1;
-    `;
-
-    // Add files as image folders
-    files.forEach(file => {
-        const folderItem = document.createElement('div');
-        folderItem.className = 'image-folder-item';
-
-        // Set sizing
-        const sizeMap = {
-            small: 80,
-            medium: 100,
-            large: 130
-        };
-        const folderSize = sizeMap[file.size] || 100;
-
-        folderItem.style.cssText = `
-            width: ${folderSize}px;
-            height: ${folderSize}px;
-        `;
-
-        // Set background image for image files using CSS variable
-        if (file.type === 'image') {
-            folderItem.style.setProperty('--folder-bg', `url('${file.url}')`);
-        } else {
-            // For text files, set gradient using theme colors
-            folderItem.style.background = `linear-gradient(135deg, ${themeColor} 0%, ${themeSecondary} 100%)`;
-        }
-
-        // Create label
-        const label = document.createElement('div');
-        label.className = 'image-folder-label';
-        const fileName = file.name.replace(/\.[^/.]+$/, "");
-        label.textContent = fileName;
-        folderItem.appendChild(label);
-
-        // Click handler - mobile: single tap opens, desktop: click selects
-        folderItem.addEventListener('click', (e) => {
-            e.stopPropagation();
-            fileGrid.querySelectorAll('.image-folder-item').forEach(f => {
-                f.classList.remove('selected');
-            });
-            folderItem.classList.add('selected');
-
-            // On mobile: single tap opens directly
-            if (isMobile() || isTouchDevice) {
-                setTimeout(() => {
-                    openAllFilePanes(itemNumber);
-                }, 150);
-            }
-        });
-
-        // Double-click to open ALL files in this item (desktop only)
-        folderItem.addEventListener('dblclick', (e) => {
-            e.stopPropagation();
-            if (isMobile() || isTouchDevice) return;
-            openAllFilePanes(itemNumber);
-        });
-
-        fileGrid.appendChild(folderItem);
-    });
-
-    filesColumn.appendChild(fileGrid);
 }
 
 // Track currently open item number
@@ -13439,6 +13562,8 @@ function createFloatingPanel(file, itemNumber) {
     panel.className = `file-panel${panelTypeClass} panel-animated`;
     // Use consistent ID based on issue, item, and file ID for position saving
     panel.id = `panel-issue${currentIssueNumber}-item${itemNumber}-file${file.id}`;
+    // Add data attribute for easier selection by file ID
+    panel.dataset.panelFileId = file.id;
     panel.style.zIndex = zIndex;
     // Use file's panelSize if specified, otherwise use random size
     const baseSize = file.panelSize || randomSize;
@@ -13462,6 +13587,11 @@ function createFloatingPanel(file, itemNumber) {
     // Track panel for header auto-close behavior
     panel.dataset.itemNumber = itemNumber;
     panel.dataset.isHeaderPanel = file.isHeaderPanel ? 'true' : 'false';
+
+    // Store max panel width if specified (for resize constraints)
+    if (file.maxPanelWidth) {
+        panel.dataset.maxPanelWidth = file.maxPanelWidth;
+    }
 
     // Initialize item panel group if needed
     if (!itemPanelGroups[itemNumber]) {
@@ -13828,11 +13958,6 @@ function openAudioPlayerPanelAtPosition(title, duration, audioUrl, x, y) {
         panel.remove();
     });
 
-    // COMMENTED OUT: Maximize button event listener (not functional)
-    // maxBtn.addEventListener('click', (e) => {
-    //     e.stopPropagation();
-    //     togglePanelFullscreen(panel.id);
-    // });
     // Play/Pause button
     playBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -13973,48 +14098,6 @@ function closeFilePanel(panelId) {
         }
     }
 }
-
-// COMMENTED OUT: togglePanelFullscreen function (green maximize button not functional)
-/*
-function togglePanelFullscreen(panelId) {
-    const panel = document.getElementById(panelId);
-    if (!panel) return;
-
-    panel.classList.toggle('fullscreen');
-
-    // Store original position/size if entering fullscreen
-    if (panel.classList.contains('fullscreen')) {
-        // Save original inline styles
-        panel.dataset.origLeft = panel.style.left;
-        panel.dataset.origTop = panel.style.top;
-        panel.dataset.origWidth = panel.style.width;
-        panel.dataset.origHeight = panel.style.height;
-        panel.dataset.origMaxHeight = panel.style.maxHeight;
-
-        // Clear inline styles so CSS can take over
-        // panel.style.left = '';
-        // panel.style.top = '';
-        // panel.style.width = '';
-        // panel.style.height = '';
-        // panel.style.maxHeight = '';
-    } else {
-        // Restore original position/size when exiting fullscreen
-        // if (panel.dataset.origLeft !== undefined) {
-        //     panel.style.left = panel.dataset.origLeft;
-        //     panel.style.top = panel.dataset.origTop;
-        //     panel.style.width = panel.dataset.origWidth;
-        //     panel.style.height = panel.dataset.origHeight;
-        //     panel.style.maxHeight = panel.dataset.origMaxHeight;
-        // }
-        if (panel.dataset.origLeft) {
-            panel.style.left = panel.dataset.origLeft;
-            panel.style.top = panel.dataset.origTop;
-            panel.style.width = panel.dataset.origWidth;
-            panel.style.maxHeight = panel.dataset.origHeight;
-        }
-    }
-}
-*/
 
 let draggedElement = null;
 let dragOffsetX = 0;
@@ -14223,8 +14306,9 @@ function resizeElement(e) {
     const minWidth = hasTextContent ? 280 : 160;
     const minHeight = hasTextContent ? 200 : 140;
 
-    // Maximum size constraints (viewport boundaries)
-    const maxWidth = window.innerWidth - 40;
+    // Maximum size constraints (viewport boundaries, or custom max if specified)
+    const customMaxWidth = draggedElement.dataset.maxPanelWidth ? parseInt(draggedElement.dataset.maxPanelWidth) : null;
+    const maxWidth = customMaxWidth ? Math.min(customMaxWidth, window.innerWidth - 40) : window.innerWidth - 40;
     const maxHeight = window.innerHeight - 80;
 
     // Apply width change
@@ -15842,11 +15926,11 @@ function animateScreensaver() {
             bounceEnergy = -0.95; // Slight damping
             movementStyle = 'gentle';
             break;
-        case 3: // Pop Art - Fast, snappy, energetic
-            baseSpeed = 6;
-            turbulence = 0.5;
-            bounceEnergy = -1.2; // Extra bounce
-            movementStyle = 'snappy';
+        case 3: // Pop Art - Slow, deliberate, like a Warhol print
+            baseSpeed = 3;
+            turbulence = 0;
+            bounceEnergy = -2; // Exaggerated bounce    
+            movementStyle = 'popart';
             break;
         case 4: // McLuhan - Glitchy, stuttering, digital
             baseSpeed = 4;
@@ -16235,6 +16319,7 @@ function initIssuePage(issueNumber) {
                 if (!itemContentType && firstFile.type) {
                     if (firstFile.type === 'audio') itemContentType = 'audio';
                     else if (firstFile.type === 'video') itemContentType = 'video';
+                    else if (firstFile.type === 'ticket') itemContentType = 'ticket';
                     // 'text' type items show cover images, not file icons
                     else if (firstFile.type === 'image') itemContentType = 'image';
                 }

@@ -66,151 +66,220 @@ body.issue-3-active .view-icon-btn.active {
     color: rgb(0, 85, 255) !important;
 }
 
-/* === FOLDER FRAMES - Comic Explosion Burst === */
-/* Exclude file-item icons which have their own SVG styling */
-body.issue-3-active .folder-item:not(.file-item) .folder-icon,
-.issue-3-view .folder-item:not(.file-item) .folder-icon,
+/* === FOLDER FRAMES - Pop Art Style === */
+/* Clean geometric shapes inspired by Lichtenstein & Warhol */
+/* IMPORTANT: Only apply to items INSIDE the issue pane content, NOT to issue icons in columns */
+/* Exclude file-item icons (have own SVG) and pane-column-issue (issue icons in columns view) */
+/* body.issue-3-active .pane-folders-container .folder-item:not(.file-item):not(.pane-column-issue) .folder-icon  */
+    /* border-radius: 50% !important;
+    border: 5px solid #000000 !important;
+    box-shadow: 6px 6px 0 #000000,
+                inset 0 0 0 3px #FFED00 !important; */
+    /* clip-path: polygon(
+        50% 5%, 65% 8%, 70% 20%, 85% 18%,
+        92% 35%, 88% 50%, 95% 65%, 82% 75%,
+        75% 90%, 62% 88%, 50% 98%, 38% 88%,
+        25% 90%, 18% 75%, 5% 65%, 12% 50%,
+        8% 35%, 15% 18%, 30% 20%, 35% 8%
+    ) !important; */
+    /* position: relative;
+    overflow: visible !important; */
+/* } */
+
+/* Issue 3 desktop, columns, and screensaver folder icon - 10-point starburst with pop art colors */
+/* This is the canonical style for Issue 3 folder - same shape everywhere */
 .desktop .folder-item[data-issue="3"] .folder-icon,
+.pane-column-issue[data-issue="3"] .folder-icon,
 .screensaver .folder-item[data-issue="3"] .folder-icon {
     border-radius: 0 !important;
-    border: 6px solid #000000 !important;
-    box-shadow: 0 8px 0 #DC143C,
-                0 8px 20px rgba(0, 0, 0, 0.4) !important;
-    /* Starburst Explosion */
-    clip-path: polygon(
-        50% 0%, 56% 8%, 65% 5%, 70% 15%,
-        80% 12%, 88% 22%, 95% 35%, 92% 48%,
-        98% 58%, 92% 68%, 88% 80%, 78% 88%,
-        70% 95%, 60% 92%, 50% 100%, 40% 92%,
-        30% 95%, 22% 88%, 12% 80%, 8% 68%,
-        2% 58%, 8% 48%, 5% 35%, 12% 22%,
-        20% 12%, 30% 15%, 35% 5%, 44% 8%
-    ) !important;
-    position: relative;
-}
-
-/* Red-to-white gradient overlay */
-body.issue-3-active .folder-item:not(.file-item) .folder-icon::before,
-.issue-3-view .folder-item:not(.file-item) .folder-icon::before,
-.desktop .folder-item[data-issue="3"] .folder-icon::before,
-.screensaver .folder-item[data-issue="3"] .folder-icon::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at center,
-        rgba(255, 255, 255, 0.85) 0%,
-        rgba(255, 255, 255, 0.6) 30%,
-        rgba(220, 20, 60, 0.5) 70%,
-        rgba(196, 18, 48, 0.6) 80%);
-    mix-blend-mode: normal;
-    pointer-events: none;
-    z-index: 1;
-}
-
-/* Variation 1: Star Burst "POW!" */
-body.issue-3-active .folder-item:not(.file-item):nth-child(5n+1) .folder-icon,
-.issue-3-view .folder-item:not(.file-item):nth-child(5n+1) .folder-icon,
-.desktop .folder-item[data-issue="3"]:nth-child(5n+1) .folder-icon,
-.screensaver .folder-item[data-issue="3"]:nth-child(5n+1) .folder-icon {
+    border: 5px solid #000000 !important;
+    box-shadow: 5px 5px 0 #000000,
+                inset 0 0 0 3px #FF006E !important;
     clip-path: polygon(
         50% 0%, 58% 20%, 80% 15%, 65% 35%,
         90% 50%, 65% 65%, 80% 85%, 58% 80%,
         50% 100%, 42% 80%, 20% 85%, 35% 65%,
         10% 50%, 35% 35%, 20% 15%, 42% 20%
     ) !important;
+    position: relative;
+    overflow: visible !important;
 }
 
-/* Variation 2: Jagged Explosion "BOOM!" */
-body.issue-3-active .folder-item:not(.file-item):nth-child(5n+2) .folder-icon,
-.issue-3-view .folder-item:not(.file-item):nth-child(5n+2) .folder-icon,
-.desktop .folder-item[data-issue="3"]:nth-child(5n+2) .folder-icon,
-.screensaver .folder-item[data-issue="3"]:nth-child(5n+2) .folder-icon {
+/* Ben-Day dots overlay - classic pop art halftone */
+/* For items inside issue pane only */
+body.issue-3-active .pane-folders-container .folder-item:not(.file-item):not(.pane-column-issue) .folder-icon::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 25% 25%, rgba(0, 217, 255, 0.4) 2px, transparent 2px),
+        radial-gradient(circle at 75% 25%, rgba(255, 0, 110, 0.4) 2px, transparent 2px),
+        radial-gradient(circle at 25% 75%, rgba(255, 237, 0, 0.4) 2px, transparent 2px),
+        radial-gradient(circle at 75% 75%, rgba(0, 217, 255, 0.4) 2px, transparent 2px);
+    background-size: 12px 12px;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.7;
+}
+
+/* Desktop/columns/screensaver Issue 3 icon - Ben-Day dots (inherit shape from clip-path) */
+.desktop .folder-item[data-issue="3"] .folder-icon::before,
+.pane-column-issue[data-issue="3"] .folder-icon::before,
+.screensaver .folder-item[data-issue="3"] .folder-icon::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    background:
+        radial-gradient(circle at 25% 25%, rgba(0, 217, 255, 0.4) 2px, transparent 2px),
+        radial-gradient(circle at 75% 25%, rgba(255, 0, 110, 0.4) 2px, transparent 2px),
+        radial-gradient(circle at 25% 75%, rgba(255, 237, 0, 0.4) 2px, transparent 2px),
+        radial-gradient(circle at 75% 75%, rgba(0, 217, 255, 0.4) 2px, transparent 2px);
+    background-size: 12px 12px;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.7;
+}
+
+/* Variation 1: Clean 8-point starburst - classic comic "POW!" */
+/* Only applies to items inside issue pane, NOT screensaver */
+body.issue-3-active .pane-folders-container .folder-item:not(.file-item):not(.pane-column-issue):nth-child(4n+1) .folder-icon {
+    border-radius: 0 !important;
     clip-path: polygon(
-        50% 5%, 65% 8%, 70% 20%, 85% 18%,
-        92% 35%, 88% 50%, 95% 65%, 82% 75%,
-        75% 90%, 62% 88%, 50% 98%, 38% 88%,
-        25% 90%, 18% 75%, 5% 65%, 12% 50%,
-        8% 35%, 15% 18%, 30% 20%, 35% 8%
+        50% 0%, 61% 35%, 98% 35%, 68% 57%,
+        79% 91%, 50% 70%, 21% 91%, 32% 57%,
+        2% 35%, 39% 35%
     ) !important;
+    box-shadow: 5px 5px 0 #000000,
+                inset 0 0 0 3px #FF006E !important;
 }
 
-/* Variation 3: Spiky Burst "ZAP!" */
-body.issue-3-active .folder-item:not(.file-item):nth-child(5n+3) .folder-icon,
-.issue-3-view .folder-item:not(.file-item):nth-child(5n+3) .folder-icon,
-.desktop .folder-item[data-issue="3"]:nth-child(5n+3) .folder-icon,
-.screensaver .folder-item[data-issue="3"]:nth-child(5n+3) .folder-icon {
-    clip-path: polygon(
-        50% 0%, 55% 15%, 70% 10%, 68% 25%,
-        85% 30%, 78% 42%, 95% 50%, 78% 58%,
-        85% 70%, 68% 75%, 70% 90%, 55% 85%,
-        50% 100%, 45% 85%, 30% 90%, 32% 75%,
-        15% 70%, 22% 58%, 5% 50%, 22% 42%,
-        15% 30%, 32% 25%, 30% 10%, 45% 15%
-    ) !important;
+/* Variation 2: Bold square with offset - Warhol grid style */
+/* Only applies to items inside issue pane, NOT screensaver */
+body.issue-3-active .pane-folders-container .folder-item:not(.file-item):not(.pane-column-issue):nth-child(4n+2) .folder-icon {
+    border-radius: 4px !important;
+    clip-path: none !important;
+    box-shadow: 6px 6px 0 #00D9FF,
+                12px 12px 0 #000000,
+                inset 0 0 0 3px #FFED00 !important;
 }
 
-/* Variation 4: Speech Bubble "BAM!" */
-body.issue-3-active .folder-item:not(.file-item):nth-child(5n+4) .folder-icon,
-.issue-3-view .folder-item:not(.file-item):nth-child(5n+4) .folder-icon,
-.desktop .folder-item[data-issue="3"]:nth-child(5n+4) .folder-icon,
-.screensaver .folder-item[data-issue="3"]:nth-child(5n+4) .folder-icon {
-    clip-path: polygon(
-        50% 0%, 62% 5%, 75% 3%, 85% 10%,
-        92% 20%, 96% 35%, 98% 50%, 96% 65%,
-        92% 78%, 85% 87%, 70% 92%, 60% 95%,
-        55% 100%, 48% 92%, 45% 92%, 30% 90%,
-        18% 85%, 10% 75%, 5% 62%, 3% 48%,
-        5% 35%, 10% 22%, 20% 12%, 32% 5%, 42% 2%
-    ) !important;
+/* Variation 3: Circle - Lichtenstein dot style (default) */
+/* Only applies to items inside issue pane, NOT screensaver */
+body.issue-3-active .pane-folders-container .folder-item:not(.file-item):not(.pane-column-issue):nth-child(4n+3) .folder-icon {
+    border-radius: 50% !important;
+    clip-path: none !important;
+    box-shadow: 5px 5px 0 #000000,
+                inset 0 0 0 4px #00D9FF !important;
 }
 
-/* Press/pop hover effect */
-body.issue-3-active .folder-item:not(.file-item):hover .folder-icon,
-.issue-3-view .folder-item:not(.file-item):hover .folder-icon,
+/* Variation 4: Diamond/rhombus - dynamic pop angle */
+/* Only applies to items inside issue pane, NOT screensaver */
+body.issue-3-active .pane-folders-container .folder-item:not(.file-item):not(.pane-column-issue):nth-child(4n) .folder-icon {
+    border-radius: 0 !important;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%) !important;
+    box-shadow: 5px 5px 0 #FF006E,
+                inset 0 0 0 3px #FFED00 !important;
+}
+
+/* Press/pop hover effect - clean pop art scale */
+/* Only applies to items inside issue pane, NOT screensaver */
+body.issue-3-active .pane-folders-container .folder-item:not(.file-item):not(.pane-column-issue):hover .folder-icon {
+    transform: scale(1.1) rotate(-2deg) !important;
+    filter: drop-shadow(3px 0 0 #00D9FF)
+            drop-shadow(-3px 0 0 #FF006E)
+            drop-shadow(0 3px 0 #FFED00) !important;
+    border-width: 6px !important;
+}
+
+/* Desktop/columns Issue 3 icon hover */
 .desktop .folder-item[data-issue="3"]:hover .folder-icon,
-.screensaver .folder-item[data-issue="3"] .folder-icon {
-    transform: scale(1.08) rotate(5deg) !important;
-    box-shadow: 0 12px 0 #DC143C,
-                0 12px 30px rgba(0, 0, 0, 0.5) !important;
-    border: 8px solid #000000 !important;
+.pane-column-issue[data-issue="3"]:hover .folder-icon {
+    transform: scale(1.1) rotate(-2deg) !important;
+    filter: drop-shadow(3px 0 0 #00D9FF)
+            drop-shadow(-3px 0 0 #FF006E)
+            drop-shadow(0 3px 0 #FFED00) !important;
+    border-width: 6px !important;
 }
 
-/* Halftone dots overlay - hidden by default */
-body.issue-3-active .folder-item:not(.file-item) .folder-icon::after,
-.issue-3-view .folder-item:not(.file-item) .folder-icon::after,
-.desktop .folder-item[data-issue="3"] .folder-icon::after,
+/* Screensaver keeps subtle transform */
+.screensaver .folder-item[data-issue="3"] .folder-icon {
+    transform: scale(1.02) !important;
+}
+
+/* Color ring accent - DISABLED (rainbow effect removed per user preference)
+body.issue-3-active .pane-folders-container .folder-item:not(.file-item):not(.pane-column-issue) .folder-icon::after,
 .screensaver .folder-item[data-issue="3"] .folder-icon::after {
     content: '';
     position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(circle, #0066FF 25%, transparent 25%),
-        radial-gradient(circle, #FFED00 25%, transparent 25%),
-        radial-gradient(circle, #00D9FF 20%, transparent 20%);
-    background-size: 8px 8px, 10px 10px, 6px 6px;
-    background-position: 0 0, 4px 4px, 7px 2px;
+    inset: -8px;
+    border-radius: inherit;
+    border: 3px solid transparent;
+    background: linear-gradient(45deg, #FF006E, #00D9FF, #FFED00, #FF006E) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
     opacity: 0;
-    mix-blend-mode: multiply;
     pointer-events: none;
-    z-index: 2;
-    transition: opacity 0.2s ease;
+    z-index: -1;
+    transition: opacity 0.25s ease;
 }
 
-/* Grid pattern on hover */
-body.issue-3-active .folder-item:not(.file-item):hover .folder-icon::after,
-.issue-3-view .folder-item:not(.file-item):hover .folder-icon::after,
-.desktop .folder-item[data-issue="3"]:hover .folder-icon::after,
-.screensaver .folder-item[data-issue="3"] .folder-icon::after {
-    background:
-        repeating-conic-gradient(#000 0% 25%, transparent 0% 50%) 50% / 16px 16px,
-        repeating-conic-gradient(#000 0% 25%, transparent 0% 50%) 50% / 16px 16px;
-    background-position: 0 0, 8px 8px;
-    opacity: 0.15;
+.desktop .folder-item[data-issue="3"] .folder-icon::after,
+.pane-column-issue[data-issue="3"] .folder-icon::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: inherit;
+    border: 3px solid transparent;
+    background: linear-gradient(45deg, #FF006E, #00D9FF, #FFED00, #FF006E) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+    transition: opacity 0.25s ease;
 }
+
+body.issue-3-active .pane-folders-container .folder-item:not(.file-item):not(.pane-column-issue):hover .folder-icon::after,
+.screensaver .folder-item[data-issue="3"]:hover .folder-icon::after {
+    opacity: 1;
+}
+
+.desktop .folder-item[data-issue="3"]:hover .folder-icon::after,
+.pane-column-issue[data-issue="3"]:hover .folder-icon::after {
+    opacity: 1;
+}
+*/
 
 /* === LIST & COLUMNS MODE === */
 /* Folder-item styles are now unified in view_modes.css */
 /* Issue-specific theming for hover/selected states only */
+
+/* === COLUMNS MODE - Normalize icon size to prevent overlap === */
+/* Scale down non-audio icons so decorations fit within the standard icon space */
+body.issue-3-active .pane-folders-container.mode-columns .folder-item:not(.audio):not([data-icon-type="audio"]) .folder-icon {
+    transform: scale(0.75) !important;
+    transform-origin: center center !important;
+}
+
+/* Audio items in columns mode - keep normal scale, circular frame only */
+body.issue-3-active .pane-folders-container.mode-columns .folder-item.audio .folder-icon,
+body.issue-3-active .pane-folders-container.mode-columns .folder-item[data-icon-type="audio"] .folder-icon {
+    transform: none !important;
+    border-radius: 50% !important;
+    border: 3px solid #000000 !important;
+    box-shadow: 2px 2px 0 #000000,
+                inset 0 0 0 2px #00D9FF !important;
+    clip-path: none !important;
+}
+
 body.issue-3-active .pane-folders-container.mode-list .folder-item:hover,
 body.issue-3-active .pane-folders-container.mode-columns .folder-item:hover {
     background: rgba(255, 255, 0, 0.25) !important;
@@ -220,6 +289,30 @@ body.issue-3-active .pane-folders-container.mode-list .folder-item.selected,
 body.issue-3-active .pane-folders-container.mode-columns .folder-item.selected {
     background: rgba(255, 237, 0, 0.4) !important;
 }
+
+/* Apply selected background to file-list-tree and tree-file-items when parent is selected */
+body.issue-3-active .pane-folders-container.mode-list .folder-item.selected + .file-list-tree {
+    background: transparent !important;
+}
+
+body.issue-3-active .pane-folders-container.mode-list .folder-item.selected + .file-list-tree .tree-file-item {
+background: rgba(255, 237, 0, 0.4) !important;}
+
+/* === LIST MODE ACCORDION PANELS - Use theme primary color (yellow) for text === */
+body.issue-3-active .accordion-panel,
+body.issue-3-active .accordion-panel .panel-content,
+body.issue-3-active .accordion-panel .panel-content p,
+body.issue-3-active .accordion-panel .panel-content .panel-text,
+body.issue-3-active .accordion-panel .panel-content .panel-text p,
+body.issue-3-active .accordion-panel .panel-content .panel-text.small,
+body.issue-3-active .accordion-panel .panel-content .panel-text.small p,
+body.issue-3-active .accordion-panel .panel-content h1,
+body.issue-3-active .accordion-panel .panel-content h2,
+body.issue-3-active .accordion-panel .panel-content h3 {
+    color: #FFFF00 !important;
+}
+
+
 
 /* Selected folder-icon styling for Issue 3 - yellow drop-shadow glow */
 body.issue-3-active .pane-folders-container.mode-icons .folder-item.selected .folder-icon {
@@ -247,35 +340,80 @@ body.issue-3-active .column-issue-item {
 }
 
 /* === GALLERY THUMBNAILS === */
-body.issue-3-active .gallery-thumbnail-item,
-.issue-3-view .gallery-thumbnail-item {
-    border-radius: 0 !important;
+/* Only apply to gallery items inside pane-folders-container */
+/* EXCLUDE audio items - they should stay circular */
+
+/* === GALLERY MODE - Scale down thumbnails to fit decorations within bounds === */
+/* Non-audio items get pop art shape variations */
+body.issue-3-active .pane-folders-container .gallery-thumbnail-item:not(.audio):not([data-icon-type="audio"]) {
+    border-radius: 50% !important;
     border: 4px solid #000000 !important;
-    box-shadow: 0 4px 0 #DC143C,
-                0 4px 12px rgba(0, 0, 0, 0.3) !important;
+    box-shadow: 5px 5px 0 #000000,
+                inset 0 0 0 3px #FFED00 !important;
     position: relative;
-    overflow: visible !important;
+    overflow: hidden !important;
+    clip-path: none !important;
+    transform: scale(0.8) !important;
+    transform-origin: center center !important;
+}
+
+/* Audio items in gallery - circular only, no shape variations */
+body.issue-3-active .pane-folders-container .gallery-thumbnail-item.audio,
+body.issue-3-active .pane-folders-container .gallery-thumbnail-item[data-icon-type="audio"] {
+    border-radius: 50% !important;
+    border: 3px solid #000000 !important;
+    box-shadow: 3px 3px 0 #000000,
+                inset 0 0 0 2px #00D9FF !important;
+    position: relative;
+    overflow: hidden !important;
+    clip-path: none !important;
+    transform: scale(0.85) !important;
+    transform-origin: center center !important;
+}
+
+/* Gallery thumbnail variations - matching folder icon shapes - EXCLUDE audio */
+body.issue-3-active .pane-folders-container .gallery-thumbnail-item:not(.audio):not([data-icon-type="audio"]):nth-child(4n+1) {
+    border-radius: 0 !important;
     clip-path: polygon(
-        50% 0%, 56% 8%, 65% 5%, 70% 15%,
-        80% 12%, 88% 22%, 95% 35%, 92% 48%,
-        98% 58%, 92% 68%, 88% 80%, 78% 88%,
-        70% 95%, 60% 92%, 50% 100%, 40% 92%,
-        30% 95%, 22% 88%, 12% 80%, 8% 68%,
-        2% 58%, 8% 48%, 5% 35%, 12% 22%,
-        20% 12%, 30% 15%, 35% 5%, 44% 8%
+        50% 0%, 61% 35%, 98% 35%, 68% 57%,
+        79% 91%, 50% 70%, 21% 91%, 32% 57%,
+        2% 35%, 39% 35%
     ) !important;
+    box-shadow: 4px 4px 0 #000000,
+                inset 0 0 0 2px #FF006E !important;
+}
+
+body.issue-3-active .pane-folders-container .gallery-thumbnail-item:not(.audio):not([data-icon-type="audio"]):nth-child(4n+2) {
+    border-radius: 4px !important;
+    clip-path: none !important;
+    box-shadow: 5px 5px 0 #00D9FF,
+                10px 10px 0 #000000,
+                inset 0 0 0 2px #FFED00 !important;
+}
+
+body.issue-3-active .pane-folders-container .gallery-thumbnail-item:not(.audio):not([data-icon-type="audio"]):nth-child(4n+3) {
+    border-radius: 50% !important;
+    clip-path: none !important;
+    box-shadow: 4px 4px 0 #000000,
+                inset 0 0 0 3px #00D9FF !important;
+}
+
+body.issue-3-active .pane-folders-container .gallery-thumbnail-item:not(.audio):not([data-icon-type="audio"]):nth-child(4n) {
+    border-radius: 0 !important;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%) !important;
+    box-shadow: 4px 4px 0 #FF006E,
+                inset 0 0 0 2px #FFED00 !important;
 }
 
 
 
-/* Gallery thumbnails - no overlay, show actual icon content */
-
-body.issue-3-active .gallery-thumbnail-item:hover,
-.issue-3-view .gallery-thumbnail-item:hover {
-    transform: scale(1.05) rotate(3deg) !important;
-    box-shadow: 0 6px 0 #DC143C,
-                0 6px 18px rgba(0, 0, 0, 0.4) !important;
-    border: 6px solid #000000 !important;
+/* Gallery thumbnails hover - pop art color shift */
+body.issue-3-active .pane-folders-container .gallery-thumbnail-item:hover {
+    transform: scale(1.08) rotate(-2deg) !important;
+    filter: drop-shadow(2px 0 0 #00D9FF)
+            drop-shadow(-2px 0 0 #FF006E)
+            drop-shadow(0 2px 0 #FFED00) !important;
+    border-width: 5px !important;
 }
 
 /* Gallery thumbnails selected - use drop-shadow to follow clip-path */
@@ -286,6 +424,75 @@ body.issue-3-active .gallery-thumbnails .folder-item.selected .folder-icon {
             drop-shadow(0 0 12px rgba(255, 237, 0, 0.6)) !important;
 }
 
+/* === GALLERY THUMBNAILS - CONTENT TYPE ICONS === */
+/* Force pop art shapes on letterprint and other content-type icons */
+/* EXCLUDE audio items - they should stay circular to match their vinyl shape */
+body.issue-3-active .gallery-thumbnail-item:not(.audio):not([data-icon-type="audio"]) .folder-icon {
+    border-radius: 50% !important;
+    border: 4px solid #000000 !important;
+    box-shadow: 4px 4px 0 #000000,
+                inset 0 0 0 2px #FFED00 !important;
+    overflow: hidden !important;
+    clip-path: none !important;
+}
+
+/* Audio items in gallery - keep circular frame only, no shape variations */
+body.issue-3-active .gallery-thumbnail-item.audio .folder-icon,
+body.issue-3-active .gallery-thumbnail-item[data-icon-type="audio"] .folder-icon {
+    border-radius: 50% !important;
+    border: 3px solid #000000 !important;
+    box-shadow: 3px 3px 0 #000000,
+                inset 0 0 0 2px #00D9FF !important;
+    overflow: hidden !important;
+    clip-path: none !important;
+}
+
+/* Hide file-icon-wrapper pseudo-elements in gallery thumbnails - use the container shape */
+body.issue-3-active .gallery-thumbnail-item:not(.audio):not([data-icon-type="audio"]) .folder-icon .file-icon-wrapper {
+    width: 100% !important;
+    height: 100% !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+body.issue-3-active .gallery-thumbnail-item:not(.audio):not([data-icon-type="audio"]) .folder-icon .file-icon-wrapper::before,
+body.issue-3-active .gallery-thumbnail-item:not(.audio):not([data-icon-type="audio"]) .folder-icon .file-icon-wrapper::after {
+    display: none !important;
+}
+
+/* Gallery thumbnail shape variations for content-type icons - EXCLUDE audio */
+body.issue-3-active .gallery-thumbnail-item:not(.audio):not([data-icon-type="audio"]):nth-child(4n+1) .folder-icon {
+    border-radius: 0 !important;
+    clip-path: polygon(
+        50% 0%, 61% 35%, 98% 35%, 68% 57%,
+        79% 91%, 50% 70%, 21% 91%, 32% 57%,
+        2% 35%, 39% 35%
+    ) !important;
+    box-shadow: 4px 4px 0 #000000,
+                inset 0 0 0 2px #FF006E !important;
+}
+
+body.issue-3-active .gallery-thumbnail-item:not(.audio):not([data-icon-type="audio"]):nth-child(4n+2) .folder-icon {
+    border-radius: 4px !important;
+    clip-path: none !important;
+    box-shadow: 5px 5px 0 #00D9FF,
+                10px 10px 0 #000000,
+                inset 0 0 0 2px #FFED00 !important;
+}
+
+body.issue-3-active .gallery-thumbnail-item:not(.audio):not([data-icon-type="audio"]):nth-child(4n+3) .folder-icon {
+    border-radius: 50% !important;
+    clip-path: none !important;
+    box-shadow: 4px 4px 0 #000000,
+                inset 0 0 0 3px #00D9FF !important;
+}
+
+body.issue-3-active .gallery-thumbnail-item:not(.audio):not([data-icon-type="audio"]):nth-child(4n) .folder-icon {
+    border-radius: 0 !important;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%) !important;
+    box-shadow: 4px 4px 0 #FF006E,
+                inset 0 0 0 2px #FFED00 !important;
+}
 
 /* === AMBIENT FOLDER MOVEMENT === */
 /* Issue 3: Pop Art - Energetic but controlled bouncy movement */
@@ -438,100 +645,66 @@ body.issue-3-active .pane-control-btn.close:hover {
 } */
 
 /* === SCREENSAVER === */
-/* Issue 3: Pop Art - FLASHY, loud, comic book POW! energy */
+/* Issue 3: Pop Art - Warhol grid aesthetic, static bold colors */
 .screensaver-issue-3 {
-    background: #FF00AA !important; /* More fluorescent hot pink */
+    background: #FF00AA !important;
 }
 
-/* Bold CMYK color split on ALL folders constantly */
+/* Pop Art style - bold CMYK offset, NO animation on folders */
 .screensaver-issue-3 .screensaver-folder {
-    animation: screen3PopBounce 0.15s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
-    filter: saturate(1.5) contrast(1.2)
-        drop-shadow(3px 0 0 #00FFFF)
-        drop-shadow(-3px 0 0 #FF00FF)
-        drop-shadow(0 3px 0 #FFFF00);
+    filter:
+        drop-shadow(3px 3px 0 #00FFFF)
+        drop-shadow(-3px -3px 0 #FFFF00);
+    animation: none !important;
 }
 
-/* Staggered timing for bouncy energy */
-.screensaver-issue-3 .screensaver-folder:nth-child(4n+1) {
-    animation-delay: 0s;
-    animation-duration: 0.12s;
-}
-.screensaver-issue-3 .screensaver-folder:nth-child(4n+2) {
-    animation-delay: 0.03s;
-    animation-duration: 0.16s;
-}
-.screensaver-issue-3 .screensaver-folder:nth-child(4n+3) {
-    animation-delay: 0.06s;
-    animation-duration: 0.14s;
-}
-.screensaver-issue-3 .screensaver-folder:nth-child(4n+4) {
-    animation-delay: 0.04s;
-    animation-duration: 0.15s;
-}
-
-@keyframes screen3PopBounce {
-    0%, 100% {
-        transform: scale(1) translateY(0);
-        filter: saturate(1.5) contrast(1.2)
-            drop-shadow(3px 0 0 #00FFFF)
-            drop-shadow(-3px 0 0 #FF00FF)
-            drop-shadow(0 3px 0 #FFFF00);
-    }
-    50% {
-        transform: scale(1.06) translateY(-12px);
-        filter: saturate(2.5) contrast(1.6)
-            drop-shadow(5px 0 0 #00FFFF)
-            drop-shadow(-5px 0 0 #FF00FF)
-            drop-shadow(0 5px 0 #FFFF00);
-    }
-}
-
-/* Extra flashy folders - color cycling POW! */
-.screensaver-issue-3 .screensaver-folder:nth-child(3n) {
-    animation: screen3PopBounce 0.15s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite,
-               screen3ColorFlash 0.25s ease-in-out infinite;
-}
-
-@keyframes screen3ColorFlash {
-    0%, 100% {
-        filter: saturate(2) contrast(1.3)
-            drop-shadow(4px 0 0 #FFFF00)
-            drop-shadow(-4px 0 0 #00FFFF)
-            drop-shadow(0 4px 0 #FF00FF);
-    }
-    33% {
-        filter: saturate(3) contrast(1.8)
-            drop-shadow(5px 0 0 #FF00FF)
-            drop-shadow(-5px 0 0 #FFFF00)
-            drop-shadow(0 5px 0 #00FFFF);
-    }
-    66% {
-        filter: saturate(2.5) contrast(1.5)
-            drop-shadow(4px 0 0 #00FFFF)
-            drop-shadow(-4px 0 0 #FF00FF)
-            drop-shadow(0 4px 0 #FFFF00);
-    }
-}
-
-/* Halftone dots inherited from main issue background */
-
-/* EXPLOSIVE collision burst */
+/* Collision - brief color flash */
 .screensaver-issue-3 .screensaver-folder.colliding {
-    animation: screen3Collision 0.25s ease-out !important;
+    filter:
+        drop-shadow(5px 5px 0 #FFFF00)
+        drop-shadow(-5px -5px 0 #FF00FF) !important;
 }
 
-@keyframes screen3Collision {
-    0%, 100% {
-        filter: saturate(2);
-        transform: scale(1);
-    }
-    50% {
-        filter: saturate(4) contrast(2) brightness(1.3)
-            drop-shadow(8px 0 0 #00FFFF)
-            drop-shadow(-8px 0 0 #FF00FF)
-            drop-shadow(0 8px 0 #FFFF00)
-            drop-shadow(0 -8px 0 #FF0000);
-        transform: scale(1.15) rotate(5deg);
-    }
+/* === ITEM 10 - Ten Trip Ticket Book - EXPLOSION BURST SHAPE === */
+/* body.issue-3-active .folder-item[data-number="10"] .folder-icon,
+.issue-3-view .folder-item[data-number="10"] .folder-icon,
+.desktop .folder-item[data-issue="3"][data-number="10"] .folder-icon,
+.screensaver .folder-item[data-issue="3"][data-number="10"] .folder-icon { */
+    /* Explicitly use explosion burst clip-path (Issue 3's default shape) */
+    /* clip-path: polygon(
+        50% 0%, 56% 8%, 65% 5%, 70% 15%,
+        80% 12%, 88% 22%, 95% 35%, 92% 48%,
+        98% 58%, 92% 68%, 88% 80%, 78% 88%,
+        70% 95%, 60% 92%, 50% 100%, 40% 92%,
+        30% 95%, 22% 88%, 12% 80%, 8% 68%,
+        2% 58%, 8% 48%, 5% 35%, 12% 22%,
+        20% 12%, 30% 15%, 35% 5%, 44% 8%
+    ) !important;
+    border-radius: 0 !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+} */
+
+/* === VIEW BUTTONS - Pop Art Comic Book === */
+/* Bold pop art colors, hard shadows */
+body.issue-3-active .view-mode-container .view-icon-btn {
+    background: #FFFFFF !important;
+    border: 2.5px solid #000000 !important;
+    color: #000000 !important;
+    border-radius: 0 !important;
+    box-shadow: 2px 2px 0 #000000 !important;
+    transition: all 0.15s ease !important;
+}
+
+body.issue-3-active .view-mode-container .view-icon-btn:hover {
+    background: #00D9FF !important;
+    transform: scale(1.05) !important;
+}
+
+body.issue-3-active .view-mode-container .view-icon-btn.active {
+    background: #FF006E !important;
+    border-color: #000000 !important;
+    color: #FFFFFF !important;
+    box-shadow: 2px 2px 0 #00D9FF !important;
 }

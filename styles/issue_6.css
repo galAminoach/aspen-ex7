@@ -25,6 +25,7 @@ body.issue-6-active .list-header {
 body.issue-6-active .folder-icon,
 .issue-6-view .folder-icon,
 .desktop .folder-item[data-issue="6"] .folder-icon,
+.pane-column-issue[data-issue="6"] .folder-icon,
 .screensaver .folder-item[data-issue="6"] .folder-icon {
     border-radius: 0 !important;
     border: 1px solid rgba(0, 0, 0, 0.9) !important;
@@ -35,6 +36,7 @@ body.issue-6-active .folder-icon,
 body.issue-6-active .folder-item:hover .folder-icon::before,
 .issue-6-view .folder-item:hover .folder-icon::before,
 .desktop .folder-item[data-issue="6"]:hover .folder-icon::before,
+.pane-column-issue[data-issue="6"]:hover .folder-icon::before,
 .screensaver .folder-item[data-issue="6"] .folder-icon::before {
     background:
         /* Top ticks */
@@ -164,4 +166,50 @@ body.issue-6-active .folder-item.selected .folder-icon {
 body.issue-6-active .pane-folders-container.mode-list .folder-item.selected,
 body.issue-6-active .pane-folders-container.mode-columns .folder-item.selected {
     background: rgba(66, 133, 244, 0.2) !important;
+}
+
+/* Apply selected background to file-list-tree and tree-file-items when parent is selected */
+body.issue-6-active .pane-folders-container.mode-list .folder-item.selected + .file-list-tree {
+    background: rgba(66, 133, 244, 0.2) !important;
+}
+
+body.issue-6-active .pane-folders-container.mode-list .folder-item.selected + .file-list-tree .tree-file-item {
+    background: rgba(66, 133, 244, 0.2) !important;
+}
+
+/* Accordion panel styling for Issue 6 - transparent background and uses theme text color */
+body.issue-6-active .accordion-panel {
+    background: transparent !important;
+    color: #D93025 !important;
+}
+
+body.issue-6-active .accordion-panel .panel-content,
+body.issue-6-active .accordion-panel .panel-content p,
+body.issue-6-active .accordion-panel .panel-content h1,
+body.issue-6-active .accordion-panel .panel-content h2,
+body.issue-6-active .accordion-panel .panel-content h3 {
+    color: #D93025 !important;
+}
+
+/* === VIEW BUTTONS - Performance Art / Stage Ticket === */
+/* Theatrical red, kraft paper texture */
+body.issue-6-active .view-mode-container .view-icon-btn {
+    background: #F5F2E8 !important;
+    border: 2px solid #665544 !important;
+    color: #665544 !important;
+    border-radius: 0 !important;
+    transition: all 0.2s ease !important;
+}
+
+body.issue-6-active .view-mode-container .view-icon-btn:hover {
+    background: rgba(217, 48, 37, 0.1) !important;
+    border-color: #D93025 !important;
+    color: #D93025 !important;
+}
+
+body.issue-6-active .view-mode-container .view-icon-btn.active {
+    background: #D93025 !important;
+    border-color: #D93025 !important;
+    color: #FFFFFF !important;
+    box-shadow: 2px 2px 0 #4285F4 !important;
 }

@@ -70,11 +70,6 @@ document.addEventListener('click', function (e) {
 
 // View mode management
 let currentViewMode = 'icons';
-let galleryCurrentIndex = 0;
-
-// Navigation state tracking
-let navigationStack = []; // Track where we are: issues > items > files
-let currentViewModePerContext = {}; // Remember view mode per context
 
 // Manual function removed-no longer needed without dropdown
 
@@ -118,10 +113,10 @@ function switchViewMode(mode) {
     // Update view button icon
     updateViewIcon(mode);
 
-    // Update active state on view buttons
-    document.querySelectorAll('.views-panel .view-icon-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.mode === mode);
-    });
+    // Update active state on header view buttons
+    if (typeof updateHeaderViewButtons === 'function') {
+        updateHeaderViewButtons();
+    }
 
     // Check if limits of issue or on main desktop
     const issuePane = document.getElementById('issuePane');
@@ -207,9 +202,15 @@ function switchViewMode(mode) {
     }
 
     // Remove all mode classes and set base class
-    // For desktop, keep folders-container class; for issues, use pane-folders-container
+    // For desktop in icons mode: use only folders-container (so doc labels show)
+    // For desktop in other modes: add pane-folders-container (so CSS rules apply)
+    // For issues: always use pane-folders-container
     if (isMainDesktop) {
-        container.className = 'folders-container pane-folders-container';
+        if (mode === 'icons') {
+            container.className = 'folders-container';
+        } else {
+            container.className = 'folders-container pane-folders-container';
+        }
     } else {
         container.className = 'pane-folders-container';
     }
@@ -259,6 +260,12 @@ function switchViewMode(mode) {
             container.style.cssText = '';
             // Re-attach event listeners to restored items
             reattachItemEventListeners(container);
+            // Apply any saved positions
+            if (isMainDesktop && typeof applySavedDesktopPositions === 'function') {
+                applySavedDesktopPositions();
+            } else if (!isMainDesktop && typeof applySavedIssuePositions === 'function' && currentIssueNumber) {
+                applySavedIssuePositions(currentIssueNumber);
+            }
         }
         // Enable ambient behaviors for icons
         if (window.startAmbientBehaviors && !isMainDesktop) {
@@ -378,6 +385,7 @@ function getItemContentType(issueNum, itemNum) {
         if (!contentType && firstFile.type) {
             if (firstFile.type === 'audio') contentType = 'audio';
             else if (firstFile.type === 'video') contentType = 'video';
+            else if (firstFile.type === 'ticket') contentType = 'ticket';
             else if (firstFile.type === 'image') contentType = 'image';
         }
     }
@@ -866,17 +874,19 @@ function reorganizeAsList(container, isMainDesktop) {
 
     // Build items from activeItems array
     activeItems.forEach((itemData, i) => {
-        // Wrapper for the item and its potential expanded list
-        // We will insert the list item, and the file list will be inserted after it
-        const listItem = document.createElement('div');
-        listItem.className = 'folder-item';
-        listItem.dataset.number = itemData.number;
+        try {
+            console.log(`Processing item ${i}:`, itemData.number, itemData.title);
+            // Wrapper for the item and its potential expanded list
+            // We will insert the list item, and the file list will be inserted after it
+            const listItem = document.createElement('div');
+            listItem.className = 'folder-item';
+            listItem.dataset.number = itemData.number;
 
-        if (isMainDesktop) {
-            listItem.dataset.issue = itemData.number;
-        }
+            if (isMainDesktop) {
+                listItem.dataset.issue = itemData.number;
+            }
 
-        listItem.style.animationDelay = `${i * 0.04}s`;
+            listItem.style.animationDelay = `${i * 0.04}s`;
 
         // Minimal inline styling - let CSS handle magazine layout
         listItem.style.cursor = 'pointer';
@@ -1038,6 +1048,9 @@ function reorganizeAsList(container, isMainDesktop) {
         });
 
         container.appendChild(listItem);
+        } catch (error) {
+            console.error(`Error processing item ${i}:`, itemData, error);
+        }
     });
     console.log('List reorganization complete');
 }
@@ -1093,21 +1106,7 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
         }
     } else {
         // Expand - show file tree list
-        // Close other expanded items first
-        container.querySelectorAll('.folder-item.expanded').forEach(expandedItem => {
-            if (expandedItem !== itemRow) {
-                expandedItem.classList.remove('expanded');
-                const siblingTree = expandedItem.nextElementSibling;
-                if (siblingTree && siblingTree.classList.contains('file-list-tree')) {
-                    siblingTree.style.maxHeight = '0px';
-                    siblingTree.style.opacity = '0';
-                    setTimeout(() => {
-                        if (siblingTree.parentNode) siblingTree.parentNode.removeChild(siblingTree);
-                    }, 300);
-                }
-            }
-        });
-
+        // Allow multiple items to be open simultaneously (no longer close others)
         itemRow.classList.add('expanded');
 
         const key = `${issueNumber}-${itemNumber}`;
@@ -1116,7 +1115,7 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
         // Get the item title (clean it from HTML tags like <br>)
         const itemTitle = itemData ? (itemData.title || itemData.name || '').replace(/<br>/g, ' ').trim() : '';
 
-        // If only one file, show its content directly
+        // If only one file, show its content directly with 3-column layout
         if (files.length === 1) {
             const firstFile = files[0];
             // Show content directly without file list
@@ -1135,24 +1134,99 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
             panel.dataset.fileId = firstFile.id;
             panel.dataset.itemNumber = itemNumber;
 
-            // Generate content based on file type
-            let contentHTML = generateFileContent(firstFile, issueNumber);
-            panel.innerHTML = contentHTML;
-
             // Apply theme styling
             const theme = issueThemes[issueNumber];
             const themeColor = theme ? theme.primaryColor : '#FF8C00';
             const themeBg = theme ? (theme.bgColor || '#FFFFFF') : '#FFFFFF';
             const themeBorder = theme ? theme.borderColor || themeColor : '#000000';
 
+            // Extract title from content (h2 or h3)
+            let titleText = '';
+            let contentWithoutTitle = firstFile.content || '';
+            if (firstFile.content) {
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = firstFile.content;
+                const titleEl = tempDiv.querySelector('h2, h3');
+                if (titleEl) {
+                    titleText = titleEl.textContent;
+                    titleEl.remove();
+                    contentWithoutTitle = tempDiv.innerHTML;
+                }
+            }
+
+            // Handle special types (audio, video, letterprint, small-text, etc.) - no 3-column layout
+            const nonDefaultPanelTypes = ['letterprint', 'audio-panel', 'small-text'];
+            const hasNonDefaultPanel = firstFile.panelType && nonDefaultPanelTypes.some(pt => firstFile.panelType.includes(pt));
+            // Also check for small text panels by size or content class
+            const isSmallTextPanel = firstFile.size === 'small' || (firstFile.content && firstFile.content.includes('panel-text small'));
+
+            if (firstFile.type === 'audio' || firstFile.type === 'video' || hasNonDefaultPanel || isSmallTextPanel) {
+                // Centered single-column layout for non-default content
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'panel-content centered-content';
+                contentDiv.innerHTML = firstFile.content || '';
+
+                // Apply theme color via CSS variable
+                contentDiv.style.setProperty('--theme-color', themeColor);
+                contentDiv.style.color = themeColor;
+
+                panel.appendChild(contentDiv);
+            } else {
+                // DEFAULT RENDERING: 2-column layout (title | content) - both scroll together
+                const gridContainer = document.createElement('div');
+                gridContainer.className = 'panel-content grid-layout';
+
+                // Column 1: Title (scrolls with content, not sticky)
+                const titleColumn = document.createElement('div');
+                titleColumn.className = 'title-column';
+                if (titleText) {
+                    const titleEl = document.createElement('h3');
+                    titleEl.textContent = titleText;
+                    titleEl.style.color = themeColor;
+                    titleColumn.appendChild(titleEl);
+                }
+                gridContainer.appendChild(titleColumn);
+
+                // Column 2: Content area with max-width for optimal line length
+                const contentArea = document.createElement('div');
+                contentArea.className = 'content-area';
+                contentArea.style.color = themeColor;
+
+                // Show main image if url exists
+                if (firstFile.url) {
+                    const img = document.createElement('img');
+                    img.src = firstFile.url;
+                    img.alt = firstFile.name || 'Image';
+                    contentArea.appendChild(img);
+                }
+
+                // Show content (without title)
+                if (contentWithoutTitle) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'content-text';
+                    wrapper.innerHTML = contentWithoutTitle;
+
+                    contentArea.appendChild(wrapper);
+                }
+
+                // Fallback if neither url nor content
+                if (!firstFile.url && !contentWithoutTitle) {
+                    const fallback = document.createElement('div');
+                    fallback.className = 'fallback-message';
+                    fallback.innerHTML = `<em>File available. Double-click to open.</em>`;
+                    contentArea.appendChild(fallback);
+                }
+
+                gridContainer.appendChild(contentArea);
+                panel.appendChild(gridContainer);
+            }
+
             panel.style.cssText = `
                 border: 1px solid ${themeBorder};
                 background: ${themeBg};
                 color: ${themeColor};
-                padding: 20px;
                 border-radius: 4px;
                 box-sizing: border-box;
-                overflow: auto;
             `;
 
             contentPanel.appendChild(panel);
@@ -1164,11 +1238,12 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
                 container.appendChild(contentPanel);
             }
 
-            // Trigger animation
+            // Trigger animation - expand to full height (no internal scroll)
             requestAnimationFrame(() => {
                 contentPanel.style.maxHeight = Math.max(panel.scrollHeight + 40, 300) + 'px';
                 contentPanel.style.opacity = '1';
                 setTimeout(() => {
+                    // Let panel expand to full content height
                     contentPanel.style.maxHeight = 'none';
                     contentPanel.style.overflow = 'visible';
                 }, 350);
@@ -1188,9 +1263,23 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
         `;
 
         // Filter out files whose name matches the item title (they're redundant)
+        // Also filter out letterprint-image-panel files (they'll be combined with their pages)
         const displayFiles = files.filter(file =>
-            file.name.trim().toLowerCase() !== itemTitle.toLowerCase()
+            file.name.trim().toLowerCase() !== itemTitle.toLowerCase() &&
+            file.panelType !== 'letterprint-image-panel'
         );
+
+        // Create a map to find the next letterprint-image for each letterprint-panel
+        const letterprintImageMap = {};
+        files.forEach((file, idx) => {
+            if (file.panelType === 'letterprint-panel') {
+                // Look for the next letterprint-image-panel
+                const nextFile = files[idx + 1];
+                if (nextFile && nextFile.panelType === 'letterprint-image-panel') {
+                    letterprintImageMap[file.id] = nextFile;
+                }
+            }
+        });
 
         // Show non-matching files as clickable rows
         displayFiles.forEach((file, index) => {
@@ -1208,7 +1297,6 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
                     position: relative;
                     color: ${themeColor};
                     font-size: 0.8rem;
-                    border-radius: 4px;
                     transition: background 0.2s;
                 `;
 
@@ -1245,12 +1333,12 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
 
                 // Hover effects
                 fileRow.addEventListener('mouseover', () => {
-                    fileRow.style.background = 'rgba(255, 255, 255, 0.1)';
+                    if (!fileRow.classList.contains('panel-open')) {
+                        fileRow.style.background = 'rgba(255, 255, 255, 0.1)';
+                    }
                 });
                 fileRow.addEventListener('mouseout', () => {
-                    if (!fileRow.classList.contains('panel-open')) {
-                        fileRow.style.background = 'transparent';
-                    }
+                    fileRow.style.background = 'transparent';
                 });
 
                 // Click to open accordion panel below this file row
@@ -1311,7 +1399,7 @@ function openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileList
 
     // Mark this row as having panel open
     fileRow.classList.add('panel-open');
-    fileRow.style.background = 'rgba(255, 255, 255, 0.15)';
+    fileRow.style.background = 'transparent';
 
     // Create the accordion panel
     const panel = document.createElement('div');
@@ -1319,38 +1407,124 @@ function openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileList
     panel.dataset.fileId = file.id;
     panel.dataset.itemNumber = itemNumber;
 
-    // Generate content based on file type
-    let contentHTML = '';
-
-    if (file.type === 'image' && file.url) {
-        contentHTML = `
-            <img src="${file.url}" class="panel-image" alt="${file.name}" style="width: 100%; height: auto; object-fit: cover; display: block;">
-            ${file.caption ? `<div class="panel-image-caption">${file.caption}</div>` : ''}
-            ${file.content ? file.content : ''}
-        `;
-    } else if (file.type === 'text' || (file.content && !file.url)) {
-        const textContent = file.content || `[Text file: ${file.name}]`;
-        const hasWrapper = file.panelType || (file.content && file.content.includes('panel-text'));
-        contentHTML = hasWrapper ? textContent : `<div class="panel-text">${textContent}</div>`;
-    } else if (file.type === 'audio' || (file.name && file.name.match(/\.(mp3|wav|aac|flac|ogg)$/i))) {
-        const bars = Array(8).fill(0).map((_, i) =>
-            `<div class="audio-bar" style="animation-delay: ${i * 0.05}s;"></div>`
-        ).join('');
-        contentHTML = `<div class="audio-waveform" style="display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 60px; padding: 20px;">${bars}</div>`;
-    } else if (file.type === 'video' || (file.name && file.name.match(/\.(mp4|avi|mov|mkv|webm)$/i))) {
-        contentHTML = `<div class="panel-video" style="display: flex; align-items: center; justify-content: center; font-size: 48px; padding: 40px;">▶</div>`;
-    } else if (file.name && file.name.match(/\.pdf$/i)) {
-        contentHTML = `<div class="panel-pdf" style="display: flex; align-items: center; justify-content: center; font-size: 48px; padding: 40px;">📄</div>`;
+    // Extract title from content (h2 or h3)
+    let titleText = '';
+    let contentWithoutTitle = file.content || '';
+    if (file.content) {
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = file.content;
+        const titleEl = tempDiv.querySelector('h2, h3');
+        if (titleEl) {
+            titleText = titleEl.textContent;
+            titleEl.remove();
+            contentWithoutTitle = tempDiv.innerHTML;
+        }
     }
 
-    // Build panel HTML - just content, no header
-    panel.innerHTML = `
-        <div class="panel-content">
-            ${contentHTML}
-        </div>
-    `;
+    // Handle special types (audio, video, letterprint, etc.) - no 3-column layout
+    const nonDefaultPanelTypes = ['letterprint', 'audio-panel', 'small-text'];
+    const hasNonDefaultPanel = file.panelType && nonDefaultPanelTypes.some(pt => file.panelType.includes(pt));
+    // Also check for small text panels by size or content class
+    const isSmallTextPanel = file.size === 'small' || (file.content && file.content.includes('panel-text small'));
 
-    // Style for full-width, animated entrance - no extra margins/padding
+    if (file.type === 'audio' || file.type === 'video') {
+        let contentHTML = '';
+        if (file.type === 'audio') {
+            contentHTML = `
+                <div class="media-wrapper">
+                    <audio controls>
+                        <source src="${file.url || ''}" type="audio/mpeg">
+                    </audio>
+                </div>
+            `;
+        } else {
+            contentHTML = `
+                <video controls>
+                    <source src="${file.url || ''}" type="video/mp4">
+                </video>
+            `;
+        }
+        if (file.content) {
+            contentHTML += `<div class="media-description">${file.content}</div>`;
+        }
+        panel.innerHTML = `<div class="panel-content media-content">${contentHTML}</div>`;
+        panel.style.color = themeColor;
+    } else if (hasNonDefaultPanel || isSmallTextPanel) {
+        // Centered single-column layout for non-default content (letterprint, small-text, etc.)
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'panel-content centered-content';
+        contentDiv.innerHTML = file.content || '';
+        contentDiv.style.color = themeColor;
+
+        // For letterprint panels, find and append the associated image
+        if (file.panelType === 'letterprint-panel') {
+            const key = `${issueNumber}-${itemNumber}`;
+            const allFiles = itemFiles[key] || [];
+            const fileIndex = allFiles.findIndex(f => f.id === file.id);
+            if (fileIndex !== -1 && fileIndex < allFiles.length - 1) {
+                const nextFile = allFiles[fileIndex + 1];
+                if (nextFile && nextFile.panelType === 'letterprint-image-panel' && nextFile.url) {
+                    const imageEl = document.createElement('img');
+                    imageEl.src = nextFile.url;
+                    imageEl.alt = nextFile.name || 'Image';
+                    imageEl.className = 'letterprint-image';
+                    contentDiv.appendChild(imageEl);
+                }
+            }
+        }
+
+        panel.appendChild(contentDiv);
+    } else {
+        // DEFAULT RENDERING: 2-column layout (title | content)
+        const gridContainer = document.createElement('div');
+        gridContainer.className = 'panel-content grid-layout with-sticky-title';
+
+        // Column 1: Title (aligned to top)
+        const titleColumn = document.createElement('div');
+        titleColumn.className = 'title-column';
+        if (titleText) {
+            const titleEl = document.createElement('h3');
+            titleEl.textContent = titleText;
+            titleEl.style.color = themeColor;
+            titleColumn.appendChild(titleEl);
+        }
+        gridContainer.appendChild(titleColumn);
+
+        // Column 2: Content area with max-width for optimal line length
+        const contentArea = document.createElement('div');
+        contentArea.className = 'content-area';
+        contentArea.style.color = themeColor;
+
+        // Show main image if url exists
+        if (file.url) {
+            const img = document.createElement('img');
+            img.src = file.url;
+            img.alt = file.name || 'Image';
+            contentArea.appendChild(img);
+        }
+
+        // Show content (without title)
+        if (contentWithoutTitle) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'content-text';
+            wrapper.innerHTML = contentWithoutTitle;
+
+            contentArea.appendChild(wrapper);
+        }
+
+        // Fallback if neither url nor content
+        if (!file.url && !contentWithoutTitle) {
+            const fallback = document.createElement('div');
+            fallback.className = 'fallback-message';
+            fallback.innerHTML = `<em>File available. Double-click to open.</em>`;
+            contentArea.appendChild(fallback);
+        }
+
+        gridContainer.appendChild(contentArea);
+        panel.appendChild(gridContainer);
+    }
+
+    // Style for full-width, animated entrance with fixed height for sticky to work
     panel.style.cssText = `
         width: 100%;
         max-height: 0;
@@ -1360,8 +1534,6 @@ function openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileList
         border: 3px solid ${themeBorder};
         border-radius: 0px;
         box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
-        display: flex;
-        flex-direction: column;
         margin-top: 8px;
         margin-bottom: 8px;
         transition: max-height 0.4s ease, opacity 0.3s ease;
@@ -1380,10 +1552,10 @@ function openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileList
     // Animate open
     requestAnimationFrame(() => {
         // Set initial height for animation
-        panel.style.maxHeight = '2000px'; // Large enough for any content
+        panel.style.maxHeight = '5000px'; // Large enough for any content
         panel.style.opacity = '1';
 
-        // After animation, allow natural height and update file list height
+        // After animation, let panel expand to full content height (no internal scroll)
         setTimeout(() => {
             panel.style.maxHeight = 'none';
             panel.style.overflow = 'visible';
@@ -1637,7 +1809,7 @@ function reorganizeAsColumns(container, isMainDesktop) {
         `;
                 label.innerHTML = `
             <span class="folder-number" style = "font-size: 0.65rem; opacity: 0.6;" > ITEM ${itemData.number}</span >
-                <span class="folder-title" style="font-size: 0.8rem; font-weight: 600;">${itemData.title.replace(/<br>/g, ' ')}</span>
+                <span class="folder-title" style="font-size: 0.8rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block;">${itemData.title.replace(/<br>/g, ' ')}</span>
         `;
 
                 itemEl.appendChild(icon);
@@ -2089,6 +2261,9 @@ function reorganizeAsColumns(container, isMainDesktop) {
         const key = `${currentIssueNumber}-${itemNum}`;
         const files = itemFiles[key];
 
+        // Remove centered class by default
+        filesColumn.classList.remove('all-non-default-panels');
+
         if (!files || files.length === 0) {
             const emptyMsg = document.createElement('div');
             emptyMsg.className = 'column-placeholder';
@@ -2105,87 +2280,109 @@ function reorganizeAsColumns(container, isMainDesktop) {
             return;
         }
 
+        // Check if ALL files have non-default panel types (letterprint, audio, small text, etc.)
+        // Default panels are those WITHOUT a panelType, or with panelType of 'panel-text' or similar default
+        const nonDefaultPanelTypes = ['letterprint-panel', 'audio-panel', 'letterprint-image-panel', 'small-text-panel'];
+        const allNonDefault = files.every(file => {
+            return file.panelType && nonDefaultPanelTypes.some(pt => file.panelType.includes(pt.replace('-panel', '')));
+        });
+
+        if (allNonDefault) {
+            filesColumn.classList.add('all-non-default-panels');
+        }
+
         files.forEach((file, idx) => {
             const fileContainer = document.createElement('div');
             fileContainer.className = 'file-content-preview';
             fileContainer.style.cssText = `
-                margin-bottom: 24px;
-                padding-bottom: 24px;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                margin-bottom: 32px;
+                padding-bottom: 32px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.15);
             `;
 
-            // File name header removed - no title above content in columns view
-
-            // Render Content - use theme's primary color for text
-            const contentDiv = document.createElement('div');
-            contentDiv.style.cssText = `
-                font-size: 0.9rem;
-                line-height: 1.5;
-                color: ${themeColor};
-                width: 100%;
-                max-width: 100%;
-            `;
-
+            // Extract title from content (h2 or h3)
+            let titleText = '';
+            let contentWithoutTitle = file.content || '';
             if (file.content) {
-                const wrapper = document.createElement('div');
-                wrapper.innerHTML = file.content;
-                wrapper.style.color = themeColor;
-                wrapper.style.width = '100%';
-                wrapper.style.maxWidth = '100%';
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = file.content;
+                const titleEl = tempDiv.querySelector('h2, h3');
+                if (titleEl) {
+                    titleText = titleEl.textContent;
+                    titleEl.remove();
+                    contentWithoutTitle = tempDiv.innerHTML;
+                }
+            }
 
-                // Force ALL elements to use theme color with !important
-                const allElements = wrapper.querySelectorAll('*');
-                allElements.forEach(el => {
-                    el.style.setProperty('color', themeColor, 'important');
-                });
+            // Handle special types (audio, video) - no 3-column layout
+            if (file.type === 'audio' || file.type === 'video') {
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'content-wrapper media-content';
+                contentDiv.style.color = themeColor;
 
-                // Style headings
-                const headings = wrapper.querySelectorAll('h1, h2, h3');
-                headings.forEach(h => {
-                    h.style.marginTop = '0';
-                    h.style.marginBottom = '8px';
-                });
-
-                // Fix images width - medium size for better balance
-                const images = wrapper.querySelectorAll('img');
-                images.forEach(img => {
-                    img.style.minWidth = '50%';
-                    img.style.maxWidth = '60%';
-                    img.style.height = 'auto';
-                    img.style.borderRadius = '4px';
-                    img.style.marginTop = '12px';
-                    img.style.marginBottom = '12px';
-                    img.style.display = 'block';
-                });
-
-                // Handle bylines specifically - reduced opacity
-                const bylines = wrapper.querySelectorAll('.byline');
-                bylines.forEach(b => {
-                    b.style.opacity = '0.6';
-                    b.style.fontStyle = 'italic';
-                });
-
-                contentDiv.appendChild(wrapper);
-
-            } else if (file.type === 'image' && file.url) {
-                const img = document.createElement('img');
-                img.src = file.url;
-                img.style.cssText = `
-                    max-width: 60%;
-                    height: auto;
-                    border-radius: 4px;
-                    display: block;
-                    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-                    margin-top: 12px;
-                    margin-bottom: 12px;
-                `;
-                contentDiv.appendChild(img);
+                if (file.type === 'audio') {
+                    contentDiv.innerHTML = `
+                        <div class="media-wrapper">
+                            <audio controls>
+                                <source src="${file.url || ''}" type="audio/mpeg">
+                            </audio>
+                        </div>
+                    `;
+                } else {
+                    contentDiv.innerHTML = `
+                        <video controls>
+                            <source src="${file.url || ''}" type="video/mp4">
+                        </video>
+                    `;
+                }
+                if (file.content) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'media-description';
+                    wrapper.innerHTML = file.content;
+                    contentDiv.appendChild(wrapper);
+                }
+                fileContainer.appendChild(contentDiv);
             } else {
-                // Fallback for other types
-                const fallback = document.createElement('div');
-                fallback.innerHTML = `<em>${file.type.toUpperCase()} file available. Double-click to open full view.</em>`;
-                fallback.style.opacity = '0.6';
-                contentDiv.appendChild(fallback);
+                // DEFAULT RENDERING: Single column layout for column view
+
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'content-wrapper';
+                contentDiv.style.color = themeColor;
+
+                // Show title if exists
+                if (titleText) {
+                    const titleEl = document.createElement('h3');
+                    titleEl.className = 'file-title';
+                    titleEl.textContent = titleText;
+                    contentDiv.appendChild(titleEl);
+                }
+
+                // Show main image if url exists
+                if (file.url) {
+                    const img = document.createElement('img');
+                    img.className = 'file-image';
+                    img.src = file.url;
+                    contentDiv.appendChild(img);
+                }
+
+                // Show content (without title)
+                if (contentWithoutTitle) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'content-text';
+                    wrapper.innerHTML = contentWithoutTitle;
+
+                    contentDiv.appendChild(wrapper);
+                }
+
+                // Fallback if neither url nor content
+                if (!file.url && !contentWithoutTitle) {
+                    const fallback = document.createElement('div');
+                    fallback.className = 'fallback-message';
+                    fallback.innerHTML = `<em>File available. Double-click to open.</em>`;
+                    contentDiv.appendChild(fallback);
+                }
+
+                fileContainer.appendChild(contentDiv);
             }
 
             // Click handler to open full file
@@ -2194,10 +2391,6 @@ function reorganizeAsColumns(container, isMainDesktop) {
                 createFloatingPanel(file, itemNum);
             });
 
-            // Single click just selects? Or maybe show "click to expand" hint?
-            // For now, let's leave it as display-only. Content is already visible.
-
-            fileContainer.appendChild(contentDiv);
             filesColumn.appendChild(fileContainer);
         });
     }
@@ -2252,7 +2445,7 @@ function reorganizeAsColumns(container, isMainDesktop) {
         `;
         textWrapper.innerHTML = `
             <span class="folder-number" style = "font-size: 0.6rem; opacity: 0.7;" > ITEM ${itemData.number}</span >
-                <span class="folder-title" style="font-size: 0.75rem; font-weight: 600;">${itemData.title.replace(/<br>/g, ' ')}</span>
+                <span class="folder-title" style="font-size: 0.75rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block;">${itemData.title.replace(/<br>/g, ' ')}</span>
         `;
         itemEl.appendChild(textWrapper);
 
@@ -2405,17 +2598,12 @@ function reorganizeAsGallery(container, isMainDesktop) {
         `;
         }
 
-        // Add all items to thumbnails-use proper folder-item structure for CSS styling
+        // Add all items to thumbnails with uniform sizing
+        const desktopThumbSize = 60; // Fixed uniform size for all thumbnails
         issueItems.forEach((itemData, index) => {
             if (!itemData) return;
 
             const imageUrl = itemData.imageUrl;
-            const baseSize = itemData.size || 100;
-            const aspectRatio = itemData.aspectRatio || 1;
-            // Use same proportions as icons view
-            const scaledSize = baseSize * 0.6;
-            const scaledWidth = scaledSize;
-            const scaledHeight = scaledSize * aspectRatio;
 
             // Use proper folder-item structure so CSS styling is inherited
             const thumbContainer = document.createElement('div');
@@ -2423,8 +2611,8 @@ function reorganizeAsGallery(container, isMainDesktop) {
             thumbContainer.dataset.issue = itemData.number;
             thumbContainer.dataset.number = itemData.number;
             thumbContainer.style.cssText = `
-        width: ${scaledWidth}px;
-        height: ${scaledHeight}px;
+        width: ${desktopThumbSize}px;
+        height: ${desktopThumbSize}px;
         flex-shrink: 0;
         display: flex;
         align-items: center;
@@ -2587,89 +2775,20 @@ function reorganizeAsGallery(container, isMainDesktop) {
     const thumbnails = document.createElement('div');
     thumbnails.className = 'gallery-thumbnails';
 
-    // Add first item to preview (large display like Finder)
-    const previewItem = document.createElement('div');
-    previewItem.className = 'gallery-preview-icon-only folder-item';
-    previewItem.style.cssText = `
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        height: 100%;
-        `;
-
+    // Get first item data for initial display
     const firstItemData = currentIssueItems[0];
-    const firstAspectRatio = firstItemData?.aspectRatio || 1;
 
-    // Make preview large-calculate size to fit container
-    const previewWidth = Math.min(600, window.innerWidth * 0.5);
-    const previewHeight = previewWidth * firstAspectRatio;
-
-    // Use helper function to create icon with proper content type (same as other views)
-    const { icon: previewIcon, contentType: previewContentType } = createItemIcon(
-        firstItemData,
-        currentIssueNumber,
-        previewWidth,
-        previewHeight
-    );
-
-    // Add content type classes to preview item
-    if (previewContentType) {
-        previewItem.classList.add('file-item', previewContentType);
-        previewItem.classList.add(`item-${firstItemData.number}`);
-        previewItem.dataset.contentType = previewContentType;
-    }
-
-    // Override icon styling for preview
-    previewIcon.style.maxWidth = '90%';
-    previewIcon.style.maxHeight = '90%';
-    previewIcon.style.borderRadius = '8px';
-    previewIcon.style.boxShadow = '0 8px 32px rgba(0, 0, 0, 0.4)';
-
-    previewItem.appendChild(previewIcon);
-    preview.appendChild(previewItem);
-
-    // Add info for first item (use existing firstItemData variable)
-    if (firstItemData) {
-        info.innerHTML = `
-            <div class="gallery-info-item" >
-                <div class="gallery-info-title">${firstItemData.title.replace(/<br>/g, ' ')}</div>
-                <div class="gallery-info-value" style="opacity: 0.8">${firstItemData.subtitle}</div>
-            </div >
-            <div class="gallery-info-divider"></div>
-            <div class="gallery-info-item">
-                <div class="gallery-info-label">Item Number</div>
-                <div class="gallery-info-value">${firstItemData.number}</div>
-            </div>
-            <div class="gallery-info-item">
-                <div class="gallery-info-label">Type</div>
-                <div class="gallery-info-value">Magazine Item</div>
-            </div>
-        `;
-    }
-
-    // Add all items to thumbnails with proportional sizing
+    // Add all items to thumbnails with uniform sizing
+    const thumbSize = 60; // Fixed uniform size for all thumbnails
     currentIssueItems.forEach((itemData, index) => {
         if (!itemData) return;
 
-        // Calculate proportional size with aspect ratio-different sizes
-        const baseSize = itemData.size || 100;
-        const aspectRatio = itemData.aspectRatio || 1;
-        let sizeMultiplier = 1.4;
-        // Reduce size by 20% for Issues 3 and 4
-        if (currentIssueNumber === 3 || currentIssueNumber === 4) {
-            sizeMultiplier = 1;
-        }
-        const scaledSize = baseSize * sizeMultiplier; // Significantly larger to compensate for smaller base sizes
-        const scaledWidth = scaledSize;
-        const scaledHeight = scaledSize * aspectRatio;
-
-        // Create thumbnail container
+        // Create thumbnail container with fixed uniform size
         const thumbContainer = document.createElement('div');
         thumbContainer.className = `gallery-thumbnail-item folder-item issue-${currentIssueNumber}-hover`;
         thumbContainer.style.cssText = `
-        width: ${scaledWidth}px;
-        height: ${scaledHeight}px;
+        width: ${thumbSize}px;
+        height: ${thumbSize}px;
         flex-shrink: 0;
         display: flex;
         align-items: center;
@@ -2690,7 +2809,7 @@ function reorganizeAsGallery(container, isMainDesktop) {
         }
 
         // Use helper function to create icon with proper content type (same as other views)
-        const { icon: thumbIcon, contentType } = createItemIcon(itemData, currentIssueNumber, scaledWidth, scaledHeight);
+        const { icon: thumbIcon, contentType } = createItemIcon(itemData, currentIssueNumber, thumbSize, thumbSize);
 
         // Add content type classes (same as issuePane.js)
         if (contentType) {
@@ -2750,12 +2869,31 @@ function reorganizeAsGallery(container, isMainDesktop) {
     // Move any existing open file panels into the gallery panels area
     moveFilePanelsToGalleryArea();
 
+    // Show first item's files in preview area (instead of showing background image)
+    if (firstItemData) {
+        const firstKey = `${currentIssueNumber}-${firstItemData.number}`;
+        const firstFiles = itemFiles[firstKey] || [];
+        showFilesInGalleryPreview(preview, info, firstFiles, firstItemData, currentIssueNumber);
+
+        // Mark first thumbnail as selected
+        const firstThumb = thumbnails.querySelector('.gallery-thumbnail-item');
+        if (firstThumb) {
+            firstThumb.classList.add('selected');
+        }
+    }
+
     console.log('Gallery reorganization complete');
 }
 
 // Show item files in the gallery preview area with swipe carousel navigation
 function showFilesInGalleryPreview(preview, info, files, itemData, issueNumber) {
-    // Clear preview
+    // Clear preview and cleanup previous listeners
+    if (preview._cleanupKeyboard) {
+        preview._cleanupKeyboard();
+    }
+    if (preview._cleanupScroll) {
+        preview._cleanupScroll();
+    }
     preview.innerHTML = '';
 
     // Get theme colors
@@ -2779,243 +2917,202 @@ function showFilesInGalleryPreview(preview, info, files, itemData, issueNumber) 
         `;
         preview.appendChild(noFilesContainer);
 
-        // Update info
-        updateGalleryInfo(info, itemData, 0, 0, themeColor);
+        // Update info with no navigation
+        updateGalleryInfoWithNav(info, itemData, 0, 0, themeColor, null, null, null);
         return;
     }
 
     // Track current file index
     let currentFileIndex = 0;
 
-    // Carousel layout constants
-    const itemWidthPercent = 70; // Center panel takes 70%, leaving 15% peek on each side
-
-    // Create carousel container
-    const carousel = document.createElement('div');
-    carousel.className = 'gallery-carousel';
-
-    // Create track that holds all items
-    const track = document.createElement('div');
-    track.className = 'gallery-carousel-track';
-
-    // Create all file panels upfront
-    const carouselItems = [];
+    // Create all file panels in a continuous scroll
+    const panelElements = [];
     files.forEach((file, index) => {
-        const item = document.createElement('div');
-        item.className = 'gallery-carousel-item' + (index === 0 ? ' active' : '');
-        item.dataset.index = index;
+        const panelContainer = document.createElement('div');
+        panelContainer.className = 'gallery-panel-container';
+        panelContainer.dataset.index = index;
 
         // Create panel display for the file
         const panelDisplay = document.createElement('div');
         const isLetterprint = file.panelType && file.panelType.includes('letterprint');
-        panelDisplay.className = 'gallery-panel-display' + (isLetterprint ? ' gallery-letterprint-panel' : '');
+        const isSmallPanel = file.size === 'small';
+        panelDisplay.className = 'gallery-panel-display' + (isLetterprint ? ' gallery-letterprint-panel' : '') + (isSmallPanel ? ' small-panel' : '');
 
         // Panel body
         const panelBody = document.createElement('div');
         panelBody.className = 'panel-body';
 
         // Render content based on file type
-        if (file.type === 'image' && file.url) {
-            const img = document.createElement('img');
-            img.src = file.url;
-            img.alt = file.name || 'Image';
-            img.style.cssText = `
-                max-width: 100%;
-                max-height: 350px;
-                display: block;
-                margin: 0 auto;
+        // Handle special types first (audio, video), then default rendering
+        if (file.type === 'audio') {
+            const audioContainer = document.createElement('div');
+            audioContainer.className = 'media-wrapper';
+            audioContainer.innerHTML = `
+                <audio controls>
+                    <source src="${file.url || ''}" type="audio/mpeg">
+                </audio>
             `;
-            img.draggable = false;
-            panelBody.appendChild(img);
-        } else if (file.content) {
-            const textDiv = document.createElement('div');
-            textDiv.innerHTML = file.content;
-            textDiv.style.cssText = `
-                font-size: 14px;
-                line-height: 1.6;
-                color: #333;
+            panelBody.appendChild(audioContainer);
+            if (file.content) {
+                const textDiv = document.createElement('div');
+                textDiv.className = 'content-text media-description';
+                textDiv.innerHTML = file.content;
+                panelBody.appendChild(textDiv);
+            }
+        } else if (file.type === 'video') {
+            const videoContainer = document.createElement('div');
+            videoContainer.className = 'media-wrapper';
+            videoContainer.innerHTML = `
+                <video controls>
+                    <source src="${file.url || ''}" type="video/mp4">
+                </video>
             `;
-            panelBody.appendChild(textDiv);
-        } else if (file.url) {
-            const link = document.createElement('a');
-            link.href = file.url;
-            link.textContent = `View ${file.name || 'file'}`;
-            link.target = '_blank';
-            link.style.cssText = `
-                color: ${themeColor};
-                text-decoration: none;
-                font-size: 14px;
-            `;
-            panelBody.appendChild(link);
+            panelBody.appendChild(videoContainer);
+            if (file.content) {
+                const textDiv = document.createElement('div');
+                textDiv.className = 'content-text media-description';
+                textDiv.innerHTML = file.content;
+                panelBody.appendChild(textDiv);
+            }
+        } else {
+            // DEFAULT RENDERING: Similar typography to column view but single column layout
+
+            // Show main image if url exists
+            if (file.url) {
+                const img = document.createElement('img');
+                img.className = 'gallery-main-image';
+                img.src = file.url;
+                img.alt = file.name || 'Image';
+                img.draggable = false;
+                panelBody.appendChild(img);
+            }
+
+            // Show content with same typography as column view
+            if (file.content) {
+                const textDiv = document.createElement('div');
+                textDiv.className = 'content-text';
+                textDiv.innerHTML = file.content;
+
+                panelBody.appendChild(textDiv);
+            }
+
+            // Fallback if neither url nor content
+            if (!file.url && !file.content) {
+                const fallback = document.createElement('div');
+                fallback.className = 'fallback-message';
+                fallback.innerHTML = `<em>File available. Double-click to open.</em>`;
+                panelBody.appendChild(fallback);
+            }
         }
 
         panelDisplay.appendChild(panelBody);
-        item.appendChild(panelDisplay);
-        track.appendChild(item);
-        carouselItems.push(item);
+        panelContainer.appendChild(panelDisplay);
+        preview.appendChild(panelContainer);
+        panelElements.push(panelContainer);
     });
 
-    // Create dot indicators
-    const dotsContainer = document.createElement('div');
-    dotsContainer.className = 'gallery-dots' + (files.length <= 1 ? ' single-file' : '');
-
-    const dots = [];
-    files.forEach((_, index) => {
-        const dot = document.createElement('button');
-        dot.className = 'gallery-dot' + (index === 0 ? ' active' : '');
-        dot.style.setProperty('--theme-primary', themeColor);
-        dot.onclick = () => goToSlide(index);
-        dotsContainer.appendChild(dot);
-        dots.push(dot);
-    });
-
-    // Function to update track position
-    function updateTrackPosition(offset = 0) {
-        const containerWidth = carousel.offsetWidth;
-        const itemWidth = containerWidth * (itemWidthPercent / 100);
-        const centerOffset = (containerWidth - itemWidth) / 2;
-        const translateX = -currentFileIndex * itemWidth + centerOffset + offset;
-        track.style.transform = `translateX(${translateX}px)`;
-    }
-
-    // Function to go to specific slide
-    function goToSlide(index) {
-        // Update active states
-        carouselItems[currentFileIndex].classList.remove('active');
-        dots[currentFileIndex].classList.remove('active');
-
+    // Function to scroll to a specific panel
+    function scrollToPanel(index) {
+        if (index < 0 || index >= files.length) return;
         currentFileIndex = index;
+        panelElements[index].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        updateInfoPanel();
+    }
 
-        carouselItems[currentFileIndex].classList.add('active');
-        dots[currentFileIndex].classList.add('active');
-
-        updateTrackPosition();
-
-        // Update info panel
+    // Function to update the info panel
+    function updateInfoPanel() {
         const file = files[currentFileIndex];
-        updateGalleryInfo(info, itemData, currentFileIndex + 1, files.length, themeColor, file.name);
+        updateGalleryInfoWithNav(info, itemData, currentFileIndex + 1, files.length, themeColor, file.name, goToPrev, goToNext);
     }
 
-    // Swipe/drag handling
-    let isDragging = false;
-    let startX = 0;
-    let currentOffset = 0;
-    const dragThreshold = 50; // Minimum drag to change slide
-
-    function onDragStart(e) {
-        if (files.length <= 1) return;
-        isDragging = true;
-        startX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
-        track.classList.add('dragging');
-    }
-
-    function onDragMove(e) {
-        if (!isDragging) return;
-        e.preventDefault();
-        const currentX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
-        currentOffset = currentX - startX;
-        updateTrackPosition(currentOffset);
-    }
-
-    function onDragEnd() {
-        if (!isDragging) return;
-        isDragging = false;
-        track.classList.remove('dragging');
-
-        // Determine if we should change slide
-        if (Math.abs(currentOffset) > dragThreshold) {
-            if (currentOffset > 0 && currentFileIndex > 0) {
-                // Swiped right - go to previous
-                goToSlide(currentFileIndex - 1);
-            } else if (currentOffset < 0 && currentFileIndex < files.length - 1) {
-                // Swiped left - go to next
-                goToSlide(currentFileIndex + 1);
-            } else {
-                // At boundary, snap back
-                updateTrackPosition();
-            }
-        } else {
-            // Not enough drag, snap back
-            updateTrackPosition();
+    // Navigation functions
+    function goToPrev() {
+        if (currentFileIndex > 0) {
+            scrollToPanel(currentFileIndex - 1);
         }
-
-        currentOffset = 0;
     }
 
-    // Mouse events
-    track.addEventListener('mousedown', onDragStart);
-    document.addEventListener('mousemove', onDragMove);
-    document.addEventListener('mouseup', onDragEnd);
-
-    // Touch events
-    track.addEventListener('touchstart', onDragStart, { passive: true });
-    track.addEventListener('touchmove', onDragMove, { passive: false });
-    track.addEventListener('touchend', onDragEnd);
-
-    // Trackpad/wheel scroll support (two-finger swipe on Mac)
-    let isScrolling = false;
-
-    carousel.addEventListener('wheel', (e) => {
-        if (files.length <= 1 || isScrolling) return;
-        e.preventDefault();
-
-        // Use deltaX for horizontal scroll, fallback to deltaY
-        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-
-        if (Math.abs(delta) > 20) {
-            isScrolling = true;
-            if (delta > 0 && currentFileIndex < files.length - 1) {
-                goToSlide(currentFileIndex + 1);
-            } else if (delta < 0 && currentFileIndex > 0) {
-                goToSlide(currentFileIndex - 1);
-            }
-            // Brief cooldown to prevent skipping slides
-            setTimeout(() => { isScrolling = false; }, 250);
+    function goToNext() {
+        if (currentFileIndex < files.length - 1) {
+            scrollToPanel(currentFileIndex + 1);
         }
-    }, { passive: false });
+    }
 
-    // Click on side items to navigate
-    carouselItems.forEach((item, index) => {
-        item.addEventListener('click', () => {
-            if (index !== currentFileIndex && !isDragging) {
-                goToSlide(index);
+    // Scroll detection to update current panel indicator
+    function handleScroll() {
+        const previewRect = preview.getBoundingClientRect();
+        const previewTop = previewRect.top;
+
+        // Find which panel is most visible
+        let closestIndex = 0;
+        let closestDistance = Infinity;
+
+        panelElements.forEach((panel, index) => {
+            const panelRect = panel.getBoundingClientRect();
+            const panelTop = panelRect.top - previewTop;
+            const distance = Math.abs(panelTop);
+
+            if (distance < closestDistance) {
+                closestDistance = distance;
+                closestIndex = index;
             }
         });
-    });
 
-    // Assemble carousel
-    carousel.appendChild(track);
-    carousel.appendChild(dotsContainer);
-    preview.appendChild(carousel);
+        if (closestIndex !== currentFileIndex) {
+            currentFileIndex = closestIndex;
+            updateInfoPanel();
+        }
+    }
 
-    // Initial position after DOM is ready
-    requestAnimationFrame(() => {
-        updateTrackPosition();
-    });
-
-    // Update info panel for first file
-    updateGalleryInfo(info, itemData, 1, files.length, themeColor, files[0].name);
-
-    // Cleanup function for event listeners when preview is replaced
-    preview._cleanupCarousel = () => {
-        document.removeEventListener('mousemove', onDragMove);
-        document.removeEventListener('mouseup', onDragEnd);
+    preview.addEventListener('scroll', handleScroll);
+    preview._cleanupScroll = () => {
+        preview.removeEventListener('scroll', handleScroll);
     };
+
+    // Keyboard navigation
+    function handleKeyNav(e) {
+        // Only respond if gallery view is active
+        const galleryPreview = document.querySelector('.gallery-preview');
+        if (!galleryPreview) return;
+
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            goToPrev();
+        } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            e.preventDefault();
+            goToNext();
+        }
+    }
+
+    document.addEventListener('keydown', handleKeyNav);
+    preview._cleanupKeyboard = () => {
+        document.removeEventListener('keydown', handleKeyNav);
+    };
+
+    // Update info panel for first file (with navigation)
+    updateInfoPanel();
 }
 
-// Update gallery info panel for file display
-function updateGalleryInfo(info, itemData, currentFile, totalFiles, themeColor, fileName) {
-    const fileInfo = totalFiles > 0 ? `
-        <div class="gallery-info-divider"></div>
+// Update gallery info panel with navigation arrows
+function updateGalleryInfoWithNav(info, itemData, currentFile, totalFiles, themeColor, fileName, onPrev, onNext) {
+    const hasMultipleFiles = totalFiles > 1;
+
+    // Navigation row with arrows and counter
+    const navRow = hasMultipleFiles ? `
+        <div class="gallery-info-item">
+            <div class="gallery-info-label">FILE</div>
+            <div class="gallery-file-nav">
+                <button class="gallery-info-nav-btn" id="gallery-prev-btn" title="Previous (Arrow keys)">←</button>
+                <span class="gallery-file-counter">${currentFile} / ${totalFiles}</span>
+                <button class="gallery-info-nav-btn" id="gallery-next-btn" title="Next (Arrow keys)">→</button>
+            </div>
+        </div>
+    ` : (totalFiles > 0 ? `
         <div class="gallery-info-item">
             <div class="gallery-info-label">FILE</div>
             <div class="gallery-info-value">${fileName || `File ${currentFile}`}</div>
         </div>
-        <div class="gallery-info-item">
-            <div class="gallery-info-label">TOTAL FILES</div>
-            <div class="gallery-info-value">${totalFiles}</div>
-        </div>
-    ` : '';
+    ` : '');
 
     info.innerHTML = `
         <div class="gallery-info-item">
@@ -3027,8 +3124,23 @@ function updateGalleryInfo(info, itemData, currentFile, totalFiles, themeColor, 
             <div class="gallery-info-label">ITEM NUMBER</div>
             <div class="gallery-info-value">${itemData.number}</div>
         </div>
-        ${fileInfo}
+        ${navRow ? '<div class="gallery-info-divider"></div>' + navRow : ''}
     `;
+
+    // Attach event listeners to nav buttons
+    if (hasMultipleFiles && onPrev && onNext) {
+        const prevBtn = info.querySelector('#gallery-prev-btn');
+        const nextBtn = info.querySelector('#gallery-next-btn');
+
+        if (prevBtn) {
+            prevBtn.onclick = onPrev;
+            prevBtn.disabled = currentFile === 1;
+        }
+        if (nextBtn) {
+            nextBtn.onclick = onNext;
+            nextBtn.disabled = currentFile === totalFiles;
+        }
+    }
 }
 
 // Move file panels to gallery area when in gallery view (legacy - keeping for backwards compat)
