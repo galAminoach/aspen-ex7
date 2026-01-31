@@ -58,10 +58,17 @@ body.issue-1-active .folder-icon,
     overflow: hidden;
 }
 
-/* Zoom effect only on Item 1 */
+/* Issue 1 desktop icon - image contained within inner square */
+.desktop .folder-item[data-issue="1"] .folder-icon {
+    background-size: 75% 75% !important;
+    background-repeat: no-repeat !important;
+}
+
+/* Item 1 inside Issue 1 - image contained within inner square */
 body.issue-1-active .folder-item[data-number="1"] .folder-icon,
 .issue-1-view .folder-item[data-number="1"] .folder-icon {
-    background-size: 155% 155% !important;
+    background-size: 75% 75% !important;
+    background-repeat: no-repeat !important;
 }
 
 /* iPhone-style glossy glass overlay */
@@ -245,6 +252,22 @@ body.issue-1-active .folder-item:nth-child(3n) {
     100% { background-position: 200% 0; }
 }
 
+/* Collision effect - mechanical flash */
+.screensaver-issue-1 .screensaver-folder.colliding {
+    animation: screen1CollisionFlash 0.2s steps(2) !important;
+}
+
+@keyframes screen1CollisionFlash {
+    0%, 100% {
+        filter: invert(0) brightness(1);
+        transform: scale(1);
+    }
+    50% {
+        filter: invert(1) brightness(2) contrast(2);
+        transform: scale(1.05);
+    }
+}
+
 /* === LIST & COLUMNS MODE === */
 /* Folder-item styles are now unified in view_modes.css */
 /* Issue-specific theming for hover/selected states only */
@@ -290,5 +313,61 @@ body.issue-1-active .view-mode-container .view-icon-btn.active {
     box-shadow: 0 0 15px rgba(255, 255, 255, 0.5) !important;
 }
 
+/* === ISSUE 1 IMAGE EFFECT: High Contrast B&W === */
+/* Bold, sharp, high contrast black & white - brutalist aesthetic */
+body.issue-1-active img {
+    filter: grayscale(100%) contrast(1.4) brightness(1.1) !important;
+}
+
+/* Apply effect to folder icons (more extreme) */
+body.issue-1-active .folder-item .folder-icon {
+    filter: grayscale(100%) contrast(1.5) brightness(1.15) !important;
+}
+
+/* === ISSUE 1 LETTERPRINT - More subtle margin line === */
+body.issue-1-active .file-panel.letterprint-panel > .panel-content {
+    background:
+        /* Subtle gray margin line instead of red */
+        linear-gradient(
+            to right,
+            transparent 28px,
+            rgba(100, 100, 100, 0.25) 28px,
+            rgba(100, 100, 100, 0.25) 30px,
+            transparent 30px
+        ),
+        /* Paper grain texture */
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0,0,0,0.01) 2px,
+            rgba(0,0,0,0.01) 4px
+        ),
+        /* Slight cream paper color */
+        linear-gradient(180deg, #FFFEF5 0%, #FFF9E6 100%) !important;
+}
+
+/* Issue 1 letterprint in columns mode - subtle gray margin */
+body.issue-1-active .pane-folders-container.mode-columns .file-content-preview:has(.letterprint-panel) {
+    background:
+        /* Subtle gray margin line */
+        linear-gradient(
+            to right,
+            transparent 28px,
+            rgba(100, 100, 100, 0.25) 28px,
+            rgba(100, 100, 100, 0.25) 30px,
+            transparent 30px
+        ),
+        /* Paper grain texture */
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0,0,0,0.01) 2px,
+            rgba(0,0,0,0.01) 4px
+        ),
+        /* Slight cream paper color */
+        linear-gradient(180deg, #FFFEF5 0%, #FFF9E6 100%) !important;
+}
 
 

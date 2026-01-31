@@ -469,3 +469,61 @@ body:not([class*="issue-"]) .screensaver-folder.trail {
     opacity: 0.5;
     filter: blur(3px);
 }
+
+/* ========================================
+   DESKTOP FOLDER ICONS - Issue-Specific Image Effects
+   Each issue folder on desktop gets the same filter effect
+   as images inside that issue
+   ======================================== */
+
+/* Issue 1: High Contrast B&W - Brutalist aesthetic */
+.desktop .folder-item[data-issue="1"] .folder-icon {
+    filter: grayscale(100%) contrast(1.4) brightness(1.1) !important;
+}
+
+/* Issue 2: Soft Sepia Paper - Archival warmth */
+.desktop .folder-item[data-issue="2"] .folder-icon {
+    filter: sepia(0.2) contrast(0.95) brightness(1.02) saturate(0.8) !important;
+}
+
+/* Issue 3: Pop Art - Saturated colors, high contrast */
+.desktop .folder-item[data-issue="3"] .folder-icon {
+    filter: contrast(1.25) saturate(1.5) brightness(1.05) !important;
+}
+
+/* Issue 4: CRT/Terminal - Green tint */
+.desktop .folder-item[data-issue="4"] .folder-icon {
+    filter: contrast(1.15) brightness(1.1) saturate(0.7) sepia(0.15) hue-rotate(70deg) !important;
+}
+
+/* Issue 5: Clean Grayscale - Minimalist */
+.desktop .folder-item[data-issue="5"] .folder-icon {
+    filter: grayscale(1) contrast(1.05) brightness(1.02) !important;
+}
+
+/* Issue 6: Vintage Film - Theatrical, archival */
+.desktop .folder-item[data-issue="6"] .folder-icon {
+    filter: contrast(1.1) brightness(0.98) saturate(0.7) sepia(0.15) !important;
+}
+
+/* Issue 7: Mod Color Boost - British mod, vibrant */
+.desktop .folder-item[data-issue="7"] .folder-icon {
+    filter: contrast(1.1) saturate(1.3) brightness(1.03) hue-rotate(-5deg) !important;
+}
+
+/* Issue 8: Xerox / High Contrast B&W - Photocopy aesthetic */
+.desktop .folder-item[data-issue="8"] .folder-icon {
+    filter: grayscale(1) contrast(1.5) brightness(1.1) !important;
+}
+
+/* Issue 9: Psychedelic - Subtle warmth, no pink border */
+.desktop .folder-item[data-issue="9"] .folder-icon {
+    filter: contrast(1.05) saturate(1.2) brightness(1.05) !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Issue 10: Ink Wash / Sumi-e - Japanese ink painting */
+.desktop .folder-item[data-issue="10"] .folder-icon {
+    filter: saturate(0.5) contrast(0.95) brightness(1.05) sepia(0.1) !important;
+}

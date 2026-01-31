@@ -259,6 +259,39 @@ body.issue-4-active .folder-item:nth-child(4n) {
     91% { margin: -5px -8px 0 0; }
 }
 
+/* Collision effect - digital screen tear with chromatic aberration */
+.screensaver-issue-4 .screensaver-folder.colliding {
+    animation: screen4ScreenTear 0.3s steps(4) !important;
+}
+
+@keyframes screen4ScreenTear {
+    0% {
+        transform: translate(0, 0);
+        filter: none;
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+    25% {
+        transform: translate(-10px, 0);
+        filter: drop-shadow(6px 0 0 #00FF41) drop-shadow(-6px 0 0 #FF0000);
+        clip-path: polygon(0 0, 100% 0, 100% 40%, 0 40%);
+    }
+    50% {
+        transform: translate(8px, 0);
+        filter: drop-shadow(-8px 0 0 #0047AB) drop-shadow(8px 0 0 #FFED00);
+        clip-path: polygon(0 30%, 100% 30%, 100% 70%, 0 70%);
+    }
+    75% {
+        transform: translate(-4px, 0);
+        filter: drop-shadow(4px 0 0 #00FF41);
+        clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+    }
+    100% {
+        transform: translate(0, 0);
+        filter: none;
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+}
+
 /* === LIST & COLUMNS MODE === */
 /* Folder-item styles are now unified in view_modes.css */
 /* Issue-specific theming for hover/selected states only */
@@ -323,11 +356,23 @@ body.issue-4-active .view-mode-container .view-icon-btn.active svg {
 
 /* === ITEM 5 - CIRCULAR VINYL RECORD ICON === */
 /* The Electronics of Music - circular vinyl record style, no grey background */
-body.issue-4-active .folder-item[data-number="5"] .folder-icon {
+body.issue-4-active .folder-item[data-number="6"] .folder-icon {
     border-radius: 50% !important;
     clip-path: circle(50%) !important;
     background-color: transparent !important;
     background-size: cover !important;
     background-position: center !important;
 }
+
+/* === ISSUE 4 IMAGE EFFECT: CRT/Terminal === */
+/* Terminal/monitor aesthetic - green tint, slight glow */
+body.issue-4-active img {
+    filter: contrast(1.15) brightness(1.1) saturate(0.7) sepia(0.15) hue-rotate(70deg) !important;
+}
+
+/* Apply effect to folder icons (more extreme) */
+body.issue-4-active .folder-item .folder-icon {
+    filter: contrast(1.25) brightness(1.15) saturate(0.6) sepia(0.2) hue-rotate(80deg) !important;
+}
+
 

@@ -49,6 +49,12 @@
     margin-bottom: 0;
 }
 
+.panel-text p.note {
+    font-size: 0.9em;
+    opacity: 0.7;
+    margin-top: 1em;
+}
+
 .panel-text h1 {
     font-family: 'EB Garamond', Georgia, serif;
     color: #1a1a1a !important;
@@ -80,15 +86,46 @@
     font-style: italic;
 }
 
+/* === ARTIST QUOTE === */
+/* Used for artist statements in image panels (Powers Collection, etc.) */
+.panel-text .artist-quote {
+    font-size: 0.9em;
+    font-style: italic;
+    line-height: 1.55;
+    margin-bottom: 0;
+}
+
+.panel-text .artist-quote p {
+    margin-bottom: 0.8em;
+}
+
+.panel-text .artist-quote p:last-child {
+    margin-bottom: 0;
+}
+
+/* === CURATOR NOTE === */
+/* Commentary section after the quote */
+.panel-text .curator-note {
+    font-size: 1em;
+    line-height: 1.5;
+}
+
+.panel-text .curator-note p {
+    margin-bottom: 1em;
+}
+
+.panel-text .curator-note p:last-child {
+    margin-bottom: 0;
+}
+
 /* === BYLINE === */
-.byline {
+/* .byline {
     font-size: 0.75rem;
     font-weight: 400;
     text-align: right;
-    margin-top: 20px;
-    margin-bottom: 12px;
+    margin-top: 10px;
     font-style: italic;
-}
+} */
 
 /* ========================================
    ABOUT PANEL - Larger, bolder styling for About documents

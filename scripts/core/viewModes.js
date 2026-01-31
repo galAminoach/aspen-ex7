@@ -368,7 +368,12 @@ function updateViewIcon(mode) {
 }
 
 // Helper function to detect content type from item files (same logic as issuePane.js)
-function getItemContentType(issueNum, itemNum) {
+function getItemContentType(issueNum, itemNum, itemData) {
+    // Check for explicit iconType in item definition first
+    if (itemData && itemData.iconType) {
+        return itemData.iconType;
+    }
+
     const itemKey = `${issueNum}-${itemNum}`;
     const files = itemFiles[itemKey];
     let contentType = null;
@@ -397,7 +402,7 @@ function createItemIcon(itemData, issueNum, scaledWidth, scaledHeight) {
     const icon = document.createElement('div');
     icon.className = 'folder-icon';
 
-    const contentType = getItemContentType(issueNum, itemData.number);
+    const contentType = getItemContentType(issueNum, itemData.number, itemData);
 
     if (contentType) {
         // Create file-icon-wrapper for CSS-based icons (same as issuePane.js)
@@ -1154,8 +1159,8 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
                 }
             }
 
-            // Handle special types (audio, video, letterprint, small-text, etc.) - no 3-column layout
-            const nonDefaultPanelTypes = ['letterprint', 'audio-panel', 'small-text'];
+            // Handle special types (audio, video, letterprint, small-text, long-form, etc.) - no 3-column layout
+            const nonDefaultPanelTypes = ['letterprint', 'audio-panel', 'small-text', 'long-form-panel'];
             const hasNonDefaultPanel = firstFile.panelType && nonDefaultPanelTypes.some(pt => firstFile.panelType.includes(pt));
             // Also check for small text panels by size or content class
             const isSmallTextPanel = firstFile.size === 'small' || (firstFile.content && firstFile.content.includes('panel-text small'));
@@ -1453,8 +1458,22 @@ function openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileList
         // Centered single-column layout for non-default content (letterprint, small-text, etc.)
         const contentDiv = document.createElement('div');
         contentDiv.className = 'panel-content centered-content';
-        contentDiv.innerHTML = file.content || '';
         contentDiv.style.color = themeColor;
+
+        // If file has a URL (image), show it first
+        if (file.url && file.type === 'image') {
+            const img = document.createElement('img');
+            img.src = file.url;
+            img.alt = file.name || 'Image';
+            contentDiv.appendChild(img);
+        }
+
+        // Then add text content
+        if (file.content) {
+            const textWrapper = document.createElement('div');
+            textWrapper.innerHTML = file.content;
+            contentDiv.appendChild(textWrapper);
+        }
 
         // For letterprint panels, find and append the associated image
         if (file.panelType === 'letterprint-panel') {

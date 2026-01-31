@@ -497,11 +497,11 @@ const issueThemes = {
         // Visual Identity
         primaryColor: '#1A1A1A',
         secondaryColor: '#CC3333',
-        accentColor: '#4A5568',
+        accentColor: '#e80000',
         backgroundColor: '#E8DCC8',
         statusBarBg: 'rgba(232, 220, 200, 0.95)',
         hoverGlow: 'rgba(204, 51, 51, 0.5)',
-        selectedGlow: 'rgba(74, 85, 104, 0.6)',
+        selectedGlow: 'rgba(177, 29, 0, 0.6)',
         particleColors: ['rgba(26, 26, 26, 0.08)', 'rgba(204, 51, 51, 0.12)', 'rgba(74, 85, 104, 0.08)'],
         // Behavioral Identity
         animationSpeed: 'zen',
@@ -522,10 +522,10 @@ function getPanelColorsForIssue(issueNumber) {
             bg: '#1a1a1a',
             shadow: 'rgba(255, 255, 255, 0.6)'
         },
-        2: { // White Box - Dark text on white/cream
+        2: { // White Box - Dark text on white/cream, warm gray tones
             border: 'rgba(51, 51, 51, 0.95)',
-            glow1: 'rgba(100, 100, 255, 0.7)',
-            glow2: 'rgba(224, 224, 255, 0.5)',
+            glow1: 'rgba(51, 51, 51, 0.3)',
+            glow2: 'rgba(100, 100, 100, 0.2)',
             bg: '#f5f5f5',
             shadow: 'rgba(51, 51, 51, 0.4)'
         },

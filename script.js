@@ -272,7 +272,7 @@ function applySavedIssuePositions(issueNumber) {
 const issueContents = {
     1: [
         // GROUNDBREAKERS - Clean iPhone-like grid: uniform sizes, neat arrangement
-        { number: 1, title: 'Box', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo1.gif', size: 100, aspectRatio: 1.0 },
+        { number: 1, title: 'Box', imageUrl: 'images/desktop/issue1.gif', size: 100, aspectRatio: 1.0 },
         { number: 2, title: 'Jazz: A Cool Duel', imageUrl: 'https://www.ubu.com/aspen/aspen1/images/jazz1.jpg', size: 100, aspectRatio: 1.0 },
         { number: 3, title: 'Two Sides of Jazz', imageUrl: 'https://ubu.com/aspen/aspen1/images/index1illo3.gif', size: 100, aspectRatio: 1.0 },
         { number: 4, title: 'Ski-Roaming,<br>Lift-Shunning', imageUrl: 'https://www.ubu.com/aspen/aspen1/images/skiRoaming3.jpg', size: 100, aspectRatio: 1.0 },
@@ -328,8 +328,8 @@ const issueContents = {
         { number: 5, title: 'Burroughs/Robbe-<br>Grillet Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 65, aspectRatio: 0.9 },
         { number: 6, title: 'Feldman/Cage<br>Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 65, aspectRatio: 1.2 },
         { number: 7, title: 'Maze Model Parts', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo7.jpg', size: 70, aspectRatio: 1.0 },
-        { number: 8, title: 'Merce Cunningham<br>Recording', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo8.gif', size: 60, aspectRatio: 0.85 },
-        { number: 9, title: 'Duchamp and<br>Huelsenbeck Recording', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo9.gif', size: 65, aspectRatio: 1.15 },
+        { number: 8, title: 'Merce Cunningham<br>Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 60, aspectRatio: 0.85 },
+        { number: 9, title: 'Duchamp and<br>Huelsenbeck Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 65, aspectRatio: 1.15 },
         { number: 10, title: 'The Russian Desert', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo1.gif', size: 60, aspectRatio: 0.95 },
         { number: 11, title: 'Visual/Conceptual<br>Works', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo2.gif', size: 70, aspectRatio: 1.1 },
         { number: 12, title: 'Musical Scores', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo3.gif', size: 55, aspectRatio: 1.3 },
@@ -341,17 +341,17 @@ const issueContents = {
     6: [
         // PERFORMANCE ART - Energetic, dynamic: varied sizes reflecting performance energy
         { number: 1, title: 'Envelope', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 130, aspectRatio: 0.75 },
-        { number: 2, title: 'Peace Object', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 85, aspectRatio: 1.0 },
-        { number: 3, title: 'Sky/Change', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 145, aspectRatio: 1.2 },
-        { number: 4, title: 'No', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 75, aspectRatio: 0.9 },
+        { number: 2, title: 'Peace Object', imageUrl: 'https://ubu.com/aspen/aspen6A/images/peace1.gif', size: 85, aspectRatio: 1.0 },
+        { number: 3, title: 'Sky/Change', imageUrl: 'https://ubu.com/aspen/aspen6A/images/sky.jpg', size: 145, aspectRatio: 1.2 },
+        { number: 4, title: 'No', imageUrl: 'https://ubu.com/aspen/aspen6A/images/no.gif', size: 75, aspectRatio: 0.9 },
         { number: 5, title: 'Push and Pull:<br>A Furniture Comedy', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 165, aspectRatio: 1.1 },
         { number: 6, title: 'Program Notes<br>for "Soft Transformations"', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 155, aspectRatio: 0.85 },
-        { number: 7, title: 'The Diagram of<br>Projection', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 90, aspectRatio: 1.0 },
-        { number: 8, title: 'Summer in<br>Easthampton Letter', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 100, aspectRatio: 1.15 },
-        { number: 9, title: 'Viking Dada', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 140, aspectRatio: 0.95 },
-        { number: 10, title: 'Divisions and Rubble', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 120, aspectRatio: 1.2 },
-        { number: 11, title: 'Heavy Yoga', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 95, aspectRatio: 0.85 },
-        { number: 12, title: 'Destruction Theater<br>Manifesto', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 170, aspectRatio: 1.0 },
+        { number: 7, title: 'The Diagram of<br>Projection', imageUrl: 'https://ubu.com/aspen/aspen6A/images/calligraphy.gif', size: 90, aspectRatio: 1.0 },
+        { number: 8, title: 'Summer in<br>Easthampton Letter', imageUrl: 'https://ubu.com/aspen/aspen6A/images/easthamptonStamps.gif', size: 100, aspectRatio: 1.15 },
+        { number: 9, title: 'Viking Dada', imageUrl: 'https://ubu.com/aspen/aspen6A/images/vikingDada1.gif', size: 140, aspectRatio: 0.95 },
+        { number: 10, title: 'Divisions and Rubble', imageUrl: 'https://ubu.com/aspen/aspen6A/images/divisions1.gif', size: 120, aspectRatio: 1.2 },
+        { number: 11, title: 'Heavy Yoga', imageUrl: 'https://ubu.com/aspen/aspen6A/images/heavyYoga_01.gif', size: 95, aspectRatio: 0.85 },
+        { number: 12, title: 'Destruction Theater<br>Manifesto', imageUrl: 'https://ubu.com/aspen/aspen6A/images/destruction1.gif', size: 170, aspectRatio: 1.0 },
         { number: 13, title: 'Labyrinths and<br>Psychological Stress', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 110, aspectRatio: 1.1 },
         { number: 14, title: 'Deteriorations', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 80, aspectRatio: 0.9 },
         { number: 15, title: 'Some Notes', imageUrl: 'https://ubu.com/aspen/aspen6A/images/index6Aillo1.gif', size: 105, aspectRatio: 1.25 }
@@ -359,66 +359,67 @@ const issueContents = {
     7: [
         // BRITISH - Elegant, refined: medium sizes with subtle variation, sophisticated
         { number: 1, title: 'Box', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif', size: 110, aspectRatio: 1.3 },
-        { number: 2, title: 'British Knickers', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo2.gif', size: 100, aspectRatio: 0.95 },
+        { number: 2, title: 'British Knickers', imageUrl: 'https://ubu.com/aspen/aspen6A/images/peace2.gif', size: 100, aspectRatio: 1.3 },
         { number: 3, title: 'Order Form', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo3.gif', size: 85, aspectRatio: 1.0 },
-        { number: 4, title: 'The Gay Atomic<br>Coloring Book', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo4.gif', size: 130, aspectRatio: 1.2 },
-        { number: 5, title: 'Five Essays and<br>One Fiction', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif', size: 115, aspectRatio: 0.9 },
-        { number: 6, title: 'Souvenirs 1', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo2.gif', size: 105, aspectRatio: 1.1 },
-        { number: 7, title: 'Souvenirs 2', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo3.gif', size: 95, aspectRatio: 1.15 },
-        { number: 8, title: 'The Lennon<br>Diary 1969', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo4.gif', size: 140, aspectRatio: 1.0 },
-        { number: 9, title: 'Lyrics Folder', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif', size: 90, aspectRatio: 0.85 },
+        { number: 4, title: 'The Gay Atomic<br>Coloring Book', imageUrl: 'https://ubu.com/aspen/aspen7/images/gayAtomic1.gif', size: 130, aspectRatio: 1.2 },
+        { number: 5, title: 'Five Essays and<br>One Fiction', iconType: 'essays', size: 115, aspectRatio: 0.9 },
+        { number: 6, title: 'Souvenirs 1', imageUrl: 'https://ubu.com/aspen/aspen7/images/souv1postcard.jpg', size: 105, aspectRatio: 1.1 },
+        { number: 7, title: 'Souvenirs 2', imageUrl: 'https://ubu.com/aspen/aspen7/images/souv2woman.jpg', size: 95, aspectRatio: 1.15 },
+        { number: 8, title: 'The Lennon<br>Diary 1969', imageUrl: 'https://ubu.com/aspen/aspen7/images/diary/diary1.gif', size: 140, aspectRatio: 1 },
+        { number: 9, title: 'Lyrics Folder', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 90, aspectRatio: 1.0 },
         { number: 10, title: 'Phonograph<br>Recording 1', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo2.gif', size: 110, aspectRatio: 1.25 },
-        { number: 11, title: 'Phonograph<br>Recording 2', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo3.gif', size: 125, aspectRatio: 0.95 },
-        { number: 12, title: 'Europa & Her Bull', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo4.gif', size: 100, aspectRatio: 1.3 },
-        { number: 13, title: 'Wave/rock', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif', size: 85, aspectRatio: 1.1 },
-        { number: 14, title: 'Notes on<br>Rumpelstiltskin', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo2.gif', size: 120, aspectRatio: 0.9 }
+        { number: 11, title: 'Phonograph<br>Recording 2', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo2.gif', size: 110, aspectRatio: 1.25 },
+        { number: 12, title: 'Europa & Her Bull', imageUrl: 'https://ubu.com/aspen/aspen7/images/europaTower.gif', size: 100, aspectRatio: 1.3 },
+        { number: 13, title: 'Wave/rock', imageUrl: 'https://ubu.com/aspen/aspen6A/images/labyrinths2.gif', size: 85, aspectRatio: 1.1 },
+        { number: 14, title: 'Notes on<br>Rumpelstiltskin', imageUrl: 'https://ubu.com/aspen/aspen6A/images/deteriorations2.gif', size: 120, aspectRatio: 0.9 }
     ],
     8: [
-        // CONCEPTUAL ART - Small, document-like: intellectual, text-based aesthetic
-        { number: 1, title: 'Folder', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 80, aspectRatio: 0.85 },
-        { number: 2, title: 'In Place of a Lecture', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 85, aspectRatio: 1.0 },
-        { number: 3, title: 'Hot/Cold Book', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 75, aspectRatio: 1.2 },
-        { number: 4, title: 'Musical Score', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 80, aspectRatio: 0.9 },
-        { number: 5, title: 'Phonograph<br>Recording', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 90, aspectRatio: 1.1 },
-        { number: 6, title: 'Sculptures/Audio', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 85, aspectRatio: 0.95 },
-        { number: 7, title: 'Notes', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 70, aspectRatio: 1.15 },
-        { number: 8, title: 'Three Distributions', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 75, aspectRatio: 1.0 },
-        { number: 9, title: 'Art & Vision', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 80, aspectRatio: 1.25 },
-        { number: 10, title: 'Poetry Instructions', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 70, aspectRatio: 0.85 },
-        { number: 11, title: 'Environmental Works', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 95, aspectRatio: 1.1 },
-        { number: 12, title: 'Narrative Text', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 85, aspectRatio: 0.9 },
-        { number: 13, title: 'Photography', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 90, aspectRatio: 1.2 },
-        { number: 14, title: 'Subscription Form', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 65, aspectRatio: 1.0 }
+        // CONCEPTUAL ART - Large uniform squares: bold, monumental, anti-aesthetic uniformity
+        { number: 1, title: 'Folder', imageUrl: 'https://ubu.com/aspen/aspen8/images/folderMandala.gif', size: 140, aspectRatio: 1.0 },
+        { number: 2, title: 'In Place of a Lecture', imageUrl: 'https://ubu.com/aspen/aspen8/images/threeMusics.gif', size: 140, aspectRatio: 1.0 },
+        { number: 3, title: 'Hot/Cold Book', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo1.gif', size: 140, aspectRatio: 1.0 },
+        { number: 4, title: 'Musical Score', imageUrl: 'https://ubu.com/aspen/aspen8/images/onePlusOne.gif', size: 140, aspectRatio: 1.0 },
+        { number: 5, title: 'Phonograph<br>Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 140, aspectRatio: 1.0 },
+        { number: 6, title: 'Sculptures/Audio', imageUrl: 'https://ubu.com/aspen/aspen8/images/leadShot.gif', size: 140, aspectRatio: 1.0 },
+        { number: 7, title: 'Notes', imageUrl: 'https://ubu.com/aspen/aspen8/images/waveform.gif', size: 140, aspectRatio: 1.0 },
+        { number: 8, title: 'Three Distributions', imageUrl: 'https://ubu.com/aspen/aspen8/images/slides/2b.gif', size: 140, aspectRatio: 1.0 },
+        { number: 9, title: 'Art & Vision', imageUrl: 'https://ubu.com/aspen/aspen8/images/machBands1.gif', size: 140, aspectRatio: 1.0 },
+        { number: 10, title: 'Poetry Instructions', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 140, aspectRatio: 1.0 },
+        { number: 11, title: 'Environmental Works', imageUrl: 'https://ubu.com/aspen/aspen8/images/cropA.gif', size: 140, aspectRatio: 1.0 },
+        { number: 12, title: 'Narrative Text', imageUrl: 'https://ubu.com/aspen/aspen8/images/strataIllo1.gif', size: 140, aspectRatio: 1.0 },
+        { number: 13, title: 'Photography', imageUrl: 'https://ubu.com/aspen/aspen8/images/parking3.jpg', size: 140, aspectRatio: 1.0 },
+        { number: 14, title: 'Subscription Form', imageUrl: 'https://ubu.com/aspen/aspen8/images/index8illo2.gif', size: 140, aspectRatio: 1.0 }
     ],
     9: [
         // PSYCHEDELIC - Organic, flowing: varied sizes with natural, dreamy variation
-        { number: 1, title: 'Dream of<br>Goeralegan', imageUrl: 'https://ubu.com/aspen/aspen9/images/goeleregan02.gif', size: 165, aspectRatio: 1.25 },
-        { number: 2, title: 'From The Invasion of<br>Thunderbolt Pagoda', imageUrl: 'https://ubu.com/aspen/aspen9/images/invasionTitle.gif', size: 100, aspectRatio: 1.4 },
-        { number: 3, title: 'Musical Scores<br>and Glyphs', imageUrl: 'https://ubu.com/aspen/aspen9/images/musical_small.gif', size: 145, aspectRatio: 0.75 },
-        { number: 4, title: 'Triptych', imageUrl: 'https://ubu.com/aspen/aspen9/images/triptych1.jpg', size: 120, aspectRatio: 1.35 },
-        { number: 5, title: 'Lumagraphs', imageUrl: 'https://ubu.com/aspen/aspen9/images/luma01.jpg', size: 90, aspectRatio: 0.85 },
-        { number: 6, title: 'Benno<br>Friedman\'s Westerns', imageUrl: 'https://ubu.com/aspen/aspen9/images/benno_01.jpg', size: 110, aspectRatio: 1.15 },
-        { number: 7, title: 'Letter to<br>Diane and Shelley', imageUrl: 'https://ubu.com/aspen/aspen9/images/vali1.jpg', size: 155, aspectRatio: 0.7 },
+        { number: 1, title: 'Dream of<br>Goeralegan', imageUrl: 'images/issue9/item1.gif', size: 165, aspectRatio: 1.1},
+        { number: 2, title: 'From The Invasion of<br>Thunderbolt Pagoda', imageUrl: 'https://ubu.com/aspen/aspen9/images/invasion1.jpg', size: 100, aspectRatio: 1.4 },
+        { number: 3, title: 'Musical Scores<br>and Glyphs', imageUrl: 'images/issue9/item3.png', size: 145, aspectRatio: 0.75 },
+        { number: 4, title: 'Triptych', imageUrl: 'https://ubu.com/aspen/aspen9/images/triptych1.jpg', size: 120, aspectRatio: 1.4 },
+        { number: 5, title: 'Lumagraphs', imageUrl: 'images/issue9/item5.jpg', size: 90, aspectRatio: 1.1 },
+        { number: 6, title: 'Benno<br>Friedman\'s Westerns', imageUrl: 'https://ubu.com/aspen/aspen9/images/benno_02.jpg', size: 110, aspectRatio: 1.15 },
+        { number: 7, title: 'Letter to<br>Diane and Shelley', imageUrl: 'https://ubu.com/aspen/aspen9/images/vali3.jpg', size: 155, aspectRatio: 0.7 },
         { number: 8, title: 'Poetry Sheet', imageUrl: 'https://ubu.com/aspen/aspen9/images/poetryMalanga_02.jpg', size: 85, aspectRatio: 1.3 },
-        { number: 9, title: 'The Soul of the Word', imageUrl: 'https://ubu.com/aspen/aspen9/images/soul1.gif', size: 135, aspectRatio: 0.8 },
-        { number: 10, title: 'Dream Music', imageUrl: 'https://ubu.com/aspen/aspen9/images/riley.gif', size: 105, aspectRatio: 1.2 },
+        { number: 9, title: 'The Soul of the Word', imageUrl: 'https://ubu.com/aspen/aspen9/images/soul1.gif', size: 175, aspectRatio: 0.9 },
+        { number: 10, title: 'Dream Music', imageUrl: 'https://ubu.com/aspen/aspen9/images/riley.gif', size: 105, aspectRatio: 1 },
         { number: 11, title: 'Audio: Joyous Lake', imageUrl: 'https://ubu.com/aspen/aspen9/images/audio9a.gif', size: 150, aspectRatio: 0.9 },
-        { number: 12, title: 'Sentimental<br>Metaphrastic', imageUrl: 'https://ubu.com/aspen/aspen9/images/sentimental1.jpg', size: 95, aspectRatio: 1.1 }
+        { number: 12, title: 'Sentimental<br>Metaphrastic', imageUrl: 'https://ubu.com/aspen/aspen9/images/sentimental1.jpg', size: 75, aspectRatio: 1.1 }
     ],
     10: [
         // JAPANESE - Small, harmonious: zen-like consistency, tranquil uniform sizes
-        { number: 1, title: 'Clearing Autumn Skies', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 90, aspectRatio: 0.95 },
-        { number: 2, title: 'Thou Art That', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 85, aspectRatio: 1.1 },
-        { number: 3, title: 'The Yama Tanka', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 80, aspectRatio: 0.9 },
-        { number: 4, title: 'Indian Miniature<br>Paintings', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 95, aspectRatio: 1.2 },
+        { number: 1, title: 'Clearing Autumn Skies', imageUrl: 'https://ubu.com/aspen/aspen10/images/autumn_3000w.jpg', size: 90, aspectRatio: 0.95 },
+        { number: 2, title: 'Thou Art That', imageUrl: 'https://ubu.com/aspen/aspen10/images/thou_2.jpg', size: 85, aspectRatio: 1.3 },
+        { number: 3, title: 'The Yama Tanka', imageUrl: 'https://ubu.com/aspen/aspen10/images/yama.jpg', size: 85, aspectRatio: 1.3 },
+        { number: 4, title: 'Indian Miniature<br>Paintings', imageUrl: 'https://ubu.com/aspen/aspen10/images/mini_01.jpg', size: 95, aspectRatio: 1.2 },
         { number: 5, title: 'First Time Round', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 85, aspectRatio: 0.85 },
-        { number: 6, title: 'Monkeys', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 90, aspectRatio: 1.0 },
-        { number: 7, title: 'Waves', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 80, aspectRatio: 1.15 },
-        { number: 8, title: 'The Idea In the<br>Brush', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 85, aspectRatio: 1.25 },
-        { number: 9, title: 'A Mountain Village<br>in Clearing Mist', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 95, aspectRatio: 0.9 },
-        { number: 10, title: 'Tagasode<br>(Whose Sleeves?)', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 80, aspectRatio: 1.1 },
-        { number: 11, title: 'Noh and<br>Kyogen Plays', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 90, aspectRatio: 0.95 },
-        { number: 12, title: 'Treatise on<br>Understanding', imageUrl: 'https://ubu.com/aspen/aspen10/images/box_10.jpg', size: 85, aspectRatio: 1.0 }
+        { number: 6, title: 'Monkeys', imageUrl: 'https://ubu.com/aspen/aspen10/images/monkeys_detail.jpg', size: 80, aspectRatio: 1.4 },
+        { number: 7, title: 'Waves', imageUrl: 'https://ubu.com/aspen/aspen10/images/waves.jpg', size: 80, aspectRatio: 1 },
+        { number: 8, title: 'The Idea In the<br>Brush', imageUrl: 'https://ubu.com/aspen/aspen10/images/brush_1.jpg', size: 85, aspectRatio: 1.25 },
+        { number: 9, title: 'A Mountain Village<br>in Clearing Mist', imageUrl: 'https://ubu.com/aspen/aspen10/images/mountain.jpg', size: 95, aspectRatio: 0.5 },
+        { number: 10, title: 'Tagasode<br>(Whose Sleeves?)', imageUrl: 'https://ubu.com/aspen/aspen10/images/tagasode.jpg', size: 80, aspectRatio: 1.1 },
+        { number: 11, title: 'Noh and<br>Kyogen Plays', imageUrl: 'https://ubu.com/aspen/aspen10/images/noh.jpg', size: 90, aspectRatio: 0.95 },
+        { number: 12, title: 'Treatise on<br>Understanding', imageUrl: 'https://ubu.com/aspen/aspen10/images/treatise.jpg', size: 85, aspectRatio: 1.0 },
+        { number: 14, title: 'Subscription Form', iconType: 'form', noContent: true, size: 100, aspectRatio: 1.0 }
     ]
 };
 
@@ -500,13 +501,11 @@ const itemFiles = {
                 <p>And techniques? Wow! But it's like Joe Marsala once said—"If you don't care what notes you use, who can't have a technique?"</p>
                 <p>The distance between notes has always seemed of importance to me—both up and down and sideways. Nowadays, they just bunch 'em up in all directions and goddam!</p>
 
-                <p>MY FAVORITE WAY OF listening to most of today's output is with a pair of tight-fitting earplugs and a pair of dark glasses, so you can't see anything much either, and then proceed to get loaded.</p>
+                <p>MY FAVORITE WAY OF listening to most of today's output is with a pair of tight-fitting earplugs and a pair of dark glasses, so you can't see anything much either, and then proceed to get loaded.
+                Rock and Roll has something, though— namely, the dancers—and one can get his kicks out of trying to think up some practical use for the twist.</p>
 
-                <p>Rock and Roll has something, though— namely, the dancers—and one can get his kicks out of trying to think up some practical use for the twist.</p>
-
-                <p>It wasn't too long ago I attended a jazz (?) session in the modern idiom and had forgotten my dark glasses.</p>
-
-                <p>Here are these cats, black glasses by the square foot, and wall-to-wall beards and they're playing the blues in B flat in the key of A. That is, they're playing it in B sharp and A at the same time. This is jazz, man, but only half as good as when they get all screwed up.</p>
+                <p>It wasn't too long ago I attended a jazz (?) session in the modern idiom and had forgotten my dark glasses.
+                Here are these cats, black glasses by the square foot, and wall-to-wall beards and they're playing the blues in B flat in the key of A. That is, they're playing it in B sharp and A at the same time. This is jazz, man, but only half as good as when they get all screwed up.</p>
 
                 <p>How they can tell when they're all screwed up, I don't know, but they can tell somehow and even through the beards and dark glasses you can tell they're all cheered up — soul music avant garde!</p>
 
@@ -522,24 +521,10 @@ const itemFiles = {
 
                 <p>Nothing much happens now for awhile and they just sit looking as if they'd just gotten through with inventing a tea kettle with a whistle on it, or something, until one heads for the powder room, another toward the bar and another for the cigarette machine, whilst the fourth one remains at the table with this Charles Addams weirdo and gazes into her eyes through two thicknesses of dark glasses — his and hers.</p>
 
-                <p>Being in no mood to hear "How High the Moon" again in a multitude of keys simultaneously, I have me another snort and powder out before I have to call a tug boat to get me home.</p>
-
-                <p>As time goes by, I try to keep "tripped up" (that's the latest for "hepped up") by reading musicians' magazines and it seems that night clubs everywhere, generally speaking, are closing their doors or eliminating live entertainment. Personally, I think a few less beards and a little more music would tend to alleviate this situation.</p>
-
-                <p>For instance, there's this guy from Denver by the name of Dick Gibson who likes music.</p>
-
-                <p>Two years ago, wanting to hear some Dixie music, he laid out eight thousand bucks and hired some of his favorite musicians and had himself a bash in Aspen that wouldn't quit.</p>
-
-                <p>Now, last year, he was in the mood again and underwrote a bash for fifteen thousand smackeroos and at eighty-five dollars per ticket, he was sold out with calls for more.</p>
-
-                <p>This September, he's done it again, and it looks like a yearly bash. That's an example of what music will do for business and I venture to say there'll never be a beard in the place unless it's some cat with a complimentary ticket and if there happen to occur any flatted fifths, they'll be the bottled variety.</p>
-
-                <p>I wrote this mess, and from what I gather, it seems that I don't like beards and do like Dixie. Well, jazz is jazz, and I guess I'm stuck with the hairless variety.</p>
-
-                <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid #666;">
-                    <p style="font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.5px;"><strong>FREDDIE FISHER:</strong> The author has this to say about himself:</p>
-                    <p style="font-size: 0.85em;">"I was born in 1904. Heard my first jazz music on a Mississippi riverboat named the Capitol. Decided then and there that I had to have a clarinet and have been trying to learn to play it ever since.</p>
-                    <p style="font-size: 0.85em;">"Many bands later and smarter, I took up comedy and corn and wound up as Freddie "Schnickel-Fritz" Fisher and his band, making many records for Decca and quite a few movies. Got tired of the rat race known as Hollywood about 15 years ago and somehow found Aspen and stopped looking. Nowadays, I play mostly for kicks and manufacture jewelry. That's it."</p>
+                <div class="section-divider">
+                    <p class="label-small"><strong>FREDDIE FISHER:</strong> The author has this to say about himself:</p>
+                    <p class="text-small">"I was born in 1904. Heard my first jazz music on a Mississippi riverboat named the Capitol. Decided then and there that I had to have a clarinet and have been trying to learn to play it ever since.</p>
+                    <p class="text-small">"Many bands later and smarter, I took up comedy and corn and wound up as Freddie "Schnickel-Fritz" Fisher and his band, making many records for Decca and quite a few movies. Got tired of the rat race known as Hollywood about 15 years ago and somehow found Aspen and stopped looking. Nowadays, I play mostly for kicks and manufacture jewelry. That's it."</p>
                 </div>
             </div>`,
             size: 'large'
@@ -600,7 +585,7 @@ const itemFiles = {
 
                 <p>So, let's keep the best of the new ways and put it with the warmth and feeling of the old days and have a ball, 'cause I'd rather have bad music than no music at all.</p>
 
-                <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid #666;">
+                <div class="section-divider">
                     <p style="font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.5px;"><strong>JON HENDRICKS:</strong> Singer, drummer, shortstory writer and poet, Jon Hendricks is one of the top jazz lyricists. Everything he writes (including this article) has a strong jazz beat—or as Jon says, "Take a little time and you'll find a little rhyme." As middleman in the trios of Lambert, Hendricks & Ross and Lambert, Hendricks & Pavan, he became sort of the James Joyce of Jive.</p>
                 </div>
             </div>`,
@@ -671,7 +656,7 @@ const itemFiles = {
 
                 <p>It is the artistic content of the music, which requires dedicated digging on the part of the listener, which remains to make a permanent impression on the music of the world.</p>
 
-                <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid #666;">
+                <div class="section-divider">
                     <p style="font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.5px;"><strong>CHUCK ISRAELS:</strong> Born into a musical family (his parents run the Indian Hill Music Workshop at Stockbridge, Mass.), Chuck studied cello, guitar, sang in choral and madrigal groups before switching to the bass. While getting his bachelor of music at Brandeis University, he started composing and playing with jazz groups. Among them: Billie Holiday, George Russell, J. J. Johnson, Benny Goodman, John Coltrane, Stan Getz. Now he's part of the Bill Evans trio, thinking of starting his own group.</p>
                 </div>
             </div>`,
@@ -696,7 +681,7 @@ const itemFiles = {
             type: 'text',
             extension: 'txt',
             panelType: 'audio-panel',
-            panelSize: { width: 420, height: 480 },
+            panelSize: { width: 300, height: 340 },
             panelTitle: { left: '♫ Audio', right: 'SIDE A' },
             content: `<div class="audio-panel">
 <div class="audio-body">
@@ -731,7 +716,7 @@ const itemFiles = {
             type: 'text',
             extension: 'txt',
             panelType: 'audio-panel',
-            panelSize: { width: 420, height: 480 },
+            panelSize: { width: 300, height: 340 },
             panelTitle: { left: '♫ Audio', right: 'SIDE B' },
             content: `<div class="audio-panel">
 <div class="audio-body">
@@ -830,11 +815,11 @@ const itemFiles = {
 
                 <img src="images/issue1/item4/skiRoaming4.jpg" alt="Mountain touring">
 
-                <p class="caption">For the ultimate ease in lift-shunning, Snowmass skiers board ten-passenger snowcats which lumber up the mountains like some red monster left over from the Ice Age.</p>
+                <figcaption>For the ultimate ease in lift-shunning, Snowmass skiers board ten-passenger snowcats which lumber up the mountains like some red monster left over from the Ice Age.</figcaption>
 
-                <p class="caption">With the whole world spread out below, you start down, carving your own trail through deep powder, soft as a featherbed to fall in and just as hard to get out of.</p>
+                <figcaption>With the whole world spread out below, you start down, carving your own trail through deep powder, soft as a featherbed to fall in and just as hard to get out of.</figcaption>
 
-                <p class="caption">Once you've gotten past the first frightened, floundering moments of off-trail, deep-powder skiing, it's the nearest thing to flying.</p>
+                <figcaption>Once you've gotten past the first frightened, floundering moments of off-trail, deep-powder skiing, it's the nearest thing to flying.</figcaption>
             </div>`,
             size: 'large'
         }
@@ -859,7 +844,7 @@ const itemFiles = {
 
                 <p>A conservationist concerned about the destruction of the natural landscape by haphazard urban sprawl, Benedict planned his house to intrude as little as possible on the beauty of the site—an aspen-covered knoll sloping down to a trout stream, deep in a 150-acre oasis just outside Aspen's town line. Rimmed by the surging Roaring Fork River, it has rolling meadows punctuated by thick stands of aspen trees, a small lake, and mountains on every horizon. It's an incredibly beautiful natural setting for a uniquely natural house.</p>
 
-                <img src="images/issue1/item5/sanctuary2.jpg" alt="The grass and clover roof">
+                <img src="images/issue1/item5/sanctuary2.png" alt="The grass and clover roof">
                 <p class="caption">The grass and clover roof—green and luxuriant in summer, white as a snowbank in winter—glistens in the sun as the family sets out for a ride, by carriage or by sleigh, depending on the season.</p>
 
                 <p>Low and lean-lined, the house settles totally into the landscape. The sod roof—equipped with its own sprinkler system which fills the air with watery rainbows—literally extends the natural ground cover. In places, the roof actually joins the hillside to create an organic unity which Frank Lloyd Wright, Benedict's mentor, would approve. The rambling floor plan conforms so completely to the contour of the site that there is no one spot from which the entire house can be seen.</p>
@@ -886,8 +871,8 @@ const itemFiles = {
 
                 <p>Much of the furniture is primitive early 18th century, some of which was found in Europe by Mrs. Benedict. When they were married, Benedict had no interest in antiques, while Mrs. Benedict was a seasoned aficionada. Now he says that he has been "educated" by his wife and has a tremendous "appreciation and respect" for old things. Believing one can happily blend the old and the new, he often uses old glass and railings in utterly contemporary buildings.</p>
 
-                <img src="images/issue1/item5/sanctuary5.gif" alt="Sun and moon faces">
-                <p class="caption">These beautiful round wooden faces of the moon and the sun were found in France by Mrs. Benedict's mother, poetess Mina Loy.</p>
+                <img src="images/issue1/item5/sanctuary5.png" alt="Sun and moon faces">
+                <p class="caption caption-narrow">These beautiful round wooden faces of the moon and the sun were found in France by Mrs. Benedict's mother, poetess Mina Loy.</p>
 
                 <p>The children's wing—with large playroom, small kitchen, bathroom, and two bedrooms—is organized, neat, and practically arranged to survive the tumult of four children, their friends and pets. Here, the housekeeper and younger children sleep. Originally, the Benedicts planned to have all the children sleep in the wing, but this "sensible" plan was abandoned when they found it terribly lonely in the main wing by themselves.</p>
 
@@ -1084,7 +1069,7 @@ const itemFiles = {
                 <p>In another remarkable adaptation to its alpine environment, the white-tail grows its own snowshoes. Its legs are feathered to the claws. Long, hairlike feathers enabling the bird to move quickly across soft, powdery snow without sinking in—like a water spider on a mill pond. In fact, the ptarmigan's plumed legs give the bird its scientific name: Lagopus—from the Greek Lagopous, or foot of the hare. The analogy becomes more striking in summer as the rocky terrain wears down the feathers, giving the claws the look and texture of a rabbit's foot on a key ring.</p>
 
                 <img src="images/issue1/item6/ptarmigan3.jpg" alt="Ptarmigan landscape">
-                <p class="caption">For grandeur of outlook, ptarmigan-land is hard to equal, but it's a harsh environment where few birds can survive. The ptarmigan does it by matching its plumage to the seasons. It's a disappearing act so successful that many naturalists tell the same story: almost stepping on the bird—particularly a nesting hen—right while searching the ground for one.</p>
+                <figcaption>For grandeur of outlook, ptarmigan-land is hard to equal, but it's a harsh environment where few birds can survive. The ptarmigan does it by matching its plumage to the seasons. It's a disappearing act so successful that many naturalists tell the same story: almost stepping on the bird—particularly a nesting hen—right while searching the ground for one.</figcaption>
 
                 <img src="images/issue1/item6/ptarmigan4.jpg" alt="Ptarmigan camouflage">
 
@@ -1121,7 +1106,7 @@ const itemFiles = {
                 <p>To the sharp-eyed Aspenite, a glimpse of the white-tailed ptarmigan in the fall provides a look into the future: If the ptarmigan takes on its pure white plumage early—a phenomenon occurring this fall and last—the Aspenite knows he's in for an early, long and hard winter. And as Aspenites will testify, last year at least the white-tailed ptarmigan wasn't wrong.</p>
 
                 <img src="images/issue1/item6/ptarmigan5.jpg" alt="Ptarmigan in summer">
-                <p class="caption">Hey, what's going on here? A ptarmigan in summer plumage scurries fearfully across a snow field to reach some lichen-covered rocks which will match his patchwork plumage. Conversely, a winter ptarmigan, which has wandered below the snowline in search of food, looks about in alarm as though aware of how he is limelighted against the rocks.</p>
+                <figcaption>Hey, what's going on here? A ptarmigan in summer plumage scurries fearfully across a snow field to reach some lichen-covered rocks which will match his patchwork plumage. Conversely, a winter ptarmigan, which has wandered below the snowline in search of food, looks about in alarm as though aware of how he is limelighted against the rocks.</figcaption>
                 <img src="images/issue1/item6/ptarmigan6.jpg" alt="Ptarmigan in winter">
             </div>`,
             size: 'large'
@@ -1481,7 +1466,7 @@ const itemFiles = {
             type: 'text',
             extension: 'txt',
             panelType: 'letterprint-panel',
-            panelSize: { width: 580, height: 800 },
+            panelSize: { width: 700, height: 800 },
             content: `<div class="letterprint-panel">
                 <div class="panel-content">
                     <header class="letterprint-letterhead">
@@ -1559,14 +1544,14 @@ const itemFiles = {
                 <p class="byline">by Faubion Bowers</p>
                 <p class="byline" style="margin-bottom: 20px;">For <a href="#" onclick="openItemByNumber(2, 3, event); return false;" style="color: var(--issue-accent, #9370DB);">accompanying audio</a>, listen to item 3</p>
 
-                <img src="images/issue 2/scriabin1.jpg" alt="Portrait of Scriabin" style="width: 280px; display: block; margin: 0 auto 20px;">
+                <img src="images/issue2/item2/scriabin1.jpg" alt="Portrait of Scriabin" style="width: 280px; display: block; margin: 0 auto;">
 
                 <p>For so long now — in fact until very recently — Alexander Scriabin has lived under the haze of public amnesia. Cloudily, he has existed in the memory as a series of half-remembered questions. Didn't he write a color symphony? Wasn't he Koussevitsky's friend? Didn't he invent the piano "poem," as Chopin the piano "nocturne" and Liszt the orchestral "poem"? Didn't he plan to destroy the world with his final piece of music, and didn't he believe World War I was a prelude to this magnum opus?</p>
 
                 <p>Didn't he strain his right hand and write for the left hand alone, long before it became the fashion? Wasn't he the one who first wrote musical directions, such as "poisonously," "satanically," or "with a chaste ardor"? What happened to his symphony of glances, perfumes, and caresses? Wasn't he the one who put "sex," as opposed to "ardor," "passion," or "love" in music? Didn't Strauss copy his "sex-in-sound" when he wrote that opening bedroom event in "Rosenkavalier"? Or was all this experimentation merely in the 19th century or <em>fin de siècle</em> air?</p>
 
-                <img src="images/issue 2/scriabin2.jpg" alt="Scriabin at piano" style="width: 100%; margin: 20px 0 10px;">
-                <p class="caption">Every time Scriabin played a composition, he played it differently, depending on the mood of the day. The cover photo shows him emerging from his "trance" of composition, after putting the last trill on the "Poem of Fire."</p>
+                <img src="images/issue2/item2/scriabin2.jpg" alt="Scriabin at piano">
+                <figcaption>Every time Scriabin played a composition, he played it differently, depending on the mood of the day. The cover photo shows him emerging from his "trance" of composition, after putting the last trill on the "Poem of Fire."</figcaption>
 
                 <p>Yes, all this was so. But lately, the world hears anew from Scriabin. His interpreters have sprouted like crocuses on a snowy spring morning. Sviatoslav Richter toured all America last year with Scriabin's Seventh Sonata, the "White Mass," the only Scriabin Stravinsky can stand. "It needed to be heard," Richter said.</p>
 
@@ -1586,8 +1571,8 @@ const itemFiles = {
 
                 <blockquote style="font-style: italic; margin: 20px 0; padding-left: 20px; border-left: 2px solid #666;">"How you will envy me. You bemoan the fact that you cannot find new words for love and caresses. I have, though, and oh, what words they are! When I see you, I will speak them to you, which means I will play them for you. I have never made such love before."</blockquote>
 
-                <img src="images/issue 2/scriabin3.jpg" alt="Scriabin and Tatiana" style="width: 100%; margin: 15px 0 10px;">
-                <p class="caption">Tatiana, Scriabin's wife during his last 11 years, was truly his muse. They were never legally married since his first wife refused a divorce. During Scriabin's tour of America (1906-07), he and Tatiana, like the Maxim Gorkys a few months earlier, were expelled from the U.S. for their unlegalized marital status.</p>
+                <img src="images/issue2/item2/scriabin3.jpg" alt="Scriabin and Tatiana">
+                <figcaption>Tatiana, Scriabin's wife during his last 11 years, was truly his muse. They were never legally married since his first wife refused a divorce. During Scriabin's tour of America (1906-07), he and Tatiana, like the Maxim Gorkys a few months earlier, were expelled from the U.S. for their unlegalized marital status.</figcaption>
 
                 <p>Scriabin also poured a philosophical world-view and world-feelings into music. In 1905, he came across Blavatsky's "The Secret Doctrine," but its Theosophy came as no surprise. He had discovered much of the idea for himself, intuitively. Later, he branched into his own breed of mysticism based on a doctrine of the Will, the limitless ability of man to be God.</p>
 
@@ -1646,8 +1631,8 @@ const itemFiles = {
 
                 <p>The young student Scriabin came to the notice of Leo Tolstoi, writer-idol of all the Russias. "How sincere he is, and sincerity above all else is precious," exclaimed Tolstoi after hearing Scriabin play one short prelude. "From this single piece, you can tell he is a great artist..."</p>
 
-                <img src="images/issue 2/scriabin6.jpg" alt="Zverev and his students" style="width: 100%; margin: 15px 0 10px;">
-                <p class="caption">Nikolai Zverev, the finest music teacher in Moscow was also the most notorious homosexual of his day (despite the Russian axiom, "Everything in private, nothing in public"). The greatest talents of the generation attended his school. In this class photo, left to right: Samuelson, Scriabin, Maximov, Rachmaninoff, Chernyaev, Keneman, Pressman.</p>
+                <img src="images/issue2/item2/scriabin6.jpg" alt="Zverev and his students">
+                <figcaption>Nikolai Zverev, the finest music teacher in Moscow was also the most notorious homosexual of his day (despite the Russian axiom, "Everything in private, nothing in public"). The greatest talents of the generation attended his school. In this class photo, left to right: Samuelson, Scriabin, Maximov, Rachmaninoff, Chernyaev, Keneman, Pressman.</figcaption>
 
                 <p>With Rachmaninoff, two years Scriabin's junior, a lifelong relationship developed which sparked with real and imagined antagonisms. It was always a "friendship," despite the insidious efforts of cliques surrounding the two.</p>
 
@@ -1659,8 +1644,8 @@ const itemFiles = {
 
                 <p>Trying to quiet the scandal between Scriabin and Rachmaninoff, the two men appeared together on the same platform in 1911. Rachmaninoff conducted the Moscow Philharmonic in Scriabin's First Symphony (the "swine" one) and accompanied him in his Concerto. The rest of the program was Rachmaninoff music conducted by himself. But only with Scriabin's death did the gossip end. Then Rachmaninoff made a grand tour of Russia in a series of all-Scriabin programs. It was the first time he ever played music other than his own in public, and was the beginning of his spectacular concert career so famous in its day. The money from these concerts was given to Tatiana and her three children.</p>
 
-                <img src="images/issue 2/scriabin7.jpg" alt="Koussevitsky leads the Moscow symphony with Scriabin" style="width: 100%; margin: 20px 0 10px;">
-                <p class="caption">In this famous Pasternak drawing, Koussevitsky leads the Moscow symphony, with Scriabin as soloist.</p>
+                <img src="images/issue2/item2/scriabin7.jpg" alt="Koussevitsky leads the Moscow symphony with Scriabin">
+                <figcaption>In this famous Pasternak drawing, Koussevitsky leads the Moscow symphony, with Scriabin as soloist.</figcaption>
 
                 <p>One of the most glowingly documented adorations of Scriabin was given by the Pasternak family. Leonid Pasternak, then Moscow's most fashionable portrait painter — Tolstoi, Rachmaninoff, Rilke, Verhaeren, Scriabin, and later, Lenin — was the father of the now celebrated Boris Pasternak. In both autobiography and poems, Boris refers to Scriabin: "My god and idol... I loved him to distraction... charming elegance, the air of fine breeding... lucidly serene and restfully calm... not only a composer, but an occasion for perpetual congratulation, a personified festival and triumph of Russian culture."</p>
 
@@ -1704,11 +1689,11 @@ const itemFiles = {
 
                 <p>Diaghilev's quick yielding was as extraordinary to his friends as polite Scriabin's outburst was to his.</p>
 
-                <img src="images/issue 2/scriabin8.jpg" alt="Scriabin's desk" style="width: 100%; margin: 20px 0 10px;">
-                <p class="caption">Scriabin's Moscow apartment is now a national museum. He often composed standing at the lectern-work table. The rocking chair was his favorite. He, not guests, occupied it.</p>
+                <img src="images/issue2/item2/scriabin8.jpg" alt="Scriabin's desk">
+                <figcaption>Scriabin's Moscow apartment is now a national museum. He often composed standing at the lectern-work table. The rocking chair was his favorite. He, not guests, occupied it.</figcaption>
 
-                <img src="images/issue 2/scriabin9.jpg" alt="Scriabin's dining room" style="width: 100%; margin-bottom: 10px;">
-                <p class="caption">After music and high-flown philosophy, guests gathered in the dining room for dry cake, pirozhki (pastry stuffed with meat), tea out of glasses, and Georgian wines.</p>
+                <img src="images/issue2/item2/scriabin9.jpg" alt="Scriabin's dining room">
+                <figcaption>After music and high-flown philosophy, guests gathered in the dining room for dry cake, pirozhki (pastry stuffed with meat), tea out of glasses, and Georgian wines.</figcaption>
 
                 <p>Scriabin's last years belonged to Moscow, Petersburg, and the provinces on concert tours. He was more than a curiosity. Veneration had set in. "The proud idea of Scriabin as man-god places the human soul in the center of the universe like the sun," wrote B. V. Asafiev, the musicologist. Scriabin's seven-room apartment was a mecca for foreign visitors — Gordon Craig, Albert Coates, Emil Cooper, Pablo Casals, Ferruccio Busoni — but it was also a center for Russians. These contrasted from the old aristocracy with its pitterpat of princes and princesses, to the people of the theatre, to the symbolist poets.</p>
 
@@ -1726,8 +1711,8 @@ const itemFiles = {
 
                 <p>Easter week of 1915 was blazingly sunlit. The bells rang all day. And Scriabin's funeral was a social affair. Mountains of flowers covered the coffin. All Moscow attended. Jams of people lined up outside the apartment and the church. For Scriabin's friends, the intimate circle, his death was tragic. As Sabaneeff wrote, "Our sun had gone out. We the satellites had no planet."</p>
 
-                <img src="images/issue 2/scriabin10.jpg" alt="Scriabin's grave" style="width: 100%; margin: 20px 0 10px;">
-                <p class="caption">A cloud of followers and friends (and enemies) trooped after Scriabin's coffin to the fashionable Novodevichy cemetery (where the first scene of "Boris Godunov" is set) high in the Sparrow Hills, where Napoleon first saw "Moscou, cité Asiatique..."</p>
+                <img src="images/issue2/item2/scriabin10.jpg" alt="Scriabin's grave">
+                <figcaption>A cloud of followers and friends (and enemies) trooped after Scriabin's coffin to the fashionable Novodevichy cemetery (where the first scene of "Boris Godunov" is set) high in the Sparrow Hills, where Napoleon first saw "Moscou, cité Asiatique..."</figcaption>
 
                 <p>After the October Revolution of 1917, a violent reaction set in in Russia against Scriabin. He was denounced as an "enemy of socialism" and Shostakovich called him "our bitterest musical enemy." By 1932 however, Scriabin's ghost was reprieved from its prison of hate. Today in Soviet Russia you can hear all-Scriabin recitals, and they will be completely sold out. Several musical schools carry his name, and his melodies are incorporated copiously in sound tracks of Soviet movies.</p>
 
@@ -2158,7 +2143,7 @@ const itemFiles = {
             type: 'text',
             extension: 'txt',
             panelType: 'letterprint-panel',
-            panelSize: { width: 530, height: 650 },
+            panelSize: { width: 700, height: 650 },
             content: `<div class="letterprint-panel">
                 <div class="panel-content">
                     <header class="letterprint-letterhead">
@@ -2207,7 +2192,7 @@ const itemFiles = {
             url: 'https://www.ubu.com/aspen/aspen3/images/bandstand1.gif',
             // caption: 'The View from the Bandstand - Image 1',
             panelType: 'letterprint-image-panel',
-            panelSize: { width: 400, height: 600}
+            panelSize: { width: 200, height: 260 }
         },
         {
             id: 'bandstand-page-2',
@@ -2215,7 +2200,7 @@ const itemFiles = {
             type: 'text',
             extension: 'txt',
             panelType: 'letterprint-panel',
-            panelSize: { width: 530, height: 650 },
+            panelSize: { width: 700, height: 650 },
             content: `<div class="letterprint-panel">
                 <div class="panel-content">
                     <div class="letterhead-tagline">Sheet 2 of 4</div>
@@ -2227,7 +2212,6 @@ const itemFiles = {
 
                     <p>In the fifties there was the four chord school, C, Am, F, G. If you knew these you could play 400 songs and the top 20 - "Blanche, " "Why Don't You Write Me, " "In the Still of the Night. " Elvis was three chords, E, A, B. 7 billion groups, the music was inescapable, it sank into everyone's blood and Fender was the guitar. Then for awhile bullshit music. Pat Boone. Pat Boone imitating, covering every Fats Domino and Little Richard Record, putting down the freaks. White bucks and Columbia Teachers College ("I'd rather see my children dead than live under communism"). Balding Pat.</p>
 
-                        <div class="letterprint-divider line"> </div>
                         <div class="letterprint-verse">
                         <p>woke up this morning with a feeling of despair
 looking for my baby and she wasn't there
@@ -2266,7 +2250,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             url: 'https://www.ubu.com/aspen/aspen3/images/bandstand2.gif',
             // caption: 'The View from the Bandstand - Image 2',
             panelType: 'letterprint-image-panel',
-            panelSize: { width: 600, height: 400 }
+            panelSize: { width: 260, height: 200 }
         },
         {
             id: 'bandstand-page-3',
@@ -2274,7 +2258,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'text',
             extension: 'txt',
             panelType: 'letterprint-panel',
-            panelSize: { width: 530, height: 650 },
+            panelSize: { width: 700, height: 650 },
             content: `<div class="letterprint-panel">
                 <div class="panel-content">
                     <div class="letterhead-tagline">Sheet 3 of 4</div>
@@ -2295,10 +2279,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                             <p>	""Sally go 'round the roses '/br'roses they won't hurt you"</p>
                         </div>
 
-                        הייתי פה
-
-                        <div class="letterprint-divider ornament">★ ★ ★</div>
-
+                      
                         <p>The glops don't understand any of this. The glops are the people who run things. The professors and the critics and the people who give out awards. They don't understand that something important is happening. They can't hear it. Their ears are full of their own importance.</p>
 
                         <p>Pat Boone is a criminal. He took "Tutti Frutti" and made it safe for white people. He took the soul out of it and left nothing. That's what happens when the glops get hold of something real. They bleach it. They neuter it. They kill it.</p>
@@ -2317,7 +2298,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             url: 'https://www.ubu.com/aspen/aspen3/images/bandstand3.gif',
             // caption: 'The View from the Bandstand - Image 3',
             panelType: 'letterprint-image-panel',
-            panelSize: { width: 400, height: 600 }
+            panelSize: { width: 260, height: 340 }
         },
         {
             id: 'bandstand-page-4',
@@ -2325,7 +2306,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'text',
             extension: 'txt',
             panelType: 'letterprint-panel',
-            panelSize: { width: 480, height: 600 },
+            panelSize: { width: 700, height: 750 },
             content: `<div class="letterprint-panel">
                 <div class="panel-content">
                     <div class="letterhead-tagline">Sheet 4 of 4</div>
@@ -2365,7 +2346,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             url: 'https://www.ubu.com/aspen/aspen3/images/bandstand4.jpg',
             // caption: 'The View from the Bandstand - Image 4',
             panelType: 'letterprint-image-panel',
-            panelSize: { width: 400, height: 600 }
+            panelSize: { width: 260, height: 340 }
         }
 
     ],
@@ -2389,7 +2370,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'text',
             extension: 'txt',
             panelType: 'letterprint-panel',
-            panelSize: { width: 530, height: 650 },
+            panelSize: { width: 700, height: 650 },
             content: `<div class="letterprint-panel">
                 <div class="panel-content">
                     <header class="letterprint-letterhead">
@@ -2426,7 +2407,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             extension: 'gif',
             url: 'https://www.ubu.com/aspen/aspen3/images/criticsDesk1.gif',
             panelType: 'letterprint-image-panel',
-            panelSize: { width: 450, height: 550 }
+            panelSize: { width: 300, height: 340 }
         },
         {
             id: 'critics-desk-page-2',
@@ -2434,7 +2415,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'text',
             extension: 'txt',
             panelType: 'letterprint-panel',
-            panelSize: { width: 530, height: 650 },
+            panelSize: { width: 700, height: 650 },
             content: `<div class="letterprint-panel">
                 <div class="panel-content">
                     <div class="letterhead-tagline">Sheet 2 of 3</div>
@@ -2468,7 +2449,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             extension: 'gif',
             url: 'https://www.ubu.com/aspen/aspen3/images/criticsDesk2.gif',
             panelType: 'letterprint-image-panel',
-            panelSize: { width: 450, height: 550 }
+            panelSize: { width: 300, height: 340 }
         },
         {
             id: 'critics-desk-page-3',
@@ -2476,7 +2457,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'text',
             extension: 'txt',
             panelType: 'letterprint-panel',
-            panelSize: { width: 530, height: 650 },
+            panelSize: { width: 700, height: 650 },
             content: `<div class="letterprint-panel">
                 <div class="panel-content">
                     <div class="letterhead-tagline">Sheet 3 of 3</div>
@@ -2510,7 +2491,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             extension: 'gif',
             url: 'https://www.ubu.com/aspen/aspen3/images/criticsDesk3.gif',
             panelType: 'letterprint-image-panel',
-            panelSize: { width: 450, height: 550 }
+            panelSize: { width: 300, height: 340 }
         },
         
         {
@@ -2520,7 +2501,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             extension: 'gif',
             url: 'https://www.ubu.com/aspen/aspen3/images/criticsDesk4.gif',
             panelType: 'letterprint-image-panel',
-            panelSize: { width: 450, height: 550 }
+            panelSize: { width: 300, height: 340 }
         }
     ],
     '3-5': [
@@ -2530,7 +2511,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'text',
             extension: 'txt',
             panelType: 'letterprint-panel',
-            panelSize: { width: 530, height: 650 },
+            panelSize: { width: 700, height: 650 },
             content: `<div class="letterprint-panel">
                 <div class="panel-content">
                     <header class="letterprint-letterhead">
@@ -2567,7 +2548,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             extension: 'gif',
             url: 'https://www.ubu.com/aspen/aspen3/images/danceFloor1.gif',
             panelType: 'letterprint-image-panel',
-            panelSize: { width: 400, height: 600 }
+            panelSize: { width: 260, height: 340 }
         },
         {
             id: 'dance-floor-page-2',
@@ -2575,7 +2556,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'text',
             extension: 'txt',
             panelType: 'letterprint-panel',
-            panelSize: { width: 530, height: 650 },
+            panelSize: { width: 700, height: 650 },
             content: `<div class="letterprint-panel">
                 <div class="panel-content">
                     <div class="letterhead-tagline">Sheet 2 of 3</div>
@@ -2609,7 +2590,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             extension: 'gif',
             url: 'https://www.ubu.com/aspen/aspen3/images/danceFloor2.gif',
             panelType: 'letterprint-image-panel',
-            panelSize: { width: 400, height: 600 }
+            panelSize: { width: 260, height: 340 }
         },
         {
             id: 'dance-floor-page-3',
@@ -2617,7 +2598,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'text',
             extension: 'txt',
             panelType: 'letterprint-panel',
-            panelSize: { width: 530, height: 650 },
+            panelSize: { width: 700, height: 650 },
             content: `<div class="letterprint-panel">
                 <div class="panel-content">
                     <div class="letterhead-tagline">Sheet 3 of 3</div>
@@ -2653,7 +2634,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             extension: 'gif',
             url: 'https://www.ubu.com/aspen/aspen3/images/danceFloor3.gif',
             panelType: 'letterprint-image-panel',
-            panelSize: { width: 600, height: 400 }
+            panelSize: { width: 400, height: 300 }
         },
         {
             id: 'dance-floor-image-4',
@@ -2662,7 +2643,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             extension: 'gif',
             url: 'https://www.ubu.com/aspen/aspen3/images/danceFloor4.gif',
             panelType: 'letterprint-image-panel',
-            panelSize: { width: 400, height: 600 }
+            panelSize: { width: 300, height: 400 }
         }
     ],
     '3-6': [
@@ -2745,7 +2726,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             name: 'Introduction',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 520, height: 400 },
+            panelSize: { width: 260, height: 200 },
             content: `<div class="panel-text">
                 <h2>Homeward Bound: The Rand House</h2>
                 <p class="byline">by Bob Chamberlain</p>
@@ -2788,29 +2769,12 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             name: 'Powers Collection',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 580, height: 520 },
+            panelSize: { width: 440, height: 480 },
             content: `<div class="panel-text">
                 <h2>12 Paintings from the Powers Collection</h2>
                 <p class="byline">Annotated by Thomas Powers</p>
-                <img src="https://ubu.com/aspen/aspen3/images/powersRosenquist.jpg" alt="Powers Collection" style="width: 100%; max-width: 400px; margin: 15px auto; display: block;">
                 <p>Twelve cards reproducing artworks in the collection of Thomas Powers, with artist statements and collector's annotations on the reverse of each card.</p>
                 <p>This collection represents the cutting edge of 1960s art: Pop Art, Op Art, Abstract Expressionism, and Minimalism—all represented through high-quality reproductions.</p>
-                <h3>The Collection:</h3>
-                <p style="font-size: 0.9em; line-height: 1.8;">
-                <strong>Lanai</strong> — James Rosenquist<br>
-                <strong>Intake</strong> — Bridget Riley<br>
-                <strong>AA-D</strong> — Gerald Laing<br>
-                <strong>VAROOM</strong> — Roy Lichtenstein<br>
-                <strong>Mach II</strong> — Kenneth Noland<br>
-                <strong>200 Campbell Soup Cans</strong> — Andy Warhol<br>
-                <strong>Ghost Telephone</strong> — Claes Oldenburg<br>
-                <strong>Reuben</strong> — Larry Poons<br>
-                <strong>Black Map</strong> — Jasper Johns<br>
-                <strong>Woman</strong> — Willem de Kooning<br>
-                <strong>Vertical Waves</strong> — Charles Hinman<br>
-                <strong>Wheel Men</strong> — Ernest Trova
-                </p>
-                <p><em>Original format: Twelve cards, 8-1/2 by 6 inches, with the painting reproduced on one side and comments on the reverse side, enclosed in a die-cut folder.</em></p>
             </div>`,
             size: 'medium'
         },
@@ -2820,16 +2784,20 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersRosenquist.jpg',
-            panelSize: { width: 620, height: 800 },
-            content: `<div class="panel-text" style="font-size: 0.9em;">
-                <h3 style="margin-top: 15px;">LANAI by James Rosenquist</h3>
-                <p><em>"First of all, most of my pictures are about nonobjective art, although that does not mean they look non-objective. I use objects for the benefit of the viewer, to relate space and color.</em></p>
-                <p><em>Since 1960, I have been concerned with the space that falls forward, out of the picture. This follows after the abstract-expressionist idea of an all-over-surface painting, as a wall.</em></p>
-                <p><em>I am not interested in purity; I am interested in clarity. The objects in the painting are used to sustain a color and space idea, so that I am able to finish the painting instead of being guided by a passion at a particular moment.</em></p>
-                <p><em>'Lanai' is Hawaiian for front porch."</em> — Rosenquist</p>
-                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
-                <p>If you look for identifiable objects in this huge painting (it's 18 feet by 5 feet), you will find peaches, a spoon, an upside-down car, wallpaper, a nude girl by a swimming pool ladder, and part of a pencil. Art is not nature, and Rosenquist has not painted nature. This is not a painting of things. Once painted on the canvas, a peach becomes an artistic form.</p>
-                <p>The peaches are warm and luscious at one end; the girl, for all her shapely curves, is cold, metallic, faceless—thus impersonal. In Rosenquist's work, the viewer is always a co-participant. The longer you look at this painting, the more layers of personal meaning it takes on. — Powers</p>
+            panelSize: { width: 460, height: 620 },
+            content: `<div class="panel-text">
+                <h3>LANAI by James Rosenquist</h3>
+                <div class="artist-quote">
+                    <p>"First of all, most of my pictures are about nonobjective art, although that does not mean they look non-objective. I use objects for the benefit of the viewer, to relate space and color.</p>
+                    <p>Since 1960, I have been concerned with the space that falls forward, out of the picture. This follows after the abstract-expressionist idea of an all-over-surface painting, as a wall.</p>
+                    <p>I am not interested in purity; I am interested in clarity. The objects in the painting are used to sustain a color and space idea, so that I am able to finish the painting instead of being guided by a passion at a particular moment.</p>
+                    <p>'Lanai' is Hawaiian for front porch." — Rosenquist</p>
+                </div>
+                <div class="section-divider"></div>
+                <div class="curator-note">
+                    <p>If you look for identifiable objects in this huge painting (it's 18 feet by 5 feet), you will find peaches, a spoon, an upside-down car, wallpaper, a nude girl by a swimming pool ladder, and part of a pencil. Art is not nature, and Rosenquist has not painted nature. This is not a painting of things. Once painted on the canvas, a peach becomes an artistic form.</p>
+                    <p>The peaches are warm and luscious at one end; the girl, for all her shapely curves, is cold, metallic, faceless—thus impersonal. In Rosenquist's work, the viewer is always a co-participant. The longer you look at this painting, the more layers of personal meaning it takes on. — Powers</p>
+                </div>
             </div>`
         },
         {
@@ -2838,15 +2806,19 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'gif',
             url: 'https://ubu.com/aspen/aspen3/images/powersRiley.gif',
-            panelSize: { width: 580, height: 720 },
-            content: `<div class="panel-text" style="font-size: 0.9em;">
-                <h3 style="margin-top: 15px;">INTAKE by Bridget Riley</h3>
-                <p><em>"Straight or curved, horizontal or vertical, parallel or divergent, all lines have a secret relation to emotion."</em> — from a statement by Charles Blanc, quoted by Riley</p>
-                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
-                <p>Optical art is very much in vogue since Bill Seitz collected a show called "The Responsive Eye" at the Museum of Modern Art in New York. For my taste, the best artists of this school are limited to Vasarely, the father of it all, Larry Poons, Soto, and Bridget Riley.</p>
-                <p>Riley is a tiny, bright, intense young woman with a passion for perfection in her work. She often makes many drawings of a planned work before she starts on her main structure.</p>
-                <p>"Intake" speaks for itself. Since it is executed in black and white, it reproduces well. What one cannot feel in reproduction are its large size and the stark whiteness of the stretcher against the very black image. This painting moves constantly. The effect you see results from the image thrown on the retina of your eyes, and partly from parallax (the placing of our eyes by nature about two inches apart, so they do not see the same image at exactly the same moment).</p>
-                <p>Some people ask, "Doesn't it make you dizzy? How can you live with it?" No, it doesn't make me dizzy, but it is always fascinating because it never gets lost on a wall, as many classical paintings do. — Powers</p>
+            panelSize: { width: 460, height: 580 },
+            content: `<div class="panel-text">
+                <h3>INTAKE by Bridget Riley</h3>
+                <div class="artist-quote">
+                    <p>"Straight or curved, horizontal or vertical, parallel or divergent, all lines have a secret relation to emotion." — from a statement by Charles Blanc, quoted by Riley</p>
+                </div>
+                <div class="section-divider"></div>
+                <div class="curator-note">
+                    <p>Optical art is very much in vogue since Bill Seitz collected a show called "The Responsive Eye" at the Museum of Modern Art in New York. For my taste, the best artists of this school are limited to Vasarely, the father of it all, Larry Poons, Soto, and Bridget Riley.</p>
+                    <p>Riley is a tiny, bright, intense young woman with a passion for perfection in her work. She often makes many drawings of a planned work before she starts on her main structure.</p>
+                    <p>"Intake" speaks for itself. Since it is executed in black and white, it reproduces well. What one cannot feel in reproduction are its large size and the stark whiteness of the stretcher against the very black image. This painting moves constantly. The effect you see results from the image thrown on the retina of your eyes, and partly from parallax (the placing of our eyes by nature about two inches apart, so they do not see the same image at exactly the same moment).</p>
+                    <p>Some people ask, "Doesn't it make you dizzy? How can you live with it?" No, it doesn't make me dizzy, but it is always fascinating because it never gets lost on a wall, as many classical paintings do. — Powers</p>
+                </div>
             </div>`
         },
         {
@@ -2855,13 +2827,17 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersLaing.jpg',
-            panelSize: { width: 620, height: 780 },
-            content: `<div class="panel-text" style="font-size: 0.9em;">
-                <h3 style="margin-top: 15px;">AA-D by Gerald Laing</h3>
-                <p><em>"AA-D is an example of the very formal figurative painting with which I was involved in 1962-5. A painter whose work has always excited me is Paolo Uccello whose flat formal depiction yet strong concern with objective fact influenced my work strongly. AA-D is a painting of a drag racing car, and while a naive comparison can be made between the drag racer and Uccello's mounted knight, it is more pertinent to note that the compositional possibilities are similar. Organic anonymity coupled with mechanical identity are common to both.</em></p>
-                <p><em>AA-D was painted in London, at a time when most of my contemporaries were entranced by a Utopian dream of an America they had never visited, but which we all envisaged, with Hollywood's help, as a classless (boon to the English) bright society full of an optimistic naivete which made all things possible and was typified by the gleaming exotic and extravagant playthings which were heavily propagandized in Europe. Of these, drag racing was the wildest."</em> — Laing</p>
-                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
-                <p>Gerald Laing uses an image that we see many times a day, but usually are unaware of—the image of the Benday dot. If you look at any newspaper photo with a magnifying glass, you will find that what you see as a picture is actually an optical illusion, created by a varying density of dots. Laing uses this image, but not the screen. He draws in each dot, and varies the size. By this combination of size and placement variation, he gets a feeling of intense activity and speed. — Powers</p>
+            panelSize: { width: 460, height: 600 },
+            content: `<div class="panel-text">
+                <h3>AA-D by Gerald Laing</h3>
+                <div class="artist-quote">
+                    <p>"AA-D is an example of the very formal figurative painting with which I was involved in 1962-5. A painter whose work has always excited me is Paolo Uccello whose flat formal depiction yet strong concern with objective fact influenced my work strongly. AA-D is a painting of a drag racing car, and while a naive comparison can be made between the drag racer and Uccello's mounted knight, it is more pertinent to note that the compositional possibilities are similar. Organic anonymity coupled with mechanical identity are common to both.</p>
+                    <p>AA-D was painted in London, at a time when most of my contemporaries were entranced by a Utopian dream of an America they had never visited, but which we all envisaged, with Hollywood's help, as a classless (boon to the English) bright society full of an optimistic naivete which made all things possible and was typified by the gleaming exotic and extravagant playthings which were heavily propagandized in Europe. Of these, drag racing was the wildest." — Laing</p>
+                </div>
+                <div class="section-divider"></div>
+                <div class="curator-note">
+                    <p>Gerald Laing uses an image that we see many times a day, but usually are unaware of—the image of the Benday dot. If you look at any newspaper photo with a magnifying glass, you will find that what you see as a picture is actually an optical illusion, created by a varying density of dots. Laing uses this image, but not the screen. He draws in each dot, and varies the size. By this combination of size and placement variation, he gets a feeling of intense activity and speed. — Powers</p>
+                </div>
             </div>`
         },
         {
@@ -2870,15 +2846,19 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'gif',
             url: 'https://ubu.com/aspen/aspen3/images/powersLichtenstein.gif',
-            panelSize: { width: 580, height: 780 },
-            content: `<div class="panel-text" style="font-size: 0.9em;">
-                <h3 style="margin-top: 15px;">VAROOM by Roy Lichtenstein</h3>
-                <p><em>"One of the things that interests me is solidifying an action, like an explosion—something that is ephemeral—formalizing or symbolizing it in concrete terms.</em></p>
-                <p><em>Another interest is the visual representation of sound such as 'Varoom!!' Some call it 'audio-scription.'</em></p>
-                <p><em>Explosions give me a perfect opportunity to do a completely abstract painting which seems, on the surface, to be realistic."</em> — Lichtenstein</p>
-                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
-                <p>Lichtenstein also employs the dot image of the Benday screen. Unlike Laing, he does not vary the sizes of the dots, but spreads them uniformly; and unlike Laing does not paint in each dot but uses a uniform screen to produce them. Thus Laing uses dots to produce motion; Lichtenstein uses different dots to produce rest.</p>
-                <p>In "Varoom!" there is certainly a great punch of big action, but notice that the static dots provide the stationary background. The painting's action, its suddenness, and its violence are produced by a variety of elements—all the straight lines stretch out at wide angles from the action center. This creates a feeling of expansion in a 360-degree area that seems sudden and unexpected. The curving lines alongside the straight ones give the feeling that the still space (created by the static dots) is being shoved aside. The jagged center lines are shattered and explosive; the word VAROOM! in its visual image, its unstable placement of letters, its onomatopoeic quality, all combine to produce action. — Powers</p>
+            panelSize: { width: 460, height: 600 },
+            content: `<div class="panel-text">
+                <h3>VAROOM by Roy Lichtenstein</h3>
+                <div class="artist-quote">
+                    <p>"One of the things that interests me is solidifying an action, like an explosion—something that is ephemeral—formalizing or symbolizing it in concrete terms.</p>
+                    <p>Another interest is the visual representation of sound such as 'Varoom!!' Some call it 'audio-scription.'</p>
+                    <p>Explosions give me a perfect opportunity to do a completely abstract painting which seems, on the surface, to be realistic." — Lichtenstein</p>
+                </div>
+                <div class="section-divider"></div>
+                <div class="curator-note">
+                    <p>Lichtenstein also employs the dot image of the Benday screen. Unlike Laing, he does not vary the sizes of the dots, but spreads them uniformly; and unlike Laing does not paint in each dot but uses a uniform screen to produce them. Thus Laing uses dots to produce motion; Lichtenstein uses different dots to produce rest.</p>
+                    <p>In "Varoom!" there is certainly a great punch of big action, but notice that the static dots provide the stationary background. The painting's action, its suddenness, and its violence are produced by a variety of elements—all the straight lines stretch out at wide angles from the action center. This creates a feeling of expansion in a 360-degree area that seems sudden and unexpected. The curving lines alongside the straight ones give the feeling that the still space (created by the static dots) is being shoved aside. The jagged center lines are shattered and explosive; the word VAROOM! in its visual image, its unstable placement of letters, its onomatopoeic quality, all combine to produce action. — Powers</p>
+                </div>
             </div>`
         },
         {
@@ -2887,14 +2867,18 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersNoland.jpg',
-            panelSize: { width: 580, height: 680 },
-            content: `<div class="panel-text" style="font-size: 0.9em;">
-                <h3 style="margin-top: 15px;">MACH II by Kenneth Noland</h3>
-                <p><em>"I do not like to comment on my paintings, except to answer technical questions. To talk about my work just takes me into another realm of expression and gives me another problem to think about. I really can't think of anything to say that would interest me and I can't imagine that it would interest anyone else."</em> — Noland</p>
-                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
-                <p>Here is a giant painting, 17 feet on the horizontal axis of the triangle, 9 feet on the vertical. To hang it on a wall required the assistance of the builder of the house, who had to saw four inches from a beam. But it looks sensational!</p>
-                <p>Noland, a colorist who worked with Morris Louis, has gone on to new dimensions of color and shape relations, both in the images he paints and the shape of his canvases. His arrangement of color in tone, shade, and quantity, as well as inter-relationships within his canvas, are continually exciting.</p>
-                <p>Size alone works for the painting, but if the shape or color or image were wrong, size would be equally emphatic in making the work a woeful failure. — Powers</p>
+            panelSize: { width: 460, height: 540 },
+            content: `<div class="panel-text">
+                <h3>MACH II by Kenneth Noland</h3>
+                <div class="artist-quote">
+                    <p>"I do not like to comment on my paintings, except to answer technical questions. To talk about my work just takes me into another realm of expression and gives me another problem to think about. I really can't think of anything to say that would interest me and I can't imagine that it would interest anyone else." — Noland</p>
+                </div>
+                <div class="section-divider"></div>
+                <div class="curator-note">
+                    <p>Here is a giant painting, 17 feet on the horizontal axis of the triangle, 9 feet on the vertical. To hang it on a wall required the assistance of the builder of the house, who had to saw four inches from a beam. But it looks sensational!</p>
+                    <p>Noland, a colorist who worked with Morris Louis, has gone on to new dimensions of color and shape relations, both in the images he paints and the shape of his canvases. His arrangement of color in tone, shade, and quantity, as well as inter-relationships within his canvas, are continually exciting.</p>
+                    <p>Size alone works for the painting, but if the shape or color or image were wrong, size would be equally emphatic in making the work a woeful failure. — Powers</p>
+                </div>
             </div>`
         },
         {
@@ -2903,23 +2887,27 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'gif',
             url: 'https://ubu.com/aspen/aspen3/images/powersWarhol.gif',
-            panelSize: { width: 600, height: 820 },
-            content: `<div class="panel-text" style="font-size: 0.9em;">
-                <h3 style="margin-top: 15px;">200 CAMPBELL SOUP CANS by Andy Warhol</h3>
-                <p><em>Malanga: But what is the truth about automation?<br>
-                Warhol: You don't have to think a lot.<br>
-                Malanga: Would you like to replace human effort?<br>
-                Warhol: Yes.<br>
-                Malanga: Why?<br>
-                Warhol: Because human effort is too hard.<br>
-                Malanga: What does human judgment mean to you?<br>
-                Warhol: Human judgment doesn't mean anything to me. Human judgment cannot exist in the world of automation. "Problems" must be "solved." Without judgment there can be no problems.<br>
-                Malanga: Dissect the meaning of automation.<br>
-                Warhol: Automation is a way of making things easy. Automation just gives you something to do.</em></p>
-                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
-                <p>Who wants to look at 200 Campbell Soup cans, 100 inches wide and 72 inches high—unless he is Mr. Dorrence or a Campbell stockholder? Of all the paintings I own, this is one of the most controversial.</p>
-                <p>The repetition, for example, has a rhythmic effect, and if you respond to rhythm and music at all, you simply can't ignore the power of this work. As you look, you become aware of a continuity that would not be possible in a smaller painting. There is also a variation that keeps your eye moving and comparing.</p>
-                <p>It is true that you can go to a supermarket and see a similar image, but it is even clearer that one who owned a John Constable landscape had only to look out his window to see such a scene. Art is not nature; it has a fully independent existence, and its success depends not on whether it pictures something else, but whether it makes a forceful artistic statement. — Powers</p>
+            panelSize: { width: 460, height: 640 },
+            content: `<div class="panel-text">
+                <h3>200 CAMPBELL SOUP CANS by Andy Warhol</h3>
+                <div class="artist-quote">
+                    <p>Malanga: But what is the truth about automation?<br>
+                    Warhol: You don't have to think a lot.<br>
+                    Malanga: Would you like to replace human effort?<br>
+                    Warhol: Yes.<br>
+                    Malanga: Why?<br>
+                    Warhol: Because human effort is too hard.<br>
+                    Malanga: What does human judgment mean to you?<br>
+                    Warhol: Human judgment doesn't mean anything to me. Human judgment cannot exist in the world of automation. "Problems" must be "solved." Without judgment there can be no problems.<br>
+                    Malanga: Dissect the meaning of automation.<br>
+                    Warhol: Automation is a way of making things easy. Automation just gives you something to do.</p>
+                </div>
+                <div class="section-divider"></div>
+                <div class="curator-note">
+                    <p>Who wants to look at 200 Campbell Soup cans, 100 inches wide and 72 inches high—unless he is Mr. Dorrence or a Campbell stockholder? Of all the paintings I own, this is one of the most controversial.</p>
+                    <p>The repetition, for example, has a rhythmic effect, and if you respond to rhythm and music at all, you simply can't ignore the power of this work. As you look, you become aware of a continuity that would not be possible in a smaller painting. There is also a variation that keeps your eye moving and comparing.</p>
+                    <p>It is true that you can go to a supermarket and see a similar image, but it is even clearer that one who owned a John Constable landscape had only to look out his window to see such a scene. Art is not nature; it has a fully independent existence, and its success depends not on whether it pictures something else, but whether it makes a forceful artistic statement. — Powers</p>
+                </div>
             </div>`
         },
         {
@@ -2928,15 +2916,19 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersOldenburg.jpg',
-            panelSize: { width: 580, height: 800 },
-            content: `<div class="panel-text" style="font-size: 0.9em;">
-                <h3 style="margin-top: 15px;">GHOST TELEPHONE by Claes Oldenburg</h3>
-                <p><em>"The 'Ghost Telephone' was a canvas sketch made for a vinyl piece (December, 1962). Some of the best things about a piece are never seen by the spectators and collectors, like the insides, the sewing, and the sketches. I felt this way about the telephone sketch in canvas, and went ahead and showed it.</em></p>
-                <p><em>Since then, I have shown all-white, or 'ghost' objects, which have become a class of objects in themselves. Associations have fastened to them: they represent, f.ex., the invisible proletarian effort that lies behind each glossy industrial object. They're of the realm of shades; they're skeletal, they're history to the vinyl present; they're ideal to the vinyl fleshy. Doubles—they haunt the Home.</em></p>
-                <p><em>Like all my objects, this telephone is a fragment of the body. Like all the softies, a metaphor of the body, with insides and skin, and parts of the body lying just the other side of identification.</em></p>
-                <p><em>Myself, I think of the piece as a variation on a girl's torso, something left in my mind after looking at Brancusi's stuffed drainpipes."</em> — Oldenburg</p>
-                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
-                <p>This is more a sculpture than a painting, although it has some painterly qualities about it. Oldenburg has used an object with nostalgic quality. It looks worn out. It looks beaten by those who did not have their coins returned; tired of conveying meaningless conversation and quarrelsome words. It is lifeless and carries the message of our society's continual obsolescence of objects. — Powers</p>
+            panelSize: { width: 460, height: 620 },
+            content: `<div class="panel-text">
+                <h3>GHOST TELEPHONE by Claes Oldenburg</h3>
+                <div class="artist-quote">
+                    <p>"The 'Ghost Telephone' was a canvas sketch made for a vinyl piece (December, 1962). Some of the best things about a piece are never seen by the spectators and collectors, like the insides, the sewing, and the sketches. I felt this way about the telephone sketch in canvas, and went ahead and showed it.</p>
+                    <p>Since then, I have shown all-white, or 'ghost' objects, which have become a class of objects in themselves. Associations have fastened to them: they represent, f.ex., the invisible proletarian effort that lies behind each glossy industrial object. They're of the realm of shades; they're skeletal, they're history to the vinyl present; they're ideal to the vinyl fleshy. Doubles—they haunt the Home.</p>
+                    <p>Like all my objects, this telephone is a fragment of the body. Like all the softies, a metaphor of the body, with insides and skin, and parts of the body lying just the other side of identification.</p>
+                    <p>Myself, I think of the piece as a variation on a girl's torso, something left in my mind after looking at Brancusi's stuffed drainpipes." — Oldenburg</p>
+                </div>
+                <div class="section-divider"></div>
+                <div class="curator-note">
+                    <p>This is more a sculpture than a painting, although it has some painterly qualities about it. Oldenburg has used an object with nostalgic quality. It looks worn out. It looks beaten by those who did not have their coins returned; tired of conveying meaningless conversation and quarrelsome words. It is lifeless and carries the message of our society's continual obsolescence of objects. — Powers</p>
+                </div>
             </div>`
         },
         {
@@ -2945,15 +2937,19 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'gif',
             url: 'https://ubu.com/aspen/aspen3/images/powersPoons.gif',
-            panelSize: { width: 600, height: 780 },
-            content: `<div class="panel-text" style="font-size: 0.9em;">
-                <h3 style="margin-top: 15px;">REUBEN (as the Mississippi flows down to the sea) by Larry Poons</h3>
-                <p><em>"I can't think of anything right now, but if I do, I'll let you know."</em> — Poons</p>
-                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
-                <p>Imagine an "optical" painting, 13 feet high and 8 feet wide. It can surely be called a monumental work of art! This is an unusual work for me, because I watched its gestation.</p>
-                <p>It started the way an architect starts a house—as a detailed plan on graph paper. Each ellipse or oval spot was placed on graph paper and given a number to establish the color relationships. Poons spent two months rearranging his plan and pattern on the large canvas. Sometimes I would walk into his studio to find him half-sitting on the arm of a wood bench, studying the unfinished work.</p>
-                <p>Toward the end of the second month, Poons phoned me and said, "I think it's finished." When I arrived at his studio, his attitude was entirely different—he was clearly interested. He liked the painting. And so did I.</p>
-                <p>"Reuben" is an optical painting, and so it dances before your eyes. The movement is caused by the relationship between the background color and the colors of the ovals and dots. But it is also active because of the variations in the colors of the ovals and dots, and their relative placement on the canvas. This is really a "jumping" painting. — Powers</p>
+            panelSize: { width: 460, height: 600 },
+            content: `<div class="panel-text">
+                <h3>REUBEN (as the Mississippi flows down to the sea) by Larry Poons</h3>
+                <div class="artist-quote">
+                    <p>"I can't think of anything right now, but if I do, I'll let you know." — Poons</p>
+                </div>
+                <div class="section-divider"></div>
+                <div class="curator-note">
+                    <p>Imagine an "optical" painting, 13 feet high and 8 feet wide. It can surely be called a monumental work of art! This is an unusual work for me, because I watched its gestation.</p>
+                    <p>It started the way an architect starts a house—as a detailed plan on graph paper. Each ellipse or oval spot was placed on graph paper and given a number to establish the color relationships. Poons spent two months rearranging his plan and pattern on the large canvas. Sometimes I would walk into his studio to find him half-sitting on the arm of a wood bench, studying the unfinished work.</p>
+                    <p>Toward the end of the second month, Poons phoned me and said, "I think it's finished." When I arrived at his studio, his attitude was entirely different—he was clearly interested. He liked the painting. And so did I.</p>
+                    <p>"Reuben" is an optical painting, and so it dances before your eyes. The movement is caused by the relationship between the background color and the colors of the ovals and dots. But it is also active because of the variations in the colors of the ovals and dots, and their relative placement on the canvas. This is really a "jumping" painting. — Powers</p>
+                </div>
             </div>`
         },
         {
@@ -2962,15 +2958,19 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersJohns.jpg',
-            panelSize: { width: 580, height: 720 },
-            content: `<div class="panel-text" style="font-size: 0.9em;">
-                <h3 style="margin-top: 15px;">BLACK MAP by Jasper Johns</h3>
-                <p><em>"I just made it like I make things. I really have nothing to say about it."</em> — Johns</p>
-                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
-                <p>Johns is one of the founders of the Pop Art movement. The use of so commonplace a subject as a map emphasizes the popular image involved. The map, 44 inches high by 70 inches wide, is executed as a charcoal drawing except for the southeastern states that are done in black oils. It is necessary to look sharply to make out the names of these southern states. They seem condemned to anonymity as if their names were unspeakable.</p>
-                <p>The names of the other states are clearly identified, but executed in a variety of lettering styles that are different in size, form, placement, and shading, a characteristic of Johns' treatment of letters and numbers.</p>
-                <p>In the West, the faint form of a hand is seen, as though California has been touched by a divine hand—or perhaps a commentary on those who think this is so.</p>
-                <p>The drawing area is sensitively shaded and textured with painterly strokes that often seem calligraphic. An Oriental feeling is created by Johns' use of variation in the shades of black reminiscent of the Sumi ink painters of China and Japan, who recognize eight distinct shades of black. — Powers</p>
+            panelSize: { width: 460, height: 580 },
+            content: `<div class="panel-text">
+                <h3>BLACK MAP by Jasper Johns</h3>
+                <div class="artist-quote">
+                    <p>"I just made it like I make things. I really have nothing to say about it." — Johns</p>
+                </div>
+                <div class="section-divider"></div>
+                <div class="curator-note">
+                    <p>Johns is one of the founders of the Pop Art movement. The use of so commonplace a subject as a map emphasizes the popular image involved. The map, 44 inches high by 70 inches wide, is executed as a charcoal drawing except for the southeastern states that are done in black oils. It is necessary to look sharply to make out the names of these southern states. They seem condemned to anonymity as if their names were unspeakable.</p>
+                    <p>The names of the other states are clearly identified, but executed in a variety of lettering styles that are different in size, form, placement, and shading, a characteristic of Johns' treatment of letters and numbers.</p>
+                    <p>In the West, the faint form of a hand is seen, as though California has been touched by a divine hand—or perhaps a commentary on those who think this is so.</p>
+                    <p>The drawing area is sensitively shaded and textured with painterly strokes that often seem calligraphic. An Oriental feeling is created by Johns' use of variation in the shades of black reminiscent of the Sumi ink painters of China and Japan, who recognize eight distinct shades of black. — Powers</p>
+                </div>
             </div>`
         },
         {
@@ -2980,13 +2980,17 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersDekooning.jpg',
             panelSize: { width: 580, height: 780 },
-            content: `<div class="panel-text" style="font-size: 0.9em;">
-                <h3 style="margin-top: 15px;">WOMAN by Willem de Kooning</h3>
-                <p><em>"The Woman has to do with the female painted through all the ages, all those idols. It did one thing for me: it eliminated composition, arrangement, relationships, light—all this silly talk about line, color and form... I think it had to do with the idea of the idol, the oracle, and above all the hilariousness of it."</em> — de Kooning in an interview in Location Magazine</p>
-                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
-                <p>The title "Woman" is descriptive of many of de Kooning's paintings of the last 15 years. Although they vary widely in size, texture, shape, color, and feeling, all his work concerns different aspects of woman, chiefly the sensuous. Some critics find a violence in these paintings; I see a lightheartedness and something bordering on both humor and joy.</p>
-                <p>Bill once told me, "For hundreds of years, painters have been posing woman and painting her in the same way. A nude is posed barefooted, standing flat-footed and heavy on the ground, her hand on her hip and one knee bent. They did a wonderful job of that pose, and I don't want to paint it again. I think of a woman as being light, soaring upward, instead of attached heavily to the ground. I pose a nude in the highest heels made so she has an upward movement—then when I paint her, I leave out the shoes."</p>
-                <p>This painting is painted on newspaper. A one-column headline, "Big Gains Scored by Carolina Clan," and an adjoining civil rights article seem to have aroused a feeling of violence and the colors are bloody. The Births column shows through near the center of "Woman"; and the Deaths column ties in the violence and the inevitable end of man and woman. — Powers</p>
+            content: `<div class="panel-text">
+                <h3>WOMAN by Willem de Kooning</h3>
+                <div class="artist-quote">
+                    <p>"The Woman has to do with the female painted through all the ages, all those idols. It did one thing for me: it eliminated composition, arrangement, relationships, light—all this silly talk about line, color and form... I think it had to do with the idea of the idol, the oracle, and above all the hilariousness of it." — de Kooning in an interview in Location Magazine</p>
+                </div>
+                <div class="section-divider"></div>
+                <div class="curator-note">
+                    <p>The title "Woman" is descriptive of many of de Kooning's paintings of the last 15 years. Although they vary widely in size, texture, shape, color, and feeling, all his work concerns different aspects of woman, chiefly the sensuous. Some critics find a violence in these paintings; I see a lightheartedness and something bordering on both humor and joy.</p>
+                    <p>Bill once told me, "For hundreds of years, painters have been posing woman and painting her in the same way. A nude is posed barefooted, standing flat-footed and heavy on the ground, her hand on her hip and one knee bent. They did a wonderful job of that pose, and I don't want to paint it again. I think of a woman as being light, soaring upward, instead of attached heavily to the ground. I pose a nude in the highest heels made so she has an upward movement—then when I paint her, I leave out the shoes."</p>
+                    <p>This painting is painted on newspaper. A one-column headline, "Big Gains Scored by Carolina Clan," and an adjoining civil rights article seem to have aroused a feeling of violence and the colors are bloody. The Births column shows through near the center of "Woman"; and the Deaths column ties in the violence and the inevitable end of man and woman. — Powers</p>
+                </div>
             </div>`
         },
         {
@@ -2995,15 +2999,19 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersHinman.jpg',
-            panelSize: { width: 560, height: 780 },
-            content: `<div class="panel-text" style="font-size: 0.9em;">
-                <h3 style="margin-top: 15px;">VERTICAL WAVES by Charles Hinman</h3>
-                <p><em>"The painting, 'Vertical Waves,' is a key painting of a series that attempts to amalgamate the object-making tradition of the painter. I tried to make an object with a strong three-dimensional character that would relate meaningfully to the wall or the plane of the painter. Conversely, the painted illusory spaces, or bands of color, were to have a meaningful relationship to the object.</em></p>
-                <p><em>There is also an attempt to relate two separate color systems in the same painting. The acid-like green, violet, and red range at the left of the painting has a certain emotional completeness in contrast to the more stable red, yellow, and blue range at the right."</em> — Hinman</p>
-                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
-                <p>This work is a large shaped canvas, about 7 feet high. An angular section on the right side is attached to the main section by a long piano hinge, and held in place at the bottom by a piano wire.</p>
-                <p>Hinman derives from the Colorist school of Josef Albers and Morris Louis, and seems, to me, to relate also to Ellsworth Kelly. But he brings a new dimension by working on firmly constructed, beautifully undulating, shaped canvas.</p>
-                <p>"Vertical Waves" can be classified as a painted sculpture. The colors alternate—red on the left; yellow, right; green, left; blue, right; violet, left—the alternate grouping separated by a white field. As the observer moves from side to side, both the amount of any color he sees and the shape of the space it inhabits are constantly changing. Hinman therefore has a many-sided problem of presentation, much as a sculptor does. — Powers</p>
+            panelSize: { width: 460, height: 600 },
+            content: `<div class="panel-text">
+                <h3>VERTICAL WAVES by Charles Hinman</h3>
+                <div class="artist-quote">
+                    <p>"The painting, 'Vertical Waves,' is a key painting of a series that attempts to amalgamate the object-making tradition of the painter. I tried to make an object with a strong three-dimensional character that would relate meaningfully to the wall or the plane of the painter. Conversely, the painted illusory spaces, or bands of color, were to have a meaningful relationship to the object.</p>
+                    <p>There is also an attempt to relate two separate color systems in the same painting. The acid-like green, violet, and red range at the left of the painting has a certain emotional completeness in contrast to the more stable red, yellow, and blue range at the right." — Hinman</p>
+                </div>
+                <div class="section-divider"></div>
+                <div class="curator-note">
+                    <p>This work is a large shaped canvas, about 7 feet high. An angular section on the right side is attached to the main section by a long piano hinge, and held in place at the bottom by a piano wire.</p>
+                    <p>Hinman derives from the Colorist school of Josef Albers and Morris Louis, and seems, to me, to relate also to Ellsworth Kelly. But he brings a new dimension by working on firmly constructed, beautifully undulating, shaped canvas.</p>
+                    <p>"Vertical Waves" can be classified as a painted sculpture. The colors alternate—red on the left; yellow, right; green, left; blue, right; violet, left—the alternate grouping separated by a white field. As the observer moves from side to side, both the amount of any color he sees and the shape of the space it inhabits are constantly changing. Hinman therefore has a many-sided problem of presentation, much as a sculptor does. — Powers</p>
+                </div>
             </div>`
         },
         {
@@ -3012,14 +3020,18 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             type: 'image',
             extension: 'jpg',
             url: 'https://ubu.com/aspen/aspen3/images/powersTrova.jpg',
-            panelSize: { width: 560, height: 800 },
-            content: `<div class="panel-text" style="font-size: 0.9em;">
-                <h3 style="margin-top: 15px;">WHEEL MEN by Ernest Trova</h3>
-                <p><em>"No comment."</em> — Trova</p>
-                <hr style="margin: 15px 0; border: none; border-top: 1px solid #666;">
-                <p>Trova's anonymous figures reflect our times and our attitudes. By contrast with the shaggy figures of Rodin and the nervous, emaciated men and women of Giacometti, Trova's smooth, highly polished, faceless men belong to a scientific age of streamlining, space, and technology. I disagree with two of my friends, both deeply involved in the contemporary art world, who see Trova's work as too antiseptic, too facile.</p>
-                <p>In a great book, "An Untitled Epic Poem on the History of Industrialization," one of the leading men of our time, R. Buckminster Fuller, identifies man's tools as extensions of his arms, and man's automobiles and thus his highways as extensions of his legs. The concept of wheels as part of man conveys a sense of man's advance—or of his end. The literary message is part of Trova's imagery, but by no means all of it.</p>
-                <p>The spatial relation between the lines of the figures weaves an interesting pattern against the circles and straight spokes of the wheels. The reflecting surfaces of the bodies bring the environment and the viewer of the moment into the work itself. This gives constant motion and a feeling of the immediacy of the figures existing here, in this place. And at night, when the figures are lighted, they throw fantastic shadows. The bodily attachments of anonymous devices are both sculptural and psychological in the feelings they invoke. — Powers</p>
+            panelSize: { width: 460, height: 620 },
+            content: `<div class="panel-text">
+                <h3>WHEEL MEN by Ernest Trova</h3>
+                <div class="artist-quote">
+                    <p>"No comment." — Trova</p>
+                </div>
+                <div class="section-divider"></div>
+                <div class="curator-note">
+                    <p>Trova's anonymous figures reflect our times and our attitudes. By contrast with the shaggy figures of Rodin and the nervous, emaciated men and women of Giacometti, Trova's smooth, highly polished, faceless men belong to a scientific age of streamlining, space, and technology. I disagree with two of my friends, both deeply involved in the contemporary art world, who see Trova's work as too antiseptic, too facile.</p>
+                    <p>In a great book, "An Untitled Epic Poem on the History of Industrialization," one of the leading men of our time, R. Buckminster Fuller, identifies man's tools as extensions of his arms, and man's automobiles and thus his highways as extensions of his legs. The concept of wheels as part of man conveys a sense of man's advance—or of his end. The literary message is part of Trova's imagery, but by no means all of it.</p>
+                    <p>The spatial relation between the lines of the figures weaves an interesting pattern against the circles and straight spokes of the wheels. The reflecting surfaces of the bodies bring the environment and the viewer of the moment into the work itself. This gives constant motion and a feeling of the immediacy of the figures existing here, in this place. And at night, when the figures are lighted, they throw fantastic shadows. The bodily attachments of anonymous devices are both sculptural and psychological in the feelings they invoke. — Powers</p>
+                </div>
             </div>`
         }
     ],
@@ -3713,7 +3725,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             name: 'Electronic Sampler',
             type: 'text',
             extension: 'txt',
-                                panelSize: { width: 420, height: 480 },
+                                panelSize: { width: 300, height: 340 },
             content: `<div class="audio-panel">
                 <div class="audio-body">
                     <section class="audio-artist-section">
@@ -4593,35 +4605,24 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             content: `<div class="form-panel">
 <div class="form-body">
 
-<!-- LOGO STACK -->
+<!-- LEFT COLUMN: Title + info -->
 <div class="form-title-block">
 <div class="form-logo-stack">ASPEN<br>SPEN<br>PEN<br>EN<br>N</div>
 <div class="form-title">ORDER FORM</div>
-</div>
-
-<!-- RATES SECTION -->
 <div class="form-rates-section">
-<div class="form-rates-label">U.S. Subscription rates:</div>
-<div class="form-rates-grid">
-<div class="form-rate-row">
-<span>1 year</span>
-<span>$12.95</span>
+<span class="form-rates-label">U.S. Subscription rates:</span>
+<span class="form-rate-row"><span>1 year</span> <span>$12.95</span></span>
+<span class="form-rate-row"><span>2 years</span> <span>$23.95</span></span>
 </div>
-<div class="form-rate-row">
-<span>2 years</span>
-<span>$23.95</span>
-</div>
-</div>
-</div>
-
 <div class="form-note-row">
-<span>Canadian and foreign orders<br><span class="form-note-sub">(Payable in U.S. funds)</span></span>
+<span>Canadian and foreign orders</span>
+<span class="form-note-sub">(Payable in U.S. funds)</span>
 <span>Add $2 to above</span>
 </div>
-
 <p class="form-info-text">Single copies and back issues are $4 each. All back issues are out of print, except for Issue 2 and 3.</p>
+</div>
 
-<!-- SUBSCRIPTION DURATION -->
+<!-- RIGHT COLUMN: All form fields -->
 <div class="form-inline-check-row">
 <span>Send ASPEN for</span>
 <label><input type="checkbox" name="duration-1yr"> one year</label>
@@ -4705,11 +4706,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
 Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
 </div>
 
-<!-- FORM ACTIONS -->
-<div class="form-actions">
-<button type="button" class="form-btn form-btn-clear">Clear</button>
-<button type="button" class="form-btn primary form-btn-save">Save</button>
-</div>
+
 <div class="form-save-status"></div>
 
 </div>
@@ -4724,7 +4721,7 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
             type: 'text',
             extension: 'txt',
             panelType: 'audio-panel',
-                                panelSize: { width: 400, height: 520 },
+            panelSize: { width: 400, height: 400 },
             panelTitle: { left: '♫ Audio Tavener', right: 'SIDE A' },
             content: `<div class="audio-panel">
 <div class="audio-body">
@@ -4778,7 +4775,7 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
             type: 'text',
             extension: 'txt',
             panelType: 'audio-panel',
-                                panelSize: { width: 400, height: 400 },
+            panelSize: { width: 400, height: 400 },
             panelTitle: { left: '♫ Audio Logue', right: 'SIDE B' },
             content: `<div class="audio-panel">
 <div class="audio-body">
@@ -5039,9 +5036,6 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
                 <h2>The Gay Atomic Coloring Book</h2>
                 <p class="byline">Eduardo Paolozzi</p>
                 <img src="https://ubu.com/aspen/aspen7/images/gayAtomic1.gif" alt="Gay Atomic Coloring Book" style="width: 100%; max-width: 400px; margin: 15px auto; display: block;">
-                <p>A playful yet critical engagement with nuclear age imagery and pop culture iconography. Paolozzi's intricate black-and-white drawings combine mechanical forms, robot figures, and technological imagery into complex collage-like compositions.</p>
-                <p>The British Pop artist Eduardo Paolozzi was a pioneer in the Independent Group, which laid the groundwork for Pop Art in Britain. His work frequently drew from science fiction, advertising, and mass media imagery.</p>
-                <p><em>Original format: 8 page booklet, 9-1/2 inches square.</em></p>
             </div>`,
             size: 'medium'
         },
@@ -5054,7 +5048,6 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
             panelType: 'coloring-book-panel',
             panelSize: { width: 280, height: 320 },
             content: `<div class="panel-text small">
-                <p><strong>Page 1</strong> — Eduardo Paolozzi. Intricate mechanical collage composition.</p>
             </div>`
         },
         {
@@ -5066,7 +5059,6 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
             panelType: 'coloring-book-panel',
             panelSize: { width: 280, height: 340 },
             content: `<div class="panel-text small">
-                <p><strong>Page 2</strong> — Eduardo Paolozzi. Complex interweaving of technological and organic forms.</p>
             </div>`
         },
         {
@@ -5078,7 +5070,6 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
             panelType: 'coloring-book-panel',
             panelSize: { width: 280, height: 320 },
             content: `<div class="panel-text small">
-                <p><strong>Page 3</strong> — Eduardo Paolozzi. Robotic and mechanical imagery.</p>
             </div>`
         },
         {
@@ -5090,7 +5081,6 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
             panelType: 'coloring-book-panel',
             panelSize: { width: 280, height: 320 },
             content: `<div class="panel-text small">
-                <p><strong>Page 4</strong> — Eduardo Paolozzi. Dense layering of technological motifs.</p>
             </div>`
         },
         {
@@ -5102,7 +5092,6 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
             panelType: 'coloring-book-panel',
             panelSize: { width: 280, height: 380 },
             content: `<div class="panel-text small">
-                <p><strong>Page 5</strong> — Eduardo Paolozzi. Atomic age imagery and futuristic forms.</p>
             </div>`
         },
         {
@@ -5114,7 +5103,6 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
             panelType: 'coloring-book-panel',
             panelSize: { width: 280, height: 350 },
             content: `<div class="panel-text small">
-                <p><strong>Page 6</strong> — Eduardo Paolozzi. Final composition of the coloring book.</p>
             </div>`
         }
     ],
@@ -5201,7 +5189,8 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
             name: 'Phonograph B',
             type: 'text',
             extension: 'txt',
-                                panelSize: { width: 420, height: 420 },
+            panelType: 'audio-panel',
+            panelSize: { width: 420, height: 420 },
             content: `<div class="audio-panel">
                 <div class="audio-body">
                     <section class="audio-artist-section">
@@ -7765,11 +7754,11 @@ const issueThemes = {
         // Visual Identity
         primaryColor: '#1A1A1A',
         secondaryColor: '#CC3333',
-        accentColor: '#4A5568',
+        accentColor: '#e80000',
         backgroundColor: '#E8DCC8',
         statusBarBg: 'rgba(232, 220, 200, 0.95)',
         hoverGlow: 'rgba(204, 51, 51, 0.5)',
-        selectedGlow: 'rgba(74, 85, 104, 0.6)',
+        selectedGlow: 'rgba(177, 29, 0, 0.6)',
         particleColors: ['rgba(26, 26, 26, 0.08)', 'rgba(204, 51, 51, 0.12)', 'rgba(74, 85, 104, 0.08)'],
         // Behavioral Identity
         animationSpeed: 'zen',
@@ -7790,10 +7779,10 @@ function getPanelColorsForIssue(issueNumber) {
             bg: '#1a1a1a',
             shadow: 'rgba(255, 255, 255, 0.6)'
         },
-        2: { // White Box - Dark text on white/cream
+        2: { // White Box - Dark text on white/cream, warm gray tones
             border: 'rgba(51, 51, 51, 0.95)',
-            glow1: 'rgba(100, 100, 255, 0.7)',
-            glow2: 'rgba(224, 224, 255, 0.5)',
+            glow1: 'rgba(51, 51, 51, 0.3)',
+            glow2: 'rgba(100, 100, 100, 0.2)',
             bg: '#f5f5f5',
             shadow: 'rgba(51, 51, 51, 0.4)'
         },
@@ -8530,8 +8519,12 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             const files = itemFiles[itemKey];
             let itemContentType = null;
 
+            // Check for explicit iconType in item definition (e.g., form icons without content)
+            if (item.iconType) {
+                itemContentType = item.iconType;
+            }
             // Detect content type from files
-            if (files && files.length > 0) {
+            else if (files && files.length > 0) {
                 const firstFile = files[0];
                 if (firstFile.panelType) {
                     if (firstFile.panelType.includes('audio')) itemContentType = 'audio';
@@ -8547,6 +8540,12 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                     // 'text' type items show cover images, not file icons
                     else if (firstFile.type === 'image') itemContentType = 'image';
                 }
+            }
+
+            // Mark items with no content as non-clickable
+            if (item.noContent) {
+                folderItem.classList.add('no-content');
+                folderItem.style.cursor = 'default';
             }
 
             // For document files - all are text files, use text/info icon
@@ -8590,6 +8589,8 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
 
                 // Add file-item class to folder-item for CSS styling
                 folderItem.classList.add('file-item', itemContentType);
+                // Add data attribute for CSS targeting
+                folderItem.dataset.iconType = itemContentType;
                 // Add item-specific class for different background images per item
                 folderItem.classList.add(`item-${item.number}`);
             } else {
@@ -8768,6 +8769,9 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             // Add click handler - on mobile, single tap opens directly
             folderItem.addEventListener('click', (e) => {
                 e.stopPropagation();
+                // Skip interaction for items with no content
+                if (folderItem.classList.contains('no-content')) return;
+
                 const itemNumber = item.number;
                 const key = `${currentIssueNumber}-${itemNumber}`;
 
@@ -8788,6 +8792,8 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             // Add double-click to open all file panes (desktop only, icons view only)
             folderItem.addEventListener('dblclick', (e) => {
                 e.stopPropagation();
+                // Skip interaction for items with no content
+                if (folderItem.classList.contains('no-content')) return;
                 if (isMobile() || isTouchDevice) return;
                 if (currentViewMode !== 'icons') return; // Only open floating panels in icons view
 
@@ -9244,7 +9250,12 @@ function updateViewIcon(mode) {
 }
 
 // Helper function to detect content type from item files (same logic as issuePane.js)
-function getItemContentType(issueNum, itemNum) {
+function getItemContentType(issueNum, itemNum, itemData) {
+    // Check for explicit iconType in item definition first
+    if (itemData && itemData.iconType) {
+        return itemData.iconType;
+    }
+
     const itemKey = `${issueNum}-${itemNum}`;
     const files = itemFiles[itemKey];
     let contentType = null;
@@ -9273,7 +9284,7 @@ function createItemIcon(itemData, issueNum, scaledWidth, scaledHeight) {
     const icon = document.createElement('div');
     icon.className = 'folder-icon';
 
-    const contentType = getItemContentType(issueNum, itemData.number);
+    const contentType = getItemContentType(issueNum, itemData.number, itemData);
 
     if (contentType) {
         // Create file-icon-wrapper for CSS-based icons (same as issuePane.js)
@@ -10030,8 +10041,8 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
                 }
             }
 
-            // Handle special types (audio, video, letterprint, small-text, etc.) - no 3-column layout
-            const nonDefaultPanelTypes = ['letterprint', 'audio-panel', 'small-text'];
+            // Handle special types (audio, video, letterprint, small-text, long-form, etc.) - no 3-column layout
+            const nonDefaultPanelTypes = ['letterprint', 'audio-panel', 'small-text', 'long-form-panel'];
             const hasNonDefaultPanel = firstFile.panelType && nonDefaultPanelTypes.some(pt => firstFile.panelType.includes(pt));
             // Also check for small text panels by size or content class
             const isSmallTextPanel = firstFile.size === 'small' || (firstFile.content && firstFile.content.includes('panel-text small'));
@@ -10329,8 +10340,22 @@ function openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileList
         // Centered single-column layout for non-default content (letterprint, small-text, etc.)
         const contentDiv = document.createElement('div');
         contentDiv.className = 'panel-content centered-content';
-        contentDiv.innerHTML = file.content || '';
         contentDiv.style.color = themeColor;
+
+        // If file has a URL (image), show it first
+        if (file.url && file.type === 'image') {
+            const img = document.createElement('img');
+            img.src = file.url;
+            img.alt = file.name || 'Image';
+            contentDiv.appendChild(img);
+        }
+
+        // Then add text content
+        if (file.content) {
+            const textWrapper = document.createElement('div');
+            textWrapper.innerHTML = file.content;
+            contentDiv.appendChild(textWrapper);
+        }
 
         // For letterprint panels, find and append the associated image
         if (file.panelType === 'letterprint-panel') {
@@ -13296,8 +13321,9 @@ function createFloatingPanelAtPosition(file, itemNumber, position) {
     // Use consistent ID based on issue, item, and file index for position saving
     const fileIndex = position.z % 1000; // Use z-index as proxy for file order
     panel.id = `panel-issue${currentIssueNumber}-item${itemNumber}-${fileIndex}`;
-    // On mobile/tablet, don't set any sizing - CSS handles full width and auto height
-    if (!isMobile() && !isTablet()) {
+    // On mobile only, don't set any sizing - CSS handles full width and auto height
+    // Tablets use desktop-style scattered positioning
+    if (!isMobile()) {
         // Check for saved position, otherwise use calculated position
         const savedPos = getSavedPosition('panel', panel.id);
         if (savedPos && savedPos.left && savedPos.top) {
@@ -13345,25 +13371,33 @@ function createFloatingPanelAtPosition(file, itemNumber, position) {
                 // Calculate panel size based on image aspect ratio
                 const imgAspectRatio = this.width / this.height;
 
-                // Variable image sizes - more differentiation in sizes and proportions
-                const imageSizes = [
-                    { maxW: 180, maxH: 200 }, // small square
-                    { maxW: 150, maxH: 280 }, // very tall/narrow
-                    { maxW: 320, maxH: 180 }, // wide panoramic
-                    { maxW: 200, maxH: 250 }, // medium portrait
-                    { maxW: 280, maxH: 200 }, // medium landscape
-                    { maxW: 140, maxH: 220 }, // small tall
-                    { maxW: 260, maxH: 160 }, // wide
-                    { maxW: 170, maxH: 240 }, // tall portrait
-                    { maxW: 240, maxH: 240 }, // larger square
-                    { maxW: 160, maxH: 160 }, // tiny square
-                    { maxW: 300, maxH: 170 }, // extra wide
-                    { maxW: 190, maxH: 280 }, // extra tall
-                ];
+                let responsiveImgSize;
 
-                // Pick a random size and apply responsive scaling
-                const sizeChoice = imageSizes[Math.floor(Math.random() * imageSizes.length)];
-                const responsiveImgSize = getResponsiveSize(sizeChoice.maxW, sizeChoice.maxH);
+                // Only use panelSize for special panel types (like letterprint-image-panel)
+                // Regular image panels use random sizes for variety
+                if (file.panelSize && file.panelType) {
+                    responsiveImgSize = getResponsiveSize(file.panelSize.width, file.panelSize.height);
+                } else {
+                    // Variable image sizes - more differentiation in sizes and proportions
+                    const imageSizes = [
+                        { maxW: 180, maxH: 200 }, // small square
+                        { maxW: 150, maxH: 280 }, // very tall/narrow
+                        { maxW: 320, maxH: 180 }, // wide panoramic
+                        { maxW: 200, maxH: 250 }, // medium portrait
+                        { maxW: 280, maxH: 200 }, // medium landscape
+                        { maxW: 140, maxH: 220 }, // small tall
+                        { maxW: 260, maxH: 160 }, // wide
+                        { maxW: 170, maxH: 240 }, // tall portrait
+                        { maxW: 240, maxH: 240 }, // larger square
+                        { maxW: 160, maxH: 160 }, // tiny square
+                        { maxW: 300, maxH: 170 }, // extra wide
+                        { maxW: 190, maxH: 280 }, // extra tall
+                    ];
+
+                    // Pick a random size and apply responsive scaling
+                    const sizeChoice = imageSizes[Math.floor(Math.random() * imageSizes.length)];
+                    responsiveImgSize = getResponsiveSize(sizeChoice.maxW, sizeChoice.maxH);
+                }
 
                 let imgWidth = responsiveImgSize.width;
                 let imgHeight = imgWidth / imgAspectRatio;
@@ -13377,8 +13411,8 @@ function createFloatingPanelAtPosition(file, itemNumber, position) {
                 const totalPanelWidth = imgWidth + 6; // minimal padding since image fills
                 const totalPanelHeight = imgHeight + 50; // space for header only
 
-                // On mobile/tablet, don't set sizing - CSS handles full width and auto height
-                if (!isMobile() && !isTablet()) {
+                // On mobile only, don't set sizing - CSS handles full width and auto height
+                if (!isMobile()) {
                     panel.style.width = totalPanelWidth + 'px';
                     panel.style.height = totalPanelHeight + 'px'; // use height instead of maxHeight so image fills
                 }
@@ -13569,8 +13603,9 @@ function createFloatingPanel(file, itemNumber) {
     const baseSize = file.panelSize || randomSize;
     // Apply responsive scaling
     const finalSize = getResponsiveSize(baseSize.width, baseSize.height);
-    // On mobile/tablet, don't set any sizing - CSS handles full width and auto height
-    if (!isMobile() && !isTablet()) {
+    // On mobile only, don't set any sizing - CSS handles full width and auto height
+    // Tablets use desktop-style scattered positioning
+    if (!isMobile()) {
         // Check for saved position, otherwise use calculated position
         const savedPos = getSavedPosition('panel', panel.id);
         if (savedPos && savedPos.left && savedPos.top) {
@@ -13617,10 +13652,18 @@ function createFloatingPanel(file, itemNumber) {
             img.onload = function () {
                 // Calculate minimum panel size based on image aspect ratio
                 const imgAspectRatio = this.width / this.height;
-                // Base on a reasonable minimum but respect aspect ratio - with responsive scaling
-                const baseMaxWidth = 280;
-                const baseMaxHeight = 240;
-                const responsiveMax = getResponsiveSize(baseMaxWidth, baseMaxHeight);
+
+                let responsiveMax;
+
+                // Only use panelSize for special panel types (like letterprint-image-panel)
+                if (file.panelSize && file.panelType) {
+                    responsiveMax = getResponsiveSize(file.panelSize.width, file.panelSize.height);
+                } else {
+                    // Base on a reasonable minimum but respect aspect ratio - with responsive scaling
+                    const baseMaxWidth = 280;
+                    const baseMaxHeight = 240;
+                    responsiveMax = getResponsiveSize(baseMaxWidth, baseMaxHeight);
+                }
 
                 let imgWidth = responsiveMax.width;
                 let imgHeight = imgWidth / imgAspectRatio;
@@ -13635,8 +13678,8 @@ function createFloatingPanel(file, itemNumber) {
                 const panelWidth = Math.max(minSize.width, imgWidth + 6);
                 const panelHeight = Math.max(minSize.height, imgHeight + 50); // space for header
 
-                // On mobile/tablet, don't set sizing - CSS handles full width and auto height
-                if (!isMobile() && !isTablet()) {
+                // On mobile only, don't set sizing - CSS handles full width and auto height
+                if (!isMobile()) {
                     panel.style.width = panelWidth + 'px';
                     panel.style.height = panelHeight + 'px'; // use height instead of maxHeight so image fills
                 }

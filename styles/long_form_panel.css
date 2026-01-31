@@ -146,7 +146,7 @@
 /* === BLOCKQUOTES === */
 .long-form-body blockquote {
     margin: var(--panel-spacing-lg, 16px) 0;
-    padding: var(--panel-spacing-md, 12px) var(--panel-spacing-lg, 16px);
+    /* padding: var(--panel-spacing-md, 12px) var(--panel-spacing-lg, 16px); */
     border-left: 3px solid var(--theme-primary, #0055FF);
     font-style: italic;
     background: rgba(0, 85, 255, 0.03);

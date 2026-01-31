@@ -115,6 +115,29 @@ body.issue-10-active .gallery-thumbnail-item > div,
     background-color: rgba(250, 248, 245, 1);
 }
 
+/* === AMBIENT FOLDER MOVEMENT === */
+/* Issue 10: Japanese/Asian - Zen calm, meditative breathing like bamboo in wind */
+body.issue-10-active .folder-item {
+    animation: issue10ZenBreath 8s ease-in-out infinite;
+}
+
+/* Very gentle staggered delays for peaceful flow */
+body.issue-10-active .folder-item:nth-child(4n+1) { animation-delay: 0s; }
+body.issue-10-active .folder-item:nth-child(4n+2) { animation-delay: 2s; }
+body.issue-10-active .folder-item:nth-child(4n+3) { animation-delay: 4s; }
+body.issue-10-active .folder-item:nth-child(4n+4) { animation-delay: 6s; }
+
+@keyframes issue10ZenBreath {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-2px) scale(1.01);
+        opacity: 0.95;
+    }
+}
+
 /* === HOVER ANIMATIONS === */
 .issue-10-hover:hover {
     animation: issue10HoverZen 2.5s ease-in-out infinite !important;
@@ -224,6 +247,39 @@ body.issue-10-active .gallery-thumbnail-item > div,
     z-index: 10;
 }
 
+/* Collision effect - zen ink splash with calligraphy brush stroke feel */
+.screensaver-issue-10 .screensaver-folder.colliding {
+    animation: screen10InkSplash 0.6s ease-out !important;
+}
+
+@keyframes screen10InkSplash {
+    0% {
+        transform: scale(1) translateX(0);
+        filter: none;
+        opacity: 1;
+    }
+    20% {
+        transform: scale(1.08) translateX(-5px);
+        filter: brightness(0.9);
+        opacity: 0.9;
+    }
+    40% {
+        transform: scale(0.95) translateX(3px);
+        filter: brightness(1.1);
+        opacity: 0.85;
+    }
+    60% {
+        transform: scale(1.02) translateX(-2px);
+        filter: none;
+        opacity: 0.95;
+    }
+    100% {
+        transform: scale(1) translateX(0);
+        filter: none;
+        opacity: 1;
+    }
+}
+
 /* === LIST & COLUMNS MODE === */
 /* Folder-item styles are now unified in view_modes.css */
 /* Issue-specific theming for hover/selected states only */
@@ -232,12 +288,10 @@ body.issue-10-active .pane-folders-container.mode-columns .folder-item:hover {
     background: rgba(26, 26, 26, 0.08) !important;
 }
 
-/* Selected folder-icon styling for Issue 10 - indigo accent */
+/* Selected folder-icon styling for Issue 10 - subtle shadow only */
 body.issue-10-active .folder-item.selected .folder-icon {
-    border-color: #4A5568 !important;
-    box-shadow: 0 2px 6px rgba(74, 85, 104, 0.3),
-                0 1px 3px rgba(26, 26, 26, 0.1),
-                0 0 0 3px #4A5568 !important;
+    box-shadow: 0 2px 8px rgba(74, 85, 104, 0.25),
+                0 1px 3px rgba(26, 26, 26, 0.1) !important;
 }
 
 body.issue-10-active .pane-folders-container.mode-list .folder-item.selected,
@@ -289,4 +343,15 @@ body.issue-10-active .view-mode-container .view-icon-btn.active {
     border-color: #1A1A1A !important;
     color: #FAF8F5 !important;
     box-shadow: 0 2px 8px rgba(26, 26, 26, 0.2) !important;
+}
+
+/* === ISSUE 10 IMAGE EFFECT: Ink Wash / Sumi-e === */
+/* Japanese ink painting aesthetic - soft, desaturated, contemplative */
+body.issue-10-active img {
+    filter: saturate(0.5) contrast(0.95) brightness(1.05) sepia(0.1) !important;
+}
+
+/* Apply effect to folder icons (more extreme) */
+body.issue-10-active .folder-item .folder-icon {
+    filter: saturate(0.4) contrast(1.0) brightness(1.08) sepia(0.15) !important;
 }

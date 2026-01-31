@@ -582,8 +582,12 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             const files = itemFiles[itemKey];
             let itemContentType = null;
 
+            // Check for explicit iconType in item definition (e.g., form icons without content)
+            if (item.iconType) {
+                itemContentType = item.iconType;
+            }
             // Detect content type from files
-            if (files && files.length > 0) {
+            else if (files && files.length > 0) {
                 const firstFile = files[0];
                 if (firstFile.panelType) {
                     if (firstFile.panelType.includes('audio')) itemContentType = 'audio';
@@ -599,6 +603,12 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                     // 'text' type items show cover images, not file icons
                     else if (firstFile.type === 'image') itemContentType = 'image';
                 }
+            }
+
+            // Mark items with no content as non-clickable
+            if (item.noContent) {
+                folderItem.classList.add('no-content');
+                folderItem.style.cursor = 'default';
             }
 
             // For document files - all are text files, use text/info icon
@@ -642,6 +652,8 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
 
                 // Add file-item class to folder-item for CSS styling
                 folderItem.classList.add('file-item', itemContentType);
+                // Add data attribute for CSS targeting
+                folderItem.dataset.iconType = itemContentType;
                 // Add item-specific class for different background images per item
                 folderItem.classList.add(`item-${item.number}`);
             } else {
@@ -820,6 +832,9 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             // Add click handler - on mobile, single tap opens directly
             folderItem.addEventListener('click', (e) => {
                 e.stopPropagation();
+                // Skip interaction for items with no content
+                if (folderItem.classList.contains('no-content')) return;
+
                 const itemNumber = item.number;
                 const key = `${currentIssueNumber}-${itemNumber}`;
 
@@ -840,6 +855,8 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             // Add double-click to open all file panes (desktop only, icons view only)
             folderItem.addEventListener('dblclick', (e) => {
                 e.stopPropagation();
+                // Skip interaction for items with no content
+                if (folderItem.classList.contains('no-content')) return;
                 if (isMobile() || isTouchDevice) return;
                 if (currentViewMode !== 'icons') return; // Only open floating panels in icons view
 

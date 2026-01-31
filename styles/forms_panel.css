@@ -120,13 +120,13 @@
 
 /* ========================================
    RATES SECTION
-   Two-column layout with precise alignment
+   Stacked layout for better responsiveness
    ======================================== */
 .form-rates-section {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
+    display: block;
+    margin-top: 20px;
     margin-bottom: 18px;
+    line-height: 1.6;
 }
 
 .form-rates-label {
@@ -135,26 +135,27 @@
     font-weight: 500;
     color: #1a1a1a;
     letter-spacing: 0.01em;
+    display: inline;
 }
 
 .form-rates-grid {
-    text-align: right;
+    display: inline;
 }
 
 .form-rate-row {
-    display: flex;
-    justify-content: flex-end;
-    gap: 28px;
+    display: inline;
     font-family: 'Inter', sans-serif;
     font-size: 15px;
     font-weight: 500;
     color: #1a1a1a;
-    line-height: 1.6;
+    margin-left: 16px;
+}
+
+.form-rate-row span:first-child {
+    margin-right: 6px;
 }
 
 .form-rate-row span:last-child {
-    min-width: 56px;
-    text-align: right;
     font-variant-numeric: tabular-nums;
     font-weight: 700;
 }
@@ -163,9 +164,7 @@
    NOTE ROW - Secondary info
    ======================================== */
 .form-note-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
+    display: block;
     font-family: 'Inter', sans-serif;
     font-size: 15px;
     font-weight: 500;
@@ -174,13 +173,17 @@
     line-height: 1.5;
 }
 
+.form-note-row > span {
+    display: inline;
+    margin-right: 8px;
+}
+
 .form-note-sub {
-    display: block;
-    font-size: 12px;
+    display: inline;
+    font-size: 13px;
     font-weight: 400;
     color: #666666;
     font-style: italic;
-    margin-top: 4px;
 }
 
 /* ========================================

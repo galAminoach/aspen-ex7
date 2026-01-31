@@ -1002,8 +1002,9 @@ function createFloatingPanelAtPosition(file, itemNumber, position) {
     // Use consistent ID based on issue, item, and file index for position saving
     const fileIndex = position.z % 1000; // Use z-index as proxy for file order
     panel.id = `panel-issue${currentIssueNumber}-item${itemNumber}-${fileIndex}`;
-    // On mobile/tablet, don't set any sizing - CSS handles full width and auto height
-    if (!isMobile() && !isTablet()) {
+    // On mobile only, don't set any sizing - CSS handles full width and auto height
+    // Tablets use desktop-style scattered positioning
+    if (!isMobile()) {
         // Check for saved position, otherwise use calculated position
         const savedPos = getSavedPosition('panel', panel.id);
         if (savedPos && savedPos.left && savedPos.top) {
@@ -1051,25 +1052,33 @@ function createFloatingPanelAtPosition(file, itemNumber, position) {
                 // Calculate panel size based on image aspect ratio
                 const imgAspectRatio = this.width / this.height;
 
-                // Variable image sizes - more differentiation in sizes and proportions
-                const imageSizes = [
-                    { maxW: 180, maxH: 200 }, // small square
-                    { maxW: 150, maxH: 280 }, // very tall/narrow
-                    { maxW: 320, maxH: 180 }, // wide panoramic
-                    { maxW: 200, maxH: 250 }, // medium portrait
-                    { maxW: 280, maxH: 200 }, // medium landscape
-                    { maxW: 140, maxH: 220 }, // small tall
-                    { maxW: 260, maxH: 160 }, // wide
-                    { maxW: 170, maxH: 240 }, // tall portrait
-                    { maxW: 240, maxH: 240 }, // larger square
-                    { maxW: 160, maxH: 160 }, // tiny square
-                    { maxW: 300, maxH: 170 }, // extra wide
-                    { maxW: 190, maxH: 280 }, // extra tall
-                ];
+                let responsiveImgSize;
 
-                // Pick a random size and apply responsive scaling
-                const sizeChoice = imageSizes[Math.floor(Math.random() * imageSizes.length)];
-                const responsiveImgSize = getResponsiveSize(sizeChoice.maxW, sizeChoice.maxH);
+                // Only use panelSize for special panel types (like letterprint-image-panel)
+                // Regular image panels use random sizes for variety
+                if (file.panelSize && file.panelType) {
+                    responsiveImgSize = getResponsiveSize(file.panelSize.width, file.panelSize.height);
+                } else {
+                    // Variable image sizes - more differentiation in sizes and proportions
+                    const imageSizes = [
+                        { maxW: 180, maxH: 200 }, // small square
+                        { maxW: 150, maxH: 280 }, // very tall/narrow
+                        { maxW: 320, maxH: 180 }, // wide panoramic
+                        { maxW: 200, maxH: 250 }, // medium portrait
+                        { maxW: 280, maxH: 200 }, // medium landscape
+                        { maxW: 140, maxH: 220 }, // small tall
+                        { maxW: 260, maxH: 160 }, // wide
+                        { maxW: 170, maxH: 240 }, // tall portrait
+                        { maxW: 240, maxH: 240 }, // larger square
+                        { maxW: 160, maxH: 160 }, // tiny square
+                        { maxW: 300, maxH: 170 }, // extra wide
+                        { maxW: 190, maxH: 280 }, // extra tall
+                    ];
+
+                    // Pick a random size and apply responsive scaling
+                    const sizeChoice = imageSizes[Math.floor(Math.random() * imageSizes.length)];
+                    responsiveImgSize = getResponsiveSize(sizeChoice.maxW, sizeChoice.maxH);
+                }
 
                 let imgWidth = responsiveImgSize.width;
                 let imgHeight = imgWidth / imgAspectRatio;
@@ -1083,8 +1092,8 @@ function createFloatingPanelAtPosition(file, itemNumber, position) {
                 const totalPanelWidth = imgWidth + 6; // minimal padding since image fills
                 const totalPanelHeight = imgHeight + 50; // space for header only
 
-                // On mobile/tablet, don't set sizing - CSS handles full width and auto height
-                if (!isMobile() && !isTablet()) {
+                // On mobile only, don't set sizing - CSS handles full width and auto height
+                if (!isMobile()) {
                     panel.style.width = totalPanelWidth + 'px';
                     panel.style.height = totalPanelHeight + 'px'; // use height instead of maxHeight so image fills
                 }
@@ -1275,8 +1284,9 @@ function createFloatingPanel(file, itemNumber) {
     const baseSize = file.panelSize || randomSize;
     // Apply responsive scaling
     const finalSize = getResponsiveSize(baseSize.width, baseSize.height);
-    // On mobile/tablet, don't set any sizing - CSS handles full width and auto height
-    if (!isMobile() && !isTablet()) {
+    // On mobile only, don't set any sizing - CSS handles full width and auto height
+    // Tablets use desktop-style scattered positioning
+    if (!isMobile()) {
         // Check for saved position, otherwise use calculated position
         const savedPos = getSavedPosition('panel', panel.id);
         if (savedPos && savedPos.left && savedPos.top) {
@@ -1323,10 +1333,18 @@ function createFloatingPanel(file, itemNumber) {
             img.onload = function () {
                 // Calculate minimum panel size based on image aspect ratio
                 const imgAspectRatio = this.width / this.height;
-                // Base on a reasonable minimum but respect aspect ratio - with responsive scaling
-                const baseMaxWidth = 280;
-                const baseMaxHeight = 240;
-                const responsiveMax = getResponsiveSize(baseMaxWidth, baseMaxHeight);
+
+                let responsiveMax;
+
+                // Only use panelSize for special panel types (like letterprint-image-panel)
+                if (file.panelSize && file.panelType) {
+                    responsiveMax = getResponsiveSize(file.panelSize.width, file.panelSize.height);
+                } else {
+                    // Base on a reasonable minimum but respect aspect ratio - with responsive scaling
+                    const baseMaxWidth = 280;
+                    const baseMaxHeight = 240;
+                    responsiveMax = getResponsiveSize(baseMaxWidth, baseMaxHeight);
+                }
 
                 let imgWidth = responsiveMax.width;
                 let imgHeight = imgWidth / imgAspectRatio;
@@ -1341,8 +1359,8 @@ function createFloatingPanel(file, itemNumber) {
                 const panelWidth = Math.max(minSize.width, imgWidth + 6);
                 const panelHeight = Math.max(minSize.height, imgHeight + 50); // space for header
 
-                // On mobile/tablet, don't set sizing - CSS handles full width and auto height
-                if (!isMobile() && !isTablet()) {
+                // On mobile only, don't set sizing - CSS handles full width and auto height
+                if (!isMobile()) {
                     panel.style.width = panelWidth + 'px';
                     panel.style.height = panelHeight + 'px'; // use height instead of maxHeight so image fills
                 }

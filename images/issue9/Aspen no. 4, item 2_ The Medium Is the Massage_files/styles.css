@@ -1,0 +1,174 @@
+.title {font-size: 28px; font-family:"Arial","Helvetica",sans-serif; font-weight: normal; margin-top:2px;}
+.titleRight {font-size: 28px; font-family:"Arial","Helvetica",sans-serif; font-weight: normal; margin-top:2px; text-align:right;}
+
+.navBtn 
+{font-family: "Arial","Helvetica",sans-serif; font-size: 9px; text-align: center; line-height: 20px; }
+
+.lightGray
+{font-family: "Trebuchet MS","Geneva",sans-serif; font-size: 9px; line-height: 11px; text-align: left; margin-bottom: 5px; color: #999999 }
+
+.mp3label 
+{font-family: "Trebuchet MS","Arial","Geneva",sans-serif; font-size: 12px; line-height: 18px; text-align: left; margin-bottom:4px; margin-top:4px; }
+
+
+.monospaceType
+{font-family: "Courier","Courier New",monospace; font-size: 10px; line-height: 14px;}
+.monospaceTypeIndent
+{font-family: "Courier","Courier New",monospace; font-size: 10px; line-height: 14px; text-indent: 2em;}
+.monospaceTypeRight
+{font-family: "Courier","Courier New",monospace; font-size: 10px; text-align: right; line-height: 14px; margin-top: 3px; margin-bottom: 3px;}
+.monospaceTypeCenter
+{font-family: "Courier","Courier New",monospace; font-size: 10px; text-align: center; line-height: 14px; margin-top: 3px; margin-bottom: 3px;}
+.monospaceTypeHighline
+{font-family: "Courier","Courier New",monospace; font-size: 10px; line-height: 20px;}
+
+.veryLargeType
+{font-family: "Arial","Helvetica",sans-serif; font-size: 18px; line-height: 24px; margin-bottom:12px; margin-top:0px;}
+.veryLargeTypeRight
+{font-family: "Arial","Helvetica",sans-serif; font-size: 18px; line-height: 24px; margin-bottom:12px; margin-top:0px; text-align: right;}
+
+.veryLargeSerif
+{font-family: "Georgia","Palatino",serif; font-size: 18px; line-height: 24px; margin-bottom:3px; margin-top:0px;}
+.veryLargeSerifRight
+{font-family: "Georgia","Palatino",sans-serif; font-size: 18px; line-height: 24px; margin-bottom:3px; margin-top:0px; text-align:right;}
+.veryLargeSerifCenter
+{font-family: "Georgia","Palatino",sans-serif; font-size: 18px; line-height: 24px; margin-bottom:3px; margin-top:0px; text-align:center;}
+
+.medSerifRagged
+{font-family: "Georgia","Palatino",sans-serif; font-size: 12px; line-height: 18px; text-align:left; margin-top: 4px; margin-bottom: 4px;}
+.medSerifRight
+{font-family: "Georgia","Palatino",sans-serif; font-size: 12px; line-height: 18px; text-align:right; margin-top: 4px; margin-bottom: 4px;}
+.medSerifCenter
+{font-family: "Georgia","Palatino",sans-serif; font-size: 12px; line-height: 18px; text-align:center; margin-top: 4px; margin-bottom: 4px;}
+
+
+.medItalicRagged
+{font-family: "Georgia","Palatino",serif; font-size: 12px; line-height: 18px; text-align:left; font-style: italic; margin-bottom:4px; margin-top:4px;}
+.medItalicRaggedIndent
+{font-family: "Georgia","Palatino",serif; font-size: 12px; line-height: 18px; text-align:left; font-style: italic; text-indent: 1em; margin-bottom:4px; margin-top:4px;}
+.medItalicRight
+{font-family: "Georgia","Palatino",serif; font-size: 12px; line-height: 18px; text-align:right; font-style: italic; margin-bottom:4px; margin-top:4px;}
+.medItalicNearRight
+{font-family: "Georgia","Palatino",serif; font-size: 12px; line-height: 18px; text-align:right; font-style: italic; margin-right: 40px; margin-bottom:4px; margin-top:4px;}
+.medItalicCenter
+{font-family: "Georgia","Palatino",sans-serif; font-size: 12px; line-height: 18px; text-align:center; font-style: italic; margin-bottom:4px; margin-top:4px;}
+
+.medType
+{font-family: "Trebuchet MS","Arial","Geneva",sans-serif; font-size: 12px; line-height: 18px; text-align: justify; text-indent: 1em; margin-bottom:4px; margin-top:4px;}
+.medTypeNoIndent
+{font-family: "Trebuchet MS","Arial","Geneva",sans-serif; font-size: 12px; line-height: 18px; text-align: justify; margin-bottom:4px; margin-top:4px;}
+.medTypeCenter
+{font-family: "Trebuchet MS","Arial","Geneva",sans-serif; font-size: 12px; line-height: 18px; text-align: center; margin-bottom:4px; margin-top:4px;}
+.medTypeRight
+{font-family: "Trebuchet MS","Arial","Geneva",sans-serif; font-size: 12px; line-height: 18px; text-align: right; margin-bottom:4px; margin-top:4px;}
+.medTypeRagged
+{font-family: "Trebuchet MS","Arial","Geneva",sans-serif; font-size: 12px; line-height: 18px; text-align: left; margin-bottom:4px; margin-top:4px;}
+.medTypeRaggedIndent
+{font-family: "Trebuchet MS","Arial","Geneva",sans-serif; font-size: 12px; line-height: 18px; text-align: left; margin-bottom:4px; margin-top:4px; text-indent: 1em;}
+.medTypeHanging
+{font-family: "Trebuchet MS","Arial","Geneva",sans-serif; font-size: 12px; line-height: 18px; text-align: justify; margin-bottom:4px; margin-top:4px; margin-left:1em; text-indent:-1em;}
+.medTypeHangingRagged
+{font-family: "Trebuchet MS","Arial","Geneva",sans-serif; font-size: 12px; line-height: 18px; text-align: left; margin-bottom:4px; margin-top:4px; margin-left:1em; text-indent:-1em;}
+
+.smallType
+{font-family: "Verdana","Geneva",sans-serif; font-size: 9px; line-height: 13px; text-align: justify; text-indent: 1em; margin-bottom:3px; margin-top:3px;}
+.smallTypeNoIndent
+{font-family: "Verdana","Geneva",sans-serif; font-size: 9px; line-height: 13px; text-align: justify; margin-bottom:3px; margin-top:3px;}
+.smallTypeRight
+{font-family: "Verdana","Geneva",sans-serif; font-size: 9px; line-height: 13px; text-align: right; margin-bottom:3px; margin-top:3px;}
+.smallTypeCenter
+{font-family: "Verdana","Geneva",sans-serif; font-size: 9px; line-height: 13px; text-align: center; margin-bottom:3px; margin-top:3px;}
+.smallTypeRagged
+{font-family: "Verdana","Geneva",sans-serif; font-size: 9px; line-height: 13px; text-align: left; margin-bottom:3px; margin-top:3px;}
+.smallTypeRaggedIndent
+{font-family: "Verdana","Geneva",sans-serif; font-size: 9px; line-height: 13px; text-align: left; margin-bottom:3px; margin-top:3px;text-indent: 1em;}
+.smallTypeHanging
+{font-family: "Verdana","Geneva",sans-serif; font-size: 9px; line-height: 13px; text-align: left; margin-bottom:3px; margin-top:3px; margin-left:1em; text-indent:-1em;}
+.smallTypeIndentHanging
+{font-family: "Verdana","Geneva",sans-serif; font-size: 9px; line-height: 13px; text-align: left; margin-bottom:3px; margin-top:3px; margin-left:2em; text-indent:-1em;}
+
+.smallTypeSerif
+{font-family: "Georgia","Palatino",serif; font-size: 10px; line-height: 14px; text-align: left; margin-bottom:3px; margin-top:3px; }
+.smallTypeSerifRight
+{font-family: "Georgia","Palatino",serif; font-size: 10px; line-height: 14px; text-align: right; margin-bottom:3px; margin-top:3px; }
+
+.tinyType
+{font-family: "Trebuchet MS","Geneva",sans-serif; font-size: 9px; line-height: 13px; text-align: justify; text-indent: 1em; margin-bottom:3px; margin-top:3px;}
+.tinyTypeNoIndent
+{font-family: "Trebuchet MS","Geneva",sans-serif; font-size: 9px; line-height: 13px; text-align: justify; margin-bottom:3px; margin-top:3px;}
+.tinyTypeCenter
+{font-family: "Trebuchet MS","Geneva",sans-serif; font-size: 9px; line-height: 13px; text-align: center; margin-bottom:3px; margin-top:3px;}
+.tinyTypeRight
+{font-family: "Trebuchet MS","Geneva",sans-serif; font-size: 9px; line-height: 13px; text-align: right; text-indent: 0em; margin-bottom:3px; margin-top:3px;}
+.tinyTypeLeft
+{font-family: "Trebuchet MS","Geneva",sans-serif; font-size: 9px; line-height: 13px; text-align: left; text-indent: 1em; margin-bottom:3px; margin-top:3px;}
+.tinyTypeRagged
+{font-family: "Trebuchet MS","Geneva",sans-serif; font-size: 9px; line-height: 13px; text-align: left; margin-bottom:3px; margin-top:3px;}
+.tinyTypeHanging
+{font-family: "Trebuchet MS","Geneva",sans-serif; font-size: 9px; line-height: 13px; text-align: left; margin-bottom:3px; margin-top:3px; margin-left:1em; text-indent:-1em;}
+.tinyTypeTightline
+{font-family: "Trebuchet MS","Geneva",sans-serif; font-size: 9px; line-height: 11px; text-align: justify; text-indent: 1em; margin-bottom:2px; margin-top:2px;}
+.tinyTypeTightlineNoIndent
+{font-family: "Trebuchet MS","Geneva",sans-serif; font-size: 9px; line-height: 11px; text-align: justify; margin-bottom:2px;}
+.tinyTypeRaggedTight
+{font-family: "Trebuchet MS","Geneva",sans-serif; font-size: 9px; line-height: 11px; text-align: left; margin-bottom:2px;}
+ 
+.scriabin
+{font-size: 12px; font-family:"Georgia","Palatino",serif; line-height: 175%; text-align: justify; text-indent: 1em; margin-bottom:1em; margin-top:1em;}
+.scriabinNoIndent
+{font-size: 12px; font-family:"Georgia","Palatino",serif; line-height: 175%; text-align: justify; margin-bottom:1em; margin-top:1em;}
+.scriabinQuote
+{font-size: 12px; font-family:"Georgia","Palatino",serif; margin-top:1em; margin-left:4em; margin-right:4em; margin-bottom:1em;}
+
+.repair
+{font-family: "Arial","Helvetica",sans-serif; font-size: 12px; line-height: 125%; text-align: left; margin-bottom:0em; margin-top:0em;}
+.repair2
+{font-family: "Arial","Helvetica",sans-serif; font-size: 12px; line-height: 125%; text-align: left; margin-bottom:0em; margin-top:0em; text-indent: 2em;}
+.repair4
+{font-family: "Arial","Helvetica",sans-serif; font-size: 12px; line-height: 125%; text-align: left; margin-bottom:0em; margin-top:0em; text-indent: 4em;}
+.repairRight
+{font-family: "Arial","Helvetica",sans-serif; font-size: 12px; line-height: 125%; text-align: right; margin-bottom:0em; margin-top:0em;}
+
+.randHouse
+{font-family: "Verdana","Geneva",sans-serif; font-size: 10px; text-align: left; margin-bottom:6px; margin-top:6px;font-weight: normal;}
+.randHouseIndent
+{font-family: "Verdana","Geneva",sans-serif; font-size: 10px; text-align: left; text-indent: 1em; margin-bottom:6px; margin-top:0px;font-weight: normal;}
+
+.poem
+{font-family:"Georgia","Palatino",serif; font-size: 12px; text-align: left; margin-bottom:0em; margin-top:0em;}
+.poemRight
+{font-family:"Georgia","Palatino",serif; font-size: 12px; text-align: right; margin-bottom:0em; margin-top:0em;}
+.poemCenter
+{font-family:"Georgia","Palatino",serif; font-size: 12px; text-align: center; margin-bottom:0em; margin-top:0em;}
+.poem2
+{font-family:"Georgia","Palatino",serif; font-size: 12px; text-align: left; margin-bottom:0em; margin-top:0em; text-indent: 2em;}
+.poem4
+{font-family:"Georgia","Palatino",serif; font-size: 12px; text-align: left; margin-bottom:0em; margin-top:0em; text-indent: 4em;}
+.poem6
+{font-family:"Georgia","Palatino",serif; font-size: 12px; text-align: left; margin-bottom:0em; margin-top:0em; text-indent: 6em;}
+.poem10
+{font-family:"Georgia","Palatino",serif; font-size: 12px; text-align: left; margin-bottom:0em; margin-top:0em; text-indent: 10em;}
+.poemHanging
+{font-family: "Georgia","Palatino",serif; font-size: 12px; text-align: justify; margin-bottom:0em; margin-top:0em; margin-left:1em; text-indent:-1em; ;}
+
+.headline44
+{font-family:"Impact","Arial","Helvetica", sans-serif; font-size: 44px; text-align: left; margin-bottom:0em; margin-top:0em;}
+.headline24
+{font-family:"Impact","Arial","Helvetica", sans-serif; font-size: 24px; text-align: left; margin-bottom:0em; margin-top:0em;}
+
+.cage1 {font-size:12px; font-family:"Arial","Helvetica",sans-serif;}
+.cage2 {font-size:12px; font-family:"Verdana","Geneva",sans-serif;}
+.cage3 {font-size:12px; font-family:"Georgia","Palatino",serif;}
+.cage4 {font-size:12px; font-family:"Times","Times New Roman",serif;}
+.cage5 {font-size:12px; font-family:"Arial","Helvetica",sans-serif; font-style:italic;}
+.cage6 {font-size:12px; font-family:"Georgia","Palatino",serif; font-style:italic;}
+.cage7 {font-size:12px; font-family:"Verdana","Geneva",sans-serif; font-style:italic;}
+.cage8 {font-size:10px; font-family:"Verdana","Geneva",sans-serif;}
+
+.indian
+{font-family: "Verdana","Geneva",sans-serif; font-size: 9px; line-height: 16px; text-align: justify; text-indent: 2em; margin-bottom:3px; margin-top:3px;}
+.indianNoIndent
+{font-family: "Verdana","Geneva",sans-serif; font-size: 9px; line-height: 16px; text-align: justify; margin-bottom:3px; margin-top:3px;}
+.indianHanging
+{font-family: "Verdana","Geneva",sans-serif; font-size: 9px; line-height: 12px; text-align: justify; margin-bottom:3px; margin-top:3px; margin-left:2em; text-indent:-2em;}
+

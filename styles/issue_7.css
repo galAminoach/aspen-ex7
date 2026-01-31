@@ -116,6 +116,30 @@ body.issue-7-active .gallery-thumbnail-item > div,
     z-index: 10;
 } */
 
+/* === AMBIENT FOLDER MOVEMENT === */
+/* Issue 7: British - Refined, elegant, floating like quality stationery */
+body.issue-7-active .folder-item {
+    animation: issue7ElegantSway 6s ease-in-out infinite;
+    transform-style: preserve-3d;
+}
+
+/* Alternating delays for refined paper stack effect */
+body.issue-7-active .folder-item:nth-child(3n+1) { animation-delay: 0s; }
+body.issue-7-active .folder-item:nth-child(3n+2) { animation-delay: 1.5s; }
+body.issue-7-active .folder-item:nth-child(3n+3) { animation-delay: 3s; }
+
+@keyframes issue7ElegantSway {
+    0%, 100% {
+        transform: perspective(800px) rotateY(0deg) translateY(0);
+    }
+    25% {
+        transform: perspective(800px) rotateY(2deg) translateY(-3px);
+    }
+    75% {
+        transform: perspective(800px) rotateY(-2deg) translateY(-2px);
+    }
+}
+
 /* === HOVER ANIMATIONS === */
 .issue-7-hover:hover {
     animation: issue7HoverElegant 1.8s ease-in-out infinite !important;
@@ -180,6 +204,31 @@ body.issue-7-active .gallery-thumbnail-item > div,
 /* Enhanced dog-ear fold shadow */
 .screensaver-issue-7 .screensaver-folder .folder-icon {
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Collision effect - elegant paper flutter with perspective */
+.screensaver-issue-7 .screensaver-folder.colliding {
+    animation: screen7PaperFlutter 0.5s ease-out !important;
+}
+
+@keyframes screen7PaperFlutter {
+    0% {
+        transform: perspective(800px) rotateY(0deg) rotateX(0deg) translateY(0);
+    }
+    25% {
+        transform: perspective(800px) rotateY(15deg) rotateX(-5deg) translateY(-10px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+    50% {
+        transform: perspective(800px) rotateY(-10deg) rotateX(3deg) translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+    }
+    75% {
+        transform: perspective(800px) rotateY(5deg) rotateX(-2deg) translateY(-2px);
+    }
+    100% {
+        transform: perspective(800px) rotateY(0deg) rotateX(0deg) translateY(0);
+    }
 }
 
 /* === LIST & COLUMNS MODE === */
@@ -556,7 +605,7 @@ body.issue-7-active .folder-item[data-number="4"]:hover,
 }
 
 /* Gallery thumbnail version */
-body.issue-7-active .gallery-thumbnail-item[data-number="4"] .folder-icon,
+/* body.issue-7-active .gallery-thumbnail-item[data-number="4"] .folder-icon,
 body.issue-7-active .gallery-thumbnail-item[data-number="4"] > div,
 .issue-7-view .gallery-thumbnail-item[data-number="4"] .folder-icon,
 .issue-7-view .gallery-thumbnail-item[data-number="4"] > div {
@@ -564,4 +613,15 @@ body.issue-7-active .gallery-thumbnail-item[data-number="4"] > div,
     border-radius: 0 !important;
     border: 1px solid #1a1a1a !important;
     box-shadow: none !important;
+} */
+
+/* === ISSUE 7 IMAGE EFFECT: Mod Color Boost === */
+/* British mod aesthetic - vibrant, punchy colors with slight warm tone */
+body.issue-7-active img {
+    filter: contrast(1.1) saturate(1.3) brightness(1.03) hue-rotate(-5deg) !important;
+}
+
+/* Apply effect to folder icons (more extreme) */
+body.issue-7-active .folder-item .folder-icon {
+    filter: contrast(1.2) saturate(1.5) brightness(1.08) hue-rotate(-10deg) !important;
 }

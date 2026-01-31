@@ -139,6 +139,29 @@ body.issue-8-active .gallery-thumbnail-item > div,
 
 /* Item 14 now uses the form file-type icon, no extra border needed */
 
+/* === AMBIENT FOLDER MOVEMENT === */
+/* Issue 8: Conceptual Art - Minimal, almost static, subtle breathing */
+body.issue-8-active .folder-item {
+    animation: issue8SubtlePulse 8s ease-in-out infinite;
+}
+
+/* Staggered timing for subtle wave effect */
+body.issue-8-active .folder-item:nth-child(6n+1) { animation-delay: 0s; }
+body.issue-8-active .folder-item:nth-child(6n+2) { animation-delay: 1.3s; }
+body.issue-8-active .folder-item:nth-child(6n+3) { animation-delay: 2.6s; }
+body.issue-8-active .folder-item:nth-child(6n+4) { animation-delay: 3.9s; }
+body.issue-8-active .folder-item:nth-child(6n+5) { animation-delay: 5.2s; }
+body.issue-8-active .folder-item:nth-child(6n+6) { animation-delay: 6.5s; }
+
+@keyframes issue8SubtlePulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.92;
+    }
+}
+
 /* === HOVER ANIMATIONS === */
 .issue-8-hover:hover {
     animation: issue8HoverPlayful 0.4s steps(4) infinite !important;
@@ -250,6 +273,41 @@ body.issue-8-active .gallery-thumbnail-item > div,
     z-index: 10;
 }
 
+/* Collision effect - xerox paper jam with multiple offset copies */
+.screensaver-issue-8 .screensaver-folder.colliding {
+    animation: screen8XeroxJam 0.4s steps(5) !important;
+}
+
+@keyframes screen8XeroxJam {
+    0% {
+        transform: rotate(0deg) scale(1) skewX(0deg);
+        filter: none;
+    }
+    20% {
+        transform: rotate(8deg) scale(1.15) skewX(5deg);
+        filter: drop-shadow(3px 3px 0 rgba(220, 38, 38, 0.4))
+                drop-shadow(-2px -2px 0 rgba(0, 0, 200, 0.3));
+    }
+    40% {
+        transform: rotate(-10deg) scale(0.85) skewX(-8deg);
+        filter: drop-shadow(-4px 2px 0 rgba(220, 38, 38, 0.5))
+                drop-shadow(3px -3px 0 rgba(0, 0, 200, 0.4));
+    }
+    60% {
+        transform: rotate(6deg) scale(1.1) skewX(4deg);
+        filter: drop-shadow(2px -4px 0 rgba(220, 38, 38, 0.3))
+                drop-shadow(-3px 2px 0 rgba(0, 0, 200, 0.3));
+    }
+    80% {
+        transform: rotate(-4deg) scale(0.95) skewX(-2deg);
+        filter: drop-shadow(1px 1px 0 rgba(220, 38, 38, 0.2));
+    }
+    100% {
+        transform: rotate(0deg) scale(1) skewX(0deg);
+        filter: none;
+    }
+}
+
 /* === ISSUE 8 FILE PANELS - Dashed Border Style === */
 /* body.issue-8-active .file-panel {
     border: 3px dashed #333;
@@ -340,4 +398,45 @@ body.issue-8-active .view-mode-container .view-icon-btn.active {
     color: #E8D5B7 !important;
     box-shadow: 2px 2px 0 #D93025 !important;
     transform: rotate(1deg) !important;
+}
+
+/* === ISSUE 8 IMAGE EFFECT: Xerox / High Contrast B&W === */
+/* Photocopy aesthetic - harsh contrast, slightly degraded look */
+body.issue-8-active img {
+    filter: grayscale(1) contrast(1.5) brightness(1.1) !important;
+}
+
+/* Apply effect to folder icons (more extreme) */
+body.issue-8-active .folder-item .folder-icon {
+    filter: grayscale(1) contrast(1.7) brightness(1.15) !important;
+}
+
+/* === ITEM 6: Letterprint - Conceptual Art Stamp === */
+/* Small minimalist rubber stamp - fits xerox/document theme */
+body.issue-8-active .folder-item[data-number="6"] .folder-icon::after {
+    content: '✉' !important;
+    position: absolute;
+    inset: auto !important;
+    bottom: 8px;
+    right: 8px;
+    top: auto;
+    left: auto;
+    transform: rotate(-15deg);
+    font-family: serif;
+    font-size: 16px;
+    color: #000000;
+    padding: 3px 5px;
+    border: 1.5px solid #000000;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.7) !important;
+    z-index: 10;
+    opacity: 0.85;
+}
+
+body.issue-8-active .folder-item[data-number="5"] .folder-icon {
+    border-radius: 50% !important;
+    clip-path: circle(50%) !important;
+    background-color: transparent !important;
+    background-size: cover !important;
+    background-position: center !important;
 }

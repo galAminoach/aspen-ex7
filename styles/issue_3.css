@@ -645,24 +645,114 @@ body.issue-3-active .pane-control-btn.close:hover {
 } */
 
 /* === SCREENSAVER === */
-/* Issue 3: Pop Art - Warhol grid aesthetic, static bold colors */
+/* Issue 3: Pop Art - Lichtenstein energy, comic book action, CMYK vibrance */
 .screensaver-issue-3 {
     background: #FF00AA !important;
 }
 
-/* Pop Art style - bold CMYK offset, NO animation on folders */
+/* Pop Art style - bold presence with shifting CMYK shadows */
 .screensaver-issue-3 .screensaver-folder {
-    filter:
-        drop-shadow(3px 3px 0 #00FFFF)
-        drop-shadow(-3px -3px 0 #FFFF00);
-    animation: none !important;
+    animation: screen3PopPulse 4s ease-in-out infinite,
+               screen3ColorShift 8s ease-in-out infinite;
 }
 
-/* Collision - brief color flash */
+/* Staggered timing for dynamic comic panel feel */
+.screensaver-issue-3 .screensaver-folder:nth-child(4n+1) {
+    animation-delay: 0s, 0s;
+}
+.screensaver-issue-3 .screensaver-folder:nth-child(4n+2) {
+    animation-delay: 1s, 2s;
+}
+.screensaver-issue-3 .screensaver-folder:nth-child(4n+3) {
+    animation-delay: 2s, 4s;
+}
+.screensaver-issue-3 .screensaver-folder:nth-child(4n+4) {
+    animation-delay: 3s, 6s;
+}
+
+/* Slow, bold pop pulse - like a heartbeat */
+@keyframes screen3PopPulse {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+    }
+    50% {
+        transform: scale(1.06) rotate(-2deg);
+    }
+}
+
+/* Smooth CMYK color rotation - printing registration feel */
+@keyframes screen3ColorShift {
+    0%, 100% {
+        filter: drop-shadow(3px 3px 0 #00FFFF)
+                drop-shadow(-3px -3px 0 #FF006E);
+    }
+    33% {
+        filter: drop-shadow(-3px 3px 0 #FFED00)
+                drop-shadow(3px -3px 0 #00D9FF);
+    }
+    66% {
+        filter: drop-shadow(3px -3px 0 #FF006E)
+                drop-shadow(-3px 3px 0 #FFED00);
+    }
+}
+
+/* Some folders get occasional POW flash - rare and impactful */
+.screensaver-issue-3 .screensaver-folder:nth-child(3n) {
+    animation: screen3PopPulse 4s ease-in-out infinite,
+               screen3ColorShift 8s ease-in-out infinite,
+               screen3PowFlash 12s ease-in-out infinite;
+}
+
+@keyframes screen3PowFlash {
+    0%, 92%, 100% {
+        filter: drop-shadow(3px 3px 0 #00FFFF)
+                drop-shadow(-3px -3px 0 #FF006E);
+    }
+    95% {
+        filter: drop-shadow(5px 0 0 #FF006E)
+                drop-shadow(-5px 0 0 #00D9FF)
+                drop-shadow(0 5px 0 #FFED00)
+                brightness(1.3) saturate(1.4);
+        transform: scale(1.12) rotate(-3deg);
+    }
+    97% {
+        filter: drop-shadow(-4px 4px 0 #FFED00)
+                drop-shadow(4px -4px 0 #00D9FF)
+                brightness(1.15);
+        transform: scale(1.06) rotate(2deg);
+    }
+}
+
+/* Collision - comic book POW burst effect */
 .screensaver-issue-3 .screensaver-folder.colliding {
-    filter:
-        drop-shadow(5px 5px 0 #FFFF00)
-        drop-shadow(-5px -5px 0 #FF00FF) !important;
+    animation: screen3ComicBurst 0.7s ease-out !important;
+}
+
+@keyframes screen3ComicBurst {
+    0% {
+        transform: scale(1) rotate(0deg);
+        filter: drop-shadow(3px 3px 0 #00FFFF) drop-shadow(-3px -3px 0 #FF006E);
+    }
+    25% {
+        transform: scale(1.25) rotate(-5deg);
+        filter: drop-shadow(6px 0 0 #FF006E)
+                drop-shadow(-6px 0 0 #00D9FF)
+                drop-shadow(0 6px 0 #FFED00)
+                brightness(1.5) saturate(1.6);
+    }
+    50% {
+        transform: scale(0.92) rotate(3deg);
+        filter: drop-shadow(-5px 5px 0 #FFED00)
+                drop-shadow(5px -5px 0 #00D9FF)
+                brightness(1.2);
+    }
+    75% {
+        transform: scale(1.08) rotate(-1deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        filter: drop-shadow(3px 3px 0 #00FFFF) drop-shadow(-3px -3px 0 #FF006E);
+    }
 }
 
 /* === ITEM 10 - Ten Trip Ticket Book - EXPLOSION BURST SHAPE === */
@@ -707,4 +797,23 @@ body.issue-3-active .view-mode-container .view-icon-btn.active {
     border-color: #000000 !important;
     color: #FFFFFF !important;
     box-shadow: 2px 2px 0 #00D9FF !important;
+}
+
+/* === ISSUE 3 IMAGE EFFECT: Pop Art === */
+/* Saturated colors, high contrast, comic book print feel */
+body.issue-3-active img {
+    filter: contrast(1.25) saturate(1.5) brightness(1.05) !important;
+}
+
+/* Apply effect to folder icons (more extreme) */
+body.issue-3-active .folder-item .folder-icon {
+    filter: contrast(1.35) saturate(1.8) brightness(1.1) !important;
+}
+
+body.issue-3-active .folder-item[data-number="6"] .folder-icon {
+    border-radius: 50% !important;
+    clip-path: circle(50%) !important;
+    background-color: transparent !important;
+    background-size: cover !important;
+    background-position: center !important;
 }

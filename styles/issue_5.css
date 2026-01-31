@@ -32,6 +32,21 @@ body.issue-5-active .folder-icon,
     box-shadow: none !important;
 }
 
+/* Items 4, 5, 6, 8, 9 - Circular vinyl record icons (audio recordings) */
+body.issue-5-active .folder-item[data-number="4"] .folder-icon,
+body.issue-5-active .folder-item[data-number="5"] .folder-icon,
+body.issue-5-active .folder-item[data-number="6"] .folder-icon,
+body.issue-5-active .folder-item[data-number="8"] .folder-icon,
+body.issue-5-active .folder-item[data-number="9"] .folder-icon,
+.issue-5-view .folder-item[data-number="4"] .folder-icon,
+.issue-5-view .folder-item[data-number="5"] .folder-icon,
+.issue-5-view .folder-item[data-number="6"] .folder-icon,
+.issue-5-view .folder-item[data-number="8"] .folder-icon,
+.issue-5-view .folder-item[data-number="9"] .folder-icon {
+    border-radius: 50% !important;
+    overflow: hidden !important;
+}
+
 /* Measurement ticks on hover */
 body.issue-5-active .folder-item:hover .folder-icon::before,
 .issue-5-view .folder-item:hover .folder-icon::before,
@@ -176,6 +191,23 @@ body.issue-5-active .folder-item {
     pointer-events: none;
 }
 
+/* Collision effect - minimal geometric pulse, mathematical precision */
+.screensaver-issue-5 .screensaver-folder.colliding {
+    animation: screen5GeometricPulse 0.5s ease !important;
+}
+
+@keyframes screen5GeometricPulse {
+    0%, 100% {
+        transform: scale(1);
+        outline: none;
+    }
+    50% {
+        transform: scale(1.02);
+        outline: 1px solid rgba(0, 0, 0, 0.4);
+        outline-offset: 4px;
+    }
+}
+
 /* === LIST & COLUMNS MODE === */
 /* Folder-item styles are now unified in view_modes.css */
 /* Issue-specific theming for hover/selected states only */
@@ -224,4 +256,44 @@ body.issue-5-active .view-mode-container .view-icon-btn.active {
     background: #000000 !important;
     border-color: #000000 !important;
     color: #FFFFFF !important;
+}
+
+/* === ISSUE 5 IMAGE EFFECT: Clean Grayscale === */
+/* Minimalist, mathematical, pure tonal values */
+body.issue-5-active img {
+    filter: grayscale(1) contrast(1.05) brightness(1.02) !important;
+}
+
+/* Apply effect to folder icons (more extreme) */
+body.issue-5-active .folder-item .folder-icon {
+    filter: grayscale(1) contrast(1.15) brightness(1.05) !important;
+}
+
+/* Items 4, 5, 6, 8, 9 - Circular vinyl record icons (audio recordings) */
+body.issue-5-active .folder-item[data-number="4"] .folder-icon,
+body.issue-5-active .folder-item[data-number="5"] .folder-icon,
+body.issue-5-active .folder-item[data-number="6"] .folder-icon,
+body.issue-5-active .folder-item[data-number="8"] .folder-icon,
+body.issue-5-active .folder-item[data-number="9"] .folder-icon {
+    border-radius: 50% !important;
+    background-color: transparent !important;
+    background-size: cover !important;
+    background-position: center !important;
+    border: 1px solid rgba(0, 0, 0, 0.9) !important;
+    aspect-ratio: 1 / 1 !important;
+}
+
+/* List mode - force square dimensions for circular icons */
+body.issue-5-active .pane-folders-container.mode-list .folder-item[data-number="4"] .folder-icon,
+body.issue-5-active .pane-folders-container.mode-list .folder-item[data-number="5"] .folder-icon,
+body.issue-5-active .pane-folders-container.mode-list .folder-item[data-number="6"] .folder-icon,
+body.issue-5-active .pane-folders-container.mode-list .folder-item[data-number="8"] .folder-icon,
+body.issue-5-active .pane-folders-container.mode-list .folder-item[data-number="9"] .folder-icon {
+    width: 80px !important;
+    height: 80px !important;
+    min-width: 80px !important;
+    max-width: 80px !important;
+    min-height: 80px !important;
+    max-height: 80px !important;
+    border-radius: 50% !important;
 }

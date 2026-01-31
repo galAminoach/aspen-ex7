@@ -4,6 +4,7 @@
 
    TABLE OF CONTENTS:
    1. CSS Variables
+   1b. TYPOGRAPHY (unified text styling by content type)
    2. Shared View Mode Utilities
    3. Icons Mode
    4. List Mode (Rows)
@@ -35,7 +36,48 @@
     --view-scrollbar-thumb-hover: rgba(128, 128, 128, 0.5);
 }
 
-/* === Global h3 Serif Font === */
+/* ========================================
+   TYPOGRAPHY - Unified Text Styling
+   All text styles grouped by content type
+   Applies across: accordion, list, columns, gallery views
+   ======================================== */
+
+/* ----------------------------------------
+   HEADINGS - h1, h2, h3
+   ---------------------------------------- */
+
+/* h1 - Main titles */
+.accordion-panel .panel-content h1,
+.column-panel .panel-content h1 {
+    font-size: 8rem !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    padding-top: 15px !important;
+    column-span: all;
+}
+
+.gallery-panel-display h1 {
+    font-size: clamp(3rem, 8vw, 8rem) !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    padding-top: 15px !important;
+    column-span: all;
+}
+
+/* h2 - Section headings */
+.accordion-panel .panel-content h2,
+.accordion-panel .panel-content .panel-text h2,
+.pane-folders-container.mode-columns .file-content-preview h2,
+.gallery-panel-display h2 {
+    font-size: 2.4rem !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+    margin: 0 0 24px 0 !important;
+    break-after: avoid;
+    break-inside: avoid;
+}
+
+/* h3 - Subsection headings */
 .accordion-panel h3,
 .file-content-preview h3,
 .gallery-panel-display h3,
@@ -43,13 +85,310 @@
     font-family: Georgia, 'Times New Roman', Times, serif !important;
 }
 
-/* === Global Image Height Constraint === */
-/* Limit image height to fit within viewport across all views */
+.accordion-panel .panel-content .panel-text h3,
+.accordion-panel .panel-content .letterprint-panel h3,
+.pane-folders-container.mode-columns .file-content-preview h3,
+.gallery-panel-display h3 {
+    font-size: 1.4rem !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+    margin-bottom: 3rem !important;
+    /* margin: 0 0 22px 0 !important; */
+    break-after: avoid;
+    break-inside: avoid;
+}
+
+/* h3 - Title column variant (larger) */
+.accordion-panel .panel-content > div:first-child > h3 {
+    font-size: 1.8rem !important;
+    line-height: 1.3 !important;
+}
+
+/* ----------------------------------------
+   PARAGRAPHS - Body text
+   ---------------------------------------- */
+
+/* Base paragraph styling - all views */
+.accordion-panel .panel-content p,
+.column-panel .panel-content p,
+.accordion-panel .panel-content .panel-text p,
+.pane-folders-container.mode-columns .file-content-preview p,
+.pane-folders-container.mode-columns .file-content-preview .panel-text p,
+.gallery-panel-display p,
+.gallery-panel-display .panel-text p {
+    font-size: 1.35rem !important;
+    line-height: 1.35 !important;
+    font-weight: 400 !important;
+    margin: 0 0 0.8em 0 !important;
+    break-inside: avoid;
+}
+
+/* ----------------------------------------
+   UTILITY TEXT CLASSES
+   .text-small, .label-small, .byline, .caption
+   ---------------------------------------- */
+
+/* Small text - all views */
+.accordion-panel .panel-content p.text-small,
+.column-panel .panel-content p.text-small,
+.pane-folders-container.mode-list .accordion-panel p.text-small,
+.pane-folders-container.mode-columns .file-content-preview p.text-small,
+.gallery-panel-display p.text-small {
+    font-size: 1rem !important;
+}
+
+/* Label small - all views */
+.accordion-panel .panel-content p.label-small,
+.column-panel .panel-content p.label-small,
+.pane-folders-container.mode-list .accordion-panel p.label-small,
+.pane-folders-container.mode-columns .file-content-preview p.label-small,
+.gallery-panel-display p.label-small {
+    font-size: 1rem !important;
+}
+
+/* Byline - all views */
+.accordion-panel .panel-content .panel-text p.byline,
+.accordion-panel .panel-content p.byline,
+.pane-folders-container.mode-columns .file-content-preview p.byline,
+.pane-folders-container.mode-columns .column-panel p.byline,
+.column-panel .panel-content .panel-text p.byline,
+.gallery-panel-display p.byline {
+    font-size: 0.9rem !important;
+    opacity: 0.65 !important;
+    font-style: italic !important;
+    margin-bottom: 1.2em !important;
+}
+
+/* ----------------------------------------
+   IMAGES AND FIGCAPTIONS
+   ---------------------------------------- */
+
+/* Image constraints - all views */
 .accordion-panel .panel-content img,
 .file-content-preview img,
 .gallery-panel-display img {
     max-height: 80vh;
     object-fit: contain;
+}
+
+/* Image styling - all views */
+.accordion-panel .panel-content img,
+.accordion-panel .panel-content .panel-text img,
+.pane-folders-container.mode-columns .file-content-preview img,
+.gallery-panel-display img {
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding-top: 1em !important;
+    break-inside: avoid;
+}
+
+/* Figcaption - all views */
+.accordion-panel .panel-content figcaption,
+.pane-folders-container.mode-columns .file-content-preview figcaption,
+.pane-folders-container.mode-columns .file-content-preview .images-row figure figcaption,
+.pane-folders-container.mode-columns .file-content-preview .images-grid-2x2 figure figcaption,
+.gallery-panel-display figcaption {
+    font-size: 0.85rem !important;
+    line-height: 1.35 !important;
+    margin-top: 0.3em !important;
+    margin-bottom: 0.7em !important;
+    font-style: italic !important;
+    /* opacity: 0.7 !important; */
+    background: transparent !important;
+}
+
+.pane-folders-container.mode-columns .file-content-preview figcaption,
+.pane-folders-container.mode-columns .file-content-preview .images-row figure figcaption,
+.pane-folders-container.mode-columns .file-content-preview .images-grid-2x2 figure figcaption{
+    font-size: 1.05rem !important;
+    padding-right: 20px;
+}
+
+
+/* Full-width images (column-span) */
+.accordion-panel .panel-content img.full-width {
+    column-span: all !important;
+}
+
+/* ----------------------------------------
+   SECTION DIVIDERS
+   ---------------------------------------- */
+
+/* Section divider - all views */
+.accordion-panel .panel-content .section-divider,
+.pane-folders-container.mode-columns .file-content-preview .section-divider,
+.gallery-panel-display .section-divider {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(128, 128, 128, 0.4);
+}
+
+/* ----------------------------------------
+   SPECIAL PANEL TYPOGRAPHY
+   Letterprint, Form, Ticket, Newspaper panels
+   ---------------------------------------- */
+
+/* --- Letterprint Panels --- */
+.accordion-panel .panel-content .letterprint-title,
+.pane-folders-container.mode-columns .letterprint-title,
+.gallery-panel-display .letterprint-title {
+    font-size: 1.8rem !important;
+    text-align: center !important;
+    column-span: all !important;
+    font-weight: 700 !important;
+    margin-bottom: 0.8rem !important;
+    margin-top: 0 !important;
+}
+
+.pane-folders-container.mode-columns .letterprint-body p,
+.gallery-panel-display .letterprint-body p {
+    font-size: 1.1rem !important;
+    line-height: 1.6 !important;
+    text-align: left !important;
+    margin-bottom: 0.8rem !important;
+}
+
+/* Row view (accordion) letterprint - larger font, no paragraph margins */
+.accordion-panel .panel-content .letterprint-panel p,
+.accordion-panel .panel-content .letterprint-body p {
+    font-size: 1.4rem !important;
+    line-height: 1.3 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Letterprint verse - preserve left padding indent */
+.accordion-panel .panel-content .letterprint-verse,
+.pane-folders-container.mode-columns .file-content-preview .letterprint-verse {
+    padding-left: 15% !important;
+    margin: 10px 0 !important;
+    font-style: italic !important;
+}
+
+.accordion-panel .panel-content .letterprint-quote,
+.pane-folders-container.mode-columns .file-content-preview .letterprint-quote,
+.gallery-panel-display .letterprint-quote {
+    margin-top: 2.5em !important;
+}
+
+.accordion-panel .panel-content .letterprint-quote p,
+.pane-folders-container.mode-columns .file-content-preview .letterprint-quote p,
+.gallery-panel-display .letterprint-quote p {
+    font-size: 1.35rem !important;
+    line-height: 1.4 !important;
+    font-style: italic !important;
+}
+
+.accordion-panel .panel-content .letterprint-byline,
+.gallery-panel-display .letterprint-byline {
+    font-size: 0.85rem !important;
+    text-align: center !important;
+    font-style: italic !important;
+    margin-top: 1.5rem !important;
+}
+
+/* --- Letterprint Colophon - Row/Column/Gallery --- */
+.accordion-panel .panel-content .letterprint-colophon,
+.pane-folders-container.mode-columns .file-content-preview .letterprint-colophon,
+.gallery-panel-display .letterprint-colophon {
+    margin-top: 2em !important;
+    padding: 8px !important;
+    background: transparent !important;
+    border: none !important;
+    font-family: 'EB Garamond', Georgia, serif !important;
+    font-size: 0.75rem !important;
+    color: var(--theme-primary) !important;
+    text-align: center !important;
+    line-height: 1.2 !important;
+    width: 100% !important;
+}
+
+.accordion-panel .panel-content .letterprint-colophon strong,
+.pane-folders-container.mode-columns .file-content-preview .letterprint-colophon strong,
+.gallery-panel-display .letterprint-colophon strong {
+    display: block !important;
+    font-family: 'Inter', -apple-system, sans-serif !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    margin-bottom: 2px !important;
+    color: var(--theme-primary) !important;
+    font-size: 0.8rem !important;
+    text-align: center !important;
+}
+
+.accordion-panel .panel-content .letterprint-colophon p,
+.pane-folders-container.mode-columns .file-content-preview .letterprint-colophon p,
+.gallery-panel-display .letterprint-colophon p {
+    font-family: 'EB Garamond', Georgia, serif !important;
+    font-size: 0.75rem !important;
+    margin: 0 !important;
+    line-height: 1.3 !important;
+    color: var(--theme-primary) !important;
+    text-align: center !important;
+}
+
+/* --- Form Panels --- */
+.accordion-panel .panel-content .form-logo-stack,
+.gallery-panel-display .form-logo-stack {
+    font-size: 56px !important;
+    line-height: 0.78 !important;
+    text-align: center !important;
+}
+
+.accordion-panel .panel-content .form-title,
+.gallery-panel-display .form-title {
+    font-size: 20px !important;
+    text-align: center !important;
+    margin: 16px 0 24px 0 !important;
+}
+
+.accordion-panel .panel-content .form-field-label,
+.gallery-panel-display .form-field-label {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+}
+
+/* --- Ticket Panels --- */
+.accordion-panel .panel-content .ticket-header,
+.gallery-panel-display .ticket-header {
+    border-bottom: 2px dashed #222222 !important;
+    padding-bottom: 12px !important;
+}
+
+.accordion-panel .panel-content .ticket-title,
+.gallery-panel-display .ticket-title {
+    font-size: 1.3rem !important;
+    text-align: center !important;
+}
+
+/* --- Newspaper Panels --- */
+.accordion-panel .panel-content .newspaper-masthead,
+.gallery-panel-display .newspaper-masthead {
+    border-bottom: 3px double #222222 !important;
+    padding-bottom: 12px !important;
+    margin-bottom: 20px !important;
+}
+
+.accordion-panel .panel-content .newspaper-title,
+.gallery-panel-display .newspaper-title {
+    font-size: 1.6rem !important;
+    text-align: center !important;
+    text-transform: uppercase !important;
+}
+
+.accordion-panel .panel-content .newspaper-headline,
+.gallery-panel-display .newspaper-headline {
+    font-size: 1.2rem !important;
+    text-transform: uppercase !important;
+}
+
+.accordion-panel .panel-content .newspaper-body,
+.gallery-panel-display .newspaper-body {
+    font-size: 0.88rem !important;
+    line-height: 1.5 !important;
+    text-align: justify !important;
 }
 
 /* ========================================
@@ -187,6 +526,13 @@ body:has(.issue-pane.active .pane-folders-container.mode-gallery) .floating-pane
 
 .pane-folders-container.mode-icons .folder-label {
     display: none !important;
+}
+
+/* Ensure labels stay hidden on tablet sizes (769px-1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .pane-folders-container.mode-icons .folder-label {
+        display: none !important;
+    }
 }
 
 .pane-folders-container.mode-icons .folder-item:hover {
@@ -337,7 +683,7 @@ body:has(.issue-pane.active .pane-folders-container.mode-gallery) .floating-pane
     max-height: 90px !important;
     flex-shrink: 0 !important;
     object-fit: cover !important;
-    border-radius: 0 !important;
+    /* border-radius inherited from issue-specific styles */
     transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1) !important;
 }
 
@@ -563,62 +909,21 @@ body:has(.issue-pane.active .pane-folders-container.mode-gallery) .floating-pane
     max-width: 100%;
 }
 
-/* === Accordion Typography - Size Adjustments Only === */
-/* (Base styles defined in panels.css) */
-
-.accordion-panel .panel-content p,
-.column-panel .panel-content p {
-    font-size: 1.35rem !important;
-    line-height: 1.35 !important;
-    font-weight: 400 !important;
-    /* margin-top: 1.2rem; */
-    break-inside: avoid;
-}
-
-.accordion-panel .panel-content h1,
-.column-panel .panel-content h1 {
-    font-size: 8rem !important;
-    font-weight: 600 !important;
-    line-height: 1.2 !important;
-    padding-top: 15px !important;
-    column-span: all;
-}
-
-.accordion-panel .panel-content h2 {
-    font-size: 2.4rem !important;
-    font-weight: 600 !important;
-    line-height: 1.25 !important;
-    margin: 0 0 30px 0 !important;
-    break-after: avoid;
-    break-inside: avoid;
-}
-
-/* h3 inside content area only - not the title column */
-.accordion-panel .panel-content > div:last-child h3,
-.accordion-panel .panel-content .panel-text h3,
-.accordion-panel .panel-content .letterprint-panel h3 {
-    /* font-size: 18px !important; */
-    line-height: 1.2 !important;
-    break-after: avoid;
-    break-inside: avoid;
-}
-
-/* Title column h3 - larger for 2-column layout */
-.accordion-panel .panel-content > div:first-child > h3 {
-    font-size: 1.8rem !important;
-    line-height: 1.3 !important;
-}
+/* === Accordion Layout-Specific Rules === */
+/* Typography rules are in the TYPOGRAPHY section above */
 
 /* Accordion images */
 .accordion-panel .panel-content img {
     width: 100% !important;
     max-width: 100% !important;
     height: auto !important;
-    margin: 0 0 1.5em 0 !important;
-    padding: 0 !important;
+    margin: 0 0 0.1em 0 !important;
+    padding-top: 2em !important;
     display: block !important;
     object-fit: contain !important;
     break-inside: avoid;
+    box-shadow: none !important;
+    border-radius: 0 !important;
 }
 
 /* Preserve float styles for images */
@@ -637,7 +942,7 @@ body:has(.issue-pane.active .pane-folders-container.mode-gallery) .floating-pane
     width: 50% !important;
     float: left !important;
     margin-right: 2em !important;
-    margin-bottom: 1em !important;
+    /* margin-bottom: 1em !important; */
 }
 
 /* Image containers with captions */
@@ -646,7 +951,7 @@ body:has(.issue-pane.active .pane-folders-container.mode-gallery) .floating-pane
     width: 30% !important;
     float: left !important;
     margin-right: 2em !important;
-    margin-bottom: 1em !important;
+    /* margin-bottom: 1em !important; */
 }
 
 /* Caption text inside image containers */
@@ -654,13 +959,14 @@ body:has(.issue-pane.active .pane-folders-container.mode-gallery) .floating-pane
 .accordion-panel .panel-content div[style*="width: 150px"] p {
     font-size: 0.8em !important;
     line-height: 1.4 !important;
-    margin-bottom: 0.8em !important;
+    /* margin-bottom: 0.8em !important; */
 }
 
 /* === Accordion - Special Panel Type Overrides === */
 /* Disable two-column for panels with unique layouts */
 
-/* LETTERPRINT PANELS */
+/* LETTERPRINT PANELS - Layout */
+/* Typography rules are in the TYPOGRAPHY section */
 .accordion-panel .panel-content:has(.letterprint-panel),
 .accordion-panel .panel-content .letterprint-panel,
 .accordion-panel .panel-content .letterprint-panel * {
@@ -671,44 +977,11 @@ body:has(.issue-pane.active .pane-folders-container.mode-gallery) .floating-pane
 .accordion-panel .panel-content .letterprint-panel {
     width: 100% !important;
     max-width: 100% !important;
+    padding-left: 120px !important;
+    padding-right: 120px !important;
 }
 
-.accordion-panel .panel-content .letterprint-title {
-    font-size: 1.3rem !important;
-    text-align: center !important;
-    column-span: all !important;
-    font-weight: 700 !important;
-    margin-bottom: 1.5rem !important;
-}
-
-.accordion-panel .panel-content .letterprint-byline {
-    font-size: 0.85rem !important;
-    text-align: center !important;
-    font-style: italic !important;
-    margin-top: 1.5rem !important;
-}
-
-.accordion-panel .panel-content .letterprint-panel p,
-.accordion-panel .panel-content .letterprint-body p,
-.accordion-panel .panel-content .letterprint-quote p,
-.accordion-panel .panel-content .letterprint-byline p {
-    font-size: 1.2rem !important;
-    line-height: 1.7rem !important;
-    text-align: left !important;
-    margin-bottom: 1.1rem !important;
-}
-
-.accordion-panel .panel-content .letterprint-panel h1 {
-    font-size: 1.5rem;
-}
-
-.accordion-panel .panel-content .letterprint-quote,
-.accordion-panel .panel-content .letterprint-quote p {
-    font-size: 1.05rem !important;
-    line-height: 1.7rem !important;
-    font-style: italic !important;
-}
-
+/* Letterprint byline alignment (layout, not typography) */
 .accordion-panel .panel-content .letterprint-byline,
 .accordion-panel .panel-content .letterprint-panel .letterprint-byline,
 .accordion-panel .panel-content .letterprint-byline .author {
@@ -716,42 +989,281 @@ body:has(.issue-pane.active .pane-folders-container.mode-gallery) .floating-pane
     display: block !important;
 }
 
-/* FORM PANELS */
+/* FORM PANELS - Row View: TWO-COLUMN LAYOUT using FLOAT */
+/* Left column (1/3): Title + info floated | Right column: All fields flow inline */
+
+/* Disable CSS columns for form panels - use float instead */
+.accordion-panel .panel-content:has(.form-panel),
+.accordion-panel .panel-content:has(.form-body),
+.accordion-panel.long-form-panel .panel-content {
+    column-count: 1 !important;
+    columns: 1 !important;
+    -webkit-column-count: 1 !important;
+    -moz-column-count: 1 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
 .accordion-panel .panel-content .form-panel {
     width: 100% !important;
-    max-width: 100% !important;
+    column-count: 1 !important;
 }
 
+/* Hide logo stack in row view */
 .accordion-panel .panel-content .form-logo-stack {
-    font-size: 56px !important;
-    line-height: 0.78 !important;
-    text-align: center !important;
+    display: none !important;
 }
 
+/* Form body: block container, content flows around floated left column */
+.accordion-panel .panel-content .form-body {
+    display: block !important;
+    width: 100% !important;
+    font-size: 1rem !important;
+    line-height: 2.4 !important;
+}
+
+/* Clearfix for form-body */
+.accordion-panel .panel-content .form-body::after {
+    content: "" !important;
+    display: table !important;
+    clear: both !important;
+}
+
+/* === LEFT COLUMN: Float left, fixed width with more spacing === */
+.accordion-panel .panel-content .form-title-block {
+    float: left !important;
+    display: block !important;
+    width: 30% !important;
+    min-width: 230px !important;
+    max-width: 340px !important;
+    margin: 0 50px 15px 0 !important;
+    padding: 0 30px 0 0 !important;
+    border: none !important;
+    border-right: 1px solid rgba(128, 128, 128, 0.25) !important;
+    line-height: 1.5 !important;
+}
+
+/* Title - MUCH bigger and bolder with space around it */
 .accordion-panel .panel-content .form-title {
-    font-size: 20px !important;
-    text-align: center !important;
-    margin: 16px 0 24px 0 !important;
+    display: block !important;
+    font-size: 2.4rem !important;
+    font-weight: 900 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    margin: 0 0 16px 0 !important;
+    padding: 0 0 12px 0 !important;
+    border: none !important;
+    border-bottom: 2px solid currentColor !important;
+    text-align: left !important;
+    line-height: 1.15 !important;
+}
+
+/* Rates, note, info - now inside form-title-block, display them */
+/* Tighter line-height for left column */
+.accordion-panel .panel-content .form-title-block .form-rates-section {
+    display: block !important;
+    margin-bottom: 0 !important;
+    line-height: 1.4 !important;
+}
+
+.accordion-panel .panel-content .form-title-block .form-rates-section .form-rates-label,
+.accordion-panel .panel-content .form-title-block .form-rates-section .form-rate-row,
+.accordion-panel .panel-content .form-title-block .form-rates-section .form-rate-row span {
+    display: inline !important;
+}
+
+.accordion-panel .panel-content .form-title-block .form-rate-row span:last-child {
+    font-weight: 700 !important;
+}
+
+.accordion-panel .panel-content .form-title-block .form-note-row {
+    display: block !important;
+    float: none !important;
+    width: auto !important;
+    margin-bottom: 0 !important;
+    line-height: 1.4 !important;
+    justify-content: initial !important;
+}
+
+.accordion-panel .panel-content .form-title-block .form-note-row span {
+    display: inline !important;
+}
+
+.accordion-panel .panel-content .form-title-block .form-note-sub {
+    display: inline !important;
+    font-size: 0.75rem !important;
+    font-style: italic !important;
+}
+
+.accordion-panel .panel-content .form-title-block .form-info-text {
+    display: block !important;
+    float: none !important;
+    width: auto !important;
+    font-style: italic !important;
+    font-size: 0.75rem !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+}
+
+/* === RIGHT COLUMN: All form fields flow inline === */
+/* Hide decorative stuff */
+.accordion-panel .panel-content .form-decorative-line,
+.accordion-panel .panel-content .form-spacer,
+.accordion-panel .panel-content .form-divider {
+    display: none !important;
+}
+
+/* All right-column elements: inline flow */
+.accordion-panel .panel-content .form-inline-check-row,
+.accordion-panel .panel-content .form-fields-group,
+.accordion-panel .panel-content .form-gift-box,
+.accordion-panel .panel-content .form-payment-row,
+.accordion-panel .panel-content .form-footer,
+.accordion-panel .panel-content .form-actions {
+    display: inline !important;
+    margin: 0 10px 0 0 !important;
+}
+
+/* Check rows */
+.accordion-panel .panel-content .form-inline-check-row span {
+    display: inline !important;
+}
+
+.accordion-panel .panel-content .form-inline-check-row label {
+    display: inline !important;
+    margin: 0 6px !important;
+}
+
+/* Checkboxes - smaller size, red frame, square */
+.accordion-panel .panel-content .form-inline-check-row input[type="checkbox"],
+.accordion-panel .panel-content .form-gift-box input[type="checkbox"] {
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px !important;
+    min-height: 14px !important;
+    max-width: 14px !important;
+    max-height: 14px !important;
+    aspect-ratio: 1 / 1 !important;
+    accent-color: var(--theme-primary, #c44536) !important;
+    border: 1.5px solid var(--theme-primary, #c44536) !important;
+    border-radius: 2px !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    background: transparent !important;
+    cursor: pointer !important;
+    vertical-align: middle !important;
+    margin: 0 2px !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.accordion-panel .panel-content .form-inline-check-row input[type="checkbox"]:checked,
+.accordion-panel .panel-content .form-gift-box input[type="checkbox"]:checked {
+    background: var(--theme-primary, #c44536) !important;
+}
+
+/* Individual fields inline */
+.accordion-panel .panel-content .form-field {
+    display: inline !important;
+    margin: 0 8px 0 0 !important;
 }
 
 .accordion-panel .panel-content .form-field-label {
-    font-size: 12px !important;
+    display: inline !important;
+    font-size: 0.85rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+    font-weight: 600 !important;
+    margin-right: 3px !important;
+}
+
+/* Inputs - visible underline for filling in */
+.accordion-panel .panel-content .form-panel .form-fill-input,
+.accordion-panel .panel-content .form-panel input.form-fill-input,
+.accordion-panel .panel-content .form-body .form-fill-input,
+.accordion-panel .panel-content .form-body input.form-fill-input,
+.accordion-panel .panel-content .form-field .form-fill-input,
+.accordion-panel .panel-content .form-field input.form-fill-input {
+    display: inline-block !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: 2px solid var(--theme-primary, #c44536) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    min-width: 80px !important;
+    width: 100px !important;
+    padding: 2px 4px !important;
+    font-size: 0.85rem !important;
+    margin-right: 4px !important;
+    outline: none !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    box-shadow: none !important;
+}
+
+.accordion-panel .panel-content .form-fill-input.form-input-short,
+.accordion-panel .panel-content input.form-fill-input.form-input-short {
+    width: 55px !important;
+    min-width: 55px !important;
+}
+
+/* Gift box - inline with border */
+.accordion-panel .panel-content .form-gift-box {
+    display: inline !important;
+    border: 1.5px solid currentColor !important;
+    padding: 3px 6px !important;
+    margin: 0 10px 0 0 !important;
+}
+
+.accordion-panel .panel-content .form-gift-box > strong,
+.accordion-panel .panel-content .form-gift-label {
+    display: inline !important;
+    font-size: 0.85rem !important;
     font-weight: 700 !important;
     text-transform: uppercase !important;
+    letter-spacing: 0.03em !important;
+    margin-right: 4px !important;
 }
 
-.accordion-panel .panel-content .form-checkbox-option {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 14px !important;
+.accordion-panel .panel-content .form-gift-box .form-field {
+    display: inline !important;
 }
 
-.accordion-panel .panel-content .form-fill-input.medium {
-    width: 160px !important;
-    border-bottom: 2px solid #1a1a1a !important;
+.accordion-panel .panel-content .form-gift-box .form-inline-check-row {
+    display: inline !important;
 }
 
-/* TICKET PANELS */
+/* Payment row */
+.accordion-panel .panel-content .form-payment-row span {
+    display: inline !important;
+}
+
+.accordion-panel .panel-content .form-note-italic {
+    font-size: 0.85rem !important;
+    font-style: italic !important;
+}
+
+/* Footer */
+.accordion-panel .panel-content .form-footer {
+    font-size: 0.85rem !important;
+}
+
+.accordion-panel .panel-content .form-footer * {
+    display: inline !important;
+    margin: 0 !important;
+}
+
+/* Actions */
+.accordion-panel .panel-content .form-actions .form-btn {
+    font-size: 0.85rem !important;
+    padding: 4px 10px !important;
+    display: inline !important;
+}
+
+/* TICKET PANELS - Layout */
+/* Typography rules are in the TYPOGRAPHY section */
 .accordion-panel .panel-content:has(.ticket-panel),
 .accordion-panel .panel-content .ticket-panel,
 .accordion-panel .panel-content .ticket-panel * {
@@ -764,23 +1276,14 @@ body:has(.issue-pane.active .pane-folders-container.mode-gallery) .floating-pane
     max-width: 100% !important;
 }
 
-.accordion-panel .panel-content .ticket-header {
-    border-bottom: 2px dashed #222222 !important;
-    padding-bottom: 12px !important;
-}
-
-.accordion-panel .panel-content .ticket-title {
-    font-size: 1.3rem !important;
-    text-align: center !important;
-}
-
 .accordion-panel .panel-content .ticket-number,
 .accordion-panel .panel-content .ticket-series {
     font-size: 0.7rem !important;
     font-family: 'Courier New', monospace !important;
 }
 
-/* NEWSPAPER PANELS */
+/* NEWSPAPER PANELS - Layout */
+/* Typography rules are in the TYPOGRAPHY section */
 .accordion-panel .panel-content:has(.newspaper-panel),
 .accordion-panel .panel-content .newspaper-panel,
 .accordion-panel .panel-content .newspaper-panel * {
@@ -791,29 +1294,6 @@ body:has(.issue-pane.active .pane-folders-container.mode-gallery) .floating-pane
 .accordion-panel .panel-content .newspaper-panel {
     width: 100% !important;
     max-width: 100% !important;
-}
-
-.accordion-panel .panel-content .newspaper-masthead {
-    border-bottom: 3px double #222222 !important;
-    padding-bottom: 12px !important;
-    margin-bottom: 20px !important;
-}
-
-.accordion-panel .panel-content .newspaper-title {
-    font-size: 1.6rem !important;
-    text-align: center !important;
-    text-transform: uppercase !important;
-}
-
-.accordion-panel .panel-content .newspaper-body {
-    font-size: 0.88rem !important;
-    line-height: 1.5 !important;
-    text-align: justify !important;
-}
-
-.accordion-panel .panel-content .newspaper-headline {
-    font-size: 1.2rem !important;
-    text-transform: uppercase !important;
 }
 
 /* TEXT PANELS (.panel-text) */
@@ -838,16 +1318,65 @@ body:has(.issue-pane.active .pane-folders-container.mode-gallery) .floating-pane
     max-width: 100% !important;
 }
 
-.accordion-panel .panel-content .panel-text p,
+/* Row view (accordion) - no paragraph margin */
+.accordion-panel .panel-content .panel-text p {
+    font-size: 1.35rem !important;
+    line-height: 1.3 !important;
+    font-weight: 400 !important;
+    margin: 0 !important;
+    break-inside: avoid;
+}
+
+/* Columns and Gallery view - paragraph spacing */
 .pane-folders-container.mode-columns .file-content-preview .panel-text p,
 .pane-folders-container.mode-columns .file-content-preview p,
 .gallery-panel-display .panel-text p,
 .gallery-panel-display p {
     font-size: 1.35rem !important;
-    line-height: 1.35 !important;
+    line-height: 1.25 !important;
     font-weight: 400 !important;
-    margin: 0 0 0.8em 0 !important;
+    margin: 0 0 0.7em 0 !important;
     break-inside: avoid;
+}
+
+/* Caption override - must come after paragraph rules */
+/* .accordion-panel .panel-content .panel-text p.caption,
+.accordion-panel .panel-content p.caption,
+.pane-folders-container.mode-columns .file-content-preview p.caption,
+.gallery-panel-display p.caption {
+    font-size: 0.85rem !important;
+    margin-bottom: 1.8em !important;
+} */
+
+/* Note - small text for metadata/format info */
+.accordion-panel .panel-content p.note,
+.pane-folders-container.mode-columns .file-content-preview p.note,
+.gallery-panel-display p.note {
+    font-size: 0.9rem !important;
+    opacity: 0.8 !important;
+    margin-top: 1em !important;
+}
+
+/* Text utility classes for columns and gallery modes */
+.pane-folders-container.mode-columns .file-content-preview p.text-small,
+.gallery-panel-display p.text-small {
+    font-size: 1rem !important;
+}
+
+.pane-folders-container.mode-columns .file-content-preview p.label-small,
+.gallery-panel-display p.label-small {
+    font-size: 1rem !important;
+}
+
+/* Byline override for columns and gallery - must come after paragraph rules */
+.pane-folders-container.mode-columns .file-content-preview p.byline,
+.pane-folders-container.mode-columns .file-content-preview .panel-text p.byline,
+.gallery-panel-display p.byline,
+.gallery-panel-display .panel-text p.byline {
+    font-size: 1rem !important;
+    opacity: 0.65 !important;
+    font-style: italic !important;
+    margin-bottom: 1.2em !important;
 }
 
 .accordion-panel .panel-content .panel-text h2,
@@ -868,42 +1397,159 @@ body:has(.issue-pane.active .pane-folders-container.mode-gallery) .floating-pane
     margin: 0 0 16px 0 !important;
 }
 
-.accordion-panel .panel-content .panel-text .byline,
-.pane-folders-container.mode-columns .file-content-preview .byline,
-.gallery-panel-display .byline {
-    font-size: 0.9rem !important;
-    opacity: 0.65 !important;
+/* === ARTIST QUOTE - Row/Column/Gallery === */
+.accordion-panel .panel-content .artist-quote,
+.pane-folders-container.mode-columns .file-content-preview .artist-quote,
+.gallery-panel-display .artist-quote {
+    font-size: 1.15rem !important;
     font-style: italic !important;
-    margin-bottom: 1.2em !important;
+    line-height: 1.4 !important;
+    margin-bottom: 0 !important;
+    opacity: 0.85;
 }
+
+.accordion-panel .panel-content .artist-quote p,
+.pane-folders-container.mode-columns .file-content-preview .artist-quote p,
+.gallery-panel-display .artist-quote p {
+    font-size: inherit !important;
+    line-height: inherit !important;
+    margin-bottom: 0 !important;
+}
+
+/* === CURATOR NOTE - Row/Column/Gallery === */
+.accordion-panel .panel-content .curator-note,
+.pane-folders-container.mode-columns .file-content-preview .curator-note,
+.gallery-panel-display .curator-note {
+    font-size: 1.35rem !important;
+    line-height: 1.35 !important;
+}
+
+.accordion-panel .panel-content .curator-note p,
+.pane-folders-container.mode-columns .file-content-preview .curator-note p,
+.gallery-panel-display .curator-note p {
+    font-size: inherit !important;
+    line-height: inherit !important;
+    margin-bottom: 0 !important;
+}
+
+/* Byline rules moved to TYPOGRAPHY section */
 
 .accordion-panel .panel-content .panel-text img,
 .pane-folders-container.mode-columns .file-content-preview img,
 .gallery-panel-display img {
     max-width: 100% !important;
     height: auto !important;
-    margin: 1em 0 !important;
+    margin: 0 0 5px 0 !important;
+    padding-top: 1em !important;
     break-inside: avoid;
 }
 
-/* No margin for images inside image row/grid layouts */
+/* Single figure images in columns view - reduce space below image */
+.pane-folders-container.mode-columns .file-content-preview figure img {
+    margin-bottom: 2px !important;
+}
+
+/* Figure should shrink to fit image so caption matches image width */
+/* .pane-folders-container.mode-columns .file-content-preview figure {
+    display: grid !important;
+    width: fit-content !important;
+    max-width: 500px !important;
+} */
+
+/* .pane-folders-container.mode-columns .file-content-preview figure img {
+    display: block !important;
+    max-width: 100% !important;
+    height: auto !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+} */
+
+.pane-folders-container.mode-columns .file-content-preview figcaption {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    width: 0 !important;
+    min-width: 100% !important;
+    margin-right: 20px !important;
+}
+
+/* Center images in columns view */
+/* .pane-folders-container.mode-columns .file-content-preview img {
+    display: block !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+} */
+
+/* No margin/padding for images inside image row/grid layouts */
 .accordion-panel .panel-content .panel-text .images-row figure img,
 .accordion-panel .panel-content .panel-text .images-grid-2x2 figure img,
 .pane-folders-container.mode-columns .file-content-preview .images-row figure img,
 .pane-folders-container.mode-columns .file-content-preview .images-grid-2x2 figure img,
 .gallery-panel-display .images-row figure img,
 .gallery-panel-display .images-grid-2x2 figure img {
-    margin-bottom: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Columns view - images in grids should fill width to match caption */
+/* .pane-folders-container.mode-columns .file-content-preview .images-row figure img,
+.pane-folders-container.mode-columns .file-content-preview .images-grid-2x2 figure img {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    height: auto !important;
+} */
+
+/* Columns view - images-row layout */
+.pane-folders-container.mode-columns .file-content-preview .images-row {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 40px !important;
+}
+
+.pane-folders-container.mode-columns .file-content-preview .images-row figure {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    max-width: 33.33% !important;
+}
+
+/* Columns view - captions for readability */
+.pane-folders-container.mode-columns .file-content-preview .images-row figure figcaption,
+.pane-folders-container.mode-columns .file-content-preview .images-grid-2x2 figure figcaption {
+    font-size: 0.75rem !important;
+    line-height: 1.35 !important;
+    margin-top: 0 !important;
+    margin-right: 8px !important;;
+}
+
+/* Columns view - bigger images in 2x2 grid */
+.pane-folders-container.mode-columns .file-content-preview .images-grid-2x2 {
+    gap: 20px !important;
+}
+
+.pane-folders-container.mode-columns .file-content-preview .images-grid-2x2 figure img {
+    max-height: none !important;
+    width: 90% !important;
+    height: auto !important;
+    margin-bottom: 3px !important;
 }
 
 /* Small text panels - consistent sizing */
 .accordion-panel .panel-content .panel-text.small p,
 .pane-folders-container.mode-columns .file-content-preview .panel-text.small p,
-.gallery-panel-display .panel-text.small p,
 body.issue-3-active .accordion-panel .panel-content .panel-text.small p,
 body .accordion-panel .panel-content .panel-text.small p {
     font-size: 1.35rem !important;
     line-height: 1.35 !important;
+    font-weight: 400 !important;
+    font-family: inherit !important;
+}
+
+/* Gallery view - small text panels */
+.gallery-panel-display .panel-text.small p,
+body.issue-3-active .gallery-panel-display .panel-text.small p,
+.issue-3-view .gallery-panel-display .panel-text.small p {
+    font-size: 22px !important;
+    line-height: 1.4 !important;
     font-weight: 400 !important;
     font-family: inherit !important;
 }
@@ -942,16 +1588,15 @@ body .accordion-panel .panel-content .panel-text.small p {
 .accordion-panel .panel-content .newspaper-panel p {
     font-size: inherit !important;
     line-height: inherit !important;
-    margin-bottom: inherit !important;
 }
 
 /* Bylines and metadata */
-.accordion-panel .panel-content .byline {
+/* .accordion-panel .panel-content .byline {
     font-size: 0.9rem !important;
     opacity: 0.65 !important;
     font-style: italic !important;
     margin-bottom: 1.2em !important;
-}
+} */
 
 /* === Accordion Panel Grid Layout (2-column) === */
 .accordion-panel .panel-content.grid-layout {
@@ -1079,6 +1724,13 @@ body .accordion-panel .panel-content .panel-text.small p {
         margin-left: 0;
         margin-right: 0;
     }
+
+    /* Adjust font size on tablet - keep same spacing as desktop */
+    .accordion-panel .panel-content p,
+    .column-panel .panel-content p {
+        font-size: 1.15rem !important;
+        line-height: 1.35 !important;
+    }
 }
 
 .accordion-panel .panel-content .content-area h1,
@@ -1090,11 +1742,11 @@ body .accordion-panel .panel-content .panel-text.small p {
     font-weight: 600;
 }
 
-.accordion-panel .panel-content .content-area .byline {
+/* .accordion-panel .panel-content .content-area .byline {
     opacity: 0.7;
     font-style: italic;
     margin-bottom: 16px;
-}
+} */
 
 .accordion-panel .panel-content .content-area hr {
     border: none;
@@ -1180,20 +1832,49 @@ body .pane-folders-container.mode-list .accordion-panel .letterprint-quote::befo
     color: var(--theme-primary) !important;
 }
 
-body .pane-folders-container.mode-list .accordion-panel .letterprint-divider,
-body .pane-folders-container.mode-list .accordion-panel .letterprint-divider.line {
-    background: var(--theme-primary) !important;
+body .pane-folders-container.mode-list .accordion-panel .letterprint-divider {
     color: var(--theme-primary) !important;
+    margin: 24px 0 !important;
+}
+
+body .pane-folders-container.mode-list .accordion-panel .letterprint-divider.line,
+body.issue-3-active .pane-folders-container.mode-list .accordion-panel .letterprint-divider.line,
+body .pane-folders-container.mode-list .accordion-panel .letterprint-body .letterprint-divider.line {
+    height: 1.5px !important;
+    max-height: 2px !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    overflow: hidden !important;
+    background: var(--theme-primary) !important;
 }
 
 /* Letterprint panel full width in list mode */
 .pane-folders-container.mode-list .accordion-panel .letterprint-panel,
 .pane-folders-container.mode-list .accordion-panel .letterprint-body,
 .pane-folders-container.mode-list .accordion-panel .letterprint-title-block,
-.pane-folders-container.mode-list .accordion-panel .letterprint-verse,
+.pane-folders-container.mode-list .accordion-panel .letterprint-verse {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
 .pane-folders-container.mode-list .accordion-panel .letterprint-quote {
     width: 100% !important;
     max-width: 100% !important;
+    margin-top: 2.5em !important;
+    padding-left: 5% !important;
+    padding-right: 10% !important;
+    box-sizing: border-box !important;
+}
+
+/* Text utility classes for list mode */
+.pane-folders-container.mode-list .accordion-panel p.text-small {
+    font-size: 1rem !important;
+}
+
+.pane-folders-container.mode-list .accordion-panel p.label-small {
+    font-size: 1rem !important;
 }
 
 /* ========================================
@@ -1280,7 +1961,10 @@ body .pane-folders-container.mode-list .accordion-panel .letterprint-divider.lin
 }
 
 /* Column headers */
-.pane-folders-container.mode-columns .column-header {
+.pane-folders-container.mode-columns .column-header,
+.pane-folders-container.mode-columns .issues-column-header,
+.pane-folders-container.mode-columns .items-column-header,
+.pane-folders-container.mode-columns .files-column-header {
     font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -1289,6 +1973,14 @@ body .pane-folders-container.mode-list .accordion-panel .letterprint-divider.lin
     margin-bottom: 12px;
     border-bottom: 2px solid rgba(128, 128, 128, 0.2);
     opacity: 0.8;
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 44px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
 }
 
 /* Subtle separator */
@@ -1478,18 +2170,58 @@ body.issue-1-active .pane-folders-container.mode-columns .folder-item * {
 }
 
 /* === Columns Mode Content Typography === */
+/* CRITICAL: Force single column layout in columns view - override accordion 2-column */
+/* Universal override - target ALL descendants to prevent any multi-column inheritance */
+.pane-folders-container.mode-columns .file-content-preview,
+.pane-folders-container.mode-columns .file-content-preview *,
+.pane-folders-container.mode-columns #paneColumnsFiles,
+.pane-folders-container.mode-columns #paneColumnsFiles *,
+.mode-columns .file-content-preview,
+.mode-columns .file-content-preview *,
+.mode-columns #paneColumnsFiles,
+.mode-columns #paneColumnsFiles * {
+    column-count: 1 !important;
+    columns: 1 !important;
+    column-gap: 0 !important;
+    -webkit-column-count: 1 !important;
+    -moz-column-count: 1 !important;
+}
+
 .pane-folders-container.mode-columns .file-content-preview {
     max-width: 100%;
     line-height: 1.7;
-    font-size: 0.95rem;
+    font-size: 1.1rem;
+    margin-top: 1rem;
+}
+
+/* Ensure panel-content inside columns view is single column - all possible selectors */
+.pane-folders-container.mode-columns .file-content-preview .panel-content,
+.pane-folders-container.mode-columns .file-content-preview .panel-text,
+.pane-folders-container.mode-columns .file-content-preview .content-wrapper,
+.pane-folders-container.mode-columns #paneColumnsFiles .panel-content,
+.pane-folders-container.mode-columns #paneColumnsFiles .panel-text,
+.pane-folders-container.mode-columns #paneColumnsFiles .content-wrapper,
+.pane-folders-container.mode-columns .accordion-panel .panel-content,
+.pane-folders-container.mode-columns .column-panel .panel-content,
+.mode-columns .panel-content,
+.mode-columns .panel-text,
+.mode-columns .content-wrapper {
+    column-count: 1 !important;
+    columns: 1 !important;
+    column-gap: 0 !important;
+    -webkit-column-count: 1 !important;
+    -moz-column-count: 1 !important;
+    display: block !important;
 }
 
 /* Content wrapper - flexbox for side-by-side layout */
 .pane-folders-container.mode-columns .file-content-preview .content-wrapper {
-    display: flex;
+    display: flex !important;
     flex-wrap: wrap;
     gap: 1.5rem;
     align-items: flex-start;
+    column-count: 1 !important;
+    columns: 1 !important;
 }
 
 /* Images */
@@ -1499,9 +2231,9 @@ body.issue-1-active .pane-folders-container.mode-columns .folder-item * {
     max-height: 70vh !important;
     height: auto !important;
     display: block !important;
-    margin: 0 0 1.5em 0 !important;
-    border-radius: 6px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    margin: 0 0 0.7em 0 !important;
+    border-radius: 0;
+    box-shadow: none;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     object-fit: contain !important;
     flex: 0 1 auto;
@@ -1514,16 +2246,16 @@ body.issue-1-active .pane-folders-container.mode-columns .folder-item * {
 
 .pane-folders-container.mode-columns #paneColumnsFiles img:hover {
     transform: scale(1.02);
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
 }
 
 /* Blockquotes */
 .pane-folders-container.mode-columns .file-content-preview blockquote {
-    border-left: 4px solid var(--theme-primary, rgba(255, 255, 255, 0.4));
-    padding-left: 24px;
+    border-left: none;
+    padding-left: 0;
     margin: 28px 0;
     font-style: italic;
     opacity: 0.9;
+    text-align: center;
 }
 
 /* Lists */
@@ -1550,8 +2282,46 @@ body.issue-1-active .pane-folders-container.mode-columns .folder-item * {
 }
 
 /* === Columns Mode Theme Color Overrides === */
-.pane-folders-container.mode-columns .file-content-preview,
-.pane-folders-container.mode-columns .file-content-preview * {
+/* Apply theme colors to non-letterprint content only */
+.pane-folders-container.mode-columns .file-content-preview:not(:has(.letterprint-panel)),
+.pane-folders-container.mode-columns .file-content-preview:not(:has(.letterprint-panel)) * {
+    color: var(--theme-primary) !important;
+}
+
+/* Override text_panel.css hardcoded colors for column view (non-letterprint) */
+body .pane-folders-container.mode-columns .file-content-preview:not(:has(.letterprint-panel)) .panel-text,
+body .pane-folders-container.mode-columns .file-content-preview:not(:has(.letterprint-panel)) .panel-text p,
+body .pane-folders-container.mode-columns .file-content-preview:not(:has(.letterprint-panel)) .panel-text h1,
+body .pane-folders-container.mode-columns .file-content-preview:not(:has(.letterprint-panel)) .panel-text h2,
+body .pane-folders-container.mode-columns .file-content-preview:not(:has(.letterprint-panel)) .panel-text h3,
+body .pane-folders-container.mode-columns .file-content-preview:not(:has(.letterprint-panel)) .panel-text strong,
+body .pane-folders-container.mode-columns .file-content-preview:not(:has(.letterprint-panel)) .panel-text em {
+    color: var(--theme-primary) !important;
+}
+
+/* Non-letterprint first letter styling */
+.pane-folders-container.mode-columns .file-content-preview:not(:has(.letterprint-panel)) p::first-letter {
+    color: var(--theme-primary) !important;
+}
+
+body .pane-folders-container.mode-columns .file-content-preview:not(:has(.letterprint-panel)) *::before,
+body .pane-folders-container.mode-columns .file-content-preview:not(:has(.letterprint-panel)) *::after,
+body .pane-folders-container.mode-columns #paneColumnsFiles:not(:has(.letterprint-panel)) *::before,
+body .pane-folders-container.mode-columns #paneColumnsFiles:not(:has(.letterprint-panel)) *::after {
+    color: var(--theme-primary) !important;
+}
+
+/* === Letterprint Panel in Columns Mode - No background, use theme colors === */
+.pane-folders-container.mode-columns .file-content-preview:has(.letterprint-panel) {
+    background: transparent !important;
+    border-radius: 0;
+    padding: 24px 20px !important;
+    box-shadow: none;
+}
+
+/* Columns mode letterprint uses theme color (yellow for issue 3) */
+.pane-folders-container.mode-columns .file-content-preview .letterprint-panel,
+.pane-folders-container.mode-columns .file-content-preview .letterprint-panel * {
     color: var(--theme-primary) !important;
 }
 
@@ -1560,26 +2330,31 @@ body.issue-1-active .pane-folders-container.mode-columns .folder-item * {
     color: var(--theme-primary) !important;
 }
 
-.pane-folders-container.mode-columns .file-content-preview p::first-letter,
+/* Letterprint text should be left-aligned, not justified */
+.pane-folders-container.mode-columns .file-content-preview .letterprint-body,
+.pane-folders-container.mode-columns .file-content-preview .letterprint-body p {
+    text-align: left !important;
+}
+
+.pane-folders-container.mode-columns .file-content-preview .letterprint-title,
+.pane-folders-container.mode-columns .file-content-preview .letterprint-byline,
+.pane-folders-container.mode-columns .file-content-preview .letterprint-signature {
+    color: var(--theme-primary) !important;
+}
+
 .pane-folders-container.mode-columns .file-content-preview .letterprint-body > p:first-of-type::first-letter {
     color: var(--theme-primary) !important;
 }
 
-body .pane-folders-container.mode-columns .file-content-preview *::before,
-body .pane-folders-container.mode-columns .file-content-preview *::after,
-body .pane-folders-container.mode-columns #paneColumnsFiles *::before,
-body .pane-folders-container.mode-columns #paneColumnsFiles *::after,
-body .pane-folders-container.mode-columns .letterprint-quote::before,
-body.issue-3-active .pane-folders-container.mode-columns .letterprint-quote::before,
-body.issue-3-active .mode-columns .letterprint-quote::before {
+.pane-folders-container.mode-columns .file-content-preview .letterprint-quote::before {
     color: var(--theme-primary) !important;
+    position: relative !important;
+    display: block !important;
+    margin-bottom: -0.6em !important;
 }
 
-body .pane-folders-container.mode-columns .letterprint-divider,
-body .pane-folders-container.mode-columns .letterprint-divider.line,
-body.issue-3-active .pane-folders-container.mode-columns .letterprint-divider,
-body.issue-3-active .pane-folders-container.mode-columns .letterprint-divider.line,
-body.issue-3-active .mode-columns .letterprint-divider.line {
+.pane-folders-container.mode-columns .file-content-preview .letterprint-divider,
+.pane-folders-container.mode-columns .file-content-preview .letterprint-divider.line {
     background: var(--theme-primary) !important;
     color: var(--theme-primary) !important;
 }
@@ -1597,35 +2372,36 @@ body.issue-3-active .mode-columns .letterprint-divider.line {
 /* === Columns Mode Special Panel Styles === */
 
 /* LETTERPRINT */
-.pane-folders-container.mode-columns .letterprint-panel {
-    padding: 32px 24px !important;
-}
+/* .pane-folders-container.mode-columns .letterprint-panel {
+    padding: 8px 20px !important;
+} */
 
 .pane-folders-container.mode-columns .letterprint-title {
     font-size: 1.8rem !important;
     text-align: center !important;
-    margin-bottom: 24px !important;
+    margin-bottom: 12px !important;
     font-weight: 800 !important;
 }
 
 .pane-folders-container.mode-columns .letterprint-body p {
-    font-size: 1.05rem !important;
-    line-height: 1.8 !important;
-    margin-bottom: 20px !important;
+    font-size: 1.1rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 12px !important;
+    text-align: left !important;
 }
 
 .pane-folders-container.mode-columns .letterprint-quote {
-    font-size: 1.15rem !important;
+    font-size: 1.2rem !important;
     font-style: italic !important;
-    text-align: center !important;
-    margin: 32px 0 !important;
-    padding: 0 40px !important;
+    text-align: left !important;
+    margin: 16px 0 !important;
+    padding: 0 20px !important;
 }
 
 .pane-folders-container.mode-columns .letterprint-byline {
     text-align: center !important;
     font-size: 0.95rem !important;
-    margin-top: 32px !important;
+    margin-top: 16px !important;
     font-style: italic !important;
 }
 
@@ -1651,19 +2427,210 @@ body.issue-3-active .mode-columns .letterprint-divider.line {
     font-size: 0.95rem !important;
 }
 
-/* FORM PANELS */
+/* FORM PANELS - Columns Mode: Transparent background, theme colors */
+.pane-folders-container.mode-columns .file-content-preview:has(.form-panel) {
+    background: transparent !important;
+    border-radius: 0 !important;
+    padding: 24px 20px !important;
+    box-shadow: none !important;
+}
+
 .pane-folders-container.mode-columns .form-panel {
-    padding: 28px 24px !important;
+    padding: 0 !important;
+    background: transparent !important;
 }
 
+.pane-folders-container.mode-columns .form-panel,
+.pane-folders-container.mode-columns .form-panel *,
+.pane-folders-container.mode-columns .form-body,
+.pane-folders-container.mode-columns .form-body * {
+    color: var(--theme-primary) !important;
+    background: transparent !important;
+}
+
+/* Form title block - override black border */
+.pane-folders-container.mode-columns .form-title-block {
+    border-bottom: 3px solid var(--theme-primary) !important;
+}
+
+/* Form logo stack - hide in columns view */
 .pane-folders-container.mode-columns .form-logo-stack {
-    font-size: 48px !important;
-    margin-bottom: 20px !important;
+    display: none !important;
 }
 
+/* Form title - bold, no border */
 .pane-folders-container.mode-columns .form-title {
-    font-size: 1.3rem !important;
-    margin-bottom: 24px !important;
+    font-size: 1.9rem !important;
+    font-weight: 900 !important;
+    margin-bottom: 50px !important;
+    padding: 0 !important;
+    border: none !important;
+    color: var(--theme-primary) !important;
+    background: transparent !important;
+}
+
+/* All hr lines in form - theme colored */
+.pane-folders-container.mode-columns .form-panel hr,
+.pane-folders-container.mode-columns .form-body hr {
+    border: none !important;
+    border-top: 2px solid var(--theme-primary) !important;
+    background: transparent !important;
+}
+
+/* Form body */
+.pane-folders-container.mode-columns .form-body {
+    font-size: 0.9rem !important;
+    line-height: 1.6 !important;
+}
+
+/* Rates section */
+.pane-folders-container.mode-columns .form-rates-section {
+    margin-bottom: 14px !important;
+}
+
+.pane-folders-container.mode-columns .form-rates-label {
+    font-size: 0.9rem !important;
+}
+
+.pane-folders-container.mode-columns .form-rate-row span:last-child {
+    font-weight: 700 !important;
+}
+
+/* Note row */
+.pane-folders-container.mode-columns .form-note-row {
+    margin-bottom: 14px !important;
+    font-size: 0.9rem !important;
+}
+
+.pane-folders-container.mode-columns .form-note-sub {
+    font-style: italic !important;
+    font-size: 0.8rem !important;
+}
+
+/* Info text - same size as note-row (needs high specificity to override p styling) */
+.pane-folders-container.mode-columns .form-panel p.form-info-text,
+.pane-folders-container.mode-columns .form-body p.form-info-text,
+.pane-folders-container.mode-columns .file-content-preview p.form-info-text {
+    font-size: 0.9rem !important;
+    font-style: italic !important;
+    margin-bottom: 1.5rem !important;
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+}
+
+/* Form fields group - denser layout */
+.pane-folders-container.mode-columns .form-fields-group {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+}
+
+/* Form field - inline layout with label and input on same line */
+.pane-folders-container.mode-columns .form-field {
+    display: flex !important;
+    align-items: baseline !important;
+    gap: 12px !important;
+    margin-bottom: 4px !important;
+}
+
+.pane-folders-container.mode-columns .form-field-label {
+    font-size: 0.75rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    font-weight: 600 !important;
+    flex-shrink: 0 !important;
+    min-width: 70px !important;
+}
+
+/* Form inputs - theme colored underline, inline with label */
+.pane-folders-container.mode-columns .form-fill-input {
+    border: none !important;
+    border-bottom: 2px solid var(--theme-primary) !important;
+    background: transparent !important;
+    color: var(--theme-primary) !important;
+    padding: 0 2px !important;
+    font-size: 0.9rem !important;
+    flex: 1 !important;
+    line-height: 1.2 !important;
+}
+
+/* Checkbox rows - add spacing */
+.pane-folders-container.mode-columns .form-inline-check-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px 16px !important;
+    margin: 10px 0 !important;
+    line-height: 1.8 !important;
+}
+
+.pane-folders-container.mode-columns .form-inline-check-row label {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-right: 16px !important;
+}
+
+/* Checkboxes */
+.pane-folders-container.mode-columns .form-inline-check-row input[type="checkbox"] {
+    width: 14px !important;
+    height: 14px !important;
+    border: 1.5px solid var(--theme-primary) !important;
+    background: transparent !important;
+    accent-color: var(--theme-primary) !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    margin: 0 8px !important;
+    flex-shrink: 0 !important;
+}
+
+.pane-folders-container.mode-columns .form-inline-check-row input[type="checkbox"]:checked {
+    background: var(--theme-primary) !important;
+}
+
+/* Gift box */
+.pane-folders-container.mode-columns .form-gift-box {
+    border: 2px solid var(--theme-primary) !important;
+    padding: 12px 14px !important;
+    margin: 14px 0 !important;
+    background: transparent !important;
+}
+
+.pane-folders-container.mode-columns .form-gift-label {
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+}
+
+/* Payment row */
+.pane-folders-container.mode-columns .form-payment-row {
+    margin: 14px 0 !important;
+}
+
+/* Footer */
+.pane-folders-container.mode-columns .form-footer {
+    border-top: 2px solid var(--theme-primary) !important;
+    padding-top: 14px !important;
+    margin-top: 16px !important;
+    font-size: 0.85rem !important;
+}
+
+/* Action buttons */
+.pane-folders-container.mode-columns .form-actions {
+    margin-top: 14px !important;
+}
+
+.pane-folders-container.mode-columns .form-btn {
+    border: 2px solid var(--theme-primary) !important;
+    background: transparent !important;
+    color: var(--theme-primary) !important;
+    padding: 6px 14px !important;
+    font-size: 0.8rem !important;
+}
+
+.pane-folders-container.mode-columns .form-btn:hover {
+    background: var(--theme-primary) !important;
+    color: var(--theme-bg, #fff) !important;
 }
 
 /* === Desktop Columns View === */
@@ -2068,6 +3035,7 @@ body.issue-3-active .mode-columns .letterprint-divider.line {
     column-count: 2;
     column-gap: 5em;
     line-height: 1.7;
+    font-size: 1.1rem;
 }
 
 /* Small text panels - single column */
@@ -2373,6 +3341,213 @@ body.issue-3-active .mode-columns .letterprint-divider.line {
 }
 
 /* ========================================
+   ISSUE-SPECIFIC VIEW TRANSITION ANIMATIONS
+   Folder item entrance when switching view modes
+   ======================================== */
+
+/* Issue 1: Black Box - Mechanical snap-in with invert flash */
+body.issue-1-active .pane-folders-container .folder-item {
+    animation: viewTransitionIssue1 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes viewTransitionIssue1 {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.95);
+        filter: invert(1);
+    }
+    50% {
+        filter: invert(0);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: none;
+    }
+}
+
+/* Issue 2: White Box - Soft paper fade from above */
+body.issue-2-active .pane-folders-container .folder-item {
+    animation: viewTransitionIssue2 0.5s ease-out forwards;
+}
+
+@keyframes viewTransitionIssue2 {
+    0% {
+        opacity: 0;
+        transform: translateY(-15px);
+        filter: blur(2px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* Issue 3: Pop Art - Bouncy CMYK offset entrance */
+body.issue-3-active .pane-folders-container .folder-item {
+    animation: viewTransitionIssue3 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+@keyframes viewTransitionIssue3 {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(-5deg);
+        filter: drop-shadow(3px 0 0 #FF006E) drop-shadow(-3px 0 0 #00D9FF);
+    }
+    60% {
+        transform: scale(1.1) rotate(2deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+        filter: none;
+    }
+}
+
+/* Issue 4: McLuhan - Digital scanline reveal */
+body.issue-4-active .pane-folders-container .folder-item {
+    animation: viewTransitionIssue4 0.35s steps(5) forwards;
+}
+
+@keyframes viewTransitionIssue4 {
+    0% {
+        opacity: 0;
+        transform: translateX(-10px);
+        clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+    }
+    50% {
+        filter: drop-shadow(3px 0 0 #00FF41);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        filter: none;
+    }
+}
+
+/* Issue 5: Minimalism - Precise fade only, no movement */
+body.issue-5-active .pane-folders-container .folder-item {
+    animation: viewTransitionIssue5 0.5s ease forwards;
+}
+
+@keyframes viewTransitionIssue5 {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Issue 6: Performance Art - Theatrical curtain reveal */
+body.issue-6-active .pane-folders-container .folder-item {
+    animation: viewTransitionIssue6 0.5s ease-out forwards;
+}
+
+@keyframes viewTransitionIssue6 {
+    0% {
+        opacity: 0;
+        transform: perspective(800px) rotateX(20deg) translateY(20px);
+        filter: brightness(0.5);
+    }
+    100% {
+        opacity: 1;
+        transform: perspective(800px) rotateX(0deg) translateY(0);
+        filter: brightness(1);
+    }
+}
+
+/* Issue 7: British - Elegant paper float down with 3D */
+body.issue-7-active .pane-folders-container .folder-item {
+    animation: viewTransitionIssue7 0.45s ease-out forwards;
+}
+
+@keyframes viewTransitionIssue7 {
+    0% {
+        opacity: 0;
+        transform: perspective(800px) rotateY(10deg) translateY(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: perspective(800px) rotateY(0deg) translateY(0);
+    }
+}
+
+/* Issue 8: Fluxus - Chaotic wobble entrance */
+body.issue-8-active .pane-folders-container .folder-item {
+    animation: viewTransitionIssue8 0.35s steps(4) forwards;
+}
+
+@keyframes viewTransitionIssue8 {
+    0% {
+        opacity: 0;
+        transform: rotate(-5deg) skewX(3deg) scale(0.9);
+    }
+    25% {
+        transform: rotate(3deg) skewX(-2deg) scale(1.05);
+    }
+    50% {
+        transform: rotate(-2deg) skewX(1deg) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: rotate(0deg) skewX(0deg) scale(1);
+    }
+}
+
+/* Issue 9: Psychedelic - Liquid morphing blob entrance */
+body.issue-9-active .pane-folders-container .folder-item {
+    animation: viewTransitionIssue9 0.5s ease-out forwards;
+}
+
+@keyframes viewTransitionIssue9 {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+        filter: hue-rotate(180deg) blur(5px);
+    }
+    50% {
+        filter: hue-rotate(90deg) blur(2px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: hue-rotate(0deg) blur(0);
+    }
+}
+
+/* Issue 10: Japanese - Zen brush stroke reveal from left */
+body.issue-10-active .pane-folders-container .folder-item {
+    animation: viewTransitionIssue10 0.6s ease-out forwards;
+}
+
+@keyframes viewTransitionIssue10 {
+    0% {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Staggered delays for view transitions - creates wave effect */
+.pane-folders-container .folder-item:nth-child(1) { animation-delay: 0ms; }
+.pane-folders-container .folder-item:nth-child(2) { animation-delay: 30ms; }
+.pane-folders-container .folder-item:nth-child(3) { animation-delay: 60ms; }
+.pane-folders-container .folder-item:nth-child(4) { animation-delay: 90ms; }
+.pane-folders-container .folder-item:nth-child(5) { animation-delay: 120ms; }
+.pane-folders-container .folder-item:nth-child(6) { animation-delay: 150ms; }
+.pane-folders-container .folder-item:nth-child(7) { animation-delay: 180ms; }
+.pane-folders-container .folder-item:nth-child(8) { animation-delay: 210ms; }
+.pane-folders-container .folder-item:nth-child(9) { animation-delay: 240ms; }
+.pane-folders-container .folder-item:nth-child(10) { animation-delay: 270ms; }
+.pane-folders-container .folder-item:nth-child(n+11) { animation-delay: 300ms; }
+
+/* ========================================
    8. RESPONSIVE / MOBILE
    ======================================== */
 
@@ -2429,9 +3604,12 @@ body.issue-3-active .mode-columns .letterprint-divider.line {
     /* Column headers */
     .pane-folders-container.mode-columns .column-header,
     .pane-folders-container.mode-columns .issues-column-header,
-    .pane-folders-container.mode-columns .items-column-header {
+    .pane-folders-container.mode-columns .items-column-header,
+    .pane-folders-container.mode-columns .files-column-header {
         font-size: 0.65rem !important;
         padding: 8px 4px 12px 4px !important;
+        min-height: 40px !important;
+        box-sizing: border-box !important;
     }
 }
 
@@ -2489,8 +3667,12 @@ body.issue-3-active .mode-columns .letterprint-divider.line {
 
     .pane-folders-container.mode-columns .column-header,
     .pane-folders-container.mode-columns .issues-column-header,
-    .pane-folders-container.mode-columns .items-column-header {
+    .pane-folders-container.mode-columns .items-column-header,
+    .pane-folders-container.mode-columns .files-column-header {
         font-size: 0.6rem !important;
+        padding: 6px 4px 10px 4px !important;
+        min-height: 36px !important;
+        box-sizing: border-box !important;
     }
 }
 
@@ -2516,6 +3698,13 @@ body.issue-3-active .mode-columns .letterprint-divider.line {
         flex: 1 1 100%;
         min-width: 0;
         max-width: 100%;
+    }
+
+    /* Adjust font size on mobile - keep same spacing as desktop */
+    .accordion-panel .panel-content p,
+    .column-panel .panel-content p {
+        font-size: 1rem !important;
+        line-height: 1.35 !important;
     }
 
     /* Gallery panels */

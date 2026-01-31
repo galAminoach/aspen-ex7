@@ -68,6 +68,34 @@ body.issue-6-active .gallery-thumbnail-item > div,
     box-shadow: none !important;
 } */
 
+/* === AMBIENT FOLDER MOVEMENT === */
+/* Issue 6: Performance Art - Theatrical presence with dramatic gestures */
+body.issue-6-active .folder-item {
+    animation: issue6TheatricalPresence 5s ease-in-out infinite;
+}
+
+/* Staggered delays for actors on stage effect */
+body.issue-6-active .folder-item:nth-child(5n+1) { animation-delay: 0s; }
+body.issue-6-active .folder-item:nth-child(5n+2) { animation-delay: 0.8s; }
+body.issue-6-active .folder-item:nth-child(5n+3) { animation-delay: 1.6s; }
+body.issue-6-active .folder-item:nth-child(5n+4) { animation-delay: 2.4s; }
+body.issue-6-active .folder-item:nth-child(5n+5) { animation-delay: 3.2s; }
+
+@keyframes issue6TheatricalPresence {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+        filter: brightness(1);
+    }
+    30% {
+        transform: scale(1.03) rotate(-1deg);
+        filter: brightness(1.05);
+    }
+    60% {
+        transform: scale(0.98) rotate(1deg);
+        filter: brightness(0.95);
+    }
+}
+
 /* === HOVER ANIMATIONS === */
 .issue-6-hover:hover {
     animation: issue6HoverTheatrical 0.8s ease-in-out infinite !important;
@@ -148,6 +176,35 @@ body.issue-6-active .gallery-thumbnail-item > div,
     }
 }
 
+/* Collision effect - theatrical spotlight burst with dramatic bow */
+.screensaver-issue-6 .screensaver-folder.colliding {
+    animation: screen6DramaticBow 0.6s ease-in-out !important;
+}
+
+@keyframes screen6DramaticBow {
+    0% {
+        transform: scale(1) rotate(0deg) perspective(800px) rotateX(0deg);
+        filter: brightness(1);
+        box-shadow: none;
+    }
+    30% {
+        transform: scale(1.2) rotate(-5deg) perspective(800px) rotateX(-15deg);
+        filter: brightness(1.8);
+        box-shadow: 0 0 60px rgba(255, 215, 0, 0.8),
+                    0 0 120px rgba(255, 255, 255, 0.5);
+    }
+    60% {
+        transform: scale(1.1) rotate(3deg) perspective(800px) rotateX(10deg);
+        filter: brightness(1.4);
+        box-shadow: 0 0 40px rgba(255, 215, 0, 0.5);
+    }
+    100% {
+        transform: scale(1) rotate(0deg) perspective(800px) rotateX(0deg);
+        filter: brightness(1);
+        box-shadow: none;
+    }
+}
+
 /* === LIST & COLUMNS MODE === */
 /* Folder-item styles are now unified in view_modes.css */
 /* Issue-specific theming for hover/selected states only */
@@ -212,4 +269,15 @@ body.issue-6-active .view-mode-container .view-icon-btn.active {
     border-color: #D93025 !important;
     color: #FFFFFF !important;
     box-shadow: 2px 2px 0 #4285F4 !important;
+}
+
+/* === ISSUE 6 IMAGE EFFECT: Vintage Film === */
+/* Performance documentation aesthetic - theatrical, archival footage feel */
+body.issue-6-active img {
+    filter: contrast(1.1) brightness(0.98) saturate(0.7) sepia(0.15) !important;
+}
+
+/* Apply effect to folder icons (more extreme) */
+body.issue-6-active .folder-item .folder-icon {
+    filter: contrast(1.2) brightness(0.95) saturate(0.6) sepia(0.25) !important;
 }

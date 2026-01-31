@@ -60,6 +60,29 @@ body.issue-2-active .gallery-thumbnail-item > div,
                 inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
 } */
 
+/* === AMBIENT FOLDER MOVEMENT === */
+/* Issue 2: White Box - Gentle, scholarly, paper-like stillness with occasional drift */
+body.issue-2-active .folder-item {
+    animation: issue2ScholarlyFloat 10s ease-in-out infinite;
+}
+
+/* Very subtle staggered delays for organic paper stack feel */
+body.issue-2-active .folder-item:nth-child(4n+1) { animation-delay: 0s; }
+body.issue-2-active .folder-item:nth-child(4n+2) { animation-delay: 2.5s; }
+body.issue-2-active .folder-item:nth-child(4n+3) { animation-delay: 5s; }
+body.issue-2-active .folder-item:nth-child(4n+4) { animation-delay: 7.5s; }
+
+@keyframes issue2ScholarlyFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-2px) scale(1.005);
+        opacity: 0.98;
+    }
+}
+
 /* === HOVER ANIMATIONS === */
 .issue-2-hover:hover {
     animation: issue2HoverSoft 2.5s ease-in-out infinite !important;
@@ -131,6 +154,26 @@ body.issue-2-active .gallery-thumbnail-item > div,
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04),
                 0 2px 6px rgba(0, 0, 0, 0.02),
                 inset 0 2px 4px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Collision effect - soft paper bump */
+.screensaver-issue-2 .screensaver-folder.colliding {
+    animation: screen2SoftBump 0.4s ease-out !important;
+}
+
+@keyframes screen2SoftBump {
+    0%, 100% {
+        filter: brightness(1) blur(0);
+        transform: scale(1);
+    }
+    30% {
+        filter: brightness(1.2) blur(1px);
+        transform: scale(1.03);
+    }
+    60% {
+        filter: brightness(1.1) blur(0.5px);
+        transform: scale(0.98);
+    }
 }
 
 /* === LIST & COLUMNS MODE === */
@@ -323,3 +366,15 @@ body.issue-2-active .view-mode-container .view-icon-btn.active {
     border-color: #4A4A4A !important;
     color: #FFFFFF !important;
 }
+
+/* === ISSUE 2 IMAGE EFFECT: Soft Sepia Paper === */
+/* Archival warmth, like aged photographs on cream paper */
+body.issue-2-active img {
+    filter: sepia(0.2) contrast(0.95) brightness(1.02) saturate(0.8) !important;
+}
+
+/* Apply effect to folder icons (more extreme) */
+body.issue-2-active .folder-item .folder-icon {
+    filter: sepia(0.3) contrast(1.0) brightness(1.05) saturate(0.7) !important;
+}
+
