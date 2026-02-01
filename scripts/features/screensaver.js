@@ -10,7 +10,8 @@
 
 let screensaverTimeout;
 let screensaverActive = false;
-const SCREENSAVER_DELAY = 30000; // 30 seconds
+// Longer delay on mobile since accidental touches are common
+const SCREENSAVER_DELAY = (typeof isMobileDevice !== 'undefined' && isMobileDevice()) ? 120000 : 60000; // 2 minutes on mobile, 1 minute on desktop
 const screensaverEl = document.getElementById('screensaver');
 let screensaverFolders = [];
 let animationFrameId;

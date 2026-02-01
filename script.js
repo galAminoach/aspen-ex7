@@ -6474,7 +6474,7 @@ function updatePaneTitleBreadcrumb(issueNumber, itemNumber, itemName) {
         <span class="pane-breadcrumb">
             <span class="pane-breadcrumb-item pane-breadcrumb-aspen" title="Return to Desktop">ASPEN</span>
             <span class="pane-breadcrumb-separator">›</span>
-            <span class="pane-breadcrumb-item pane-breadcrumb-issue" title="Return to Issue">${getIssueLabel(issueNumber).toUpperCase()} [${issueTitle}]</span>
+            <span class="pane-breadcrumb-item pane-breadcrumb-issue" title="Return to Issue">${getIssueLabel(issueNumber).toUpperCase()}<span class="pane-breadcrumb-issue-title"> [${issueTitle}]</span></span>
             <span class="pane-breadcrumb-separator">›</span>
             <span class="pane-breadcrumb-item pane-breadcrumb-item-name active">${displayItemName}</span>
         </span>
@@ -12796,7 +12796,7 @@ function navigateToItem(itemNumber) {
         <span class="pane-breadcrumb">
             <span class="pane-breadcrumb-item pane-breadcrumb-aspen" title="Return to Desktop">ASPEN</span>
             <span class="pane-breadcrumb-separator">›</span>
-            <span class="pane-breadcrumb-item pane-breadcrumb-issue" id="navBreadcrumbIssue" title="Return to Issue">${getIssueLabel(currentIssueNumber).toUpperCase()} [${issueTitle}]</span>
+            <span class="pane-breadcrumb-item pane-breadcrumb-issue" id="navBreadcrumbIssue" title="Return to Issue">${getIssueLabel(currentIssueNumber).toUpperCase()}<span class="pane-breadcrumb-issue-title"> [${issueTitle}]</span></span>
             <span class="pane-breadcrumb-separator">›</span>
             <span class="pane-breadcrumb-item active">${displayItemName}</span>
         </span>
@@ -16186,7 +16186,8 @@ window.getCurrentBehaviorDescription = getCurrentBehaviorDescription;
 
 let screensaverTimeout;
 let screensaverActive = false;
-const SCREENSAVER_DELAY = 30000; // 30 seconds
+// Longer delay on mobile since accidental touches are common
+const SCREENSAVER_DELAY = (typeof isMobileDevice !== 'undefined' && isMobileDevice()) ? 120000 : 60000; // 2 minutes on mobile, 1 minute on desktop
 const screensaverEl = document.getElementById('screensaver');
 let screensaverFolders = [];
 let animationFrameId;

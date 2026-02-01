@@ -131,7 +131,7 @@ function updatePaneTitleBreadcrumb(issueNumber, itemNumber, itemName) {
         <span class="pane-breadcrumb">
             <span class="pane-breadcrumb-item pane-breadcrumb-aspen" title="Return to Desktop">ASPEN</span>
             <span class="pane-breadcrumb-separator">›</span>
-            <span class="pane-breadcrumb-item pane-breadcrumb-issue" title="Return to Issue">${getIssueLabel(issueNumber).toUpperCase()} [${issueTitle}]</span>
+            <span class="pane-breadcrumb-item pane-breadcrumb-issue" title="Return to Issue">${getIssueLabel(issueNumber).toUpperCase()}<span class="pane-breadcrumb-issue-title"> [${issueTitle}]</span></span>
             <span class="pane-breadcrumb-separator">›</span>
             <span class="pane-breadcrumb-item pane-breadcrumb-item-name active">${displayItemName}</span>
         </span>

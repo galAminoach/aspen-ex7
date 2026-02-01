@@ -194,7 +194,7 @@ function navigateToItem(itemNumber) {
         <span class="pane-breadcrumb">
             <span class="pane-breadcrumb-item pane-breadcrumb-aspen" title="Return to Desktop">ASPEN</span>
             <span class="pane-breadcrumb-separator">›</span>
-            <span class="pane-breadcrumb-item pane-breadcrumb-issue" id="navBreadcrumbIssue" title="Return to Issue">${getIssueLabel(currentIssueNumber).toUpperCase()} [${issueTitle}]</span>
+            <span class="pane-breadcrumb-item pane-breadcrumb-issue" id="navBreadcrumbIssue" title="Return to Issue">${getIssueLabel(currentIssueNumber).toUpperCase()}<span class="pane-breadcrumb-issue-title"> [${issueTitle}]</span></span>
             <span class="pane-breadcrumb-separator">›</span>
             <span class="pane-breadcrumb-item active">${displayItemName}</span>
         </span>

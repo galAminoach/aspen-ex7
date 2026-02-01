@@ -83,10 +83,13 @@ body[class*="issue-"] .main-description-panel {
     line-height: 1.5;
     color: #1a1a1a;
     box-sizing: border-box;
+    /* Prevent orphan words (single words on last line) */
+    text-wrap: pretty;
 }
 
 .description-panel .panel-body p {
     margin: 0;
+    text-wrap: pretty;
 }
 
 /* === SHARED RESIZE GRIP SVG === */
@@ -575,11 +578,26 @@ body.issue-10-active .issue-description-panel .panel-title {
         padding: 15px 20px;
     }
 
+    /* 1.2x text scaling for mobile: 14px * 1.2 = 16.8px */
     .description-panel .panel-body {
         padding: 15px 20px 20px 20px;
-        font-size: 14px;
+        font-size: 16.8px;
         max-height: 60vh;
         overflow-y: auto;
+    }
+
+    /* Panel title - larger to balance with bigger button */
+    .description-panel .panel-title {
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    /* Touch-friendly toggle button - 32px minimum touch target */
+    .description-panel .panel-toggle-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 18px;
+        border-width: 2px;
     }
 
     .description-panel.minimized {
@@ -607,9 +625,10 @@ body.issue-10-active .issue-description-panel .panel-title {
         width: 260px;
     }
 
+    /* 1.2x text scaling: 13px * 1.2 = 15.6px */
     .description-panel .panel-body {
         padding: 15px;
-        font-size: 13px;
+        font-size: 15.6px;
         line-height: 1.5;
         max-height: 55vh;
     }
@@ -618,14 +637,18 @@ body.issue-10-active .issue-description-panel .panel-title {
         padding: 12px 15px;
     }
 
+    /* Touch-friendly toggle button - 28px for small mobile */
     .description-panel .panel-toggle-btn {
-        width: 16px;
-        height: 16px;
-        font-size: 12px;
+        width: 28px;
+        height: 28px;
+        font-size: 16px;
+        border-width: 2px;
     }
 
+    /* Panel title - larger to balance with bigger button */
     .description-panel .panel-title {
-        font-size: 11px;
+        font-size: 16px;
+        font-weight: 500;
     }
 
     .description-panel.minimized {
@@ -651,9 +674,26 @@ body.issue-10-active .issue-description-panel .panel-title {
         width: 240px;
     }
 
+    /* 1.2x text scaling: 12px * 1.2 = 14.4px */
     .description-panel .panel-body {
         padding: 12px;
-        font-size: 12px;
+        font-size: 14.4px;
         max-height: 50vh;
+    }
+}
+
+/* ========================================
+   INTERMEDIATE SCREEN TEXT SCALING (769px - 1024px)
+   Proportional scaling between desktop and mobile
+   ======================================== */
+@media (min-width: 769px) and (max-width: 1024px) {
+    /* Panel body: scales from 14px to 16.8px as screen gets smaller */
+    .description-panel .panel-body {
+        font-size: calc(14px + (1024px - 100vw) * 0.011);
+    }
+
+    /* Panel title: scales from 12px to 14.4px */
+    .description-panel .panel-title {
+        font-size: calc(12px + (1024px - 100vw) * 0.009);
     }
 }

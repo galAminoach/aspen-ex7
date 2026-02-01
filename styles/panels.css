@@ -1053,16 +1053,16 @@ body.issue-10-active .file-panel {
         position: fixed;
         /* Don't cover the header - start below it */
         top: 60px;
-        left: 20px;
-        right: 20px;
+        left: 15px;
+        right: 15px;
         bottom: 0;
         width: auto;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: flex-start;
-        padding: 20px 0 100px 0;
-        gap: 16px;
+        padding: 0 0 100px 0; /* No top padding - scroll reaches header */
+        gap: 40px; /* Large gap for comfortable finger scrolling between panels */
         overflow-x: hidden;
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
@@ -1096,6 +1096,8 @@ body.issue-10-active .file-panel {
         border-width: 2px;
         transition: transform 0.2s ease;
         overflow: hidden;
+        /* Reset any margin to ensure consistent gap */
+        margin: 0 !important;
     }
 
     /* Vinyl audio player - position at bottom of screen on mobile */
@@ -1136,27 +1138,27 @@ body.issue-10-active .file-panel {
         align-items: center;
     }
 
+    /* Touch-friendly button size for mobile - 36px for comfortable touch */
     .panel-control-btn {
-        width: 16px;
-        height: 16px;
+        width: 36px !important;
+        height: 36px !important;
         border-radius: 50%;
-        /* Make touch target larger */
+        border-width: 2px;
         position: relative;
         cursor: pointer;
         transition: transform 0.15s ease, filter 0.15s ease;
     }
 
-    /* Larger touch area without changing visual size */
-    .panel-control-btn::before {
-        content: '';
-        position: absolute;
-        inset: -8px;
-        background: transparent;
+    .panel-control-btn:active {
+        transform: scale(0.9);
+        filter: brightness(0.9);
     }
 
-    .panel-control-btn:active {
-        transform: scale(0.85);
-        filter: brightness(0.9);
+    /* X icon - keep smaller relative to circle */
+    .panel-control-btn.close::before,
+    .panel-control-btn.close::after {
+        width: 14px !important;
+        height: 2px !important;
     }
 
     /* Minimize - hide on mobile (not useful) */
@@ -1208,23 +1210,24 @@ body.issue-10-active .file-panel {
         display: none !important;
     }
 
-    /* Panel typography - larger for mobile readability */
+    /* Panel typography - 1.2x scaling for mobile readability */
+    /* Original: xs=11, sm=12, base=14, md=15, lg=17 → scaled 1.2x */
     .panel-content {
-        --panel-font-size-xs: 11px;
-        --panel-font-size-sm: 12px;
-        --panel-font-size-base: 14px;
-        --panel-font-size-md: 15px;
-        --panel-font-size-lg: 17px;
+        --panel-font-size-xs: 13.2px;
+        --panel-font-size-sm: 14.4px;
+        --panel-font-size-base: 16.8px;
+        --panel-font-size-md: 18px;
+        --panel-font-size-lg: 20.4px;
     }
 }
 
 /* === SMALL MOBILE (480px and below) === */
 @media (max-width: 480px) {
     .floating-panels-container {
-        left: 20px;
-        right: 20px;
-        padding: 20px 0 90px 0;
-        gap: 14px;
+        left: 10px;
+        right: 10px;
+        padding: 0 0 90px 0; /* No top padding - scroll reaches header */
+        gap: 40px; /* Same comfortable gap for finger scrolling */
     }
 
     .file-panel {
@@ -1233,6 +1236,7 @@ body.issue-10-active .file-panel {
         max-width: 100% !important;
         max-height: 70vh !important;
         border-width: 2px;
+        margin: 0 !important;
     }
 
     .panel-header {
@@ -1246,10 +1250,18 @@ body.issue-10-active .file-panel {
         flex-shrink: 0;
     }
 
+    /* Keep touch-friendly size on small mobile - 32px circle */
     .panel-control-btn {
-        width: 14px;
-        height: 14px;
+        width: 32px !important;
+        height: 32px !important;
         flex-shrink: 0;
+    }
+
+    /* X icon - keep proportional to larger circle */
+    .panel-control-btn.close::before,
+    .panel-control-btn.close::after {
+        width: 12px !important;
+        height: 2px !important;
     }
 
     .file-panel .panel-content {
@@ -1266,12 +1278,13 @@ body.issue-10-active .file-panel {
     }
 
     .panel-content {
-        /* Larger base font sizes for mobile readability */
-        --panel-font-size-xs: 12px;
-        --panel-font-size-sm: 13px;
-        --panel-font-size-base: 15px;
-        --panel-font-size-md: 16px;
-        --panel-font-size-lg: 18px;
+        /* 1.2x scaling for small mobile readability */
+        /* Original: xs=12, sm=13, base=15, md=16, lg=18 → scaled 1.2x */
+        --panel-font-size-xs: 14.4px;
+        --panel-font-size-sm: 15.6px;
+        --panel-font-size-base: 18px;
+        --panel-font-size-md: 19.2px;
+        --panel-font-size-lg: 21.6px;
     }
 }
 

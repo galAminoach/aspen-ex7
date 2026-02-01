@@ -1747,7 +1747,7 @@ body.issue-3-active .gallery-panel-display .panel-text.small p,
     align-self: start;
     z-index: 50;
     background: #000;
-    padding: 0;
+    padding: 20px 0 0 0;
 }
 
 .accordion-panel .panel-content .title-column h3 {
@@ -4079,6 +4079,49 @@ body.issue-10-active .pane-folders-container .folder-item {
         padding: 20px 10px !important;
     }
 
+    /* === Mobile Icons View - Consistent label positioning === */
+    /* Use flexbox to ensure consistent spacing between icon and label */
+    .pane-folders-container.mode-icons .folder-item {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        /* Disable all animations on mobile - they're distracting */
+        animation: none !important;
+    }
+
+    /* Disable all folder animations on mobile */
+    .pane-folders-container .folder-item,
+    .pane-folders-container .folder-icon {
+        animation: none !important;
+    }
+
+    /* Override inline top positioning on labels - use consistent margin instead */
+    .pane-folders-container.mode-icons .folder-label {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        transform: none !important;
+        margin-top: 18px !important;
+        /* Ensure visibility on all backgrounds */
+        text-shadow:
+            0 1px 2px rgba(0, 0, 0, 0.5),
+            0 0 8px rgba(255, 255, 255, 0.3) !important;
+    }
+
+    /* Constrain icon sizes on mobile for consistency */
+    .pane-folders-container.mode-icons .folder-icon {
+        max-width: 90px !important;
+        max-height: 100px !important;
+    }
+
+    /* Ensure folder-number and folder-title are visible */
+    .pane-folders-container.mode-icons .folder-number,
+    .pane-folders-container.mode-icons .folder-title {
+        text-shadow:
+            0 1px 2px rgba(0, 0, 0, 0.5),
+            0 0 8px rgba(255, 255, 255, 0.3) !important;
+    }
+
     /* Gallery view */
     .pane-folders-container.mode-gallery {
         padding: 60px 12px 20px !important;
@@ -4517,5 +4560,497 @@ body.issue-6-active .column-panel .panel-content .panel-text {
 
     .game-dialogue {
         margin-top: 40px !important;
+    }
+}
+
+/* ========================================
+   MOBILE & INTERMEDIATE TYPOGRAPHY SCALING
+   Mobile (768px and below): 1.2x text scaling
+   Intermediate (769px-1024px): proportional scaling
+   ======================================== */
+
+/* === Intermediate Screens (769px - 1024px) === */
+/* Scale factor: proportional between 1.0 (desktop) and 1.2 (mobile) */
+/* At 1024px: ~1.0x, At 769px: ~1.2x */
+@media (min-width: 769px) and (max-width: 1024px) {
+    /* h1 - Main titles */
+    .accordion-panel .panel-content h1,
+    .column-panel .panel-content h1 {
+        font-size: calc(8rem + (1024px - 100vw) * 0.0063) !important;
+    }
+
+    .gallery-panel-display h1 {
+        font-size: clamp(3.3rem, 8.8vw, 8.8rem) !important;
+    }
+
+    /* h2 - Section headings */
+    .accordion-panel .panel-content h2,
+    .accordion-panel .panel-content .panel-text h2,
+    .pane-folders-container.mode-columns .file-content-preview h2,
+    .gallery-panel-display h2 {
+        font-size: calc(2.4rem + (1024px - 100vw) * 0.0019) !important;
+    }
+
+    /* h3 - Subsection headings */
+    .accordion-panel .panel-content .panel-text h3,
+    .accordion-panel .panel-content .letterprint-panel h3,
+    .pane-folders-container.mode-columns .file-content-preview h3,
+    .gallery-panel-display h3 {
+        font-size: calc(1.4rem + (1024px - 100vw) * 0.0011) !important;
+    }
+
+    /* h3 - Title column variant */
+    .accordion-panel .panel-content > div:first-child > h3 {
+        font-size: calc(1.8rem + (1024px - 100vw) * 0.0014) !important;
+    }
+
+    /* Paragraphs - Body text */
+    .accordion-panel .panel-content p,
+    .column-panel .panel-content p,
+    .accordion-panel .panel-content .panel-text p,
+    .pane-folders-container.mode-columns .file-content-preview p,
+    .pane-folders-container.mode-columns .file-content-preview .panel-text p,
+    .gallery-panel-display p,
+    .gallery-panel-display .panel-text p {
+        font-size: calc(1.35rem + (1024px - 100vw) * 0.0011) !important;
+    }
+
+    /* Small text */
+    .accordion-panel .panel-content p.text-small,
+    .column-panel .panel-content p.text-small,
+    .pane-folders-container.mode-list .accordion-panel p.text-small,
+    .pane-folders-container.mode-columns .file-content-preview p.text-small,
+    .gallery-panel-display p.text-small {
+        font-size: calc(1rem + (1024px - 100vw) * 0.0008) !important;
+    }
+
+    /* Label small */
+    .accordion-panel .panel-content p.label-small,
+    .column-panel .panel-content p.label-small,
+    .pane-folders-container.mode-list .accordion-panel p.label-small,
+    .pane-folders-container.mode-columns .file-content-preview p.label-small,
+    .gallery-panel-display p.label-small {
+        font-size: calc(1rem + (1024px - 100vw) * 0.0008) !important;
+    }
+
+    /* Byline */
+    .accordion-panel .panel-content .panel-text p.byline,
+    .accordion-panel .panel-content p.byline,
+    .pane-folders-container.mode-columns .file-content-preview p.byline,
+    .pane-folders-container.mode-columns .column-panel p.byline,
+    .column-panel .panel-content .panel-text p.byline,
+    .gallery-panel-display p.byline {
+        font-size: calc(0.9rem + (1024px - 100vw) * 0.0007) !important;
+    }
+
+    /* Figcaption */
+    .accordion-panel .panel-content figcaption,
+    .pane-folders-container.mode-columns .file-content-preview figcaption,
+    .gallery-panel-display figcaption {
+        font-size: calc(0.85rem + (1024px - 100vw) * 0.0007) !important;
+    }
+
+    .pane-folders-container.mode-columns .file-content-preview figcaption,
+    .pane-folders-container.mode-columns .file-content-preview .images-row figure figcaption,
+    .pane-folders-container.mode-columns .file-content-preview .images-grid-2x2 figure figcaption {
+        font-size: calc(1.05rem + (1024px - 100vw) * 0.0008) !important;
+    }
+
+    /* Letterprint panels */
+    .accordion-panel .panel-content .letterprint-title,
+    .pane-folders-container.mode-columns .letterprint-title,
+    .gallery-panel-display .letterprint-title {
+        font-size: calc(1.8rem + (1024px - 100vw) * 0.0014) !important;
+    }
+
+    .pane-folders-container.mode-columns .letterprint-body p,
+    .gallery-panel-display .letterprint-body p {
+        font-size: calc(1.1rem + (1024px - 100vw) * 0.0009) !important;
+    }
+
+    .accordion-panel .panel-content .letterprint-panel p,
+    .accordion-panel .panel-content .letterprint-body p {
+        font-size: calc(1.4rem + (1024px - 100vw) * 0.0011) !important;
+    }
+
+    .accordion-panel .panel-content .letterprint-quote p,
+    .pane-folders-container.mode-columns .file-content-preview .letterprint-quote p,
+    .gallery-panel-display .letterprint-quote p {
+        font-size: calc(1.35rem + (1024px - 100vw) * 0.0011) !important;
+    }
+
+    .accordion-panel .panel-content .letterprint-byline,
+    .gallery-panel-display .letterprint-byline {
+        font-size: calc(0.85rem + (1024px - 100vw) * 0.0007) !important;
+    }
+
+    .accordion-panel .panel-content .letterprint-colophon,
+    .pane-folders-container.mode-columns .file-content-preview .letterprint-colophon,
+    .gallery-panel-display .letterprint-colophon {
+        font-size: calc(0.75rem + (1024px - 100vw) * 0.0006) !important;
+    }
+
+    .accordion-panel .panel-content .letterprint-colophon strong,
+    .pane-folders-container.mode-columns .file-content-preview .letterprint-colophon strong,
+    .gallery-panel-display .letterprint-colophon strong {
+        font-size: calc(0.8rem + (1024px - 100vw) * 0.0006) !important;
+    }
+
+    .accordion-panel .panel-content .letterprint-colophon p,
+    .pane-folders-container.mode-columns .file-content-preview .letterprint-colophon p,
+    .gallery-panel-display .letterprint-colophon p {
+        font-size: calc(0.75rem + (1024px - 100vw) * 0.0006) !important;
+    }
+
+    /* Form panels */
+    .accordion-panel .panel-content .form-logo-stack,
+    .gallery-panel-display .form-logo-stack {
+        font-size: calc(56px + (1024px - 100vw) * 0.044) !important;
+    }
+
+    .accordion-panel .panel-content .form-title,
+    .gallery-panel-display .form-title {
+        font-size: calc(20px + (1024px - 100vw) * 0.016) !important;
+    }
+
+    .accordion-panel .panel-content .form-field-label,
+    .gallery-panel-display .form-field-label {
+        font-size: calc(12px + (1024px - 100vw) * 0.009) !important;
+    }
+
+    /* Ticket panels */
+    .accordion-panel .panel-content .ticket-title,
+    .gallery-panel-display .ticket-title {
+        font-size: calc(1.3rem + (1024px - 100vw) * 0.001) !important;
+    }
+
+    /* Newspaper panels */
+    .accordion-panel .panel-content .newspaper-title,
+    .gallery-panel-display .newspaper-title {
+        font-size: calc(1.6rem + (1024px - 100vw) * 0.0013) !important;
+    }
+
+    .accordion-panel .panel-content .newspaper-headline,
+    .gallery-panel-display .newspaper-headline {
+        font-size: calc(1.2rem + (1024px - 100vw) * 0.0009) !important;
+    }
+
+    .accordion-panel .panel-content .newspaper-body,
+    .gallery-panel-display .newspaper-body {
+        font-size: calc(0.88rem + (1024px - 100vw) * 0.0007) !important;
+    }
+
+    /* List view folder labels */
+    .pane-folders-container.mode-list .folder-number {
+        font-size: calc(0.6rem + (1024px - 100vw) * 0.0005) !important;
+    }
+
+    .pane-folders-container.mode-list .folder-title {
+        font-size: calc(0.75rem + (1024px - 100vw) * 0.0006) !important;
+    }
+
+    /* Columns view folder labels */
+    .pane-folders-container.mode-columns .folder-title {
+        font-size: calc(0.65rem + (1024px - 100vw) * 0.0005) !important;
+    }
+
+    /* Series panel text */
+    .series-intro h2 {
+        font-size: calc(1.1rem + (1024px - 100vw) * 0.0009) !important;
+    }
+
+    .series-intro .byline {
+        font-size: calc(0.85rem + (1024px - 100vw) * 0.0007) !important;
+    }
+
+    .series-intro p {
+        font-size: calc(0.8rem + (1024px - 100vw) * 0.0006) !important;
+    }
+
+    /* Game panel text */
+    .game-header h2 {
+        font-size: calc(1.2rem + (1024px - 100vw) * 0.0009) !important;
+    }
+
+    .game-header .byline {
+        font-size: calc(0.85rem + (1024px - 100vw) * 0.0007) !important;
+    }
+
+    .dialogue-line {
+        font-size: calc(1rem + (1024px - 100vw) * 0.0008) !important;
+    }
+
+    .dialogue-speaker {
+        font-size: calc(0.75rem + (1024px - 100vw) * 0.0006) !important;
+    }
+
+    .game-btn {
+        font-size: calc(0.85rem + (1024px - 100vw) * 0.0007) !important;
+    }
+
+    .game-instructions {
+        font-size: calc(0.75rem + (1024px - 100vw) * 0.0006) !important;
+    }
+}
+
+/* === Mobile (768px and below) - 1.2x Text Scaling === */
+@media (max-width: 768px) {
+    /* h1 - Main titles: 8rem * 1.2 = 9.6rem */
+    .accordion-panel .panel-content h1,
+    .column-panel .panel-content h1 {
+        font-size: 9.6rem !important;
+    }
+
+    .gallery-panel-display h1 {
+        font-size: clamp(3.6rem, 9.6vw, 9.6rem) !important;
+    }
+
+    /* h2 - Section headings: 2.4rem * 1.2 = 2.88rem */
+    .accordion-panel .panel-content h2,
+    .accordion-panel .panel-content .panel-text h2,
+    .pane-folders-container.mode-columns .file-content-preview h2,
+    .gallery-panel-display h2 {
+        font-size: 2.88rem !important;
+    }
+
+    /* h3 - Subsection headings: 1.4rem * 1.2 = 1.68rem */
+    .accordion-panel .panel-content .panel-text h3,
+    .accordion-panel .panel-content .letterprint-panel h3,
+    .pane-folders-container.mode-columns .file-content-preview h3,
+    .gallery-panel-display h3 {
+        font-size: 1.68rem !important;
+    }
+
+    /* h3 - Title column variant: 1.8rem * 1.2 = 2.16rem */
+    .accordion-panel .panel-content > div:first-child > h3 {
+        font-size: 2.16rem !important;
+    }
+
+    /* Paragraphs - Body text: 1.35rem * 1.2 = 1.62rem (overrides existing 1rem) */
+    .accordion-panel .panel-content p,
+    .column-panel .panel-content p,
+    .accordion-panel .panel-content .panel-text p,
+    .pane-folders-container.mode-columns .file-content-preview p,
+    .pane-folders-container.mode-columns .file-content-preview .panel-text p,
+    .gallery-panel-display p,
+    .gallery-panel-display .panel-text p {
+        font-size: 1.62rem !important;
+    }
+
+    /* Small text: 1rem * 1.2 = 1.2rem */
+    .accordion-panel .panel-content p.text-small,
+    .column-panel .panel-content p.text-small,
+    .pane-folders-container.mode-list .accordion-panel p.text-small,
+    .pane-folders-container.mode-columns .file-content-preview p.text-small,
+    .gallery-panel-display p.text-small {
+        font-size: 1.2rem !important;
+    }
+
+    /* Label small: 1rem * 1.2 = 1.2rem */
+    .accordion-panel .panel-content p.label-small,
+    .column-panel .panel-content p.label-small,
+    .pane-folders-container.mode-list .accordion-panel p.label-small,
+    .pane-folders-container.mode-columns .file-content-preview p.label-small,
+    .gallery-panel-display p.label-small {
+        font-size: 1.2rem !important;
+    }
+
+    /* Byline: 0.9rem * 1.2 = 1.08rem */
+    .accordion-panel .panel-content .panel-text p.byline,
+    .accordion-panel .panel-content p.byline,
+    .pane-folders-container.mode-columns .file-content-preview p.byline,
+    .pane-folders-container.mode-columns .column-panel p.byline,
+    .column-panel .panel-content .panel-text p.byline,
+    .gallery-panel-display p.byline {
+        font-size: 1.08rem !important;
+    }
+
+    /* Figcaption: 0.85rem * 1.2 = 1.02rem */
+    .accordion-panel .panel-content figcaption,
+    .pane-folders-container.mode-columns .file-content-preview figcaption,
+    .gallery-panel-display figcaption {
+        font-size: 1.02rem !important;
+    }
+
+    .pane-folders-container.mode-columns .file-content-preview figcaption,
+    .pane-folders-container.mode-columns .file-content-preview .images-row figure figcaption,
+    .pane-folders-container.mode-columns .file-content-preview .images-grid-2x2 figure figcaption {
+        font-size: 1.26rem !important;
+    }
+
+    /* Letterprint panels */
+    /* letterprint-title: 1.8rem * 1.2 = 2.16rem */
+    .accordion-panel .panel-content .letterprint-title,
+    .pane-folders-container.mode-columns .letterprint-title,
+    .gallery-panel-display .letterprint-title {
+        font-size: 2.16rem !important;
+    }
+
+    /* letterprint-body p: 1.1rem * 1.2 = 1.32rem */
+    .pane-folders-container.mode-columns .letterprint-body p,
+    .gallery-panel-display .letterprint-body p {
+        font-size: 1.32rem !important;
+    }
+
+    /* accordion letterprint p: 1.4rem * 1.2 = 1.68rem */
+    .accordion-panel .panel-content .letterprint-panel p,
+    .accordion-panel .panel-content .letterprint-body p {
+        font-size: 1.68rem !important;
+    }
+
+    /* letterprint-quote p: 1.35rem * 1.2 = 1.62rem */
+    .accordion-panel .panel-content .letterprint-quote p,
+    .pane-folders-container.mode-columns .file-content-preview .letterprint-quote p,
+    .gallery-panel-display .letterprint-quote p {
+        font-size: 1.62rem !important;
+    }
+
+    /* letterprint-byline: 0.85rem * 1.2 = 1.02rem */
+    .accordion-panel .panel-content .letterprint-byline,
+    .gallery-panel-display .letterprint-byline {
+        font-size: 1.02rem !important;
+    }
+
+    /* letterprint-colophon: 0.75rem * 1.2 = 0.9rem */
+    .accordion-panel .panel-content .letterprint-colophon,
+    .pane-folders-container.mode-columns .file-content-preview .letterprint-colophon,
+    .gallery-panel-display .letterprint-colophon {
+        font-size: 0.9rem !important;
+    }
+
+    /* letterprint-colophon strong: 0.8rem * 1.2 = 0.96rem */
+    .accordion-panel .panel-content .letterprint-colophon strong,
+    .pane-folders-container.mode-columns .file-content-preview .letterprint-colophon strong,
+    .gallery-panel-display .letterprint-colophon strong {
+        font-size: 0.96rem !important;
+    }
+
+    /* letterprint-colophon p: 0.75rem * 1.2 = 0.9rem */
+    .accordion-panel .panel-content .letterprint-colophon p,
+    .pane-folders-container.mode-columns .file-content-preview .letterprint-colophon p,
+    .gallery-panel-display .letterprint-colophon p {
+        font-size: 0.9rem !important;
+    }
+
+    /* Form panels */
+    /* form-logo-stack: 56px * 1.2 = 67.2px */
+    .accordion-panel .panel-content .form-logo-stack,
+    .gallery-panel-display .form-logo-stack {
+        font-size: 67.2px !important;
+    }
+
+    /* form-title: 20px * 1.2 = 24px */
+    .accordion-panel .panel-content .form-title,
+    .gallery-panel-display .form-title {
+        font-size: 24px !important;
+    }
+
+    /* form-field-label: 12px * 1.2 = 14.4px */
+    .accordion-panel .panel-content .form-field-label,
+    .gallery-panel-display .form-field-label {
+        font-size: 14.4px !important;
+    }
+
+    /* Ticket panels */
+    /* ticket-title: 1.3rem * 1.2 = 1.56rem */
+    .accordion-panel .panel-content .ticket-title,
+    .gallery-panel-display .ticket-title {
+        font-size: 1.56rem !important;
+    }
+
+    /* Newspaper panels */
+    /* newspaper-title: 1.6rem * 1.2 = 1.92rem */
+    .accordion-panel .panel-content .newspaper-title,
+    .gallery-panel-display .newspaper-title {
+        font-size: 1.92rem !important;
+    }
+
+    /* newspaper-headline: 1.2rem * 1.2 = 1.44rem */
+    .accordion-panel .panel-content .newspaper-headline,
+    .gallery-panel-display .newspaper-headline {
+        font-size: 1.44rem !important;
+    }
+
+    /* newspaper-body: 0.88rem * 1.2 = 1.056rem */
+    .accordion-panel .panel-content .newspaper-body,
+    .gallery-panel-display .newspaper-body {
+        font-size: 1.056rem !important;
+    }
+
+    /* List view folder labels */
+    /* folder-number: 0.6rem * 1.2 = 0.72rem */
+    .pane-folders-container.mode-list .folder-number {
+        font-size: 0.72rem !important;
+    }
+
+    /* folder-title: 0.75rem * 1.2 = 0.9rem */
+    .pane-folders-container.mode-list .folder-title {
+        font-size: 0.9rem !important;
+    }
+
+    /* Columns view folder labels */
+    /* folder-title: 0.65rem * 1.2 = 0.78rem */
+    .pane-folders-container.mode-columns .folder-title {
+        font-size: 0.78rem !important;
+    }
+
+    /* Series panel text */
+    /* series-intro h2: 1.1rem * 1.2 = 1.32rem */
+    .series-intro h2 {
+        font-size: 1.32rem !important;
+    }
+
+    /* series-intro .byline: 0.85rem * 1.2 = 1.02rem */
+    .series-intro .byline {
+        font-size: 1.02rem !important;
+    }
+
+    /* series-intro p: 0.8rem * 1.2 = 0.96rem */
+    .series-intro p {
+        font-size: 0.96rem !important;
+    }
+
+    /* Game panel text */
+    /* game-header h2: 1.2rem * 1.2 = 1.44rem */
+    .game-header h2 {
+        font-size: 1.44rem !important;
+    }
+
+    /* game-header .byline: 0.85rem * 1.2 = 1.02rem */
+    .game-header .byline {
+        font-size: 1.02rem !important;
+    }
+
+    /* dialogue-line: 1rem * 1.2 = 1.2rem */
+    .dialogue-line {
+        font-size: 1.2rem !important;
+    }
+
+    /* dialogue-speaker: 0.75rem * 1.2 = 0.9rem */
+    .dialogue-speaker {
+        font-size: 0.9rem !important;
+    }
+
+    /* game-btn: 0.85rem * 1.2 = 1.02rem */
+    .game-btn {
+        font-size: 1.02rem !important;
+    }
+
+    /* game-instructions: 0.75rem * 1.2 = 0.9rem */
+    .game-instructions {
+        font-size: 0.9rem !important;
+    }
+}
+
+/* === Small Mobile (480px and below) - 1.2x scaling maintained === */
+@media (max-width: 480px) {
+    /* folder-number: original 0.55rem * 1.2 = 0.66rem */
+    .pane-folders-container.mode-list .folder-number {
+        font-size: 0.66rem !important;
+    }
+
+    /* folder-title: original 0.7rem * 1.2 = 0.84rem */
+    .pane-folders-container.mode-list .folder-title {
+        font-size: 0.84rem !important;
     }
 }
