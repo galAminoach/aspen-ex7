@@ -1061,7 +1061,7 @@ body.issue-10-active .file-panel {
         flex-direction: column;
         align-items: center;
         justify-content: flex-start;
-        padding: 0 0 100px 0; /* No top padding - scroll reaches header */
+        padding: 50px 0 100px 0; /* Top padding so breadcrumb is visible */
         gap: 40px; /* Large gap for comfortable finger scrolling between panels */
         overflow-x: hidden;
         overflow-y: auto;
@@ -1112,6 +1112,12 @@ body.issue-10-active .file-panel {
         z-index: 9999 !important;
     }
 
+    /* Letterprint panels - tighter spacing on mobile */
+    /* Reduce gap between letterprint text and its following image */
+    .file-panel.letterprint-panel + .file-panel.letterprint-image-panel {
+        margin-top: -25px !important; /* Reduce gap from 40px to 15px */
+    }
+
 
     /* Active state on touch */
     .file-panel:active {
@@ -1138,10 +1144,10 @@ body.issue-10-active .file-panel {
         align-items: center;
     }
 
-    /* Touch-friendly button size for mobile - 36px for comfortable touch */
+    /* Touch-friendly button size for mobile - 28px for comfortable touch */
     .panel-control-btn {
-        width: 36px !important;
-        height: 36px !important;
+        width: 28px !important;
+        height: 28px !important;
         border-radius: 50%;
         border-width: 2px;
         position: relative;
@@ -1154,10 +1160,10 @@ body.issue-10-active .file-panel {
         filter: brightness(0.9);
     }
 
-    /* X icon - keep smaller relative to circle */
+    /* X icon - proportional to circle */
     .panel-control-btn.close::before,
     .panel-control-btn.close::after {
-        width: 14px !important;
+        width: 10px !important;
         height: 2px !important;
     }
 
@@ -1226,7 +1232,7 @@ body.issue-10-active .file-panel {
     .floating-panels-container {
         left: 10px;
         right: 10px;
-        padding: 0 0 90px 0; /* No top padding - scroll reaches header */
+        padding: 50px 0 90px 0; /* Top padding so breadcrumb is visible */
         gap: 40px; /* Same comfortable gap for finger scrolling */
     }
 
@@ -1250,17 +1256,17 @@ body.issue-10-active .file-panel {
         flex-shrink: 0;
     }
 
-    /* Keep touch-friendly size on small mobile - 32px circle */
+    /* Keep touch-friendly size on small mobile - 26px circle */
     .panel-control-btn {
-        width: 32px !important;
-        height: 32px !important;
+        width: 26px !important;
+        height: 26px !important;
         flex-shrink: 0;
     }
 
-    /* X icon - keep proportional to larger circle */
+    /* X icon - proportional to circle */
     .panel-control-btn.close::before,
     .panel-control-btn.close::after {
-        width: 12px !important;
+        width: 9px !important;
         height: 2px !important;
     }
 

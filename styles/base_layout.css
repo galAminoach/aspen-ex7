@@ -457,7 +457,7 @@ body {
         align-items: flex-start;
         gap: 8px;
         height: auto;
-        padding: 12px 16px;
+        padding: 50px 16px 12px 16px; /* Extra top padding for phone notch/safe area */
         /* Ensure header is above floating panels */
         position: relative;
         z-index: 10001;
@@ -468,6 +468,8 @@ body {
         font-size: 0.78rem; /* 0.65rem * 1.2 for mobile readability */
         line-height: 1.4;
         pointer-events: auto;
+        padding-top: 4px; /* Extra top padding for phone notch/safe area */
+
     }
 
     .pane-breadcrumb-item:not(.active) {

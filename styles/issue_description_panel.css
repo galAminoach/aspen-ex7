@@ -61,9 +61,9 @@ body[class*="issue-"] .main-description-panel {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 1;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 0;
     color: #1a1a1a;
     padding: 0;
     transition: background 0.15s ease, color 0.15s ease;
@@ -144,10 +144,16 @@ body[class*="issue-"] .main-description-panel {
 .description-panel.minimized .panel-toggle-btn {
     width: 18px;
     height: 18px;
-    font-size: 14px;
+    font-size: 16px;
+    font-weight: 300;
     border: 1.5px solid #1a1a1a;
     border-radius: 50%;
     background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    padding: 0;
 }
 
 .description-panel.minimized .panel-body {
@@ -592,12 +598,18 @@ body.issue-10-active .issue-description-panel .panel-title {
         font-weight: 500;
     }
 
-    /* Touch-friendly toggle button - 32px minimum touch target */
+    /* Touch-friendly toggle button - 26px for mobile */
     .description-panel .panel-toggle-btn {
-        width: 32px;
-        height: 32px;
+        width: 26px;
+        height: 26px;
         font-size: 18px;
+        font-weight: 300;
         border-width: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 0;
+        padding: 0;
     }
 
     .description-panel.minimized {
@@ -637,12 +649,18 @@ body.issue-10-active .issue-description-panel .panel-title {
         padding: 12px 15px;
     }
 
-    /* Touch-friendly toggle button - 28px for small mobile */
+    /* Touch-friendly toggle button - 24px for small mobile */
     .description-panel .panel-toggle-btn {
-        width: 28px;
-        height: 28px;
+        width: 24px;
+        height: 24px;
         font-size: 16px;
+        font-weight: 300;
         border-width: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 0;
+        padding: 0;
     }
 
     /* Panel title - larger to balance with bigger button */

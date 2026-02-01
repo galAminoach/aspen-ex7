@@ -142,8 +142,13 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
         function calculateItemSize(baseSize, rules) {
             // On mobile, use uniform sizes for clean grid layout
             if (isMobileView) {
-                // Calculate size based on screen width to fit 3 columns with padding
                 const screenWidth = window.innerWidth;
+                // Issue 5+6 (Minimalism) - smaller icons for compact display
+                if (issueNumber === 5 || issueNumber === 6) {
+                    const mobileIconSize = Math.min(38, (screenWidth - 40) / 6);
+                    return mobileIconSize;
+                }
+                // Other issues - standard mobile size
                 const mobileIconSize = Math.min(80, (screenWidth - 60) / 3.5);
                 return mobileIconSize;
             }
@@ -196,7 +201,9 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                 const cols = 3;
                 const rows = Math.ceil(numItems / cols);
                 const cellW = usableWidth / cols;
-                const cellH = usableHeight / rows;
+                // Issue 5+6 - fixed row height for compact layout
+                // Other issues - distribute evenly
+                const cellH = (issueNumber === 5 || issueNumber === 6) ? 75 : (usableHeight / rows);
 
                 for (let i = 0; i < numItems; i++) {
                     const col = i % cols;
@@ -714,7 +721,10 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
 
             const folderLabel = document.createElement('div');
             folderLabel.className = 'folder-label';
-            folderLabel.style.top = `${iconHeight + 12}px`;
+            // Only set inline top position on desktop - mobile uses CSS flexbox
+            if (!isMobileView) {
+                folderLabel.style.top = `${iconHeight + 12}px`;
+            }
 
             // Calculate responsive font sizes (same as desktop)
             const baseFontSize = scaleFactor;

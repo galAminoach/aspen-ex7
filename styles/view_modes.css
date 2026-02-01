@@ -4114,6 +4114,18 @@ body.issue-10-active .pane-folders-container .folder-item {
         max-height: 100px !important;
     }
 
+    /* Issue 5+6 (Minimalism) - smaller icons and tighter spacing */
+    body.issue-5-active .pane-folders-container.mode-icons .folder-icon,
+    body.issue-6-active .pane-folders-container.mode-icons .folder-icon {
+        max-width: 40px !important;
+        max-height: 45px !important;
+    }
+
+    body.issue-5-active .pane-folders-container.mode-icons .folder-label,
+    body.issue-6-active .pane-folders-container.mode-icons .folder-label {
+        margin-top: 6px !important;
+    }
+
     /* Ensure folder-number and folder-title are visible */
     .pane-folders-container.mode-icons .folder-number,
     .pane-folders-container.mode-icons .folder-title {

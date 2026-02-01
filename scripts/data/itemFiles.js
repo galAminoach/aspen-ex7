@@ -103,15 +103,22 @@ const itemFiles = {
                 <div class="images-row" style="margin: 0 0 20px 0;">
                     <figure>
                         <img src="images/issue1/item2/jazz3.1.jpg" alt="John Coltrane">
-                        <figcaption><strong>JOHN COLTRANE</strong><br>"If you can hear, this music will make you think of a lot of weird and wonderful things."—LeRoi Jones.</figcaption>
+                        <figcaption><strong>JOHN COLTRANE</strong><br>"If you can hear, this music will
+make you think of a lot of weird and
+wonderful things. You might even
+become one of them"—LeRoi Jones.</figcaption>
                     </figure>
                     <figure>
                         <img src="images/issue1/item2/jazz3.2.jpg" alt="Miles Davis">
-                        <figcaption><strong>MILES DAVIS</strong><br>The most individual trumpet stylist in years and a great discoverer of talent.</figcaption>
+                        <figcaption><strong>MILES DAVIS</strong><br>The most individual trumpet
+stylist in years and a great
+discoverer of talent.</figcaption>
                     </figure>
                     <figure>
                         <img src="images/issue1/item2/jazz3.3.jpg" alt="Horace Silver">
-                        <figcaption><strong>HORACE SILVER</strong><br>The Duke Ellington of this generation.</figcaption>
+                        <figcaption><strong>HORACE SILVER</strong><br>The Duke Ellington of this generation.
+Virtually all the compositions
+he performs are his own.</figcaption>
                     </figure>
                 </div>
 
@@ -4130,18 +4137,6 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
             url: 'images/issue5+6/item17/serialProj10.jpg',
             panelType: 'series-panel',
             panelSize: { width: 301, height: 330 },
-            content: ``
-        },
-        // Page 15: Installation Photo 5 (360x359)
-        {
-            id: 'serial-project-photo5',
-            name: 'Serial Project #1',
-            listName: 'Installation 5',
-            type: 'image',
-            extension: 'jpg',
-            url: 'images/issue5+6/item17/serialProj11.jpg',
-            panelType: 'series-panel',
-            panelSize: { width: 360, height: 389 },
             content: ``
         }
     ],
