@@ -1,0 +1,290 @@
+/* ========================================
+   PAINT MODE - Coloring Book Feature
+   ======================================== */
+
+/* ========================================
+   COLORING BOOK PANEL - Brush Cursor
+   Simple crosshair cursor for painting
+   ======================================== */
+
+/* Use built-in crosshair cursor for coloring book panels */
+.coloring-book-panel,
+.coloring-book-panel *,
+.coloring-canvas {
+    cursor: crosshair !important;
+}
+
+/* ========================================
+   COLORING BOOK - Row/Accordion View Layout
+   Center the image and make it smaller
+   ======================================== */
+
+/* Remove accordion panel padding/margin for coloring book panels */
+.accordion-panel.coloring-book-panel {
+    /* padding: 0.5rem 1rem !important; */
+    margin: 0 !important;
+}
+
+/* Reduce header margin for coloring book panels */
+.accordion-panel.coloring-book-panel .panel-header {
+    margin-bottom: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+}
+
+.accordion-panel.coloring-book-panel .panel-content {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+}
+
+.accordion-panel.coloring-book-panel .panel-content .grid-3col {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.accordion-panel.coloring-book-panel .panel-content .content-area {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start !important;
+    width: 100%;
+    padding: 0 !important;
+    margin: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    gap: 0 !important;
+}
+
+.accordion-panel.coloring-book-panel .panel-content .content-area > img {
+    max-width: 400px !important;
+    max-height: 450px !important;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    display: block;
+    padding-top: 0 !important;
+}
+
+/* Override the general accordion img padding for coloring book panels */
+.accordion-panel.coloring-book-panel .panel-content img {
+    padding-top: 0 !important;
+    margin: 0 auto !important;
+}
+
+/* ========================================
+   COLORING BOOK - Column View Layout
+   Center image, make bigger, reduce spacing
+   ======================================== */
+
+.column-panel.coloring-book-panel,
+.mode-columns .coloring-book-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.column-panel.coloring-book-panel .panel-content,
+.column-panel.coloring-book-panel .file-content-preview,
+.mode-columns .coloring-book-panel .panel-content,
+.mode-columns .coloring-book-panel .file-content-preview {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    padding: 0 !important;
+}
+
+.column-panel.coloring-book-panel img,
+.mode-columns .coloring-book-panel img {
+    max-width: 500px !important;
+    max-height: 600px !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    display: block;
+}
+
+/* ========================================
+   COLORING BOOK - Gallery View Layout
+   Center images, make bigger, reduce spacing
+   ======================================== */
+
+.gallery-panel-container.coloring-book-panel {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 40px 40px !important;
+    overflow: visible !important;
+}
+
+.gallery-panel-container.coloring-book-panel:first-child {
+    padding-top: 72px !important;
+}
+
+.gallery-panel-container.coloring-book-panel .gallery-panel-display,
+.gallery-panel-display.coloring-book-panel {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    column-count: unset !important;
+}
+
+.gallery-panel-container.coloring-book-panel .panel-body,
+.gallery-panel-display.coloring-book-panel .panel-body {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+.gallery-panel-container.coloring-book-panel img,
+.gallery-panel-display.coloring-book-panel img {
+    max-width: 550px !important;
+    max-height: 600px !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    display: block;
+}
+
+/* Reduce spacing between images in gallery for coloring book */
+.gallery-panel-container.coloring-book-panel + .gallery-panel-container.coloring-book-panel {
+    padding-top: 10px !important;
+}
+
+/* ========================================
+   FULL SCREEN PAINT MODE (existing functionality)
+   ======================================== */
+
+/* Custom paintbrush cursor when paint mode is active */
+body.paint-mode-active {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23FF6B00' fill-opacity='0.6' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 16 16, crosshair !important;
+}
+
+body.paint-mode-active * {
+    cursor: inherit !important;
+}
+
+/* Issue-specific cursor colors */
+body.paint-mode-active.issue-1-active {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23126DFF' fill-opacity='0.7' stroke='%23fff' stroke-width='1'/%3E%3C/svg%3E") 16 16, crosshair !important;
+}
+
+body.paint-mode-active.issue-2-active {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23B8B8B0' fill-opacity='0.7' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 16 16, crosshair !important;
+}
+
+body.paint-mode-active.issue-3-active {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23FFED00' fill-opacity='0.7' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 16 16, crosshair !important;
+}
+
+body.paint-mode-active.issue-4-active {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23FFED00' fill-opacity='0.7' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 16 16, crosshair !important;
+}
+
+body.paint-mode-active.issue-5-active {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23FFFFFF' fill-opacity='0.7' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 16 16, crosshair !important;
+}
+
+body.paint-mode-active.issue-6-active {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23665544' fill-opacity='0.7' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 16 16, crosshair !important;
+}
+
+body.paint-mode-active.issue-7-active {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23FFD300' fill-opacity='0.7' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 16 16, crosshair !important;
+}
+
+body.paint-mode-active.issue-8-active {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%234285F4' fill-opacity='0.7' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 16 16, crosshair !important;
+}
+
+body.paint-mode-active.issue-9-active {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%2300FFFF' fill-opacity='0.7' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 16 16, crosshair !important;
+}
+
+body.paint-mode-active.issue-10-active {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23e80000' fill-opacity='0.7' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 16 16, crosshair !important;
+}
+
+/* Paint indicator UI */
+#paintIndicator {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+}
+
+.paint-indicator-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(0, 0, 0, 0.85);
+    padding: 10px 20px;
+    border-radius: 30px;
+    border: 2px solid var(--paint-color, #FF6B00);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4),
+                0 0 20px color-mix(in srgb, var(--paint-color, #FF6B00) 30%, transparent);
+}
+
+.paint-brush-icon {
+    font-size: 24px;
+}
+
+.paint-label {
+    color: var(--paint-color, #FF6B00);
+    font-family: 'SF Mono', 'Monaco', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.paint-controls {
+    display: flex;
+    gap: 8px;
+    margin-left: 8px;
+}
+
+.paint-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'SF Mono', 'Monaco', monospace;
+}
+
+.paint-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--paint-color, #FF6B00);
+}
+
+.paint-btn.exit-btn:hover {
+    background: rgba(255, 100, 100, 0.2);
+    border-color: #ff6666;
+    color: #ff6666;
+}
+
+/* Paint canvas */
+#paintCanvas {
+    mix-blend-mode: multiply;
+}
+
+/* Dark backgrounds need different blend mode */
+body.issue-1-active #paintCanvas,
+body.issue-4-active #paintCanvas,
+body.issue-9-active #paintCanvas {
+    mix-blend-mode: screen;
+    opacity: 0.8;
+}

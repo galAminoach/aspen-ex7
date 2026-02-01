@@ -136,7 +136,7 @@
 }
 
 .letterprint-divider.line {
-    height: 0.4px;
+    height: 0.5px;
     background: linear-gradient(
         to right,
         transparent,
@@ -1177,5 +1177,109 @@ body.issue-3-active .gallery-letterprint-panel,
         linear-gradient(180deg, #FFFEF5 0%, #FFF9E6 100%) !important;
     border-radius: 2px !important;
     box-shadow: none !important;
+}
+
+/* ========================================
+   COLUMNS VIEW OVERRIDE - CRITICAL FIX
+   Disable all float/positioning that causes overlap
+   ======================================== */
+
+/* Disable drop cap float in columns view for ALL issues */
+.pane-folders-container.mode-columns .letterprint-body > p:first-of-type::first-letter,
+body.issue-3-active .pane-folders-container.mode-columns .letterprint-body > p:first-of-type::first-letter,
+.issue-3-view .pane-folders-container.mode-columns .letterprint-body > p:first-of-type::first-letter,
+body .pane-folders-container.mode-columns .letterprint-body > p:first-of-type::first-letter,
+.mode-columns .letterprint-body > p:first-of-type::first-letter {
+    float: none !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    padding-right: 0 !important;
+    font-weight: inherit !important;
+}
+
+/* Ensure all letterprint elements flow normally in columns view */
+.pane-folders-container.mode-columns .letterprint-panel,
+.pane-folders-container.mode-columns .letterprint-panel > *,
+.pane-folders-container.mode-columns .letterprint-body,
+.pane-folders-container.mode-columns .letterprint-body > *,
+.pane-folders-container.mode-columns .letterprint-body p,
+.pane-folders-container.mode-columns .letterprint-letterhead,
+.pane-folders-container.mode-columns .letterprint-title-block,
+.pane-folders-container.mode-columns .letterhead-tagline,
+.pane-folders-container.mode-columns .letterprint-verse,
+.pane-folders-container.mode-columns .letterprint-verse p,
+.pane-folders-container.mode-columns .letterprint-quote,
+.pane-folders-container.mode-columns .letterprint-quote p,
+.pane-folders-container.mode-columns .letterprint-divider,
+.pane-folders-container.mode-columns .letterprint-colophon,
+.pane-folders-container.mode-columns .letterprint-signature,
+.pane-folders-container.mode-columns .letterprint-page-number,
+.pane-folders-container.mode-columns .letterprint-byline,
+.pane-folders-container.mode-columns .panel-content,
+.pane-folders-container.mode-columns article {
+    display: block !important;
+    float: none !important;
+    position: static !important;
+    clear: none !important;
+}
+
+/* Remove text-indent in columns view to prevent offset issues */
+.pane-folders-container.mode-columns .letterprint-body p {
+    text-indent: 0 !important;
+}
+
+/* Disable the quote opening mark absolute positioning in columns view */
+.pane-folders-container.mode-columns .letterprint-quote::before {
+    position: static !important;
+    display: inline !important;
+    margin-right: 0.2em !important;
+}
+
+/* =====================================
+   CRITICAL: Override .panel-content in columns view
+   The HTML content contains .letterprint-panel > .panel-content
+   which has max-height, width, and overflow constraints
+   that break the columns view layout completely
+   ===================================== */
+.pane-folders-container.mode-columns .panel-content,
+.pane-folders-container.mode-columns .letterprint-panel .panel-content,
+.pane-folders-container.mode-columns .letterprint-panel > .panel-content,
+.mode-columns .letterprint-panel .panel-content,
+.mode-columns .panel-content {
+    /* Remove all size constraints */
+    max-height: none !important;
+    height: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    /* Remove scrolling */
+    overflow: visible !important;
+    overflow-y: visible !important;
+    overflow-x: visible !important;
+    /* Remove paper background */
+    background: transparent !important;
+    background-image: none !important;
+    /* Remove padding designed for floating panels */
+    padding: 0 !important;
+    /* Remove border radius */
+    border-radius: 0 !important;
+    /* Ensure normal document flow */
+    display: block !important;
+    position: static !important;
+    float: none !important;
+}
+
+/* Also ensure the outer letterprint-panel container is properly sized */
+.pane-folders-container.mode-columns .letterprint-panel,
+.mode-columns .letterprint-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+    position: static !important;
+    flex: none !important;
 }
 

@@ -294,7 +294,7 @@ const issueContents = {
     ],
     3: [
         // POP ART - Bold geometric composition: 3 size tiers (large/medium/small) with square aspect ratios
-        { number: 1, title: 'Box', imageUrl: 'https://ubu.com/aspen/aspen3/images/index3illo1.gif', size: 200, aspectRatio: 1.25 },
+        { number: 1, title: 'Box', imageUrl: 'images/desktop/issue3.gif', size: 200, aspectRatio: 1.25 },
         { number: 2, title: 'Music, Man,<br>That\'s Where It\'s At', imageUrl: 'images/issue3/aspen-letter-item2.png?v=2', size: 80, aspectRatio: 1.0 },
         { number: 3, title: 'The View from<br>the Bandstand', imageUrl: 'images/issue3/aspen-letter-item3.png?v=3', size: 110, aspectRatio: 1.0 },
         { number: 4, title: 'The View from<br>the Critic\'s Desk', imageUrl: 'images/issue3/aspen-letter-item4.png?v=4', size: 95, aspectRatio: 1.0 },
@@ -320,23 +320,35 @@ const issueContents = {
         { number: 9, title: 'Advertisements<br>Folder', imageUrl: 'https://www.ubu.com/aspen/advertisements/images/aspen5and6Ad.gif', size: 85, aspectRatio: 1.25 }
     ],
     5: [
-        // MINIMALISM - Small uniform sizes, maximum white space, clean gallery aesthetic
-        { number: 1, title: 'White Two-Piece Box', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo1.gif', size: 65, aspectRatio: 1.15 },
-        { number: 2, title: 'Contents', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo2.gif', size: 60, aspectRatio: 1.0 },
-        { number: 3, title: 'Three Essays', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo3.gif', size: 70, aspectRatio: 0.95 },
-        { number: 4, title: 'Beckett/Gabo &<br>Pevsner Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 65, aspectRatio: 1.1 },
-        { number: 5, title: 'Burroughs/Robbe-<br>Grillet Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 65, aspectRatio: 0.9 },
-        { number: 6, title: 'Feldman/Cage<br>Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 65, aspectRatio: 1.2 },
-        { number: 7, title: 'Maze Model Parts', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo7.jpg', size: 70, aspectRatio: 1.0 },
-        { number: 8, title: 'Merce Cunningham<br>Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 60, aspectRatio: 0.85 },
-        { number: 9, title: 'Duchamp and<br>Huelsenbeck Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 65, aspectRatio: 1.15 },
-        { number: 10, title: 'The Russian Desert', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo1.gif', size: 60, aspectRatio: 0.95 },
-        { number: 11, title: 'Visual/Conceptual<br>Works', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo2.gif', size: 70, aspectRatio: 1.1 },
-        { number: 12, title: 'Musical Scores', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo3.gif', size: 55, aspectRatio: 1.3 },
-        { number: 13, title: 'Drawings', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo4.gif', size: 65, aspectRatio: 0.9 },
-        { number: 14, title: 'Translation', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo5.gif', size: 55, aspectRatio: 1.0 },
-        { number: 15, title: 'Film Reel', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo6.gif', size: 70, aspectRatio: 1.2 },
-        { number: 16, title: 'Advertisements<br>Folder', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo7.jpg', size: 55, aspectRatio: 0.85 }
+        // MINIMALISM - Strict uniform squares, maximum white space, mathematical precision
+        { number: 1, title: 'White Two-Piece Box', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo1.gif', size: 50, aspectRatio: 1.0 },
+        { number: 2, title: 'Contents', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo2.gif', size: 50, aspectRatio: 1.0 },
+        { number: 3, title: 'Three Essays', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo3.gif', size: 50, aspectRatio: 1.0 },
+        { number: 4, title: 'Beckett/Gabo &<br>Pevsner Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 50, aspectRatio: 1.0 },
+        { number: 5, title: 'Burroughs/Robbe-<br>Grillet Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 50, aspectRatio: 1.0 },
+        { number: 6, title: 'Feldman/Cage<br>Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 50, aspectRatio: 1.0 },
+        { number: 7, title: 'Maze Model Parts', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo7.jpg', size: 50, aspectRatio: 1.0 },
+        { number: 8, title: 'Merce Cunningham<br>Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 50, aspectRatio: 1.0 },
+        { number: 9, title: 'Duchamp and<br>Huelsenbeck Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 50, aspectRatio: 1.0 },
+        { number: 10, title: 'The Russian Desert', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo1.gif', size: 50, aspectRatio: 1.0 },
+        { number: 11, title: 'Visual/Conceptual<br>Works', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo2.gif', size: 50, aspectRatio: 1.0 },
+        { number: 12, title: 'Musical Scores', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo3.gif', size: 50, aspectRatio: 1.0 },
+        { number: 13, title: 'Drawings', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo4.gif', size: 50, aspectRatio: 1.0 },
+        { number: 14, title: 'Translation', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo5.gif', size: 50, aspectRatio: 1.0 },
+        { number: 15, title: 'Film Reel', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo6.gif', size: 50, aspectRatio: 1.0 },
+        { number: 16, title: 'Conditionnement /<br>Repair', iconType: 'poetry', size: 50, aspectRatio: 1.0 },
+        { number: 17, title: 'Serial Project #1', iconType: 'series', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/serialPhotoC.jpg', size: 50, aspectRatio: 1.0 },
+        { number: 18, title: 'Seven Translucent<br>Tiers', iconType: 'conceptual', size: 50, aspectRatio: 1.0 },
+        { number: 19, title: 'Structural Play #3', iconType: 'game', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/structuralPlay3.gif', size: 50, aspectRatio: 1.0 },
+        { number: 20, title: 'The King of<br>Denmark', iconType: 'score', size: 50, aspectRatio: 1.0 },
+        { number: 21, title: 'Fontana Mix', iconType: 'score', size: 50, aspectRatio: 1.0 },
+        { number: 22, title: 'Maze Model<br>Part 1', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/mazeCard1.jpg', size: 50, aspectRatio: 1.0 },
+        { number: 23, title: 'Maze Model<br>Part 2', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/mazeCard2.jpg', size: 50, aspectRatio: 1.0 },
+        { number: 24, title: 'Maze Model<br>Part 3', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/mazeCard3.jpg', size: 50, aspectRatio: 1.0 },
+        { number: 25, title: 'Maze Model<br>Part 4', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/mazeCard4.jpg', size: 50, aspectRatio: 1.0 },
+        { number: 26, title: 'Maze Model<br>Part 5', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/mazeCard5.jpg', size: 50, aspectRatio: 1.0 },
+        { number: 27, title: 'Maze Model<br>Part 6', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/mazeCard6.jpg', size: 50, aspectRatio: 1.0 },
+        { number: 28, title: 'Advertisements<br>Folder', imageUrl: 'https://ubu.com/aspen/aspen5and6/images/index5and6illo7.jpg', size: 50, aspectRatio: 1.0 }
     ],
     6: [
         // PERFORMANCE ART - Energetic, dynamic: varied sizes reflecting performance energy
@@ -358,7 +370,7 @@ const issueContents = {
     ],
     7: [
         // BRITISH - Elegant, refined: medium sizes with subtle variation, sophisticated
-        { number: 1, title: 'Box', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo1.gif', size: 110, aspectRatio: 1.3 },
+        { number: 1, title: 'Box', imageUrl: 'images/desktop/issue7.gif', size: 110, aspectRatio: 1.3 },
         { number: 2, title: 'British Knickers', imageUrl: 'https://ubu.com/aspen/aspen6A/images/peace2.gif', size: 100, aspectRatio: 1.3 },
         { number: 3, title: 'Order Form', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo3.gif', size: 85, aspectRatio: 1.0 },
         { number: 4, title: 'The Gay Atomic<br>Coloring Book', imageUrl: 'https://ubu.com/aspen/aspen7/images/gayAtomic1.gif', size: 130, aspectRatio: 1.2 },
@@ -366,7 +378,7 @@ const issueContents = {
         { number: 6, title: 'Souvenirs 1', imageUrl: 'https://ubu.com/aspen/aspen7/images/souv1postcard.jpg', size: 105, aspectRatio: 1.1 },
         { number: 7, title: 'Souvenirs 2', imageUrl: 'https://ubu.com/aspen/aspen7/images/souv2woman.jpg', size: 95, aspectRatio: 1.15 },
         { number: 8, title: 'The Lennon<br>Diary 1969', imageUrl: 'https://ubu.com/aspen/aspen7/images/diary/diary1.gif', size: 140, aspectRatio: 1 },
-        { number: 9, title: 'Lyrics Folder', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 90, aspectRatio: 1.0 },
+        { number: 9, title: 'Lyrics Folder', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo4.gif', size: 90, aspectRatio: 0.85 },
         { number: 10, title: 'Phonograph<br>Recording 1', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo2.gif', size: 110, aspectRatio: 1.25 },
         { number: 11, title: 'Phonograph<br>Recording 2', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo2.gif', size: 110, aspectRatio: 1.25 },
         { number: 12, title: 'Europa & Her Bull', imageUrl: 'https://ubu.com/aspen/aspen7/images/europaTower.gif', size: 100, aspectRatio: 1.3 },
@@ -830,7 +842,7 @@ const itemFiles = {
             name: 'The Benedict House',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 1500, height: 900 },
+            panelSize: { width: 680, height: 900 },
             content: `<div class="panel-text">
                 <h2>The Benedict House</h2>
                 <p class="byline">by Peggy Clifford</p>
@@ -4363,6 +4375,477 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
     ],
     '5-16': [
         {
+            id: 'Poem, March 1966',
+            name: 'Poem, March 1966',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 520, height: 850 },
+            content: `<div class="panel-text">
+                <h2>Poem, March 1966</h2>
+                <p class="byline" style="margin-bottom: 2em;">Conceptual poetry by Dan Graham.</p>
+                <p>Schema for a set of poems whose component pages are specifically published as individual poems in various magazines. Each poem-page is to be set in its final form by the editor of the publication where it is to appear, the exact data in each particular instance to correspond to the fact(s) of its published appearance.</p>
+                <p>1 Using any arbitrary schematic (such as the example published here) produces a large, finite permutation of specific, discrete poems.</p>
+                <p>2 If a given variant-poem is attempted to be set up by the editor following the logic step-by-step (linearly), it would be found impossible to compose a completed version of the poem as each of the component lines of exact data requiring completion (in terms of specific numbers and percentages) would be contingently determined by every other number and percentage which itself in turn would be determined by the other numbers or percentages, ad infinitum.</p>
+                <p>3 It would be possible to 'compose' the entire set of permutationally possible poems and to select the applicable variant(s) with the aid of a computer which could 'see' the ensemble instantly.</p>
+
+                <h3 style="margin-top: 2.5em; margin-bottom: 0.8em; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; text-align: center; font-size: 0.9em;">SCHEMA:</h3>
+                <div class="schema-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.4em 2em; font-size: 0.95em; line-height: 1.5; max-width: fit-content; margin: 0 auto;">
+                    <span style="text-align: right;">(number of)</span><span>adjectives</span>
+                    <span style="text-align: right;">(number of)</span><span>adverbs</span>
+                    <span style="text-align: right;">(percentage of)</span><span>area not occupied by type</span>
+                    <span style="text-align: right;">(percentage of)</span><span>area occupied by type</span>
+                    <span style="text-align: right;">(number of)</span><span>columns</span>
+                    <span style="text-align: right;">(number of)</span><span>conjunctions</span>
+                    <span style="text-align: right;">(depth of)</span><span>depression of type into surface of page</span>
+                    <span style="text-align: right;">(number of)</span><span>gerunds</span>
+                    <span style="text-align: right;">(number of)</span><span>infinitives</span>
+                    <span style="text-align: right;">(number of)</span><span>letters of alphabet</span>
+                    <span style="text-align: right;">(number of)</span><span>lines</span>
+                    <span style="text-align: right;">(number of)</span><span>mathematical symbols</span>
+                    <span style="text-align: right;">(name of)</span><span>paper stock</span>
+                    <span style="text-align: right;">(name of)</span><span>typeface</span>
+                    <span style="text-align: right;">(number of)</span><span>nouns</span>
+                    <span style="text-align: right;">(number of)</span><span>numbers</span>
+                    <span style="text-align: right;">(perimeter of)</span><span>page</span>
+                    <span style="text-align: right;">(weight of)</span><span>page</span>
+                    <span style="text-align: right;">(number of)</span><span>participles</span>
+                    <span style="text-align: right;">(number of)</span><span>prepositions</span>
+                    <span style="text-align: right;">(number of)</span><span>pronouns</span>
+                    <span style="text-align: right;">(number of)</span><span>punctuation marks</span>
+                    <span style="text-align: right;">(number of)</span><span>sentences</span>
+                    <span style="text-align: right;">(number of)</span><span>verbs</span>
+                    <span style="text-align: right;">(number of)</span><span>words</span>
+                    <span style="text-align: right;">(number of)</span><span>words capitalized</span>
+                    <span style="text-align: right;">(number of)</span><span>words italicized</span>
+                    <span style="text-align: right;">(number of)</span><span>words not capitalized</span>
+                    <span style="text-align: right;">(number of)</span><span>words not italicized</span>
+                </div>
+
+                <h3 style="margin-top: 2.5em; margin-bottom: 0.8em; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; text-align: center; font-size: 0.9em;">POEM:</h3>
+                <div class="poem-values" style="font-size: 0.95em; line-height: 1.6; text-align: center;">
+                    <p style="margin: 0.3em 0;">35 adjectives</p>
+                    <p style="margin: 0.3em 0;">7 adverbs</p>
+                    <p style="margin: 0.3em 0;">35.52% area not occupied by type</p>
+                    <p style="margin: 0.3em 0;">64.48% area occupied by type</p>
+                    <p style="margin: 0.3em 0;">1 column</p>
+                    <p style="margin: 0.3em 0;">5 conjunctions</p>
+                    <p style="margin: 0.3em 0;">.0025 cm. depression of type into surface of page</p>
+                    <p style="margin: 0.3em 0;">0 gerunds</p>
+                    <p style="margin: 0.3em 0;">4 infinitives</p>
+                    <p style="margin: 0.3em 0;">1512 letters of alphabet</p>
+                    <p style="margin: 0.3em 0;">46 lines</p>
+                    <p style="margin: 0.3em 0;">0 mathematical symbols</p>
+                    <p style="margin: 0.3em 0;">Warren's Olde Style paper stock</p>
+                    <p style="margin: 0.3em 0;">Universal Medium Extended typeface</p>
+                    <p style="margin: 0.3em 0;">63 nouns</p>
+                    <p style="margin: 0.3em 0;">35 numbers</p>
+                    <p style="margin: 0.3em 0;">99 cm. perimeter of page</p>
+                    <p style="margin: 0.3em 0;">9.9 grams weight of page</p>
+                    <p style="margin: 0.3em 0;">2 participles</p>
+                    <p style="margin: 0.3em 0;">44 prepositions</p>
+                    <p style="margin: 0.3em 0;">4 pronouns</p>
+                    <p style="margin: 0.3em 0;">45 punctuation marks</p>
+                    <p style="margin: 0.3em 0;">0 sentences</p>
+                    <p style="margin: 0.3em 0;">1 verb</p>
+                    <p style="margin: 0.3em 0;">299 words</p>
+                    <p style="margin: 0.3em 0;">35 words capitalized</p>
+                    <p style="margin: 0.3em 0;">0 words italicized</p>
+                    <p style="margin: 0.3em 0;">264 words not capitalized</p>
+                    <p style="margin: 0.3em 0;">299 words not italicized</p>
+                </div>
+            </div>`,
+            size: 'large'
+        }
+    ],
+    '5-17': [
+        // Page 6: Diagram - Set A (235x273)
+        {
+            id: 'serial-project-seta',
+            name: 'Serial Project #1',
+            listName: 'Set A Diagram',
+            type: 'image',
+            extension: 'gif',
+            url: 'images/issue5+6/item17/serialProj1.gif',
+            panelType: 'series-panel',
+            panelSize: { width: 258, height: 330 },
+            content: ``
+        },
+        // Page 1: Text Block 1 (with title)
+        {
+            id: 'serial-project-text1',
+            name: 'Serial Project #1',
+            listName: 'Text 1',
+            type: 'text',
+            extension: 'txt',
+            panelType: 'series-panel',
+            panelSize: { width: 450, height: 500 },
+            content: `<div class="panel-text series-text" style="font-size:0.85em;line-height:1.6;padding:15px;">
+                <h2 style="font-size:1.1em;letter-spacing:0.2em;margin-bottom:0.3em;text-align:center;">SERIAL PROJECT #1, 1966</h2>
+                <p class="centered" style="font-size:0.9em;letter-spacing:0.15em;margin:0 0 1.5em 0;">SOL LEWITT</p>
+                <p>The premise governing this series is: to place one form within another and include all major variations in two and three dimensions. This is to be done in the most succinct manner, using the fewest measurements. It would be a finite series using the square and cube as its syntax. A more complex form would be too interesting in itself and obstruct the meaning of the whole. There is no need to invent new forms. The square and cube are efficient and symmetrical. In order to free a square within a larger square, the larger square is divided into nine equal parts. The center square would be equally distant from the outer square and exactly centered. A single measurement is used as the basis for the series. There is a large version and a small version. In the larger, the basic measure is 28" (A 28" tube can be made in one piece to fit through the smallest door—30"). The outer measure was formed by multiplying 28" by 3 and subtracting the width of the material (1-1/2"—the pieces were constructed of 1-1/2" square aluminum tubing) 28"x3 = 84 - (1-1/2 + 1-1/2) = 81". The two measurements for the large set are 28" and 81". All of the pieces in the series contain these measurements (The flat pieces are 1-1/2" high because that is the height of the metal. The two measurements used in the smaller set are 13-3/8"and 4-3/8".</p>
+            </div>`
+        },
+        // Page 2: Text Block 2
+        {
+            id: 'serial-project-text2',
+            name: 'Serial Project #1',
+            listName: 'Text 2',
+            type: 'text',
+            extension: 'txt',
+            panelType: 'series-panel',
+            panelSize: { width: 450, height: 500 },
+            content: `<div class="panel-text series-text" style="font-size:0.85em;line-height:1.6;padding:15px;">
+                <p>The premise, "A', could be stated: 'A work that uses the form of a square and the form of a cube in as many ways as possible within a given number of variations." </p>
+                <p style="margin-top:1em;">The premise would imply that only these forms would be used and that the work would be finished when all variations were completed. The artist would deviate from the premise at the risk of losing the logic of the whole.</p>
+            </div>`
+        },
+         // Page 5: Diagram - Set B (270x310)
+        {
+            id: 'serial-project-setb',
+            name: 'Serial Project #1',
+            listName: 'Set B Diagram',
+            type: 'image',
+            extension: 'gif',
+            url: 'images/issue5+6/item17/serialProj2.gif',
+            panelType: 'series-panel',
+            panelSize: { width: 261, height: 330 },
+            content: ``
+        },
+        // Page 3: Text Block 3
+        {
+            id: 'serial-project-text3',
+            name: 'Serial Project #1',
+            listName: 'Text 3',
+            type: 'text',
+            extension: 'txt',
+            panelType: 'series-panel',
+            panelSize: { width: 450, height: 500 },
+            content: `<div class="panel-text series-text" style="font-size:0.85em;line-height:1.6;padding:15px;">
+                <p>The set contains nine pieces. They are all of the variations within the scope of the first premise. The first variation is a square within a square. The other variations follow: a cube within a square, a square within a cube, an outer form raised to the height of the inner cube, the inner cube raised to the height of the outer, larger cube, a cube within a cube and all crossmatching of these forms. The first set contains nine pieces. These pieces are laid out on a grid. The grid equalizes the spacing and makes all of the pieces and spaces between of equal importance. The individual pieces are arranged in three rows of three forms each. In each row there are three different parts and three parts that are the same. The inner forms of one row of three are read in sequence as are the outer forms. The possible permutations of these rows are: 123, 456, 789, 147, 258, 369, 159, 357.</p>
+                <p style="margin-top:1.2em;">The measurements for the large set are:</p>
+                <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.8em 1em; margin: 1em 0; font-size: 0.9em;">
+                    <div>1. Inside 28" x 28"<br>&nbsp;&nbsp;&nbsp;Outside 81" x 81"</div>
+                    <div>2. Inside 28" x 28" x 28"<br>&nbsp;&nbsp;&nbsp;Outside 81" x 81"</div>
+                    <div>3. Inside 28" x 28" x 81"<br>&nbsp;&nbsp;&nbsp;Outside 81" x 81"</div>
+                    <div>4. Inside 28" x 28"<br>&nbsp;&nbsp;&nbsp;Outside 81" x 81" x 28"</div>
+                    <div>5. Inside 28" x 28" x 28"<br>&nbsp;&nbsp;&nbsp;Outside 81" x 81" x 28"</div>
+                    <div>6. Inside 28" x 28" x 81"<br>&nbsp;&nbsp;&nbsp;Outside 81" x 81" x 28"</div>
+                    <div>7. Inside 28" x 28"<br>&nbsp;&nbsp;&nbsp;Outside 81" x 81" x 81"</div>
+                    <div>8. Inside 28" x 28" x 28"<br>&nbsp;&nbsp;&nbsp;Outside 81" x 81" x 81"</div>
+                    <div>9. Inside 28" x 28" x 81"<br>&nbsp;&nbsp;&nbsp;Outside 81" x 81" x 81"</div>
+                </div>
+                <p>For the small set substitute 13-3/8" for 81" and 4-5/8" for 28".</p>
+            </div>`
+        },
+         // Page 6: Diagram - Set C (273x273)
+        {
+            id: 'serial-project-setc',
+            name: 'Serial Project #1',
+            listName: 'Set C Diagram',
+            type: 'image',
+            extension: 'gif',
+            url: 'images/issue5+6/item17/serialProj3.gif',
+            panelType: 'series-panel',
+            panelSize: { width: 300, height: 330 },
+            content: ``
+        },
+        // Page 4: Text Block 4
+        {
+            id: 'serial-project-text4',
+            name: 'Serial Project #1',
+            listName: 'Text 4',
+            type: 'text',
+            extension: 'txt',
+            panelType: 'series-panel',
+            panelSize: { width: 600, height: 600 },
+            content: `<div class="panel-text series-text" style="font-size:0.85em;line-height:1.6;padding:15px;">
+                <p>The sets of nine are placed in four groups. Each group comprises variations on open or closed forms.</p>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 1em; margin: 1.5em 0;">
+                    <div style="text-align: right; font-size: 0.9em;">
+                        <div>closed inside</div>
+                        <div>closed outside</div>
+                        <div style="margin-top: 1em;">open inside</div>
+                        <div>open outside</div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #000; width: 60px; height: 60px;">
+                        <div style="border: 1px solid #000; display: flex; align-items: center; justify-content: center;">D</div>
+                        <div style="border: 1px solid #000; display: flex; align-items: center; justify-content: center;">C</div>
+                        <div style="border: 1px solid #000; display: flex; align-items: center; justify-content: center;">A</div>
+                        <div style="border: 1px solid #000; display: flex; align-items: center; justify-content: center;">B</div>
+                    </div>
+                    <div style="text-align: left; font-size: 0.9em;">
+                        <div>open outside</div>
+                        <div>closed outside</div>
+                        <div style="margin-top: 1em;">closed inside</div>
+                        <div>open outside</div>
+                    </div>
+                </div>
+                <p>In cases in which the same plane is occupied by both the inside and outside forms, the inside plane takes precedence. This is done so that there is more information given the viewer. If it were the obverse more forms would be invisible, impeding the viewer's understanding of the whole set. When the larger form is closed and the top of the smaller form is not on the same plane as the larger— but lower— the smaller form is placed inside. If the viewer cannot see the interior form he may believe it is there or not but he knows which form he believes is there or not there. The evidence given him by the other pieces in the set, and by reference to other sets will inform him as to what should be there. The sets are grouped in the most symmetrical way possible. Each set mirrors the others, with the higher pieces concentrated in the center. The grouping of sets allows additional sets to become obvious such as: A9, B9, C9, D9, or A258B258.</p>
+            </div>`
+        },       
+        // Page 7: Diagram - Set D (61x61)
+        {
+            id: 'serial-project-setd',
+            name: 'Serial Project #1',
+            listName: 'Set D Diagram',
+            type: 'image',
+            extension: 'gif',
+            url: 'images/issue5+6/item17/serialProj5.gif',
+            panelType: 'series-panel',
+            panelSize: { width: 300, height: 330 },
+            content: ``
+        },
+        // Page 10: Diagram - Set E (271x326)
+        {
+            id: 'serial-project-sete',
+            name: 'Serial Project #1',
+            listName: 'Set E Diagram',
+            type: 'image',
+            extension: 'jpg',
+            url: 'images/issue5+6/item17/serialProj6.jpg',
+            panelType: 'series-panel',
+            panelSize: { width: 249, height: 330 },
+            content: ``
+        },
+        // Page 11: Installation Photo 1 (270x271)
+        {
+            id: 'serial-project-photo1',
+            name: 'Serial Project #1',
+            listName: 'Installation 1',
+            type: 'image',
+            extension: 'jpg',
+            url: 'images/issue5+6/item17/serialProj7.jpg',
+            panelType: 'series-panel',
+            panelSize: { width: 50, height: 50 },
+            content: ``
+        },
+        // Page 12: Installation Photo 2 (270x269)
+        {
+            id: 'serial-project-photo2',
+            name: 'Serial Project #1',
+            listName: 'Installation 2',
+            type: 'image',
+            extension: 'jpg',
+            url: 'images/issue5+6/item17/serialProj8.jpg',
+            panelType: 'series-panel',
+            panelSize: { width: 50, height: 50 },
+            content: ``
+        },
+        // Page 13: Installation Photo 3 (270x272)
+        {
+            id: 'serial-project-photo3',
+            name: 'Serial Project #1',
+            listName: 'Installation 3',
+            type: 'image',
+            extension: 'jpg',
+            url: 'images/issue5+6/item17/serialProj9.jpg',
+            panelType: 'series-panel',
+            panelSize: { width: 50, height: 50 },
+            content: ``
+        },
+        // Page 14: Installation Photo 4 (270x269)
+        {
+            id: 'serial-project-photo4',
+            name: 'Serial Project #1',
+            listName: 'Installation 4',
+            type: 'image',
+            extension: 'jpg',
+            url: 'images/issue5+6/item17/serialProj10.jpg',
+            panelType: 'series-panel',
+            panelSize: { width: 50, height: 50 },
+            content: ``
+        },
+        // Page 15: Installation Photo 5 (360x359)
+        {
+            id: 'serial-project-photo5',
+            name: 'Serial Project #1',
+            listName: 'Installation 5',
+            type: 'image',
+            extension: 'jpg',
+            url: 'images/issue5+6/item17/serialProj11.jpg',
+            panelType: 'series-panel',
+            panelSize: { width: 50, height: 50 },
+            content: ``
+        }
+    ],
+    '5-18': [
+        {
+            id: 'seven-tiers',
+            name: 'Seven Translucent Tiers',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 360 },
+            content: `<div class="panel-text">
+                <h2>Seven Translucent Tiers</h2>
+                <p class="byline">by Mel Bochner</p>
+                <p>A work consisting of seven translucent sheets enclosed within a 16 by 8 inch outer sheet.</p>
+                <p>Each layer reveals and conceals the layers beneath, creating a meditation on depth, transparency, and the accumulation of visual information.</p>
+                <p>The piece exemplifies Bochner's interest in seriality, measurement, and the phenomenology of perception.</p>
+            </div>`,
+            size: 'medium'
+        }
+    ],
+    '5-19': [
+        {
+            id: 'structural-play-game',
+            name: 'Structural Play #3',
+            type: 'interactive',
+            extension: 'game',
+            panelType: 'game-panel',
+            panelSize: { width: 560, height: 640 },
+            content: `<div class="game-panel-content">
+                <div class="game-header">
+                    <h2>STRUCTURAL PLAY #3</h2>
+                    <p class="byline">Brian O'Doherty</p>
+                </div>
+                <div class="game-stage">
+                    <div class="game-grid" id="structuralPlayGrid">
+                        <div class="grid-cell" data-pos="0"></div>
+                        <div class="grid-cell" data-pos="1"></div>
+                        <div class="grid-cell" data-pos="2"></div>
+                        <div class="grid-cell" data-pos="3"></div>
+                        <div class="grid-cell" data-pos="4"></div>
+                        <div class="grid-cell" data-pos="5"></div>
+                        <div class="grid-cell" data-pos="6"></div>
+                        <div class="grid-cell" data-pos="7"></div>
+                        <div class="grid-cell" data-pos="8"></div>
+                    </div>
+                    <div class="game-performers">
+                        <div class="performer performer-a" id="performerA" draggable="true">A</div>
+                        <div class="performer performer-b" id="performerB" draggable="true">B</div>
+                    </div>
+                </div>
+                <div class="game-dialogue" id="gameDialogue">
+                    <p class="dialogue-line">"Do you know who I am?"</p>
+                </div>
+                <div class="game-controls">
+                    <button class="game-btn" onclick="resetStructuralPlay()">RESET</button>
+                    <button class="game-btn" onclick="advanceDialogue()">NEXT LINE</button>
+                </div>
+                <div class="game-instructions">
+                    <p>Drag performers A and B onto the grid. Click NEXT LINE to advance the dialogue.</p>
+                </div>
+            </div>`,
+            size: 'large'
+        }
+    ],
+    '5-20': [
+        {
+            id: 'king-of-denmark',
+            name: 'The King of Denmark',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 500, height: 460 },
+            content: `<div class="panel-text">
+                <h2>The King of Denmark</h2>
+                <p class="byline">Score by Morton Feldman</p>
+                <p>A graphic score for solo percussion, composed in 1964.</p>
+                <p>The score consists of a grid of symbols indicating relative dynamics and density of attacks. All sounds are to be produced by skin contact only—fingers, palms, and arms touching the instruments.</p>
+                <p>The piece represents Feldman's radical approach to notation, where precise pitches give way to textures and gestures, allowing the performer interpretive freedom within a controlled framework.</p>
+                <p><em>Duration: approximately 6 minutes</em></p>
+            </div>`,
+            size: 'medium'
+        }
+    ],
+    '5-21': [
+        {
+            id: 'fontana-mix',
+            name: 'Fontana Mix',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 520, height: 500 },
+            content: `<div class="panel-text">
+                <h2>Fontana Mix</h2>
+                <p class="byline">Score by John Cage, 1958</p>
+                <p>A graphic score consisting of ten transparent sheets with points, and ten drawings of six curved lines. The sheets can be superimposed in any way to produce a realization.</p>
+                <p>The work can be performed as tape music, or as music for any instrument or combination of instruments, or as a score for the actions of a performer.</p>
+                <p>Cage created the piece at the Studio di Fonologia in Milan, using the random procedures of the I Ching to determine the parameters of the sounds.</p>
+                <p><em>Duration: indeterminate</em></p>
+            </div>`,
+            size: 'medium'
+        }
+    ],
+    '5-22': [
+        {
+            id: 'maze-part-1',
+            name: 'Maze Model Part 1',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 400, height: 280 },
+            content: `<div class="panel-text small">
+                <p><strong>Maze Model Part 1.</strong> Cardboard model component designed by Tony Smith. Cut out and assemble with other parts to construct a three-dimensional maze sculpture.</p>
+                <p><em>See Items 7, 22-27 for complete model.</em></p>
+            </div>`,
+            size: 'small'
+        }
+    ],
+    '5-23': [
+        {
+            id: 'maze-part-2',
+            name: 'Maze Model Part 2',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 400, height: 280 },
+            content: `<div class="panel-text small">
+                <p><strong>Maze Model Part 2.</strong> Second cardboard component of Tony Smith's Maze. Each piece interlocks with others according to the assembly diagram.</p>
+            </div>`,
+            size: 'small'
+        }
+    ],
+    '5-24': [
+        {
+            id: 'maze-part-3',
+            name: 'Maze Model Part 3',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 400, height: 280 },
+            content: `<div class="panel-text small">
+                <p><strong>Maze Model Part 3.</strong> Third cardboard component. The assembled maze creates pathways that "are an integral part of the design."</p>
+            </div>`,
+            size: 'small'
+        }
+    ],
+    '5-25': [
+        {
+            id: 'maze-part-4',
+            name: 'Maze Model Part 4',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 400, height: 280 },
+            content: `<div class="panel-text small">
+                <p><strong>Maze Model Part 4.</strong> Fourth cardboard component. The central part forms a five-foot square; the complete piece expands to ten, then fifteen-foot squares.</p>
+            </div>`,
+            size: 'small'
+        }
+    ],
+    '5-26': [
+        {
+            id: 'maze-part-5',
+            name: 'Maze Model Part 5',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 400, height: 280 },
+            content: `<div class="panel-text small">
+                <p><strong>Maze Model Part 5.</strong> Fifth cardboard component. The interpenetrating grids create "a labyrinth of the mind."</p>
+            </div>`,
+            size: 'small'
+        }
+    ],
+    '5-27': [
+        {
+            id: 'maze-part-6',
+            name: 'Maze Model Part 6',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 400, height: 280 },
+            content: `<div class="panel-text small">
+                <p><strong>Maze Model Part 6.</strong> Final cardboard component. "It becomes quite complex, but at the same time everything falls in very, very simply." — Tony Smith</p>
+            </div>`,
+            size: 'small'
+        }
+    ],
+    '5-28': [
+        {
             id: 'advertisements-5',
             name: 'Advertisements',
             type: 'text',
@@ -5025,85 +5508,73 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
             size: 'small'
         }
     ],
-    '7-4': [
-        {
-            id: 'gay-atomic-intro',
-            name: 'Gay Atomic Coloring Book',
-            type: 'text',
-            extension: 'txt',
-            panelSize: { width: 580, height: 500 },
-            content: `<div class="panel-text">
-                <h2>The Gay Atomic Coloring Book</h2>
-                <p class="byline">Eduardo Paolozzi</p>
-                <img src="https://ubu.com/aspen/aspen7/images/gayAtomic1.gif" alt="Gay Atomic Coloring Book" style="width: 100%; max-width: 400px; margin: 15px auto; display: block;">
-            </div>`,
-            size: 'medium'
-        },
+    '7-4': [   
         {
             id: 'gay-atomic-page-1',
-            name: 'Page 1',
+            name: 'Gay Atomic Coloring Book',
+            listName: 'Page 1',
             type: 'image',
-            extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen7/images/gayAtomic1.gif',
+            extension: 'png',
+            url: 'images/issue7/item4/gayAtomic1.png',
             panelType: 'coloring-book-panel',
-            panelSize: { width: 280, height: 320 },
-            content: `<div class="panel-text small">
-            </div>`
+            panelSize: { width: 380, height: 440 },
+            content: ``
+
         },
         {
             id: 'gay-atomic-page-2',
-            name: 'Page 2',
+            name: 'Gay Atomic Coloring Book',
+            listName: 'Page 2',
             type: 'image',
-            extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen7/images/gayAtomic2.gif',
+            extension: 'png',
+            url: 'images/issue7/item4/gayAtomic2.png',
             panelType: 'coloring-book-panel',
-            panelSize: { width: 280, height: 340 },
-            content: `<div class="panel-text small">
-            </div>`
+            panelSize: { width: 380, height: 460 },
+            content: ``
         },
         {
             id: 'gay-atomic-page-3',
-            name: 'Page 3',
+            name: 'Gay Atomic Coloring Book',
+            listName: 'Page 3',
             type: 'image',
-            extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen7/images/gayAtomic3.gif',
+            extension: 'png',
+            url: 'images/issue7/item4/gayAtomic3.png',
             panelType: 'coloring-book-panel',
-            panelSize: { width: 280, height: 320 },
-            content: `<div class="panel-text small">
-            </div>`
+            panelSize: { width: 380, height: 440 },
+            content: ``
         },
         {
             id: 'gay-atomic-page-4',
-            name: 'Page 4',
+            name: 'Gay Atomic Coloring Book',
+            listName: 'Page 4',
             type: 'image',
-            extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen7/images/gayAtomic4.gif',
+            extension: 'png',
+            url: 'images/issue7/item4/gayAtomic4.png',
             panelType: 'coloring-book-panel',
-            panelSize: { width: 280, height: 320 },
-            content: `<div class="panel-text small">
-            </div>`
+            panelSize: { width: 380, height: 440 },
+            content: ``
         },
         {
             id: 'gay-atomic-page-5',
-            name: 'Page 5',
+            name: 'Gay Atomic Coloring Book',
+            listName: 'Page 5',
             type: 'image',
-            extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen7/images/gayAtomic5.gif',
+            extension: 'png',
+            url: 'images/issue7/item4/gayAtomic5.png',
             panelType: 'coloring-book-panel',
-            panelSize: { width: 280, height: 380 },
-            content: `<div class="panel-text small">
-            </div>`
+            panelSize: { width: 380, height: 500 },
+            content: ``
         },
         {
             id: 'gay-atomic-page-6',
-            name: 'Page 6',
+            name: 'Gay Atomic Coloring Book',
+            listName: 'Page 6',
             type: 'image',
-            extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen7/images/gayAtomic6.gif',
+            extension: 'png',
+            url: 'images/issue7/item4/gayAtomic6.png',
             panelType: 'coloring-book-panel',
-            panelSize: { width: 280, height: 350 },
-            content: `<div class="panel-text small">
-            </div>`
+            panelSize: { width: 380, height: 470 },
+            content: ``
         }
     ],
     '7-5': [
@@ -5880,66 +6351,72 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
 // Issue descriptions - shown in collapsible panel when opening each issue
 const issueDescriptions = {
     1: {
-        label: 'Issue 1',
+        label: 'NO.1',
         title: 'The Ski/Culture Issue',
         date: '1965',
         description: 'Nine unnumbered items, including advertisements folder. Designed by George Lois, Tom Courtos, and Ralph Tuzzo. Published 1965 by Roaring Fork Press, NYC. A black hinged box (9-1/2 by 12-1/2 by 3/4 inches) containing diverse topics—from jazz perspectives and winter sports to wildlife and design.'
     },
     2: {
-        label: 'Issue 2',
+        label: 'NO.2',
         title: 'The White Box',
         date: '1966',
         description: 'Seven unnumbered items; no advertisements. Designed by Frank Kirk, with Tony Angotti. Published 1966 by Roaring Fork Press, NYC. A white hinged box containing essays on Scriabin, phonograph recordings, articles about skiing and mountain life, and excerpts from the Aspen Film Conference.'
     },
     3: {
-        label: 'Issue 3',
+        label: 'NO.3',
         title: 'The Pop Art Issue',
         date: 'December 1966',
         description: 'Eleven items, all but two of them numbered (items 9 and 10 unnumbered in the original), plus loose advertisements. Designed by Andy Warhol and David Dalton. Published December 1966 by Roaring Fork Press, NYC.'
     },
     4: {
-        label: 'Issue 4',
+        label: 'NO.4',
         title: 'The McLuhan Issue',
         date: 'Spring 1967',
         description: 'Nine numbered components. Designed by Quentin Fiore. A hinged box illustrated with circuit board imagery, centering on Marshall McLuhan\'s media theory: "All media work us over completely."'
     },
     5: {
-        label: 'Issue 5+6',
+        label: 'NO.5+6',
         title: 'The Minimalism Issue',
         date: 'Fall-Winter 1967',
         description: 'Twenty-eight numbered items. Edited and designed by Brian O\'Doherty. A two-piece white box (8-1/4 by 8-1/4 by 2-1/8 inches) containing essays, recordings, cardboard models, and a super-8 film reel.'
     },
     6: {
-        label: 'Issue 6A',
+        label: 'NO.6A',
         title: 'The Performance Art Issue',
         date: 'Winter 1968-69',
         description: 'Fifteen items; no advertisements. Edited by Jon Hendricks. Focused on performance art with contributions documenting experimental performances at the Judson Gallery, October 1967.'
     },
     7: {
-        label: 'Issue 7',
+        label: 'NO.7',
         title: 'The British Issue',
         date: 'Spring-Summer 1970',
         description: 'Fourteen numbered items. Edited by Mario Amaya, designed by John Kosh. Box designed by Richard Smith. British-focused edition including sewing patterns, essays, a coloring book, vinyl recordings, and works by John Lennon, Yoko Ono, and David Hockney.'
     },
     8: {
-        label: 'Issue 8',
+        label: 'NO.8',
         title: 'The Fluxus Issue',
         date: 'Fall-Winter 1970-71',
         description: 'Fourteen numbered items; no advertisements. Edited by Dan Graham, designed by George Maciunas. A unified collection of Fluxus and experimental art featuring Philip Glass, La Monte Young, Jackson MacLow, and Robert Smithson.'
     },
     9: {
-        label: 'Issue 9',
+        label: 'NO.9',
         title: 'The Psychedelic Issue',
         date: 'Winter-Spring 1971',
         description: 'Thirteen numbered items. Edited by Angus MacLise and Hetty MacLise. Multimedia content including visual art, photography, musical scores, poetry, and phonograph recordings.'
     },
     10: {
-        label: 'Issue 10',
+        label: 'NO.10',
         title: 'The Asia Issue',
         date: '1971',
         description: 'Fifteen numbered items; no advertisements. Themed around Asian art and culture with Chinese landscape paintings, Indian and Tibetan art, Japanese screens, and Zen philosophical texts.'
     }
 };
+
+// Helper function to get the display label for an issue number
+function getIssueLabel(issueNumber) {
+    const issueData = issueDescriptions[issueNumber];
+    return issueData ? issueData.label : `Issue ${issueNumber}`;
+}
 
 
 // Define which items are "small text panel" type items
@@ -6069,7 +6546,7 @@ function updatePaneTitleBreadcrumb(issueNumber, itemNumber, itemName) {
         <span class="pane-breadcrumb">
             <span class="pane-breadcrumb-item pane-breadcrumb-aspen" title="Return to Desktop">ASPEN</span>
             <span class="pane-breadcrumb-separator">›</span>
-            <span class="pane-breadcrumb-item pane-breadcrumb-issue" title="Return to Issue">ISSUE ${issueNumber} — ${issueTitle}</span>
+            <span class="pane-breadcrumb-item pane-breadcrumb-issue" title="Return to Issue">${getIssueLabel(issueNumber).toUpperCase()} [${issueTitle}]</span>
             <span class="pane-breadcrumb-separator">›</span>
             <span class="pane-breadcrumb-item pane-breadcrumb-item-name active">${displayItemName}</span>
         </span>
@@ -6134,7 +6611,7 @@ function restorePaneTitleToIssue(issueNumber) {
         <span class="pane-breadcrumb">
             <span class="pane-breadcrumb-item pane-breadcrumb-aspen" title="Return to Desktop">ASPEN</span>
             <span class="pane-breadcrumb-separator">›</span>
-            <span class="pane-breadcrumb-item pane-breadcrumb-issue active">ISSUE ${issueNumber} — ${issueTitle}</span>
+            <span class="pane-breadcrumb-item pane-breadcrumb-issue active">${getIssueLabel(issueNumber).toUpperCase()} [${issueTitle}]</span>
         </span>
     `;
 
@@ -7003,14 +7480,14 @@ function initDesktop() {
             // On mobile, show only "Issue X" - on desktop show full label
             if (isMobile()) {
                 folderLabel.innerHTML = `
-                    <span class="folder-number" style="font-size: ${0.9 * baseFontSize}rem;">Issue ${item.number}</span>
+                    <span class="folder-number" style="font-size: ${0.9 * baseFontSize}rem;">${getIssueLabel(item.number)}</span>
                 `;
             } else {
                 // Wrap each part between <br> tags in a span to prevent unwanted line breaks
                 const titleParts = item.title.split('<br>').map(part => `<span>${part}</span>`).join('<br>');
 
                 folderLabel.innerHTML = `
-                    <span class="folder-number" style="font-size: ${0.8 * baseFontSize}rem;">ISSUE ${item.number}</span>
+                    <span class="folder-number" style="font-size: ${0.8 * baseFontSize}rem;">${getIssueLabel(item.number).toUpperCase()}</span>
                     <span class="folder-title" style="font-size: ${1.0 * baseFontSize}rem;">${titleParts}</span>
                     ${item.subtitle ? `<span class="folder-subtitle" style="font-size: ${0.8 * baseFontSize}rem;">${item.subtitle}</span>` : ''}
                 `;
@@ -7989,7 +8466,7 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
         <span class="pane-breadcrumb">
             <span class="pane-breadcrumb-item pane-breadcrumb-aspen" title="Return to Desktop">ASPEN</span>
             <span class="pane-breadcrumb-separator">›</span>
-            <span class="pane-breadcrumb-item pane-breadcrumb-issue active">ISSUE ${issueNumber} — ${issue.title.toUpperCase()}</span>
+            <span class="pane-breadcrumb-item pane-breadcrumb-issue active">${getIssueLabel(issueNumber).toUpperCase()} [${issue.title.toUpperCase()}]</span>
         </span>
     `;
 
@@ -8065,7 +8542,7 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             2: { type: 'perimeter', minDistanceFactor: 1.0, sizeMode: 'uniform-medium', sizeScale: 1.0 },  // White Box - gallery, uniform
             3: { type: 'explosion', minDistanceFactor: 0.3, sizeMode: 'extreme-varied', sizeScale: 1.2 },  // Pop Art - wild size differences
             4: { type: 'diagonal', minDistanceFactor: 0.8, sizeMode: 'varied', sizeScale: 1.1 },  // McLuhan - moderate variety
-            5: { type: 'corners', minDistanceFactor: 1.8, sizeMode: 'uniform-large', sizeScale: 1.0 },  // Minimalism - big bold icons
+            5: { type: 'strict-grid', minDistanceFactor: 2.0, sizeMode: 'minimal', sizeScale: 0.5 },  // Minimalism - tiny uniform grid
             6: { type: 'arc', minDistanceFactor: 0.6, sizeMode: 'varied', sizeScale: 1.1 },  // Performance - theatrical variety
             7: { type: 'rows', minDistanceFactor: 0.9, sizeMode: 'uniform-medium', sizeScale: 1.0 },  // British - orderly uniform
             8: { type: 'scattered', minDistanceFactor: 0.4, sizeMode: 'varied', sizeScale: 1.0 },  // Conceptual - document variety
@@ -8089,6 +8566,9 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             const mode = rules.sizeMode || 'varied';
 
             switch (mode) {
+                case 'minimal':
+                    // Very small, museum-label sized icons for minimalism
+                    return 55 * scale * scaleFactor;
                 case 'uniform-small':
                     return 100 * scale * scaleFactor;
                 case 'uniform-medium':
@@ -8147,7 +8627,30 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             // Create shuffled indices so items are randomly assigned to composition slots
             const shuffledIndices = shuffleArray([...Array(numItems).keys()]);
 
-            if (rules.type === 'grid') {
+            if (rules.type === 'strict-grid') {
+                // Strict ordered grid - items in numerical order, small and precise
+                // Perfect for minimalism - mathematical, systematic, no randomness
+                const cols = Math.ceil(Math.sqrt(numItems));
+                const rows = Math.ceil(numItems / cols);
+
+                // Calculate cell size with extra spacing for minimalist white space
+                const cellW = usableWidth / (cols + 1);  // Extra column of whitespace
+                const cellH = usableHeight / (rows + 0.5);  // Extra row of whitespace
+
+                // Offset to center the grid with margins
+                const offsetX = cellW * 0.5;
+                const offsetY = cellH * 0.25;
+
+                for (let i = 0; i < numItems; i++) {
+                    const col = i % cols;
+                    const row = Math.floor(i / cols);
+                    // Items in strict numerical order (no shuffle)
+                    positions[i] = {
+                        x: paddingLeft + offsetX + (col + 0.5) * cellW,
+                        y: paddingTop + offsetY + (row + 0.5) * cellH
+                    };
+                }
+            } else if (rules.type === 'grid') {
                 // Fixed neat grid (like iPhone) - shuffle which item goes in which cell
                 const cols = Math.ceil(Math.sqrt(numItems * 1.2));
                 const rows = Math.ceil(numItems / cols);
@@ -8507,6 +9010,7 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             folderItem.style.cssText = `
                 left: ${left}px;
                 top: ${top}px;
+                --folder-index: ${i};
             `;
             folderItem.dataset.originalLeft = left;
             folderItem.dataset.originalTop = top;
@@ -8524,7 +9028,8 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                 itemContentType = item.iconType;
             }
             // Detect content type from files
-            else if (files && files.length > 0) {
+            // Skip coloring-book-panel items - they should use the item's imageUrl instead of an icon
+            else if (files && files.length > 0 && !(files[0].panelType && files[0].panelType.includes('coloring-book'))) {
                 const firstFile = files[0];
                 if (firstFile.panelType) {
                     if (firstFile.panelType.includes('audio')) itemContentType = 'audio';
@@ -8766,51 +9271,33 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                 }
             });
 
-            // Add click handler - on mobile, single tap opens directly
+            // Add drag functionality (only in icons mode, disabled on mobile)
+            let isDragging = false;
+            let dragStarted = false;
+            let wasDragged = false; // Flag to prevent click after drag
+            let startX, startY, startLeft, startTop;
+            const DRAG_THRESHOLD = 5; // pixels to move before starting drag
+
+            // Add click handler - single click opens (if not dragging)
             folderItem.addEventListener('click', (e) => {
                 e.stopPropagation();
                 // Skip interaction for items with no content
                 if (folderItem.classList.contains('no-content')) return;
 
+                // If we just finished dragging, don't open
+                if (wasDragged) return;
+
                 const itemNumber = item.number;
                 const key = `${currentIssueNumber}-${itemNumber}`;
 
-                if (isMobile() || isTouchDevice) {
-                    // On mobile: single tap opens directly (if has files)
-                    folderItem.classList.add('selected');
-                    if (itemFiles[key]) {
-                        setTimeout(() => {
-                            openAllFilePanes(itemNumber);
-                        }, 150);
-                    }
-                } else {
-                    // On desktop: single click selects
-                    selectPaneFolder(item.number);
-                }
-            });
-
-            // Add double-click to open all file panes (desktop only, icons view only)
-            folderItem.addEventListener('dblclick', (e) => {
-                e.stopPropagation();
-                // Skip interaction for items with no content
-                if (folderItem.classList.contains('no-content')) return;
-                if (isMobile() || isTouchDevice) return;
-                if (currentViewMode !== 'icons') return; // Only open floating panels in icons view
-
-                const itemNumber = item.number;
-                // Check if this item has files
-                const key = `${currentIssueNumber}-${itemNumber}`;
+                // Single click always opens (mobile or desktop)
+                folderItem.classList.add('selected');
                 if (itemFiles[key]) {
-                    // Open ALL file panes at once
-                    openAllFilePanes(itemNumber);
+                    setTimeout(() => {
+                        openAllFilePanes(itemNumber);
+                    }, 150);
                 }
             });
-
-            // Add drag functionality (only in icons mode, disabled on mobile)
-            let isDragging = false;
-            let dragStarted = false;
-            let startX, startY, startLeft, startTop;
-            const DRAG_THRESHOLD = 5; // pixels to move before starting drag
 
             folderItem.addEventListener('mousedown', (e) => {
                 // Disable drag on mobile
@@ -8858,6 +9345,12 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
 
             document.addEventListener('mouseup', () => {
                 if (isDragging) {
+                    // Set wasDragged if actual dragging occurred (moved beyond threshold)
+                    if (dragStarted) {
+                        wasDragged = true;
+                        // Clear the flag after a brief delay (after click event fires)
+                        setTimeout(() => { wasDragged = false; }, 50);
+                    }
                     isDragging = false;
                     dragStarted = false;
                     folderItem.classList.remove('dragging');
@@ -9153,6 +9646,10 @@ function switchViewMode(mode) {
         if (window.startAmbientBehaviors && !isMainDesktop) {
             startAmbientBehaviors(currentIssueNumber || 'general');
         }
+        // Restore breadcrumb to issue level (no item selected) when switching to icons
+        if (!isMainDesktop && savedOpenItemNumber === null && typeof restorePaneTitleToIssue === 'function') {
+            restorePaneTitleToIssue(currentIssueNumber);
+        }
     } else if (mode === 'list') {
         // Disable ambient behaviors for list (strict layout)
         if (window.stopAmbientBehaviors) {
@@ -9260,7 +9757,8 @@ function getItemContentType(issueNum, itemNum, itemData) {
     const files = itemFiles[itemKey];
     let contentType = null;
 
-    if (files && files.length > 0) {
+    // Skip coloring-book-panel items - they should use the item's imageUrl instead of an icon
+    if (files && files.length > 0 && !(files[0].panelType && files[0].panelType.includes('coloring-book'))) {
         const firstFile = files[0];
         if (firstFile.panelType) {
             if (firstFile.panelType.includes('audio')) contentType = 'audio';
@@ -9550,77 +10048,42 @@ function reattachItemEventListeners(container) {
             }
         });
 
-        // Click handler-mobile: single tap opens, desktop: click selects
+        // Drag functionality-disabled on mobile
+        let isDragging = false;
+        let dragStarted = false;
+        let wasDragged = false; // Flag to prevent click after drag
+        let startX, startY, startLeft, startTop;
+        const DRAG_THRESHOLD = 5; // pixels to move before starting drag
+
+        // Click handler - single click opens everywhere (if not dragging)
         item.addEventListener('click', (e) => {
             e.stopPropagation();
 
             // If in drag mode, don't open
             if (isGlobalDragMode) return;
 
-            const itemNumber = isNaN(parseInt(item.dataset.number)) ? item.dataset.number : parseInt(item.dataset.number);
-
-            // Single click opens in non-icons views (list, columns, gallery) or on mobile
-            const singleClickOpens = isMobile() || isTouchDevice || currentViewMode !== 'icons';
-
-            if (singleClickOpens) {
-                // Single click/tap opens directly
-                if (isMainDesktop) {
-                    item.classList.add('selected');
-                    setTimeout(() => {
-                        openItem(itemNumber);
-                    }, 150);
-                } else {
-                    const key = `${currentIssueNumber}-${itemNumber}`;
-                    item.classList.add('selected');
-                    if (itemFiles[key]) {
-                        setTimeout(() => {
-                            openAllFilePanes(itemNumber);
-                        }, 150);
-                    }
-                }
-            } else {
-                // Icons view on desktop: single click selects only
-                if (isMainDesktop) {
-                    if (window.selectFolder) {
-                        selectFolder(itemNumber);
-                    } else {
-                        // Fallback if selectFolder not found (though it should be)
-                        document.querySelectorAll('.folder-item').forEach(i => i.classList.remove('selected'));
-                        item.classList.add('selected');
-                    }
-                } else {
-                    selectPaneFolder(itemNumber);
-                }
-            }
-        });
-
-        // Double-click to open (desktop only, icons view only for issue pane)
-        item.addEventListener('dblclick', (e) => {
-            e.stopPropagation();
-            if (isMobile() || isTouchDevice) return;
+            // If we just finished dragging, don't open
+            if (wasDragged) return;
 
             const itemNumber = isNaN(parseInt(item.dataset.number)) ? item.dataset.number : parseInt(item.dataset.number);
+
+            // Single click always opens (in all views, including icons view)
+            // Mobile, touch, or desktop - single click opens
+            item.classList.add('selected');
 
             if (isMainDesktop) {
-                openItem(itemNumber);
+                setTimeout(() => {
+                    openItem(itemNumber);
+                }, 150);
             } else {
-                // Only open floating panels in icons view
-                if (currentViewMode !== 'icons') return;
-
-                // Check if this item has files
                 const key = `${currentIssueNumber}-${itemNumber}`;
                 if (itemFiles[key]) {
-                    // Open ALL file panes at once
-                    openAllFilePanes(itemNumber);
+                    setTimeout(() => {
+                        openAllFilePanes(itemNumber);
+                    }, 150);
                 }
             }
         });
-
-        // Drag functionality-disabled on mobile
-        let isDragging = false;
-        let dragStarted = false;
-        let startX, startY, startLeft, startTop;
-        const DRAG_THRESHOLD = 5; // pixels to move before starting drag
 
         item.addEventListener('mousedown', (e) => {
             // Disable drag on mobile
@@ -9673,6 +10136,12 @@ function reattachItemEventListeners(container) {
 
         document.addEventListener('mouseup', () => {
             if (isDragging) {
+                // Set wasDragged if actual dragging occurred (moved beyond threshold)
+                if (dragStarted) {
+                    wasDragged = true;
+                    // Clear the flag after a brief delay (after click event fires)
+                    setTimeout(() => { wasDragged = false; }, 50);
+                }
                 isDragging = false;
                 dragStarted = false;
                 item.classList.remove('dragging');
@@ -9843,6 +10312,8 @@ function reorganizeAsList(container, isMainDesktop) {
                 listItem.classList.add('file-item', contentType);
                 listItem.classList.add(`item-${itemData.number}`);
                 listItem.dataset.contentType = contentType;
+                // CRITICAL: Set data-icon-type for CSS icon selectors
+                listItem.dataset.iconType = contentType;
             }
             // Remove inline sizing to let CSS handle it
             icon.style.width = '';
@@ -9859,7 +10330,7 @@ function reorganizeAsList(container, isMainDesktop) {
             const titleText = itemData.title || 'Untitled';
             const subtitle = itemData.subtitle || itemData.description || '';
             label.innerHTML = `
-                <span class="folder-number">ISSUE ${itemData.number}</span>
+                <span class="folder-number">${getIssueLabel(itemData.number).toUpperCase()}</span>
                 <h2 class="folder-title">${titleText}</h2>
                 ${subtitle ? `<p class="folder-subtitle">${subtitle}</p>` : ''}
             `;
@@ -9978,7 +10449,13 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
     const isExpanded = itemRow.classList.contains('expanded');
 
     const theme = issueThemes[issueNumber];
-    const themeColor = theme ? theme.primaryColor : '#FF8C00';
+    const themeColor = theme ? theme.primaryColor : '#000000';
+
+    // Update breadcrumb to show selected item (even when collapsing, show the item that was interacted with)
+    if (typeof updatePaneTitleBreadcrumb === 'function' && itemData) {
+        const itemTitle = (itemData.title || itemData.name || '').replace(/<br>/g, ' ').trim();
+        updatePaneTitleBreadcrumb(issueNumber, itemNumber, itemTitle);
+    }
 
     if (isExpanded) {
         // Collapse
@@ -10023,7 +10500,7 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
 
             // Apply theme styling
             const theme = issueThemes[issueNumber];
-            const themeColor = theme ? theme.primaryColor : '#FF8C00';
+            const themeColor = theme ? theme.primaryColor : '#3d2b0f';
             const themeBg = theme ? (theme.bgColor || '#FFFFFF') : '#FFFFFF';
             const themeBorder = theme ? theme.borderColor || themeColor : '#000000';
 
@@ -10212,9 +10689,9 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
                 `;
                 fileRow.appendChild(arrow);
 
-                // File Name
+                // File Name (use listName if available, otherwise name)
                 const nameEl = document.createElement('div');
-                nameEl.textContent = file.name;
+                nameEl.textContent = file.listName || file.name;
                 nameEl.style.flex = '1';
                 fileRow.appendChild(nameEl);
 
@@ -10432,11 +10909,10 @@ function openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileList
         opacity: 0;
         overflow: hidden;
         background: ${themeBg};
-        border: 3px solid ${themeBorder};
+        border: none;
         border-radius: 0px;
-        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
-        margin-top: 8px;
-        margin-bottom: 8px;
+        box-shadow: none;
+        margin: 0;
         transition: max-height 0.4s ease, opacity 0.3s ease;
         position: relative;
         z-index: 10;
@@ -10691,6 +11167,8 @@ function reorganizeAsColumns(container, isMainDesktop) {
                 if (contentType) {
                     itemEl.classList.add('file-item', contentType, `item-${itemData.number}`);
                     itemEl.dataset.contentType = contentType;
+                    // CRITICAL: Set data-icon-type for CSS icon selectors
+                    itemEl.dataset.iconType = contentType;
                 }
 
                 // Create label
@@ -10805,13 +11283,13 @@ function reorganizeAsColumns(container, isMainDesktop) {
         color: rgba(0, 0, 0, 0.8);
         `;
 
-                // Just file name, no icon
+                // Just file name, no icon (use listName if available)
                 const fileName = document.createElement('span');
                 fileName.style.cssText = `
         flex: 1;
         font-weight: 500;
         `;
-                fileName.textContent = file.name;
+                fileName.textContent = file.listName || file.name;
 
                 fileRow.appendChild(fileName);
 
@@ -10928,7 +11406,7 @@ function reorganizeAsColumns(container, isMainDesktop) {
         gap: 2px;
         `;
             label.innerHTML = `
-            <span class="folder-number" style = "font-size: 0.65rem; opacity: 0.6;" > ISSUE ${itemData.number}</span >
+            <span class="folder-number" style = "font-size: 0.65rem; opacity: 0.6;" > ${getIssueLabel(itemData.number).toUpperCase()}</span >
                 <span class="folder-title" style="font-size: 0.85rem; font-weight: 600;">${itemData.title}</span>
         `;
 
@@ -11083,7 +11561,7 @@ function reorganizeAsColumns(container, isMainDesktop) {
         gap: 2px;
         `;
         label.innerHTML = `
-            <span class="folder-number" style = "font-size: 0.6rem; opacity: 0.7;" > ISSUE ${issueNum}</span >
+            <span class="folder-number" style = "font-size: 0.6rem; opacity: 0.7;" > ${getIssueLabel(issueNum).toUpperCase()}</span >
                 <span class="folder-title" style="font-size: 0.75rem; font-weight: ${isSelected ? '700' : '500'}; color: ${isSelected ? issueThemeColor : 'inherit'};">${issueData.title}</span>
         `;
 
@@ -11194,7 +11672,7 @@ function reorganizeAsColumns(container, isMainDesktop) {
 
         files.forEach((file, idx) => {
             const fileContainer = document.createElement('div');
-            fileContainer.className = 'file-content-preview';
+            fileContainer.className = `file-content-preview ${file.panelType || ''}`;
             fileContainer.style.cssText = `
                 margin-bottom: 32px;
                 padding-bottom: 32px;
@@ -11331,6 +11809,8 @@ function reorganizeAsColumns(container, isMainDesktop) {
         if (contentType) {
             itemEl.classList.add('file-item', contentType, `item-${itemData.number}`);
             itemEl.dataset.contentType = contentType;
+            // CRITICAL: Set data-icon-type for CSS icon selectors
+            itemEl.dataset.iconType = contentType;
         }
 
         itemEl.appendChild(icon);
@@ -11372,6 +11852,11 @@ function reorganizeAsColumns(container, isMainDesktop) {
 
             selectedItemNum = itemData.number;
             populateFilesColumn(itemData.number);
+
+            // Update breadcrumb to show selected item
+            if (typeof updatePaneTitleBreadcrumb === 'function') {
+                updatePaneTitleBreadcrumb(currentIssueNumber, itemData.number, itemData.title.replace(/<br>/g, ' '));
+            }
 
             // On mobile: single tap opens directly (if has files)
             if (isMobile() || isTouchDevice) {
@@ -11717,6 +12202,8 @@ function reorganizeAsGallery(container, isMainDesktop) {
             thumbContainer.classList.add('file-item', contentType);
             thumbContainer.classList.add(`item-${itemData.number}`);
             thumbContainer.dataset.contentType = contentType;
+            // CRITICAL: Set data-icon-type for CSS icon selectors
+            thumbContainer.dataset.iconType = contentType;
         }
 
         // Override icon sizing for gallery thumbnails
@@ -11737,6 +12224,12 @@ function reorganizeAsGallery(container, isMainDesktop) {
                 t.classList.remove('selected');
             });
             thumbContainer.classList.add('selected');
+
+            // Update breadcrumb to show selected item
+            if (typeof updatePaneTitleBreadcrumb === 'function') {
+                const itemTitle = (itemData.title || itemData.name || '').replace(/<br>/g, ' ').trim();
+                updatePaneTitleBreadcrumb(currentIssueNumber, itemData.number, itemTitle);
+            }
 
             // Get files for this item
             const key = `${currentIssueNumber}-${itemData.number}`;
@@ -11780,6 +12273,12 @@ function reorganizeAsGallery(container, isMainDesktop) {
         const firstThumb = thumbnails.querySelector('.gallery-thumbnail-item');
         if (firstThumb) {
             firstThumb.classList.add('selected');
+        }
+
+        // Update breadcrumb to show first item
+        if (typeof updatePaneTitleBreadcrumb === 'function') {
+            const itemTitle = (firstItemData.title || firstItemData.name || '').replace(/<br>/g, ' ').trim();
+            updatePaneTitleBreadcrumb(currentIssueNumber, firstItemData.number, itemTitle);
         }
     }
 
@@ -11830,14 +12329,14 @@ function showFilesInGalleryPreview(preview, info, files, itemData, issueNumber) 
     const panelElements = [];
     files.forEach((file, index) => {
         const panelContainer = document.createElement('div');
-        panelContainer.className = 'gallery-panel-container';
+        panelContainer.className = `gallery-panel-container ${file.panelType || ''}`;
         panelContainer.dataset.index = index;
 
         // Create panel display for the file
         const panelDisplay = document.createElement('div');
         const isLetterprint = file.panelType && file.panelType.includes('letterprint');
         const isSmallPanel = file.size === 'small';
-        panelDisplay.className = 'gallery-panel-display' + (isLetterprint ? ' gallery-letterprint-panel' : '') + (isSmallPanel ? ' small-panel' : '');
+        panelDisplay.className = 'gallery-panel-display' + (isLetterprint ? ' gallery-letterprint-panel' : '') + (isSmallPanel ? ' small-panel' : '') + (file.panelType ? ` ${file.panelType}` : '');
 
         // Panel body
         const panelBody = document.createElement('div');
@@ -12513,7 +13012,7 @@ function navigateToItem(itemNumber) {
         <span class="pane-breadcrumb">
             <span class="pane-breadcrumb-item pane-breadcrumb-aspen" title="Return to Desktop">ASPEN</span>
             <span class="pane-breadcrumb-separator">›</span>
-            <span class="pane-breadcrumb-item pane-breadcrumb-issue" id="navBreadcrumbIssue" title="Return to Issue">ISSUE ${currentIssueNumber} — ${issueTitle}</span>
+            <span class="pane-breadcrumb-item pane-breadcrumb-issue" id="navBreadcrumbIssue" title="Return to Issue">${getIssueLabel(currentIssueNumber).toUpperCase()} [${issueTitle}]</span>
             <span class="pane-breadcrumb-separator">›</span>
             <span class="pane-breadcrumb-item active">${displayItemName}</span>
         </span>
@@ -13103,16 +13602,23 @@ function openAllFilePanes(itemNumber) {
     const viewportWidth = window.innerWidth;
     const viewportHeight = window.innerHeight;
 
+    // Check if this is a series panel item - arrange in a grid
+    const isSeriesPanel = files.some(f => f.panelType === 'series-panel');
+    if (isSeriesPanel) {
+        openSeriesPanels(files, itemNumber, viewportWidth, viewportHeight);
+        return;
+    }
+
     // If only one file, center it on screen
     if (files.length === 1) {
         const file = files[0];
-        // Use a default size for centering calculation
-        const defaultWidth = 240;
-        const defaultHeight = 200;
+        // Use actual panel size if available, otherwise use defaults
+        const panelWidth = file.panelSize?.width || 240;
+        const panelHeight = file.panelSize?.height || 200;
 
         const position = {
-            x: (viewportWidth - defaultWidth) / 2,
-            y: (viewportHeight - defaultHeight) / 2 - 20,
+            x: (viewportWidth - panelWidth) / 2,
+            y: Math.max(50, (viewportHeight - panelHeight) / 2),
             z: 10010
         };
         createFloatingPanelAtPosition(file, itemNumber, position);
@@ -13264,6 +13770,43 @@ function removePanelPagination() {
     if (pagination) pagination.remove();
 }
 
+// Open series panels in a simple flowing grid layout
+function openSeriesPanels(files, itemNumber, viewportWidth) {
+    const gridGap = 20;
+    const margin = 40;
+    const cols = 4; // 4 panels per row
+    const cellWidth = 300;
+    const cellHeight = 380;
+
+    // Calculate starting position - center horizontally
+    const totalGridWidth = cols * cellWidth + (cols - 1) * gridGap;
+    const startX = Math.max(margin, (viewportWidth - totalGridWidth) / 2);
+    const startY = 60;
+
+    // Open panels with staggered timing - simple sequential layout
+    files.forEach((file, index) => {
+        setTimeout(() => {
+            const row = Math.floor(index / cols);
+            const col = index % cols;
+
+            const position = {
+                x: startX + col * (cellWidth + gridGap),
+                y: startY + row * (cellHeight + gridGap),
+                z: 10010 + index * 5
+            };
+
+            createFloatingPanelAtPosition(file, itemNumber, position);
+        }, index * 80);
+    });
+
+    // On mobile, create pagination after all panels are created
+    if (isMobile() && files.length > 1) {
+        setTimeout(() => {
+            createPanelPagination(files.length);
+        }, files.length * 80 + 100);
+    }
+}
+
 function createFloatingPanelAtPosition(file, itemNumber, position) {
     const container = document.getElementById('floatingPanelsContainer');
     if (!container) {
@@ -13289,8 +13832,11 @@ function createFloatingPanelAtPosition(file, itemNumber, position) {
     const colors = getPanelColorsForIssue(currentIssueNumber);
 
     // Determine size based on file.panelSize or defaults
+    // Use _scaledPanelSize if set by openSeriesPanels for responsive grid
     let baseSize;
-    if (file.panelSize) {
+    if (file._scaledPanelSize) {
+        baseSize = file._scaledPanelSize;
+    } else if (file.panelSize) {
         baseSize = file.panelSize;
     } else if (position.z === 10050) {
         // Main/large panel
@@ -14640,11 +15186,11 @@ function displayFilesInIconView(itemNumber, containerSelector) {
     // Update the pane title with breadcrumb navigation using current issue theme
     const paneTitle = document.getElementById('paneTitle');
     const theme = issueThemes[currentIssueNumber];
-    const primaryColor = theme ? theme.primaryColor : '#FF8C00';
+    const primaryColor = theme ? theme.primaryColor : '#000000';
 
     // Create breadcrumb with minimal style - entire thing is clickable to go back
     paneTitle.innerHTML = `<span style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease;" id="navBreadcrumb">
-        <span style="color: var(--theme-primary, ${primaryColor}); opacity: 0.7;">ISSUE ${currentIssueNumber}</span>
+        <span style="color: var(--theme-primary, ${primaryColor}); opacity: 0.7;">${getIssueLabel(currentIssueNumber).toUpperCase()}</span>
         <span style="color: var(--theme-primary, ${primaryColor}); opacity: 0.4;">›</span>
         <span style="color: var(--theme-primary, ${primaryColor});">${displayItemName}</span>
     </span>`;
@@ -16133,6 +16679,673 @@ screensaverEl.addEventListener('click', () => {
 // Start the timer when page loads
 resetScreensaverTimer();
 
+
+let paintCanvas = null;
+let paintCtx = null;
+let isPainting = false;
+let lastX = 0;
+let lastY = 0;
+let brushSize = 20;
+
+// Get the current issue's paint color (accent color)
+function getPaintColor() {
+    if (currentIssueNumber && issueThemes[currentIssueNumber]) {
+        return issueThemes[currentIssueNumber].accentColor;
+    }
+    // Default color for desktop (no issue open)
+    return '#FF6B00';
+}
+
+// Initialize paint mode
+function initPaintMode() {
+    // Create canvas overlay
+    paintCanvas = document.createElement('canvas');
+    paintCanvas.id = 'paintCanvas';
+    paintCanvas.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 99999;
+        opacity: 0.7;
+    `;
+    document.body.appendChild(paintCanvas);
+
+    // Set canvas size
+    resizePaintCanvas();
+    paintCtx = paintCanvas.getContext('2d');
+
+    // Listen for window resize
+    window.addEventListener('resize', resizePaintCanvas);
+}
+
+function resizePaintCanvas() {
+    if (paintCanvas) {
+        // Store existing drawing
+        const tempCanvas = document.createElement('canvas');
+        const tempCtx = tempCanvas.getContext('2d');
+        tempCanvas.width = paintCanvas.width;
+        tempCanvas.height = paintCanvas.height;
+        if (paintCanvas.width > 0 && paintCanvas.height > 0) {
+            tempCtx.drawImage(paintCanvas, 0, 0);
+        }
+
+        // Resize
+        paintCanvas.width = window.innerWidth;
+        paintCanvas.height = window.innerHeight;
+
+        // Restore drawing
+        if (tempCanvas.width > 0 && tempCanvas.height > 0) {
+            paintCtx = paintCanvas.getContext('2d');
+            paintCtx.drawImage(tempCanvas, 0, 0);
+        }
+    }
+}
+
+// Toggle paint mode
+function togglePaintMode() {
+    paintModeActive = !paintModeActive;
+
+    if (paintModeActive) {
+        enablePaintMode();
+    } else {
+        disablePaintMode();
+    }
+
+    return paintModeActive;
+}
+
+function enablePaintMode() {
+    if (!paintCanvas) {
+        initPaintMode();
+    }
+
+    paintCanvas.style.pointerEvents = 'auto';
+    document.body.classList.add('paint-mode-active');
+
+    // Add paint event listeners
+    paintCanvas.addEventListener('mousedown', startPainting);
+    paintCanvas.addEventListener('mousemove', paint);
+    paintCanvas.addEventListener('mouseup', stopPainting);
+    paintCanvas.addEventListener('mouseleave', stopPainting);
+
+    // Touch support
+    paintCanvas.addEventListener('touchstart', handleTouchStart);
+    paintCanvas.addEventListener('touchmove', handleTouchMove);
+    paintCanvas.addEventListener('touchend', stopPainting);
+
+    // Show paint indicator
+    showPaintIndicator();
+}
+
+function disablePaintMode() {
+    if (paintCanvas) {
+        paintCanvas.style.pointerEvents = 'none';
+
+        // Remove event listeners
+        paintCanvas.removeEventListener('mousedown', startPainting);
+        paintCanvas.removeEventListener('mousemove', paint);
+        paintCanvas.removeEventListener('mouseup', stopPainting);
+        paintCanvas.removeEventListener('mouseleave', stopPainting);
+        paintCanvas.removeEventListener('touchstart', handleTouchStart);
+        paintCanvas.removeEventListener('touchmove', handleTouchMove);
+        paintCanvas.removeEventListener('touchend', stopPainting);
+    }
+
+    document.body.classList.remove('paint-mode-active');
+    hidePaintIndicator();
+}
+
+function startPainting(e) {
+    isPainting = true;
+    [lastX, lastY] = [e.offsetX, e.offsetY];
+
+    // Draw a dot at click point
+    paintCtx.beginPath();
+    paintCtx.arc(lastX, lastY, brushSize / 2, 0, Math.PI * 2);
+    paintCtx.fillStyle = getPaintColor();
+    paintCtx.fill();
+}
+
+function paint(e) {
+    if (!isPainting) return;
+
+    const color = getPaintColor();
+
+    paintCtx.beginPath();
+    paintCtx.moveTo(lastX, lastY);
+    paintCtx.lineTo(e.offsetX, e.offsetY);
+    paintCtx.strokeStyle = color;
+    paintCtx.lineWidth = brushSize;
+    paintCtx.lineCap = 'round';
+    paintCtx.lineJoin = 'round';
+    paintCtx.stroke();
+
+    [lastX, lastY] = [e.offsetX, e.offsetY];
+}
+
+function stopPainting() {
+    isPainting = false;
+}
+
+// Touch handlers
+function handleTouchStart(e) {
+    e.preventDefault();
+    const touch = e.touches[0];
+    const rect = paintCanvas.getBoundingClientRect();
+    isPainting = true;
+    lastX = touch.clientX - rect.left;
+    lastY = touch.clientY - rect.top;
+
+    // Draw a dot at touch point
+    paintCtx.beginPath();
+    paintCtx.arc(lastX, lastY, brushSize / 2, 0, Math.PI * 2);
+    paintCtx.fillStyle = getPaintColor();
+    paintCtx.fill();
+}
+
+function handleTouchMove(e) {
+    if (!isPainting) return;
+    e.preventDefault();
+
+    const touch = e.touches[0];
+    const rect = paintCanvas.getBoundingClientRect();
+    const x = touch.clientX - rect.left;
+    const y = touch.clientY - rect.top;
+
+    const color = getPaintColor();
+
+    paintCtx.beginPath();
+    paintCtx.moveTo(lastX, lastY);
+    paintCtx.lineTo(x, y);
+    paintCtx.strokeStyle = color;
+    paintCtx.lineWidth = brushSize;
+    paintCtx.lineCap = 'round';
+    paintCtx.lineJoin = 'round';
+    paintCtx.stroke();
+
+    [lastX, lastY] = [x, y];
+}
+
+// Clear the canvas
+function clearPaintCanvas() {
+    if (paintCtx && paintCanvas) {
+        paintCtx.clearRect(0, 0, paintCanvas.width, paintCanvas.height);
+    }
+}
+
+// Paint mode indicator
+function showPaintIndicator() {
+    let indicator = document.getElementById('paintIndicator');
+    if (!indicator) {
+        indicator = document.createElement('div');
+        indicator.id = 'paintIndicator';
+        indicator.innerHTML = `
+            <div class="paint-indicator-content">
+                <span class="paint-brush-icon">🖌️</span>
+                <span class="paint-label">PAINT MODE</span>
+                <div class="paint-controls">
+                    <button class="paint-btn clear-btn" onclick="clearPaintCanvas()" title="Clear canvas">Clear</button>
+                    <button class="paint-btn exit-btn" onclick="togglePaintMode()" title="Exit paint mode">Exit</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(indicator);
+    }
+    indicator.style.display = 'flex';
+    updatePaintIndicatorColor();
+}
+
+function hidePaintIndicator() {
+    const indicator = document.getElementById('paintIndicator');
+    if (indicator) {
+        indicator.style.display = 'none';
+    }
+}
+
+function updatePaintIndicatorColor() {
+    const indicator = document.getElementById('paintIndicator');
+    if (indicator) {
+        const color = getPaintColor();
+        indicator.style.setProperty('--paint-color', color);
+    }
+}
+
+// Update paint color when issue changes
+function updatePaintColorForIssue() {
+    if (paintModeActive) {
+        updatePaintIndicatorColor();
+    }
+}
+
+// Keyboard shortcut: Press 'P' to toggle paint mode
+document.addEventListener('keydown', (e) => {
+    // Don't trigger if typing in an input
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+    if (e.key === 'p' || e.key === 'P') {
+        togglePaintMode();
+    }
+
+    // Press 'C' to clear canvas while in paint mode
+    if ((e.key === 'c' || e.key === 'C') && paintModeActive) {
+        clearPaintCanvas();
+    }
+
+    // Bracket keys to adjust brush size
+    if (e.key === '[' && paintModeActive) {
+        brushSize = Math.max(5, brushSize - 5);
+    }
+    if (e.key === ']' && paintModeActive) {
+        brushSize = Math.min(100, brushSize + 5);
+    }
+});
+
+// ============================================
+// COLORING BOOK PANEL PAINTING
+// Paint directly on coloring book panels with light blue
+// ============================================
+
+const coloringBookBrushColor = 'rgba(135, 206, 235, 0.4)'; // Light blue with 40% opacity
+const coloringBookBrushSize = 12;
+
+// Add paint canvas to a coloring book panel
+function addPaintCanvasToPanel(panel) {
+    // Try different content containers for different view modes
+    let content = panel.querySelector('.panel-content') ||
+                  panel.querySelector('.panel-body') ||
+                  panel.querySelector('.gallery-panel-display') ||
+                  panel.querySelector('.file-content-preview') ||
+                  panel.querySelector('.content-wrapper') ||
+                  panel; // fallback to panel itself
+
+    if (content.querySelector('.coloring-canvas')) return;
+
+    // Create canvas
+    const canvas = document.createElement('canvas');
+    canvas.className = 'coloring-canvas';
+
+    // Position canvas over the content with crosshair cursor
+    canvas.style.cssText = `
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: auto;
+        z-index: 10;
+        cursor: crosshair;
+    `;
+
+    // Ensure content is positioned for absolute canvas
+    content.style.position = 'relative';
+    content.appendChild(canvas);
+
+    // Set canvas size to match content
+    const resizeCanvas = () => {
+        const rect = content.getBoundingClientRect();
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+    };
+    resizeCanvas();
+
+    // Get context
+    const ctx = canvas.getContext('2d');
+    let isDrawing = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    // Mouse events
+    canvas.addEventListener('mousedown', (e) => {
+        isDrawing = true;
+        const rect = canvas.getBoundingClientRect();
+        lastX = e.clientX - rect.left;
+        lastY = e.clientY - rect.top;
+
+        // Draw dot at start
+        ctx.beginPath();
+        ctx.arc(lastX, lastY, coloringBookBrushSize / 2, 0, Math.PI * 2);
+        ctx.fillStyle = coloringBookBrushColor;
+        ctx.fill();
+    });
+
+    canvas.addEventListener('mousemove', (e) => {
+        if (!isDrawing) return;
+
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(x, y);
+        ctx.strokeStyle = coloringBookBrushColor;
+        ctx.lineWidth = coloringBookBrushSize;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+
+        lastX = x;
+        lastY = y;
+    });
+
+    canvas.addEventListener('mouseup', () => { isDrawing = false; });
+    canvas.addEventListener('mouseleave', () => { isDrawing = false; });
+
+    // Touch events
+    canvas.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        isDrawing = true;
+        const touch = e.touches[0];
+        const rect = canvas.getBoundingClientRect();
+        lastX = touch.clientX - rect.left;
+        lastY = touch.clientY - rect.top;
+
+        ctx.beginPath();
+        ctx.arc(lastX, lastY, coloringBookBrushSize / 2, 0, Math.PI * 2);
+        ctx.fillStyle = coloringBookBrushColor;
+        ctx.fill();
+    });
+
+    canvas.addEventListener('touchmove', (e) => {
+        if (!isDrawing) return;
+        e.preventDefault();
+
+        const touch = e.touches[0];
+        const rect = canvas.getBoundingClientRect();
+        const x = touch.clientX - rect.left;
+        const y = touch.clientY - rect.top;
+
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(x, y);
+        ctx.strokeStyle = coloringBookBrushColor;
+        ctx.lineWidth = coloringBookBrushSize;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+
+        lastX = x;
+        lastY = y;
+    });
+
+    canvas.addEventListener('touchend', () => { isDrawing = false; });
+
+    // Handle resize
+    const resizeObserver = new ResizeObserver(() => {
+        // Store drawing
+        const tempCanvas = document.createElement('canvas');
+        const tempCtx = tempCanvas.getContext('2d');
+        tempCanvas.width = canvas.width;
+        tempCanvas.height = canvas.height;
+        if (canvas.width > 0 && canvas.height > 0) {
+            tempCtx.drawImage(canvas, 0, 0);
+        }
+
+        // Resize
+        resizeCanvas();
+
+        // Restore drawing
+        if (tempCanvas.width > 0 && tempCanvas.height > 0) {
+            ctx.drawImage(tempCanvas, 0, 0);
+        }
+    });
+    resizeObserver.observe(content);
+}
+
+// Initialize coloring book painting for existing and new panels
+function initColoringBookPainting() {
+    // Add to existing coloring book panels (both floating panels and accordion panels)
+    document.querySelectorAll('.file-panel.coloring-book-panel, .accordion-panel.coloring-book-panel, .coloring-book-panel').forEach(panel => {
+        addPaintCanvasToPanel(panel);
+    });
+
+    // Watch for new panels being added
+    const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+            mutation.addedNodes.forEach((node) => {
+                if (node.nodeType === 1) { // Element node
+                    if (node.classList && node.classList.contains('coloring-book-panel')) {
+                        addPaintCanvasToPanel(node);
+                    }
+                    // Also check children for any type of coloring book panel
+                    node.querySelectorAll && node.querySelectorAll('.coloring-book-panel').forEach(panel => {
+                        addPaintCanvasToPanel(panel);
+                    });
+                }
+            });
+        });
+    });
+
+    observer.observe(document.body, { childList: true, subtree: true });
+}
+
+// Initialize when DOM is ready
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initColoringBookPainting);
+} else {
+    initColoringBookPainting();
+}
+
+const structuralPlayDialogue = [
+    { speaker: 'A', line: '"Do you know who I am?"' },
+    { speaker: 'B', line: '"Do you know who I am?"' },
+    { speaker: 'A', line: '"I know who you are."' },
+    { speaker: 'B', line: '"I know who you are."' },
+    { speaker: 'A', line: '"You know who I am."' },
+    { speaker: 'B', line: '"You know who I am."' },
+    { speaker: 'A', line: '"I am not who you think I am."' },
+    { speaker: 'B', line: '"I am not who you think I am."' },
+    { speaker: 'A', line: '"Who are you?"' },
+    { speaker: 'B', line: '"Who are you?"' },
+    { speaker: 'A', line: '"I am who I am."' },
+    { speaker: 'B', line: '"I am who I am."' },
+    { speaker: '', line: '(Five seconds of silence)' },
+    { speaker: '', line: '— END —' }
+];
+
+let currentDialogueIndex = 0;
+let performerAPlaced = false;
+let performerBPlaced = false;
+
+// Initialize the game when panel is opened
+function initStructuralPlay(panelElement) {
+    const grid = panelElement.querySelector('.game-grid');
+    const performerA = panelElement.querySelector('#performerA');
+    const performerB = panelElement.querySelector('#performerB');
+    const cells = panelElement.querySelectorAll('.grid-cell');
+
+    if (!grid || !performerA || !performerB) return;
+
+    // Reset state
+    currentDialogueIndex = 0;
+    performerAPlaced = false;
+    performerBPlaced = false;
+
+    // Make performers draggable
+    setupDragAndDrop(performerA, cells, 'A');
+    setupDragAndDrop(performerB, cells, 'B');
+
+    // Update dialogue display
+    updateDialogue(panelElement);
+}
+
+function setupDragAndDrop(performer, cells, performerType) {
+    performer.addEventListener('dragstart', (e) => {
+        e.dataTransfer.setData('text/plain', performerType);
+        performer.style.opacity = '0.5';
+    });
+
+    performer.addEventListener('dragend', (e) => {
+        performer.style.opacity = '1';
+    });
+
+    cells.forEach(cell => {
+        cell.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            cell.style.background = 'rgba(0, 0, 0, 0.15)';
+        });
+
+        cell.addEventListener('dragleave', (e) => {
+            cell.style.background = '';
+        });
+
+        cell.addEventListener('drop', (e) => {
+            e.preventDefault();
+            cell.style.background = '';
+
+            const type = e.dataTransfer.getData('text/plain');
+            const performer = type === 'A' ?
+                document.getElementById('performerA') :
+                document.getElementById('performerB');
+
+            if (!performer) return;
+
+            // Check if cell is already occupied
+            if (cell.querySelector('.performer')) {
+                return;
+            }
+
+            // Move performer to cell
+            cell.appendChild(performer);
+            performer.classList.add('placed');
+            cell.classList.add('occupied');
+
+            if (type === 'A') {
+                performerAPlaced = true;
+            } else {
+                performerBPlaced = true;
+            }
+        });
+    });
+
+    // Also allow click to place
+    performer.addEventListener('click', (e) => {
+        if (performer.classList.contains('placed')) {
+            // If already placed, allow re-selecting
+            const cell = performer.parentElement;
+            if (cell.classList.contains('grid-cell')) {
+                cell.classList.remove('occupied');
+            }
+            // Move back to performers area
+            const performersArea = document.querySelector('.game-performers');
+            if (performersArea) {
+                performersArea.appendChild(performer);
+                performer.classList.remove('placed');
+                if (performerType === 'A') {
+                    performerAPlaced = false;
+                } else {
+                    performerBPlaced = false;
+                }
+            }
+        }
+    });
+}
+
+function advanceDialogue() {
+    currentDialogueIndex++;
+    if (currentDialogueIndex >= structuralPlayDialogue.length) {
+        currentDialogueIndex = 0;
+    }
+
+    // Find the game panel
+    const gamePanel = document.querySelector('.game-panel-content');
+    if (gamePanel) {
+        updateDialogue(gamePanel.closest('.file-panel') || gamePanel.closest('.accordion-panel') || gamePanel);
+    }
+}
+
+function updateDialogue(panelElement) {
+    const dialogueEl = panelElement.querySelector('.game-dialogue');
+    if (!dialogueEl) return;
+
+    const current = structuralPlayDialogue[currentDialogueIndex];
+
+    let html = '';
+    if (current.speaker) {
+        html += `<p class="dialogue-speaker">PERFORMER ${current.speaker}</p>`;
+    }
+    html += `<p class="dialogue-line">${current.line}</p>`;
+
+    dialogueEl.innerHTML = html;
+
+    // Animate the dialogue change
+    dialogueEl.style.opacity = '0';
+    setTimeout(() => {
+        dialogueEl.style.transition = 'opacity 0.5s ease';
+        dialogueEl.style.opacity = '1';
+    }, 50);
+}
+
+function resetStructuralPlay() {
+    // Find performers and move them back
+    const performerA = document.getElementById('performerA');
+    const performerB = document.getElementById('performerB');
+    const performersArea = document.querySelector('.game-performers');
+    const cells = document.querySelectorAll('.grid-cell');
+
+    // Clear all cells
+    cells.forEach(cell => {
+        cell.classList.remove('occupied');
+    });
+
+    // Move performers back
+    if (performerA && performersArea) {
+        performersArea.appendChild(performerA);
+        performerA.classList.remove('placed');
+    }
+    if (performerB && performersArea) {
+        performersArea.appendChild(performerB);
+        performerB.classList.remove('placed');
+    }
+
+    // Reset dialogue
+    currentDialogueIndex = 0;
+    const gamePanel = document.querySelector('.game-panel-content');
+    if (gamePanel) {
+        updateDialogue(gamePanel.closest('.file-panel') || gamePanel.closest('.accordion-panel') || gamePanel);
+    }
+
+    performerAPlaced = false;
+    performerBPlaced = false;
+}
+
+// Watch for game panels being added to the DOM
+function initStructuralPlayObserver() {
+    const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+            mutation.addedNodes.forEach((node) => {
+                if (node.nodeType === 1) {
+                    // Check if it's a game panel
+                    if (node.classList && node.classList.contains('game-panel')) {
+                        initStructuralPlay(node);
+                    }
+                    // Check children
+                    const gamePanel = node.querySelector && node.querySelector('.game-panel');
+                    if (gamePanel) {
+                        initStructuralPlay(gamePanel);
+                    }
+                    // Also check for game-panel-content directly
+                    const gameContent = node.querySelector && node.querySelector('.game-panel-content');
+                    if (gameContent) {
+                        initStructuralPlay(gameContent.closest('.file-panel') || gameContent.closest('.accordion-panel') || gameContent.parentElement);
+                    }
+                }
+            });
+        });
+    });
+
+    observer.observe(document.body, { childList: true, subtree: true });
+}
+
+// Initialize when DOM is ready
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initStructuralPlayObserver);
+} else {
+    initStructuralPlayObserver();
+}
 
 // ============================================
 // LOGO GLITCH ON MOUSE MOVEMENT

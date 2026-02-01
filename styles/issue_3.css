@@ -281,22 +281,37 @@ body.issue-3-active .pane-folders-container.mode-columns .folder-item[data-icon-
 }
 
 body.issue-3-active .pane-folders-container.mode-list .folder-item:hover,
+body.issue-3-active .pane-folders-container.mode-list .folder-item.hovered {
+    background: transparent !important;
+}
+
+body.issue-3-active .pane-folders-container.mode-list .folder-item.selected {
+    background: transparent !important;
+}
+
 body.issue-3-active .pane-folders-container.mode-columns .folder-item:hover {
     background: rgba(255, 255, 0, 0.25) !important;
 }
 
-body.issue-3-active .pane-folders-container.mode-list .folder-item.selected,
 body.issue-3-active .pane-folders-container.mode-columns .folder-item.selected {
     background: rgba(255, 237, 0, 0.4) !important;
 }
 
-/* Apply selected background to file-list-tree and tree-file-items when parent is selected */
+/* List mode - icon glow on hover */
+body.issue-3-active .pane-folders-container.mode-list .folder-item:hover .folder-icon,
+body.issue-3-active .pane-folders-container.mode-list .folder-item.hovered .folder-icon {
+    filter: drop-shadow(0 0 8px #FFED00) drop-shadow(0 0 16px rgba(255, 237, 0, 0.5)) !important;
+}
+
+/* File list tree - no backgrounds, only icon glow on hover */
 body.issue-3-active .pane-folders-container.mode-list .folder-item.selected + .file-list-tree {
     background: transparent !important;
 }
 
-body.issue-3-active .pane-folders-container.mode-list .folder-item.selected + .file-list-tree .tree-file-item {
-background: rgba(255, 237, 0, 0.4) !important;}
+body.issue-3-active .pane-folders-container.mode-list .file-list-tree .tree-file-item,
+body.issue-3-active .pane-folders-container.mode-list .file-list-tree .tree-file-item:hover {
+    background: transparent !important;
+}
 
 /* === LIST MODE ACCORDION PANELS - Use theme primary color (yellow) for text === */
 body.issue-3-active .accordion-panel,
@@ -816,4 +831,21 @@ body.issue-3-active .folder-item[data-number="6"] .folder-icon {
     background-color: transparent !important;
     background-size: cover !important;
     background-position: center !important;
+}
+
+/* Issue 3: Pop Art - Bouncy CMYK offset entrance + continuous bounce */
+body.issue-3-active .pane-folders-container .folder-item:nth-child(5n+1) {
+    animation: viewTransitionIssue3 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards, popBounceA 3s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.4s infinite;
+}
+body.issue-3-active .pane-folders-container .folder-item:nth-child(5n+2) {
+    animation: viewTransitionIssue3 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards, popBounceB 2.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.4s infinite;
+}
+body.issue-3-active .pane-folders-container .folder-item:nth-child(5n+3) {
+    animation: viewTransitionIssue3 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards, popBounceC 3.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.4s infinite;
+}
+body.issue-3-active .pane-folders-container .folder-item:nth-child(5n+4) {
+    animation: viewTransitionIssue3 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards, popBounceD 2.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.4s infinite;
+}
+body.issue-3-active .pane-folders-container .folder-item:nth-child(5n) {
+    animation: viewTransitionIssue3 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards, popBounceE 3.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.4s infinite;
 }

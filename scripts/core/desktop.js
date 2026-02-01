@@ -465,14 +465,14 @@ function initDesktop() {
             // On mobile, show only "Issue X" - on desktop show full label
             if (isMobile()) {
                 folderLabel.innerHTML = `
-                    <span class="folder-number" style="font-size: ${0.9 * baseFontSize}rem;">Issue ${item.number}</span>
+                    <span class="folder-number" style="font-size: ${0.9 * baseFontSize}rem;">${getIssueLabel(item.number)}</span>
                 `;
             } else {
                 // Wrap each part between <br> tags in a span to prevent unwanted line breaks
                 const titleParts = item.title.split('<br>').map(part => `<span>${part}</span>`).join('<br>');
 
                 folderLabel.innerHTML = `
-                    <span class="folder-number" style="font-size: ${0.8 * baseFontSize}rem;">ISSUE ${item.number}</span>
+                    <span class="folder-number" style="font-size: ${0.8 * baseFontSize}rem;">${getIssueLabel(item.number).toUpperCase()}</span>
                     <span class="folder-title" style="font-size: ${1.0 * baseFontSize}rem;">${titleParts}</span>
                     ${item.subtitle ? `<span class="folder-subtitle" style="font-size: ${0.8 * baseFontSize}rem;">${item.subtitle}</span>` : ''}
                 `;

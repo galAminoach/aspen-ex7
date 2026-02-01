@@ -179,9 +179,26 @@ body.issue-2-active .folder-item:nth-child(4n+4) { animation-delay: 7.5s; }
 /* === LIST & COLUMNS MODE === */
 /* Folder-item styles are now unified in view_modes.css */
 /* Issue-specific theming for hover/selected states only */
+
+/* List mode - no row background, only icon glow */
 body.issue-2-active .pane-folders-container.mode-list .folder-item:hover,
+body.issue-2-active .pane-folders-container.mode-list .folder-item.hovered,
+body.issue-2-active .pane-folders-container.mode-list .folder-item.selected {
+    background: transparent !important;
+}
+
+body.issue-2-active .pane-folders-container.mode-list .folder-item:hover .folder-icon,
+body.issue-2-active .pane-folders-container.mode-list .folder-item.hovered .folder-icon {
+    filter: drop-shadow(0 0 8px rgba(107, 107, 107, 0.6)) drop-shadow(0 0 16px rgba(107, 107, 107, 0.3)) !important;
+}
+
+/* Columns mode keeps row background */
 body.issue-2-active .pane-folders-container.mode-columns .folder-item:hover {
     background: rgba(0, 0, 0, 0.04) !important;
+}
+
+body.issue-2-active .pane-folders-container.mode-columns .folder-item.selected {
+    background: rgba(107, 107, 107, 0.25) !important;
 }
 
 /* Selected folder-icon styling for Issue 2 - warm gray accent */
@@ -191,11 +208,6 @@ body.issue-2-active .folder-item.selected .folder-icon {
                 0 1px 3px rgba(231, 231, 231, 0.04),
                 0 0 0 3px #B8B8B0,
                 inset 0 1px 0 rgba(255, 255, 255, 0.8) !important; */
-}
-
-body.issue-2-active .pane-folders-container.mode-list .folder-item.selected,
-body.issue-2-active .pane-folders-container.mode-columns .folder-item.selected {
-    background: rgba(107, 107, 107, 0.25) !important;
 }
 
 /* Apply selected background to file-list-tree and tree-file-items when parent is selected */

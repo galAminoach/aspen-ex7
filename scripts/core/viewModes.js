@@ -271,6 +271,10 @@ function switchViewMode(mode) {
         if (window.startAmbientBehaviors && !isMainDesktop) {
             startAmbientBehaviors(currentIssueNumber || 'general');
         }
+        // Restore breadcrumb to issue level (no item selected) when switching to icons
+        if (!isMainDesktop && savedOpenItemNumber === null && typeof restorePaneTitleToIssue === 'function') {
+            restorePaneTitleToIssue(currentIssueNumber);
+        }
     } else if (mode === 'list') {
         // Disable ambient behaviors for list (strict layout)
         if (window.stopAmbientBehaviors) {
@@ -378,7 +382,8 @@ function getItemContentType(issueNum, itemNum, itemData) {
     const files = itemFiles[itemKey];
     let contentType = null;
 
-    if (files && files.length > 0) {
+    // Skip coloring-book-panel items - they should use the item's imageUrl instead of an icon
+    if (files && files.length > 0 && !(files[0].panelType && files[0].panelType.includes('coloring-book'))) {
         const firstFile = files[0];
         if (firstFile.panelType) {
             if (firstFile.panelType.includes('audio')) contentType = 'audio';
@@ -668,77 +673,42 @@ function reattachItemEventListeners(container) {
             }
         });
 
-        // Click handler-mobile: single tap opens, desktop: click selects
+        // Drag functionality-disabled on mobile
+        let isDragging = false;
+        let dragStarted = false;
+        let wasDragged = false; // Flag to prevent click after drag
+        let startX, startY, startLeft, startTop;
+        const DRAG_THRESHOLD = 5; // pixels to move before starting drag
+
+        // Click handler - single click opens everywhere (if not dragging)
         item.addEventListener('click', (e) => {
             e.stopPropagation();
 
             // If in drag mode, don't open
             if (isGlobalDragMode) return;
 
-            const itemNumber = isNaN(parseInt(item.dataset.number)) ? item.dataset.number : parseInt(item.dataset.number);
-
-            // Single click opens in non-icons views (list, columns, gallery) or on mobile
-            const singleClickOpens = isMobile() || isTouchDevice || currentViewMode !== 'icons';
-
-            if (singleClickOpens) {
-                // Single click/tap opens directly
-                if (isMainDesktop) {
-                    item.classList.add('selected');
-                    setTimeout(() => {
-                        openItem(itemNumber);
-                    }, 150);
-                } else {
-                    const key = `${currentIssueNumber}-${itemNumber}`;
-                    item.classList.add('selected');
-                    if (itemFiles[key]) {
-                        setTimeout(() => {
-                            openAllFilePanes(itemNumber);
-                        }, 150);
-                    }
-                }
-            } else {
-                // Icons view on desktop: single click selects only
-                if (isMainDesktop) {
-                    if (window.selectFolder) {
-                        selectFolder(itemNumber);
-                    } else {
-                        // Fallback if selectFolder not found (though it should be)
-                        document.querySelectorAll('.folder-item').forEach(i => i.classList.remove('selected'));
-                        item.classList.add('selected');
-                    }
-                } else {
-                    selectPaneFolder(itemNumber);
-                }
-            }
-        });
-
-        // Double-click to open (desktop only, icons view only for issue pane)
-        item.addEventListener('dblclick', (e) => {
-            e.stopPropagation();
-            if (isMobile() || isTouchDevice) return;
+            // If we just finished dragging, don't open
+            if (wasDragged) return;
 
             const itemNumber = isNaN(parseInt(item.dataset.number)) ? item.dataset.number : parseInt(item.dataset.number);
+
+            // Single click always opens (in all views, including icons view)
+            // Mobile, touch, or desktop - single click opens
+            item.classList.add('selected');
 
             if (isMainDesktop) {
-                openItem(itemNumber);
+                setTimeout(() => {
+                    openItem(itemNumber);
+                }, 150);
             } else {
-                // Only open floating panels in icons view
-                if (currentViewMode !== 'icons') return;
-
-                // Check if this item has files
                 const key = `${currentIssueNumber}-${itemNumber}`;
                 if (itemFiles[key]) {
-                    // Open ALL file panes at once
-                    openAllFilePanes(itemNumber);
+                    setTimeout(() => {
+                        openAllFilePanes(itemNumber);
+                    }, 150);
                 }
             }
         });
-
-        // Drag functionality-disabled on mobile
-        let isDragging = false;
-        let dragStarted = false;
-        let startX, startY, startLeft, startTop;
-        const DRAG_THRESHOLD = 5; // pixels to move before starting drag
 
         item.addEventListener('mousedown', (e) => {
             // Disable drag on mobile
@@ -791,6 +761,12 @@ function reattachItemEventListeners(container) {
 
         document.addEventListener('mouseup', () => {
             if (isDragging) {
+                // Set wasDragged if actual dragging occurred (moved beyond threshold)
+                if (dragStarted) {
+                    wasDragged = true;
+                    // Clear the flag after a brief delay (after click event fires)
+                    setTimeout(() => { wasDragged = false; }, 50);
+                }
                 isDragging = false;
                 dragStarted = false;
                 item.classList.remove('dragging');
@@ -961,6 +937,8 @@ function reorganizeAsList(container, isMainDesktop) {
                 listItem.classList.add('file-item', contentType);
                 listItem.classList.add(`item-${itemData.number}`);
                 listItem.dataset.contentType = contentType;
+                // CRITICAL: Set data-icon-type for CSS icon selectors
+                listItem.dataset.iconType = contentType;
             }
             // Remove inline sizing to let CSS handle it
             icon.style.width = '';
@@ -977,7 +955,7 @@ function reorganizeAsList(container, isMainDesktop) {
             const titleText = itemData.title || 'Untitled';
             const subtitle = itemData.subtitle || itemData.description || '';
             label.innerHTML = `
-                <span class="folder-number">ISSUE ${itemData.number}</span>
+                <span class="folder-number">${getIssueLabel(itemData.number).toUpperCase()}</span>
                 <h2 class="folder-title">${titleText}</h2>
                 ${subtitle ? `<p class="folder-subtitle">${subtitle}</p>` : ''}
             `;
@@ -1096,7 +1074,13 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
     const isExpanded = itemRow.classList.contains('expanded');
 
     const theme = issueThemes[issueNumber];
-    const themeColor = theme ? theme.primaryColor : '#FF8C00';
+    const themeColor = theme ? theme.primaryColor : '#000000';
+
+    // Update breadcrumb to show selected item (even when collapsing, show the item that was interacted with)
+    if (typeof updatePaneTitleBreadcrumb === 'function' && itemData) {
+        const itemTitle = (itemData.title || itemData.name || '').replace(/<br>/g, ' ').trim();
+        updatePaneTitleBreadcrumb(issueNumber, itemNumber, itemTitle);
+    }
 
     if (isExpanded) {
         // Collapse
@@ -1141,7 +1125,7 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
 
             // Apply theme styling
             const theme = issueThemes[issueNumber];
-            const themeColor = theme ? theme.primaryColor : '#FF8C00';
+            const themeColor = theme ? theme.primaryColor : '#3d2b0f';
             const themeBg = theme ? (theme.bgColor || '#FFFFFF') : '#FFFFFF';
             const themeBorder = theme ? theme.borderColor || themeColor : '#000000';
 
@@ -1330,9 +1314,9 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
                 `;
                 fileRow.appendChild(arrow);
 
-                // File Name
+                // File Name (use listName if available, otherwise name)
                 const nameEl = document.createElement('div');
-                nameEl.textContent = file.name;
+                nameEl.textContent = file.listName || file.name;
                 nameEl.style.flex = '1';
                 fileRow.appendChild(nameEl);
 
@@ -1550,11 +1534,10 @@ function openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileList
         opacity: 0;
         overflow: hidden;
         background: ${themeBg};
-        border: 3px solid ${themeBorder};
+        border: none;
         border-radius: 0px;
-        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
-        margin-top: 8px;
-        margin-bottom: 8px;
+        box-shadow: none;
+        margin: 0;
         transition: max-height 0.4s ease, opacity 0.3s ease;
         position: relative;
         z-index: 10;
@@ -1809,6 +1792,8 @@ function reorganizeAsColumns(container, isMainDesktop) {
                 if (contentType) {
                     itemEl.classList.add('file-item', contentType, `item-${itemData.number}`);
                     itemEl.dataset.contentType = contentType;
+                    // CRITICAL: Set data-icon-type for CSS icon selectors
+                    itemEl.dataset.iconType = contentType;
                 }
 
                 // Create label
@@ -1923,13 +1908,13 @@ function reorganizeAsColumns(container, isMainDesktop) {
         color: rgba(0, 0, 0, 0.8);
         `;
 
-                // Just file name, no icon
+                // Just file name, no icon (use listName if available)
                 const fileName = document.createElement('span');
                 fileName.style.cssText = `
         flex: 1;
         font-weight: 500;
         `;
-                fileName.textContent = file.name;
+                fileName.textContent = file.listName || file.name;
 
                 fileRow.appendChild(fileName);
 
@@ -2046,7 +2031,7 @@ function reorganizeAsColumns(container, isMainDesktop) {
         gap: 2px;
         `;
             label.innerHTML = `
-            <span class="folder-number" style = "font-size: 0.65rem; opacity: 0.6;" > ISSUE ${itemData.number}</span >
+            <span class="folder-number" style = "font-size: 0.65rem; opacity: 0.6;" > ${getIssueLabel(itemData.number).toUpperCase()}</span >
                 <span class="folder-title" style="font-size: 0.85rem; font-weight: 600;">${itemData.title}</span>
         `;
 
@@ -2201,7 +2186,7 @@ function reorganizeAsColumns(container, isMainDesktop) {
         gap: 2px;
         `;
         label.innerHTML = `
-            <span class="folder-number" style = "font-size: 0.6rem; opacity: 0.7;" > ISSUE ${issueNum}</span >
+            <span class="folder-number" style = "font-size: 0.6rem; opacity: 0.7;" > ${getIssueLabel(issueNum).toUpperCase()}</span >
                 <span class="folder-title" style="font-size: 0.75rem; font-weight: ${isSelected ? '700' : '500'}; color: ${isSelected ? issueThemeColor : 'inherit'};">${issueData.title}</span>
         `;
 
@@ -2312,7 +2297,7 @@ function reorganizeAsColumns(container, isMainDesktop) {
 
         files.forEach((file, idx) => {
             const fileContainer = document.createElement('div');
-            fileContainer.className = 'file-content-preview';
+            fileContainer.className = `file-content-preview ${file.panelType || ''}`;
             fileContainer.style.cssText = `
                 margin-bottom: 32px;
                 padding-bottom: 32px;
@@ -2449,6 +2434,8 @@ function reorganizeAsColumns(container, isMainDesktop) {
         if (contentType) {
             itemEl.classList.add('file-item', contentType, `item-${itemData.number}`);
             itemEl.dataset.contentType = contentType;
+            // CRITICAL: Set data-icon-type for CSS icon selectors
+            itemEl.dataset.iconType = contentType;
         }
 
         itemEl.appendChild(icon);
@@ -2490,6 +2477,11 @@ function reorganizeAsColumns(container, isMainDesktop) {
 
             selectedItemNum = itemData.number;
             populateFilesColumn(itemData.number);
+
+            // Update breadcrumb to show selected item
+            if (typeof updatePaneTitleBreadcrumb === 'function') {
+                updatePaneTitleBreadcrumb(currentIssueNumber, itemData.number, itemData.title.replace(/<br>/g, ' '));
+            }
 
             // On mobile: single tap opens directly (if has files)
             if (isMobile() || isTouchDevice) {
@@ -2835,6 +2827,8 @@ function reorganizeAsGallery(container, isMainDesktop) {
             thumbContainer.classList.add('file-item', contentType);
             thumbContainer.classList.add(`item-${itemData.number}`);
             thumbContainer.dataset.contentType = contentType;
+            // CRITICAL: Set data-icon-type for CSS icon selectors
+            thumbContainer.dataset.iconType = contentType;
         }
 
         // Override icon sizing for gallery thumbnails
@@ -2855,6 +2849,12 @@ function reorganizeAsGallery(container, isMainDesktop) {
                 t.classList.remove('selected');
             });
             thumbContainer.classList.add('selected');
+
+            // Update breadcrumb to show selected item
+            if (typeof updatePaneTitleBreadcrumb === 'function') {
+                const itemTitle = (itemData.title || itemData.name || '').replace(/<br>/g, ' ').trim();
+                updatePaneTitleBreadcrumb(currentIssueNumber, itemData.number, itemTitle);
+            }
 
             // Get files for this item
             const key = `${currentIssueNumber}-${itemData.number}`;
@@ -2898,6 +2898,12 @@ function reorganizeAsGallery(container, isMainDesktop) {
         const firstThumb = thumbnails.querySelector('.gallery-thumbnail-item');
         if (firstThumb) {
             firstThumb.classList.add('selected');
+        }
+
+        // Update breadcrumb to show first item
+        if (typeof updatePaneTitleBreadcrumb === 'function') {
+            const itemTitle = (firstItemData.title || firstItemData.name || '').replace(/<br>/g, ' ').trim();
+            updatePaneTitleBreadcrumb(currentIssueNumber, firstItemData.number, itemTitle);
         }
     }
 
@@ -2948,14 +2954,14 @@ function showFilesInGalleryPreview(preview, info, files, itemData, issueNumber) 
     const panelElements = [];
     files.forEach((file, index) => {
         const panelContainer = document.createElement('div');
-        panelContainer.className = 'gallery-panel-container';
+        panelContainer.className = `gallery-panel-container ${file.panelType || ''}`;
         panelContainer.dataset.index = index;
 
         // Create panel display for the file
         const panelDisplay = document.createElement('div');
         const isLetterprint = file.panelType && file.panelType.includes('letterprint');
         const isSmallPanel = file.size === 'small';
-        panelDisplay.className = 'gallery-panel-display' + (isLetterprint ? ' gallery-letterprint-panel' : '') + (isSmallPanel ? ' small-panel' : '');
+        panelDisplay.className = 'gallery-panel-display' + (isLetterprint ? ' gallery-letterprint-panel' : '') + (isSmallPanel ? ' small-panel' : '') + (file.panelType ? ` ${file.panelType}` : '');
 
         // Panel body
         const panelBody = document.createElement('div');

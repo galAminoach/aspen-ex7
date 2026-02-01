@@ -234,9 +234,26 @@ body.issue-7-active .folder-item:nth-child(3n+3) { animation-delay: 3s; }
 /* === LIST & COLUMNS MODE === */
 /* Folder-item styles are now unified in view_modes.css */
 /* Issue-specific theming for hover/selected states only */
+
+/* List mode - no row background, only icon glow */
 body.issue-7-active .pane-folders-container.mode-list .folder-item:hover,
+body.issue-7-active .pane-folders-container.mode-list .folder-item.hovered,
+body.issue-7-active .pane-folders-container.mode-list .folder-item.selected {
+    background: transparent !important;
+}
+
+body.issue-7-active .pane-folders-container.mode-list .folder-item:hover .folder-icon,
+body.issue-7-active .pane-folders-container.mode-list .folder-item.hovered .folder-icon {
+    filter: drop-shadow(0 0 8px #0072CE) drop-shadow(0 0 16px rgba(0, 114, 206, 0.5)) !important;
+}
+
+/* Columns mode keeps row background */
 body.issue-7-active .pane-folders-container.mode-columns .folder-item:hover {
     background: rgba(26, 26, 26, 0.08) !important;
+}
+
+body.issue-7-active .pane-folders-container.mode-columns .folder-item.selected {
+    background: rgba(0, 114, 206, 0.2) !important;
 }
 
 /* Selected folder-icon styling for Issue 7 - blue accent */
@@ -246,18 +263,13 @@ body.issue-7-active .folder-item.selected .folder-icon {
                 0 0 0 3px #0072CE !important;
 }
 
-body.issue-7-active .pane-folders-container.mode-list .folder-item.selected,
-body.issue-7-active .pane-folders-container.mode-columns .folder-item.selected {
-    background: rgba(0, 114, 206, 0.2) !important;
-}
-
 /* Apply selected background to file-list-tree and tree-file-items when parent is selected */
 body.issue-7-active .pane-folders-container.mode-list .folder-item.selected + .file-list-tree {
     background: transparent !important;
 }
 
 body.issue-7-active .pane-folders-container.mode-list .folder-item.selected + .file-list-tree .tree-file-item {
-    background: rgba(0, 114, 206, 0.2) !important;
+    background: transparent !important;
 }
 
 /* Accordion panel styling for Issue 7 - transparent background and uses theme text color */
@@ -545,10 +557,15 @@ body.issue-7-active .file-panel.coloring-book-panel .panel-text strong,
     color: #1a1a1a !important;
 }
 
-/* === RESIZE HANDLES - Hidden for clean look === */
+/* === RESIZE HANDLES - Show them like other panels === */
 body.issue-7-active .file-panel.coloring-book-panel .resize-handle,
 .issue-7-view .file-panel.coloring-book-panel .resize-handle {
-    display: none !important;
+    display: block !important;
+}
+
+body.issue-7-active .file-panel.coloring-book-panel .resize-handle.corner,
+.issue-7-view .file-panel.coloring-book-panel .resize-handle.corner {
+    display: flex !important;
 }
 
 /* ========================================
@@ -562,7 +579,7 @@ body.issue-7-active .folder-item[data-number="4"] .folder-icon,
     /* Override the dog-ear clip-path from issue 7 */
     clip-path: none !important;
     border-radius: 0 !important;
-    border: 2px solid #1a1a1a !important;
+    border: 2px solid #E6332A !important;
     box-shadow: none !important;
     background-color: #FFFFFF !important;
     background-size: 85% !important;
@@ -583,7 +600,7 @@ body.issue-7-active .folder-item[data-number="4"] .folder-icon::before,
     content: '' !important;
     position: absolute !important;
     inset: 6px !important;
-    border: 1px solid #d0d0d0 !important;
+    border: 1px solid rgba(230, 51, 42, 0.3) !important;
     background: transparent !important;
     pointer-events: none !important;
     box-shadow: none !important;
@@ -602,6 +619,15 @@ body.issue-7-active .folder-item[data-number="4"]:hover .folder-icon,
 body.issue-7-active .folder-item[data-number="4"]:hover,
 .issue-7-view .folder-item[data-number="4"]:hover {
     animation: none !important;
+}
+
+/* Make coloring book icon bigger in icon view mode */
+body.issue-7-active .pane-folders-container.mode-icons .folder-item[data-number="4"] .folder-icon,
+.issue-7-view .pane-folders-container.mode-icons .folder-item[data-number="4"] .folder-icon {
+    width: 130px !important;
+    height: 150px !important;
+    min-width: 130px !important;
+    min-height: 150px !important;
 }
 
 /* Gallery thumbnail version */

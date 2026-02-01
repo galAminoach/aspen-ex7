@@ -317,9 +317,26 @@ body.issue-8-active .folder-item:nth-child(6n+6) { animation-delay: 6.5s; }
 /* === LIST & COLUMNS MODE === */
 /* Folder-item styles are now unified in view_modes.css */
 /* Issue-specific theming for hover/selected states only */
+
+/* List mode - no row background, only icon glow */
 body.issue-8-active .pane-folders-container.mode-list .folder-item:hover,
+body.issue-8-active .pane-folders-container.mode-list .folder-item.hovered,
+body.issue-8-active .pane-folders-container.mode-list .folder-item.selected {
+    background: transparent !important;
+}
+
+body.issue-8-active .pane-folders-container.mode-list .folder-item:hover .folder-icon,
+body.issue-8-active .pane-folders-container.mode-list .folder-item.hovered .folder-icon {
+    filter: drop-shadow(0 0 8px #D93025) drop-shadow(0 0 16px rgba(217, 48, 37, 0.5)) !important;
+}
+
+/* Columns mode keeps row background */
 body.issue-8-active .pane-folders-container.mode-columns .folder-item:hover {
     background: rgba(0, 0, 0, 0.08) !important;
+}
+
+body.issue-8-active .pane-folders-container.mode-columns .folder-item.selected {
+    background: rgba(217, 48, 37, 0.2) !important;
 }
 
 /* Selected folder-icon styling for Issue 8 - red accent */
@@ -329,18 +346,13 @@ body.issue-8-active .folder-item.selected .folder-icon {
                 0 0 0 3px #D93025 !important;
 }
 
-body.issue-8-active .pane-folders-container.mode-list .folder-item.selected,
-body.issue-8-active .pane-folders-container.mode-columns .folder-item.selected {
-    background: rgba(217, 48, 37, 0.2) !important;
-}
-
 /* Apply selected background to file-list-tree and tree-file-items when parent is selected */
 body.issue-8-active .pane-folders-container.mode-list .folder-item.selected + .file-list-tree {
     background: transparent !important;
 }
 
 body.issue-8-active .pane-folders-container.mode-list .folder-item.selected + .file-list-tree .tree-file-item {
-    background: rgba(217, 48, 37, 0.2) !important;
+    background: transparent !important;
 }
 
 /* Accordion panel styling for Issue 8 - transparent background and uses theme text color */

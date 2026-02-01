@@ -211,9 +211,26 @@ body.issue-5-active .folder-item {
 /* === LIST & COLUMNS MODE === */
 /* Folder-item styles are now unified in view_modes.css */
 /* Issue-specific theming for hover/selected states only */
+
+/* List mode - no row background, only icon glow */
 body.issue-5-active .pane-folders-container.mode-list .folder-item:hover,
+body.issue-5-active .pane-folders-container.mode-list .folder-item.hovered,
+body.issue-5-active .pane-folders-container.mode-list .folder-item.selected {
+    background: transparent !important;
+}
+
+body.issue-5-active .pane-folders-container.mode-list .folder-item:hover .folder-icon,
+body.issue-5-active .pane-folders-container.mode-list .folder-item.hovered .folder-icon {
+    filter: drop-shadow(0 0 8px rgba(168, 168, 168, 0.6)) drop-shadow(0 0 16px rgba(168, 168, 168, 0.3)) !important;
+}
+
+/* Columns mode keeps row background */
 body.issue-5-active .pane-folders-container.mode-columns .folder-item:hover {
     background: rgba(0, 0, 0, 0.05) !important;
+}
+
+body.issue-5-active .pane-folders-container.mode-columns .folder-item.selected {
+    background: rgba(168, 168, 168, 0.2) !important;
 }
 
 /* Selected folder-icon styling for Issue 5 - minimal gray accent */
@@ -224,18 +241,13 @@ body.issue-5-active .folder-item.selected .folder-icon {
     /* outline-offset: 2px; */
 }
 
-body.issue-5-active .pane-folders-container.mode-list .folder-item.selected,
-body.issue-5-active .pane-folders-container.mode-columns .folder-item.selected {
-    background: rgba(168, 168, 168, 0.2) !important;
-}
-
 /* Apply selected background to file-list-tree and tree-file-items when parent is selected */
 body.issue-5-active .pane-folders-container.mode-list .folder-item.selected + .file-list-tree {
-    background: rgba(168, 168, 168, 0.2) !important;
+    background: transparent !important;
 }
 
 body.issue-5-active .pane-folders-container.mode-list .folder-item.selected + .file-list-tree .tree-file-item {
-    background: rgba(168, 168, 168, 0.2) !important;
+    background: transparent !important;
 }
 
 /* === VIEW BUTTONS - Blueprint / Technical Drawing === */

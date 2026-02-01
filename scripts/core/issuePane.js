@@ -52,7 +52,7 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
         <span class="pane-breadcrumb">
             <span class="pane-breadcrumb-item pane-breadcrumb-aspen" title="Return to Desktop">ASPEN</span>
             <span class="pane-breadcrumb-separator">›</span>
-            <span class="pane-breadcrumb-item pane-breadcrumb-issue active">ISSUE ${issueNumber} — ${issue.title.toUpperCase()}</span>
+            <span class="pane-breadcrumb-item pane-breadcrumb-issue active">${getIssueLabel(issueNumber).toUpperCase()} [${issue.title.toUpperCase()}]</span>
         </span>
     `;
 
@@ -128,7 +128,7 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             2: { type: 'perimeter', minDistanceFactor: 1.0, sizeMode: 'uniform-medium', sizeScale: 1.0 },  // White Box - gallery, uniform
             3: { type: 'explosion', minDistanceFactor: 0.3, sizeMode: 'extreme-varied', sizeScale: 1.2 },  // Pop Art - wild size differences
             4: { type: 'diagonal', minDistanceFactor: 0.8, sizeMode: 'varied', sizeScale: 1.1 },  // McLuhan - moderate variety
-            5: { type: 'corners', minDistanceFactor: 1.8, sizeMode: 'uniform-large', sizeScale: 1.0 },  // Minimalism - big bold icons
+            5: { type: 'strict-grid', minDistanceFactor: 2.0, sizeMode: 'minimal', sizeScale: 0.5 },  // Minimalism - tiny uniform grid
             6: { type: 'arc', minDistanceFactor: 0.6, sizeMode: 'varied', sizeScale: 1.1 },  // Performance - theatrical variety
             7: { type: 'rows', minDistanceFactor: 0.9, sizeMode: 'uniform-medium', sizeScale: 1.0 },  // British - orderly uniform
             8: { type: 'scattered', minDistanceFactor: 0.4, sizeMode: 'varied', sizeScale: 1.0 },  // Conceptual - document variety
@@ -152,6 +152,9 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             const mode = rules.sizeMode || 'varied';
 
             switch (mode) {
+                case 'minimal':
+                    // Very small, museum-label sized icons for minimalism
+                    return 55 * scale * scaleFactor;
                 case 'uniform-small':
                     return 100 * scale * scaleFactor;
                 case 'uniform-medium':
@@ -210,7 +213,30 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             // Create shuffled indices so items are randomly assigned to composition slots
             const shuffledIndices = shuffleArray([...Array(numItems).keys()]);
 
-            if (rules.type === 'grid') {
+            if (rules.type === 'strict-grid') {
+                // Strict ordered grid - items in numerical order, small and precise
+                // Perfect for minimalism - mathematical, systematic, no randomness
+                const cols = Math.ceil(Math.sqrt(numItems));
+                const rows = Math.ceil(numItems / cols);
+
+                // Calculate cell size with extra spacing for minimalist white space
+                const cellW = usableWidth / (cols + 1);  // Extra column of whitespace
+                const cellH = usableHeight / (rows + 0.5);  // Extra row of whitespace
+
+                // Offset to center the grid with margins
+                const offsetX = cellW * 0.5;
+                const offsetY = cellH * 0.25;
+
+                for (let i = 0; i < numItems; i++) {
+                    const col = i % cols;
+                    const row = Math.floor(i / cols);
+                    // Items in strict numerical order (no shuffle)
+                    positions[i] = {
+                        x: paddingLeft + offsetX + (col + 0.5) * cellW,
+                        y: paddingTop + offsetY + (row + 0.5) * cellH
+                    };
+                }
+            } else if (rules.type === 'grid') {
                 // Fixed neat grid (like iPhone) - shuffle which item goes in which cell
                 const cols = Math.ceil(Math.sqrt(numItems * 1.2));
                 const rows = Math.ceil(numItems / cols);
@@ -570,6 +596,7 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             folderItem.style.cssText = `
                 left: ${left}px;
                 top: ${top}px;
+                --folder-index: ${i};
             `;
             folderItem.dataset.originalLeft = left;
             folderItem.dataset.originalTop = top;
@@ -587,7 +614,8 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                 itemContentType = item.iconType;
             }
             // Detect content type from files
-            else if (files && files.length > 0) {
+            // Skip coloring-book-panel items - they should use the item's imageUrl instead of an icon
+            else if (files && files.length > 0 && !(files[0].panelType && files[0].panelType.includes('coloring-book'))) {
                 const firstFile = files[0];
                 if (firstFile.panelType) {
                     if (firstFile.panelType.includes('audio')) itemContentType = 'audio';
@@ -829,51 +857,33 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                 }
             });
 
-            // Add click handler - on mobile, single tap opens directly
+            // Add drag functionality (only in icons mode, disabled on mobile)
+            let isDragging = false;
+            let dragStarted = false;
+            let wasDragged = false; // Flag to prevent click after drag
+            let startX, startY, startLeft, startTop;
+            const DRAG_THRESHOLD = 5; // pixels to move before starting drag
+
+            // Add click handler - single click opens (if not dragging)
             folderItem.addEventListener('click', (e) => {
                 e.stopPropagation();
                 // Skip interaction for items with no content
                 if (folderItem.classList.contains('no-content')) return;
 
+                // If we just finished dragging, don't open
+                if (wasDragged) return;
+
                 const itemNumber = item.number;
                 const key = `${currentIssueNumber}-${itemNumber}`;
 
-                if (isMobile() || isTouchDevice) {
-                    // On mobile: single tap opens directly (if has files)
-                    folderItem.classList.add('selected');
-                    if (itemFiles[key]) {
-                        setTimeout(() => {
-                            openAllFilePanes(itemNumber);
-                        }, 150);
-                    }
-                } else {
-                    // On desktop: single click selects
-                    selectPaneFolder(item.number);
-                }
-            });
-
-            // Add double-click to open all file panes (desktop only, icons view only)
-            folderItem.addEventListener('dblclick', (e) => {
-                e.stopPropagation();
-                // Skip interaction for items with no content
-                if (folderItem.classList.contains('no-content')) return;
-                if (isMobile() || isTouchDevice) return;
-                if (currentViewMode !== 'icons') return; // Only open floating panels in icons view
-
-                const itemNumber = item.number;
-                // Check if this item has files
-                const key = `${currentIssueNumber}-${itemNumber}`;
+                // Single click always opens (mobile or desktop)
+                folderItem.classList.add('selected');
                 if (itemFiles[key]) {
-                    // Open ALL file panes at once
-                    openAllFilePanes(itemNumber);
+                    setTimeout(() => {
+                        openAllFilePanes(itemNumber);
+                    }, 150);
                 }
             });
-
-            // Add drag functionality (only in icons mode, disabled on mobile)
-            let isDragging = false;
-            let dragStarted = false;
-            let startX, startY, startLeft, startTop;
-            const DRAG_THRESHOLD = 5; // pixels to move before starting drag
 
             folderItem.addEventListener('mousedown', (e) => {
                 // Disable drag on mobile
@@ -921,6 +931,12 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
 
             document.addEventListener('mouseup', () => {
                 if (isDragging) {
+                    // Set wasDragged if actual dragging occurred (moved beyond threshold)
+                    if (dragStarted) {
+                        wasDragged = true;
+                        // Clear the flag after a brief delay (after click event fires)
+                        setTimeout(() => { wasDragged = false; }, 50);
+                    }
                     isDragging = false;
                     dragStarted = false;
                     folderItem.classList.remove('dragging');

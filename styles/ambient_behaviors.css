@@ -78,15 +78,51 @@ body.issue-3-active .folder-item {
         box-shadow 0.2s ease;
 }
 
-/* Pop burst effect */
-body.issue-3-active .folder-item.pop-burst {
-    animation: popBurst 0.15s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+/* Continuous pop/bounce animation - different patterns for energy */
+body.issue-3-active .folder-item:nth-child(5n+1) {
+    animation: popBounceA 3s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+}
+body.issue-3-active .folder-item:nth-child(5n+2) {
+    animation: popBounceB 2.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+}
+body.issue-3-active .folder-item:nth-child(5n+3) {
+    animation: popBounceC 3.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+}
+body.issue-3-active .folder-item:nth-child(5n+4) {
+    animation: popBounceD 2.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+}
+body.issue-3-active .folder-item:nth-child(5n) {
+    animation: popBounceE 3.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
 }
 
-@keyframes popBurst {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.08); }
-    100% { transform: scale(1); }
+@keyframes popBounceA {
+    0%, 100% { transform: scale(1) translate(0, 0); }
+    15% { transform: scale(1.08) translate(0, -8px); }
+    30% { transform: scale(0.98) translate(0, 0); }
+}
+
+@keyframes popBounceB {
+    0%, 100% { transform: scale(1) translate(0, 0); }
+    20% { transform: scale(1.1) translate(5px, -6px); }
+    40% { transform: scale(0.97) translate(0, 0); }
+}
+
+@keyframes popBounceC {
+    0%, 100% { transform: scale(1) translate(0, 0); }
+    10% { transform: scale(1.06) translate(-4px, -7px); }
+    25% { transform: scale(0.98) translate(0, 0); }
+}
+
+@keyframes popBounceD {
+    0%, 100% { transform: scale(1) translate(0, 0); }
+    18% { transform: scale(1.12) translate(3px, -10px); }
+    35% { transform: scale(0.96) translate(0, 0); }
+}
+
+@keyframes popBounceE {
+    0%, 100% { transform: scale(1) translate(0, 0); }
+    12% { transform: scale(1.07) translate(-6px, -5px); }
+    28% { transform: scale(0.99) translate(0, 0); }
 }
 
 /* Saturation pulse support */
@@ -269,25 +305,51 @@ body.issue-9-active .folder-item {
         border-radius 0.8s ease;
 }
 
-/* Continuous sine swimming */
-body.issue-9-active .folder-item {
-    animation: sineSwim 4s ease-in-out infinite;
-    animation-delay: calc(var(--folder-index, 0) * 0.3s);
+/* Continuous sine swimming - different patterns for different folders */
+/* Using linear timing for smooth continuous gliding */
+body.issue-9-active .folder-item:nth-child(4n+1) {
+    animation: sineSwimA 12s linear infinite;
+}
+body.issue-9-active .folder-item:nth-child(4n+2) {
+    animation: sineSwimB 14s linear infinite;
+}
+body.issue-9-active .folder-item:nth-child(4n+3) {
+    animation: sineSwimC 11s linear infinite;
+}
+body.issue-9-active .folder-item:nth-child(4n) {
+    animation: sineSwimD 15s linear infinite;
 }
 
-@keyframes sineSwim {
-    0%, 100% {
-        transform: translate(0, 0);
-    }
-    25% {
-        transform: translate(4px, -3px);
-    }
-    50% {
-        transform: translate(0, 3px);
-    }
-    75% {
-        transform: translate(-4px, -3px);
-    }
+@keyframes sineSwimA {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(6px, -4px); }
+    50% { transform: translate(0, 5px); }
+    75% { transform: translate(-6px, -4px); }
+    100% { transform: translate(0, 0); }
+}
+
+@keyframes sineSwimB {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-5px, -5px); }
+    50% { transform: translate(4px, 3px); }
+    75% { transform: translate(-3px, 6px); }
+    100% { transform: translate(0, 0); }
+}
+
+@keyframes sineSwimC {
+    0% { transform: translate(0, 0); }
+    33% { transform: translate(5px, 4px); }
+    66% { transform: translate(-6px, -3px); }
+    100% { transform: translate(0, 0); }
+}
+
+@keyframes sineSwimD {
+    0% { transform: translate(0, 0); }
+    20% { transform: translate(-4px, 5px); }
+    40% { transform: translate(3px, -4px); }
+    60% { transform: translate(5px, 3px); }
+    80% { transform: translate(-5px, -5px); }
+    100% { transform: translate(0, 0); }
 }
 
 /* Hue rotation flow */

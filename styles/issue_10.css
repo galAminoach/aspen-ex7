@@ -283,9 +283,26 @@ body.issue-10-active .folder-item:nth-child(4n+4) { animation-delay: 6s; }
 /* === LIST & COLUMNS MODE === */
 /* Folder-item styles are now unified in view_modes.css */
 /* Issue-specific theming for hover/selected states only */
+
+/* List mode - no row background, only icon glow */
 body.issue-10-active .pane-folders-container.mode-list .folder-item:hover,
+body.issue-10-active .pane-folders-container.mode-list .folder-item.hovered,
+body.issue-10-active .pane-folders-container.mode-list .folder-item.selected {
+    background: transparent !important;
+}
+
+body.issue-10-active .pane-folders-container.mode-list .folder-item:hover .folder-icon,
+body.issue-10-active .pane-folders-container.mode-list .folder-item.hovered .folder-icon {
+    filter: drop-shadow(0 0 8px rgba(74, 85, 104, 0.6)) drop-shadow(0 0 16px rgba(74, 85, 104, 0.3)) !important;
+}
+
+/* Columns mode keeps row background */
 body.issue-10-active .pane-folders-container.mode-columns .folder-item:hover {
     background: rgba(26, 26, 26, 0.08) !important;
+}
+
+body.issue-10-active .pane-folders-container.mode-columns .folder-item.selected {
+    background: rgba(74, 85, 104, 0.2) !important;
 }
 
 /* Selected folder-icon styling for Issue 10 - subtle shadow only */
@@ -294,18 +311,13 @@ body.issue-10-active .folder-item.selected .folder-icon {
                 0 1px 3px rgba(26, 26, 26, 0.1) !important;
 }
 
-body.issue-10-active .pane-folders-container.mode-list .folder-item.selected,
-body.issue-10-active .pane-folders-container.mode-columns .folder-item.selected {
-    background: rgba(74, 85, 104, 0.2) !important;
-}
-
 /* Apply selected background to file-list-tree and tree-file-items when parent is selected */
 body.issue-10-active .pane-folders-container.mode-list .folder-item.selected + .file-list-tree {
     background: transparent !important;
 }
 
 body.issue-10-active .pane-folders-container.mode-list .folder-item.selected + .file-list-tree .tree-file-item {
-    background: rgba(74, 85, 104, 0.2) !important;
+    background: transparent !important;
 }
 
 /* Accordion panel styling for Issue 10 - transparent background and uses theme text color */

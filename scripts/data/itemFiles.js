@@ -391,7 +391,7 @@ const itemFiles = {
             name: 'The Benedict House',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 1500, height: 900 },
+            panelSize: { width: 680, height: 900 },
             content: `<div class="panel-text">
                 <h2>The Benedict House</h2>
                 <p class="byline">by Peggy Clifford</p>
@@ -3924,6 +3924,477 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
     ],
     '5-16': [
         {
+            id: 'Poem, March 1966',
+            name: 'Poem, March 1966',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 520, height: 850 },
+            content: `<div class="panel-text">
+                <h2>Poem, March 1966</h2>
+                <p class="byline" style="margin-bottom: 2em;">Conceptual poetry by Dan Graham.</p>
+                <p>Schema for a set of poems whose component pages are specifically published as individual poems in various magazines. Each poem-page is to be set in its final form by the editor of the publication where it is to appear, the exact data in each particular instance to correspond to the fact(s) of its published appearance.</p>
+                <p>1 Using any arbitrary schematic (such as the example published here) produces a large, finite permutation of specific, discrete poems.</p>
+                <p>2 If a given variant-poem is attempted to be set up by the editor following the logic step-by-step (linearly), it would be found impossible to compose a completed version of the poem as each of the component lines of exact data requiring completion (in terms of specific numbers and percentages) would be contingently determined by every other number and percentage which itself in turn would be determined by the other numbers or percentages, ad infinitum.</p>
+                <p>3 It would be possible to 'compose' the entire set of permutationally possible poems and to select the applicable variant(s) with the aid of a computer which could 'see' the ensemble instantly.</p>
+
+                <h3 style="margin-top: 2.5em; margin-bottom: 0.8em; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; text-align: center; font-size: 0.9em;">SCHEMA:</h3>
+                <div class="schema-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.4em 2em; font-size: 0.95em; line-height: 1.5; max-width: fit-content; margin: 0 auto;">
+                    <span style="text-align: right;">(number of)</span><span>adjectives</span>
+                    <span style="text-align: right;">(number of)</span><span>adverbs</span>
+                    <span style="text-align: right;">(percentage of)</span><span>area not occupied by type</span>
+                    <span style="text-align: right;">(percentage of)</span><span>area occupied by type</span>
+                    <span style="text-align: right;">(number of)</span><span>columns</span>
+                    <span style="text-align: right;">(number of)</span><span>conjunctions</span>
+                    <span style="text-align: right;">(depth of)</span><span>depression of type into surface of page</span>
+                    <span style="text-align: right;">(number of)</span><span>gerunds</span>
+                    <span style="text-align: right;">(number of)</span><span>infinitives</span>
+                    <span style="text-align: right;">(number of)</span><span>letters of alphabet</span>
+                    <span style="text-align: right;">(number of)</span><span>lines</span>
+                    <span style="text-align: right;">(number of)</span><span>mathematical symbols</span>
+                    <span style="text-align: right;">(name of)</span><span>paper stock</span>
+                    <span style="text-align: right;">(name of)</span><span>typeface</span>
+                    <span style="text-align: right;">(number of)</span><span>nouns</span>
+                    <span style="text-align: right;">(number of)</span><span>numbers</span>
+                    <span style="text-align: right;">(perimeter of)</span><span>page</span>
+                    <span style="text-align: right;">(weight of)</span><span>page</span>
+                    <span style="text-align: right;">(number of)</span><span>participles</span>
+                    <span style="text-align: right;">(number of)</span><span>prepositions</span>
+                    <span style="text-align: right;">(number of)</span><span>pronouns</span>
+                    <span style="text-align: right;">(number of)</span><span>punctuation marks</span>
+                    <span style="text-align: right;">(number of)</span><span>sentences</span>
+                    <span style="text-align: right;">(number of)</span><span>verbs</span>
+                    <span style="text-align: right;">(number of)</span><span>words</span>
+                    <span style="text-align: right;">(number of)</span><span>words capitalized</span>
+                    <span style="text-align: right;">(number of)</span><span>words italicized</span>
+                    <span style="text-align: right;">(number of)</span><span>words not capitalized</span>
+                    <span style="text-align: right;">(number of)</span><span>words not italicized</span>
+                </div>
+
+                <h3 style="margin-top: 2.5em; margin-bottom: 0.8em; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; text-align: center; font-size: 0.9em;">POEM:</h3>
+                <div class="poem-values" style="font-size: 0.95em; line-height: 1.6; text-align: center;">
+                    <p style="margin: 0.3em 0;">35 adjectives</p>
+                    <p style="margin: 0.3em 0;">7 adverbs</p>
+                    <p style="margin: 0.3em 0;">35.52% area not occupied by type</p>
+                    <p style="margin: 0.3em 0;">64.48% area occupied by type</p>
+                    <p style="margin: 0.3em 0;">1 column</p>
+                    <p style="margin: 0.3em 0;">5 conjunctions</p>
+                    <p style="margin: 0.3em 0;">.0025 cm. depression of type into surface of page</p>
+                    <p style="margin: 0.3em 0;">0 gerunds</p>
+                    <p style="margin: 0.3em 0;">4 infinitives</p>
+                    <p style="margin: 0.3em 0;">1512 letters of alphabet</p>
+                    <p style="margin: 0.3em 0;">46 lines</p>
+                    <p style="margin: 0.3em 0;">0 mathematical symbols</p>
+                    <p style="margin: 0.3em 0;">Warren's Olde Style paper stock</p>
+                    <p style="margin: 0.3em 0;">Universal Medium Extended typeface</p>
+                    <p style="margin: 0.3em 0;">63 nouns</p>
+                    <p style="margin: 0.3em 0;">35 numbers</p>
+                    <p style="margin: 0.3em 0;">99 cm. perimeter of page</p>
+                    <p style="margin: 0.3em 0;">9.9 grams weight of page</p>
+                    <p style="margin: 0.3em 0;">2 participles</p>
+                    <p style="margin: 0.3em 0;">44 prepositions</p>
+                    <p style="margin: 0.3em 0;">4 pronouns</p>
+                    <p style="margin: 0.3em 0;">45 punctuation marks</p>
+                    <p style="margin: 0.3em 0;">0 sentences</p>
+                    <p style="margin: 0.3em 0;">1 verb</p>
+                    <p style="margin: 0.3em 0;">299 words</p>
+                    <p style="margin: 0.3em 0;">35 words capitalized</p>
+                    <p style="margin: 0.3em 0;">0 words italicized</p>
+                    <p style="margin: 0.3em 0;">264 words not capitalized</p>
+                    <p style="margin: 0.3em 0;">299 words not italicized</p>
+                </div>
+            </div>`,
+            size: 'large'
+        }
+    ],
+    '5-17': [
+        // Page 6: Diagram - Set A (235x273)
+        {
+            id: 'serial-project-seta',
+            name: 'Serial Project #1',
+            listName: 'Set A Diagram',
+            type: 'image',
+            extension: 'gif',
+            url: 'images/issue5+6/item17/serialProj1.gif',
+            panelType: 'series-panel',
+            panelSize: { width: 258, height: 330 },
+            content: ``
+        },
+        // Page 1: Text Block 1 (with title)
+        {
+            id: 'serial-project-text1',
+            name: 'Serial Project #1',
+            listName: 'Text 1',
+            type: 'text',
+            extension: 'txt',
+            panelType: 'series-panel',
+            panelSize: { width: 450, height: 500 },
+            content: `<div class="panel-text series-text" style="font-size:0.85em;line-height:1.6;padding:15px;">
+                <h2 style="font-size:1.1em;letter-spacing:0.2em;margin-bottom:0.3em;text-align:center;">SERIAL PROJECT #1, 1966</h2>
+                <p class="centered" style="font-size:0.9em;letter-spacing:0.15em;margin:0 0 1.5em 0;">SOL LEWITT</p>
+                <p>The premise governing this series is: to place one form within another and include all major variations in two and three dimensions. This is to be done in the most succinct manner, using the fewest measurements. It would be a finite series using the square and cube as its syntax. A more complex form would be too interesting in itself and obstruct the meaning of the whole. There is no need to invent new forms. The square and cube are efficient and symmetrical. In order to free a square within a larger square, the larger square is divided into nine equal parts. The center square would be equally distant from the outer square and exactly centered. A single measurement is used as the basis for the series. There is a large version and a small version. In the larger, the basic measure is 28" (A 28" tube can be made in one piece to fit through the smallest door—30"). The outer measure was formed by multiplying 28" by 3 and subtracting the width of the material (1-1/2"—the pieces were constructed of 1-1/2" square aluminum tubing) 28"x3 = 84 - (1-1/2 + 1-1/2) = 81". The two measurements for the large set are 28" and 81". All of the pieces in the series contain these measurements (The flat pieces are 1-1/2" high because that is the height of the metal. The two measurements used in the smaller set are 13-3/8"and 4-3/8".</p>
+            </div>`
+        },
+        // Page 2: Text Block 2
+        {
+            id: 'serial-project-text2',
+            name: 'Serial Project #1',
+            listName: 'Text 2',
+            type: 'text',
+            extension: 'txt',
+            panelType: 'series-panel',
+            panelSize: { width: 450, height: 500 },
+            content: `<div class="panel-text series-text" style="font-size:0.85em;line-height:1.6;padding:15px;">
+                <p>The premise, "A', could be stated: 'A work that uses the form of a square and the form of a cube in as many ways as possible within a given number of variations." </p>
+                <p style="margin-top:1em;">The premise would imply that only these forms would be used and that the work would be finished when all variations were completed. The artist would deviate from the premise at the risk of losing the logic of the whole.</p>
+            </div>`
+        },
+         // Page 5: Diagram - Set B (270x310)
+        {
+            id: 'serial-project-setb',
+            name: 'Serial Project #1',
+            listName: 'Set B Diagram',
+            type: 'image',
+            extension: 'gif',
+            url: 'images/issue5+6/item17/serialProj2.gif',
+            panelType: 'series-panel',
+            panelSize: { width: 261, height: 330 },
+            content: ``
+        },
+        // Page 3: Text Block 3
+        {
+            id: 'serial-project-text3',
+            name: 'Serial Project #1',
+            listName: 'Text 3',
+            type: 'text',
+            extension: 'txt',
+            panelType: 'series-panel',
+            panelSize: { width: 450, height: 500 },
+            content: `<div class="panel-text series-text" style="font-size:0.85em;line-height:1.6;padding:15px;">
+                <p>The set contains nine pieces. They are all of the variations within the scope of the first premise. The first variation is a square within a square. The other variations follow: a cube within a square, a square within a cube, an outer form raised to the height of the inner cube, the inner cube raised to the height of the outer, larger cube, a cube within a cube and all crossmatching of these forms. The first set contains nine pieces. These pieces are laid out on a grid. The grid equalizes the spacing and makes all of the pieces and spaces between of equal importance. The individual pieces are arranged in three rows of three forms each. In each row there are three different parts and three parts that are the same. The inner forms of one row of three are read in sequence as are the outer forms. The possible permutations of these rows are: 123, 456, 789, 147, 258, 369, 159, 357.</p>
+                <p style="margin-top:1.2em;">The measurements for the large set are:</p>
+                <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.8em 1em; margin: 1em 0; font-size: 0.9em;">
+                    <div>1. Inside 28" x 28"<br>&nbsp;&nbsp;&nbsp;Outside 81" x 81"</div>
+                    <div>2. Inside 28" x 28" x 28"<br>&nbsp;&nbsp;&nbsp;Outside 81" x 81"</div>
+                    <div>3. Inside 28" x 28" x 81"<br>&nbsp;&nbsp;&nbsp;Outside 81" x 81"</div>
+                    <div>4. Inside 28" x 28"<br>&nbsp;&nbsp;&nbsp;Outside 81" x 81" x 28"</div>
+                    <div>5. Inside 28" x 28" x 28"<br>&nbsp;&nbsp;&nbsp;Outside 81" x 81" x 28"</div>
+                    <div>6. Inside 28" x 28" x 81"<br>&nbsp;&nbsp;&nbsp;Outside 81" x 81" x 28"</div>
+                    <div>7. Inside 28" x 28"<br>&nbsp;&nbsp;&nbsp;Outside 81" x 81" x 81"</div>
+                    <div>8. Inside 28" x 28" x 28"<br>&nbsp;&nbsp;&nbsp;Outside 81" x 81" x 81"</div>
+                    <div>9. Inside 28" x 28" x 81"<br>&nbsp;&nbsp;&nbsp;Outside 81" x 81" x 81"</div>
+                </div>
+                <p>For the small set substitute 13-3/8" for 81" and 4-5/8" for 28".</p>
+            </div>`
+        },
+         // Page 6: Diagram - Set C (273x273)
+        {
+            id: 'serial-project-setc',
+            name: 'Serial Project #1',
+            listName: 'Set C Diagram',
+            type: 'image',
+            extension: 'gif',
+            url: 'images/issue5+6/item17/serialProj3.gif',
+            panelType: 'series-panel',
+            panelSize: { width: 300, height: 330 },
+            content: ``
+        },
+        // Page 4: Text Block 4
+        {
+            id: 'serial-project-text4',
+            name: 'Serial Project #1',
+            listName: 'Text 4',
+            type: 'text',
+            extension: 'txt',
+            panelType: 'series-panel',
+            panelSize: { width: 600, height: 600 },
+            content: `<div class="panel-text series-text" style="font-size:0.85em;line-height:1.6;padding:15px;">
+                <p>The sets of nine are placed in four groups. Each group comprises variations on open or closed forms.</p>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 1em; margin: 1.5em 0;">
+                    <div style="text-align: right; font-size: 0.9em;">
+                        <div>closed inside</div>
+                        <div>closed outside</div>
+                        <div style="margin-top: 1em;">open inside</div>
+                        <div>open outside</div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #000; width: 60px; height: 60px;">
+                        <div style="border: 1px solid #000; display: flex; align-items: center; justify-content: center;">D</div>
+                        <div style="border: 1px solid #000; display: flex; align-items: center; justify-content: center;">C</div>
+                        <div style="border: 1px solid #000; display: flex; align-items: center; justify-content: center;">A</div>
+                        <div style="border: 1px solid #000; display: flex; align-items: center; justify-content: center;">B</div>
+                    </div>
+                    <div style="text-align: left; font-size: 0.9em;">
+                        <div>open outside</div>
+                        <div>closed outside</div>
+                        <div style="margin-top: 1em;">closed inside</div>
+                        <div>open outside</div>
+                    </div>
+                </div>
+                <p>In cases in which the same plane is occupied by both the inside and outside forms, the inside plane takes precedence. This is done so that there is more information given the viewer. If it were the obverse more forms would be invisible, impeding the viewer's understanding of the whole set. When the larger form is closed and the top of the smaller form is not on the same plane as the larger— but lower— the smaller form is placed inside. If the viewer cannot see the interior form he may believe it is there or not but he knows which form he believes is there or not there. The evidence given him by the other pieces in the set, and by reference to other sets will inform him as to what should be there. The sets are grouped in the most symmetrical way possible. Each set mirrors the others, with the higher pieces concentrated in the center. The grouping of sets allows additional sets to become obvious such as: A9, B9, C9, D9, or A258B258.</p>
+            </div>`
+        },       
+        // Page 7: Diagram - Set D (61x61)
+        {
+            id: 'serial-project-setd',
+            name: 'Serial Project #1',
+            listName: 'Set D Diagram',
+            type: 'image',
+            extension: 'gif',
+            url: 'images/issue5+6/item17/serialProj5.gif',
+            panelType: 'series-panel',
+            panelSize: { width: 300, height: 330 },
+            content: ``
+        },
+        // Page 10: Diagram - Set E (271x326)
+        {
+            id: 'serial-project-sete',
+            name: 'Serial Project #1',
+            listName: 'Set E Diagram',
+            type: 'image',
+            extension: 'jpg',
+            url: 'images/issue5+6/item17/serialProj6.jpg',
+            panelType: 'series-panel',
+            panelSize: { width: 249, height: 330 },
+            content: ``
+        },
+        // Page 11: Installation Photo 1 (270x271)
+        {
+            id: 'serial-project-photo1',
+            name: 'Serial Project #1',
+            listName: 'Installation 1',
+            type: 'image',
+            extension: 'jpg',
+            url: 'images/issue5+6/item17/serialProj7.jpg',
+            panelType: 'series-panel',
+            panelSize: { width: 50, height: 330 },
+            content: ``
+        },
+        // Page 12: Installation Photo 2 (270x269)
+        {
+            id: 'serial-project-photo2',
+            name: 'Serial Project #1',
+            listName: 'Installation 2',
+            type: 'image',
+            extension: 'jpg',
+            url: 'images/issue5+6/item17/serialProj8.jpg',
+            panelType: 'series-panel',
+            panelSize: { width: 301, height: 330 },
+            content: ``
+        },
+        // Page 13: Installation Photo 3 (270x272)
+        {
+            id: 'serial-project-photo3',
+            name: 'Serial Project #1',
+            listName: 'Installation 3',
+            type: 'image',
+            extension: 'jpg',
+            url: 'images/issue5+6/item17/serialProj9.jpg',
+            panelType: 'series-panel',
+            panelSize: { width: 270, height: 302 },
+            content: ``
+        },
+        // Page 14: Installation Photo 4 (270x269)
+        {
+            id: 'serial-project-photo4',
+            name: 'Serial Project #1',
+            listName: 'Installation 4',
+            type: 'image',
+            extension: 'jpg',
+            url: 'images/issue5+6/item17/serialProj10.jpg',
+            panelType: 'series-panel',
+            panelSize: { width: 301, height: 330 },
+            content: ``
+        },
+        // Page 15: Installation Photo 5 (360x359)
+        {
+            id: 'serial-project-photo5',
+            name: 'Serial Project #1',
+            listName: 'Installation 5',
+            type: 'image',
+            extension: 'jpg',
+            url: 'images/issue5+6/item17/serialProj11.jpg',
+            panelType: 'series-panel',
+            panelSize: { width: 360, height: 389 },
+            content: ``
+        }
+    ],
+    '5-18': [
+        {
+            id: 'seven-tiers',
+            name: 'Seven Translucent Tiers',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 480, height: 360 },
+            content: `<div class="panel-text">
+                <h2>Seven Translucent Tiers</h2>
+                <p class="byline">by Mel Bochner</p>
+                <p>A work consisting of seven translucent sheets enclosed within a 16 by 8 inch outer sheet.</p>
+                <p>Each layer reveals and conceals the layers beneath, creating a meditation on depth, transparency, and the accumulation of visual information.</p>
+                <p>The piece exemplifies Bochner's interest in seriality, measurement, and the phenomenology of perception.</p>
+            </div>`,
+            size: 'medium'
+        }
+    ],
+    '5-19': [
+        {
+            id: 'structural-play-game',
+            name: 'Structural Play #3',
+            type: 'interactive',
+            extension: 'game',
+            panelType: 'game-panel',
+            panelSize: { width: 560, height: 640 },
+            content: `<div class="game-panel-content">
+                <div class="game-header">
+                    <h2>STRUCTURAL PLAY #3</h2>
+                    <p class="byline">Brian O'Doherty</p>
+                </div>
+                <div class="game-stage">
+                    <div class="game-grid" id="structuralPlayGrid">
+                        <div class="grid-cell" data-pos="0"></div>
+                        <div class="grid-cell" data-pos="1"></div>
+                        <div class="grid-cell" data-pos="2"></div>
+                        <div class="grid-cell" data-pos="3"></div>
+                        <div class="grid-cell" data-pos="4"></div>
+                        <div class="grid-cell" data-pos="5"></div>
+                        <div class="grid-cell" data-pos="6"></div>
+                        <div class="grid-cell" data-pos="7"></div>
+                        <div class="grid-cell" data-pos="8"></div>
+                    </div>
+                    <div class="game-performers">
+                        <div class="performer performer-a" id="performerA" draggable="true">A</div>
+                        <div class="performer performer-b" id="performerB" draggable="true">B</div>
+                    </div>
+                </div>
+                <div class="game-dialogue" id="gameDialogue">
+                    <p class="dialogue-line">"Do you know who I am?"</p>
+                </div>
+                <div class="game-controls">
+                    <button class="game-btn" onclick="resetStructuralPlay()">RESET</button>
+                    <button class="game-btn" onclick="advanceDialogue()">NEXT LINE</button>
+                </div>
+                <div class="game-instructions">
+                    <p>Drag performers A and B onto the grid. Click NEXT LINE to advance the dialogue.</p>
+                </div>
+            </div>`,
+            size: 'large'
+        }
+    ],
+    '5-20': [
+        {
+            id: 'king-of-denmark',
+            name: 'The King of Denmark',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 500, height: 460 },
+            content: `<div class="panel-text">
+                <h2>The King of Denmark</h2>
+                <p class="byline">Score by Morton Feldman</p>
+                <p>A graphic score for solo percussion, composed in 1964.</p>
+                <p>The score consists of a grid of symbols indicating relative dynamics and density of attacks. All sounds are to be produced by skin contact only—fingers, palms, and arms touching the instruments.</p>
+                <p>The piece represents Feldman's radical approach to notation, where precise pitches give way to textures and gestures, allowing the performer interpretive freedom within a controlled framework.</p>
+                <p><em>Duration: approximately 6 minutes</em></p>
+            </div>`,
+            size: 'medium'
+        }
+    ],
+    '5-21': [
+        {
+            id: 'fontana-mix',
+            name: 'Fontana Mix',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 520, height: 500 },
+            content: `<div class="panel-text">
+                <h2>Fontana Mix</h2>
+                <p class="byline">Score by John Cage, 1958</p>
+                <p>A graphic score consisting of ten transparent sheets with points, and ten drawings of six curved lines. The sheets can be superimposed in any way to produce a realization.</p>
+                <p>The work can be performed as tape music, or as music for any instrument or combination of instruments, or as a score for the actions of a performer.</p>
+                <p>Cage created the piece at the Studio di Fonologia in Milan, using the random procedures of the I Ching to determine the parameters of the sounds.</p>
+                <p><em>Duration: indeterminate</em></p>
+            </div>`,
+            size: 'medium'
+        }
+    ],
+    '5-22': [
+        {
+            id: 'maze-part-1',
+            name: 'Maze Model Part 1',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 400, height: 280 },
+            content: `<div class="panel-text small">
+                <p><strong>Maze Model Part 1.</strong> Cardboard model component designed by Tony Smith. Cut out and assemble with other parts to construct a three-dimensional maze sculpture.</p>
+                <p><em>See Items 7, 22-27 for complete model.</em></p>
+            </div>`,
+            size: 'small'
+        }
+    ],
+    '5-23': [
+        {
+            id: 'maze-part-2',
+            name: 'Maze Model Part 2',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 400, height: 280 },
+            content: `<div class="panel-text small">
+                <p><strong>Maze Model Part 2.</strong> Second cardboard component of Tony Smith's Maze. Each piece interlocks with others according to the assembly diagram.</p>
+            </div>`,
+            size: 'small'
+        }
+    ],
+    '5-24': [
+        {
+            id: 'maze-part-3',
+            name: 'Maze Model Part 3',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 400, height: 280 },
+            content: `<div class="panel-text small">
+                <p><strong>Maze Model Part 3.</strong> Third cardboard component. The assembled maze creates pathways that "are an integral part of the design."</p>
+            </div>`,
+            size: 'small'
+        }
+    ],
+    '5-25': [
+        {
+            id: 'maze-part-4',
+            name: 'Maze Model Part 4',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 400, height: 280 },
+            content: `<div class="panel-text small">
+                <p><strong>Maze Model Part 4.</strong> Fourth cardboard component. The central part forms a five-foot square; the complete piece expands to ten, then fifteen-foot squares.</p>
+            </div>`,
+            size: 'small'
+        }
+    ],
+    '5-26': [
+        {
+            id: 'maze-part-5',
+            name: 'Maze Model Part 5',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 400, height: 280 },
+            content: `<div class="panel-text small">
+                <p><strong>Maze Model Part 5.</strong> Fifth cardboard component. The interpenetrating grids create "a labyrinth of the mind."</p>
+            </div>`,
+            size: 'small'
+        }
+    ],
+    '5-27': [
+        {
+            id: 'maze-part-6',
+            name: 'Maze Model Part 6',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 400, height: 280 },
+            content: `<div class="panel-text small">
+                <p><strong>Maze Model Part 6.</strong> Final cardboard component. "It becomes quite complex, but at the same time everything falls in very, very simply." — Tony Smith</p>
+            </div>`,
+            size: 'small'
+        }
+    ],
+    '5-28': [
+        {
             id: 'advertisements-5',
             name: 'Advertisements',
             type: 'text',
@@ -4586,85 +5057,73 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
             size: 'small'
         }
     ],
-    '7-4': [
-        {
-            id: 'gay-atomic-intro',
-            name: 'Gay Atomic Coloring Book',
-            type: 'text',
-            extension: 'txt',
-            panelSize: { width: 580, height: 500 },
-            content: `<div class="panel-text">
-                <h2>The Gay Atomic Coloring Book</h2>
-                <p class="byline">Eduardo Paolozzi</p>
-                <img src="https://ubu.com/aspen/aspen7/images/gayAtomic1.gif" alt="Gay Atomic Coloring Book" style="width: 100%; max-width: 400px; margin: 15px auto; display: block;">
-            </div>`,
-            size: 'medium'
-        },
+    '7-4': [   
         {
             id: 'gay-atomic-page-1',
-            name: 'Page 1',
+            name: 'Gay Atomic Coloring Book',
+            listName: 'Page 1',
             type: 'image',
-            extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen7/images/gayAtomic1.gif',
+            extension: 'png',
+            url: 'images/issue7/item4/gayAtomic1.png',
             panelType: 'coloring-book-panel',
-            panelSize: { width: 280, height: 320 },
-            content: `<div class="panel-text small">
-            </div>`
+            panelSize: { width: 380, height: 440 },
+            content: ``
+
         },
         {
             id: 'gay-atomic-page-2',
-            name: 'Page 2',
+            name: 'Gay Atomic Coloring Book',
+            listName: 'Page 2',
             type: 'image',
-            extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen7/images/gayAtomic2.gif',
+            extension: 'png',
+            url: 'images/issue7/item4/gayAtomic2.png',
             panelType: 'coloring-book-panel',
-            panelSize: { width: 280, height: 340 },
-            content: `<div class="panel-text small">
-            </div>`
+            panelSize: { width: 380, height: 460 },
+            content: ``
         },
         {
             id: 'gay-atomic-page-3',
-            name: 'Page 3',
+            name: 'Gay Atomic Coloring Book',
+            listName: 'Page 3',
             type: 'image',
-            extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen7/images/gayAtomic3.gif',
+            extension: 'png',
+            url: 'images/issue7/item4/gayAtomic3.png',
             panelType: 'coloring-book-panel',
-            panelSize: { width: 280, height: 320 },
-            content: `<div class="panel-text small">
-            </div>`
+            panelSize: { width: 380, height: 440 },
+            content: ``
         },
         {
             id: 'gay-atomic-page-4',
-            name: 'Page 4',
+            name: 'Gay Atomic Coloring Book',
+            listName: 'Page 4',
             type: 'image',
-            extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen7/images/gayAtomic4.gif',
+            extension: 'png',
+            url: 'images/issue7/item4/gayAtomic4.png',
             panelType: 'coloring-book-panel',
-            panelSize: { width: 280, height: 320 },
-            content: `<div class="panel-text small">
-            </div>`
+            panelSize: { width: 380, height: 440 },
+            content: ``
         },
         {
             id: 'gay-atomic-page-5',
-            name: 'Page 5',
+            name: 'Gay Atomic Coloring Book',
+            listName: 'Page 5',
             type: 'image',
-            extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen7/images/gayAtomic5.gif',
+            extension: 'png',
+            url: 'images/issue7/item4/gayAtomic5.png',
             panelType: 'coloring-book-panel',
-            panelSize: { width: 280, height: 380 },
-            content: `<div class="panel-text small">
-            </div>`
+            panelSize: { width: 380, height: 500 },
+            content: ``
         },
         {
             id: 'gay-atomic-page-6',
-            name: 'Page 6',
+            name: 'Gay Atomic Coloring Book',
+            listName: 'Page 6',
             type: 'image',
-            extension: 'gif',
-            url: 'https://ubu.com/aspen/aspen7/images/gayAtomic6.gif',
+            extension: 'png',
+            url: 'images/issue7/item4/gayAtomic6.png',
             panelType: 'coloring-book-panel',
-            panelSize: { width: 280, height: 350 },
-            content: `<div class="panel-text small">
-            </div>`
+            panelSize: { width: 380, height: 470 },
+            content: ``
         }
     ],
     '7-5': [

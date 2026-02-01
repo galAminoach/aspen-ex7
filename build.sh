@@ -47,6 +47,8 @@ MODULES=(
     "$SCRIPTS_DIR/features/filePreview.js"
     "$SCRIPTS_DIR/features/ambientBehaviors.js"
     "$SCRIPTS_DIR/features/screensaver.js"
+    "$SCRIPTS_DIR/features/paintMode.js"
+    "$SCRIPTS_DIR/features/structuralPlay.js"
     "$SCRIPTS_DIR/features/uiEffects.js"
     "$SCRIPTS_DIR/core/initialization.js"
 )

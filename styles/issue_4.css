@@ -295,9 +295,26 @@ body.issue-4-active .folder-item:nth-child(4n) {
 /* === LIST & COLUMNS MODE === */
 /* Folder-item styles are now unified in view_modes.css */
 /* Issue-specific theming for hover/selected states only */
+
+/* List mode - no row background, only icon glow */
 body.issue-4-active .pane-folders-container.mode-list .folder-item:hover,
+body.issue-4-active .pane-folders-container.mode-list .folder-item.hovered,
+body.issue-4-active .pane-folders-container.mode-list .folder-item.selected {
+    background: transparent !important;
+}
+
+body.issue-4-active .pane-folders-container.mode-list .folder-item:hover .folder-icon,
+body.issue-4-active .pane-folders-container.mode-list .folder-item.hovered .folder-icon {
+    filter: drop-shadow(0 0 8px #00FF41) drop-shadow(0 0 16px rgba(0, 255, 65, 0.5)) !important;
+}
+
+/* Columns mode keeps row background */
 body.issue-4-active .pane-folders-container.mode-columns .folder-item:hover {
     background: rgba(0, 255, 65, 0.1) !important;
+}
+
+body.issue-4-active .pane-folders-container.mode-columns .folder-item.selected {
+    background: rgba(0, 255, 81, 0.25) !important;
 }
 
 /* Selected folder-icon styling for Issue 4 - cobalt blue accent */
@@ -309,18 +326,13 @@ body.issue-4-active .folder-item.selected .folder-icon {
                 inset 0 0 15px rgba(0, 255, 65, 0.1) !important;
 }
 
-body.issue-4-active .pane-folders-container.mode-list .folder-item.selected,
-body.issue-4-active .pane-folders-container.mode-columns .folder-item.selected {
-    background: rgba(0, 255, 81, 0.25) !important;
-}
-
 /* Apply selected background to file-list-tree and tree-file-items when parent is selected */
 body.issue-4-active .pane-folders-container.mode-list .folder-item.selected + .file-list-tree {
-    background: rgba(0, 255, 81, 0.25) !important;
+    background: transparent !important;
 }
 
 body.issue-4-active .pane-folders-container.mode-list .folder-item.selected + .file-list-tree .tree-file-item {
-    background: rgba(0, 255, 81, 0.25) !important;
+    background: transparent !important;
 }
 
 /* === VIEW BUTTONS - Terminal / CRT Monitor === */

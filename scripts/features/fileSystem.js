@@ -194,7 +194,7 @@ function navigateToItem(itemNumber) {
         <span class="pane-breadcrumb">
             <span class="pane-breadcrumb-item pane-breadcrumb-aspen" title="Return to Desktop">ASPEN</span>
             <span class="pane-breadcrumb-separator">›</span>
-            <span class="pane-breadcrumb-item pane-breadcrumb-issue" id="navBreadcrumbIssue" title="Return to Issue">ISSUE ${currentIssueNumber} — ${issueTitle}</span>
+            <span class="pane-breadcrumb-item pane-breadcrumb-issue" id="navBreadcrumbIssue" title="Return to Issue">${getIssueLabel(currentIssueNumber).toUpperCase()} [${issueTitle}]</span>
             <span class="pane-breadcrumb-separator">›</span>
             <span class="pane-breadcrumb-item active">${displayItemName}</span>
         </span>
@@ -784,16 +784,23 @@ function openAllFilePanes(itemNumber) {
     const viewportWidth = window.innerWidth;
     const viewportHeight = window.innerHeight;
 
+    // Check if this is a series panel item - arrange in a grid
+    const isSeriesPanel = files.some(f => f.panelType === 'series-panel');
+    if (isSeriesPanel) {
+        openSeriesPanels(files, itemNumber, viewportWidth, viewportHeight);
+        return;
+    }
+
     // If only one file, center it on screen
     if (files.length === 1) {
         const file = files[0];
-        // Use a default size for centering calculation
-        const defaultWidth = 240;
-        const defaultHeight = 200;
+        // Use actual panel size if available, otherwise use defaults
+        const panelWidth = file.panelSize?.width || 240;
+        const panelHeight = file.panelSize?.height || 200;
 
         const position = {
-            x: (viewportWidth - defaultWidth) / 2,
-            y: (viewportHeight - defaultHeight) / 2 - 20,
+            x: (viewportWidth - panelWidth) / 2,
+            y: Math.max(50, (viewportHeight - panelHeight) / 2),
             z: 10010
         };
         createFloatingPanelAtPosition(file, itemNumber, position);
@@ -945,6 +952,43 @@ function removePanelPagination() {
     if (pagination) pagination.remove();
 }
 
+// Open series panels in a simple flowing grid layout
+function openSeriesPanels(files, itemNumber, viewportWidth) {
+    const gridGap = 20;
+    const margin = 40;
+    const cols = 4; // 4 panels per row
+    const cellWidth = 300;
+    const cellHeight = 380;
+
+    // Calculate starting position - center horizontally
+    const totalGridWidth = cols * cellWidth + (cols - 1) * gridGap;
+    const startX = Math.max(margin, (viewportWidth - totalGridWidth) / 2);
+    const startY = 60;
+
+    // Open panels with staggered timing - simple sequential layout
+    files.forEach((file, index) => {
+        setTimeout(() => {
+            const row = Math.floor(index / cols);
+            const col = index % cols;
+
+            const position = {
+                x: startX + col * (cellWidth + gridGap),
+                y: startY + row * (cellHeight + gridGap),
+                z: 10010 + index * 5
+            };
+
+            createFloatingPanelAtPosition(file, itemNumber, position);
+        }, index * 80);
+    });
+
+    // On mobile, create pagination after all panels are created
+    if (isMobile() && files.length > 1) {
+        setTimeout(() => {
+            createPanelPagination(files.length);
+        }, files.length * 80 + 100);
+    }
+}
+
 function createFloatingPanelAtPosition(file, itemNumber, position) {
     const container = document.getElementById('floatingPanelsContainer');
     if (!container) {
@@ -970,8 +1014,11 @@ function createFloatingPanelAtPosition(file, itemNumber, position) {
     const colors = getPanelColorsForIssue(currentIssueNumber);
 
     // Determine size based on file.panelSize or defaults
+    // Use _scaledPanelSize if set by openSeriesPanels for responsive grid
     let baseSize;
-    if (file.panelSize) {
+    if (file._scaledPanelSize) {
+        baseSize = file._scaledPanelSize;
+    } else if (file.panelSize) {
         baseSize = file.panelSize;
     } else if (position.z === 10050) {
         // Main/large panel
