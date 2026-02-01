@@ -39,10 +39,11 @@ const itemFiles = {
 
                         <p>The word seems to have been originally used in referring to the peccadillos of procreation. It was spelled "jass" at that time and one would think of it as an entirely different word, except that the first jazz band ever to record used it thusly on their first recordings: "The Dixieland Jass Band."</p>
 
+                                                                <img src="images/issue1/item2/jazz2.jpg" alt="Jazz musician" style="width: 100%; margin: 1.5em 0;">
+
                  <p>The Victor Recording Company by using the language of love in identifying their product extended the usage of the word to denote peccadillos of music.
                 After the first few records, the word was changed to jazz and since then it has been used indiscriminately in referring to anything and everything, no longer confining itself to the coverage of biology and music. The term "all that jazz," meaning something on the order of "stuff and nonsense," illustrates pretty well the latitude of potential involved.
                 However, it must be granted that in its employ as pertains to music, usage of the word is stretched to its utter dimension.</p>
-                                        <img src="images/issue1/item2/jazz2.jpg" alt="Jazz musician" style="width: 100%; margin: 1.5em 0;">
 
                 <p>The word "pole" is used in alluding to opposite ends of the earth, for instance, and depending on which end one has reference to at the time, that end is properly and gracefully classified with a proper prefix, such as north or south, as the predicament calls for. This is done to somewhat relieve anonymity.</p>
                 <p>Not so in music. Jazz is Jazz.</p>
@@ -3320,204 +3321,131 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
     ],
     '4-7': [
         {
-            id: 'braille-trail-intro',
-            name: 'The Braille Trail',
+            id: 'braille-trail-walk',
+            name: 'Walk the Trail',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 620, height: 700 },
-            content: `<div class="panel-text">
-                <h2>The Braille Trail</h2>
-                <p class="byline">Trail Markers by Dr. Alfred Etter</p>
-                <img src="https://www.ubu.com/aspen/aspen4/images/brailleCover.jpg" alt="Braille Trail Cover" style="width: 100%; max-width: 280px; margin: 15px auto; display: block;">
-                <p>A self-guiding nature trail for the blind—both seeing and non-seeing—teaches us to comprehend the natural world through the purest form of communication: touch, smell, hearing—without first filtering it through sight.</p>
-                <p>The Aspen Braille Trail was built high up in the Independence Pass wilderness, at 10,400 feet, by a small band of Aspenites and White River Forest Service personnel. Robert B. Lewis, scientist, idealist and prime instigator of the trail, hopes that it will serve as an experimental trail that other communities can emulate—"maybe some day there'll be a network of such trails across the country in woodlands, along streams, in the mountains and even the deserts!"</p>
-                <p>We are informed at the outset that no poisonous plants, insects or reptiles inhabit this tract of land, which is to say that there are only good vibrations. Touch, taste and smell! Our sight has blinded us to many of the marvels of the natural world, since it has anesthetized our other senses. Oddly, the wonders of the natural world are even more wondrous when experienced without sight.</p>
-                <p style="font-style: italic; margin-top: 15px; padding: 10px; border-left: 3px solid #666;">"What would happen if there were a glad acceptance of the sensuous in all forms? If we could rediscover our hands, eyes and ears, our tongues and noses, and then enjoy them without embarrassment." — Ben Thompson</p>
-                <p><em>Original format: Six-page booklet, 6 by 9 inches (one page 18 by 9 inches, accordion-folded).</em></p>
+            panelSize: { width: 320, height: 600 },
+            content: `<div class="panel-text braille-trail-walk" data-station="0">
+                <div class="trail-intro">
+                    <h2>The Braille Trail</h2>
+                    <p class="byline">Trail Markers by Dr. Alfred Etter</p>
+                    <img src="https://www.ubu.com/aspen/aspen4/images/brailleCover.jpg" alt="Braille Trail" style="width: 100%; max-width: 160px; display: block; margin: 12px 0;">
+                    <p>A self-guiding nature trail for the blind—both seeing and non-seeing. Close your eyes and discover the forest anew.</p>
+                    <p style="font-style: italic; border-left: 2px solid #999; padding-left: 10px; margin: 12px 0; font-size: 0.9em;">"What would happen if there were a glad acceptance of the sensuous in all forms?"<br>— Ben Thompson</p>
+                    <p style="margin-top: 15px;"><a href="#" onclick="brailleTrailGo(1); return false;">Begin the Trail →</a></p>
+                </div>
+                <div class="trail-station-display" style="display: none;"></div>
+                <div class="trail-nav" style="display: none; margin-top: 15px; padding-top: 12px; border-top: 1px solid #ddd; font-size: 0.9em;">
+                    <a href="#" class="trail-nav-prev" onclick="brailleTrailPrev(); return false;">← Back</a>
+                    <span class="trail-nav-count" style="margin: 0 12px; color: #888;"></span>
+                    <a href="#" class="trail-nav-next" onclick="brailleTrailNext(); return false;">Next →</a>
+                </div>
             </div>`,
             size: 'medium'
+        },
+        {
+            id: 'braille-trail-mcluhan',
+            name: 'The Medium is the Massage',
+             type: 'text',
+            extension: 'txt',
+            panelSize: { width: 340, height: 360 },
+            content: `<div class="panel-text mcluhan-quote">
+                <p style="color: #1a237e;"><em>It may very well be that in our conscious inner lives, the interplay among our senses is what constitutes the sense of touch. Perhaps touch is not just skin contact with things, but the very life of things in the mind.</em></p>
+                <p style="color: #1a237e;"><em>It begins to be evident that "touch" is not skin but the interplay of the senses, and "keeping in touch" or "getting in touch" is a matter of a fruitful meeting of the senses, of sight translated into sound and sound into movement, and taste and smell. The "common sense" was for many centuries held to be the peculiar human power of translating one kind of experience of one sense into all the senses, and presenting the result continuously as a unified image to the mind. In fact, this image of a unified ratio among the senses was long held to be the mark of our rationality, and may in the computer age easily become so again.</em></p>
+                <p style="color: #1a237e;"><em>Fragmentation by means of visual stress occurs in that isolation of moment in time, or aspect in space, that is beyond the power of touch, or hearing, or smell, or movement. By imposing unvisualizable relationships that are the result of instant speed, electric technology dethrones the visual sense and restores us to the dominion of synesthesia, and the close interinvolvement of the other senses.</em></p>
+                <p style="text-align: right; font-size: 0.85em; color: #1a237e;"><em>— The Medium is the Massage</em></p>
+            </div>`,
+            size: 'medium'
+        },
+        {
+            id: 'braille-trail-lewis',
+            name: 'Robert B. Lewis',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 380, height: 500 },
+            content: `<div class="panel-text">
+                <h3>The Braille Trail</h3>
+                <p class="byline">by Robert B. Lewis</p>
+                <p>The subtle impact of the natural environment upon the human mind was understood by the great California naturalist John Muir when he wrote, "The influence of pure nature permeates one's very flesh and bones... the mind is fertilized and stimulated and developed like sun-fed plants. All that we have seen here enables us to see with surer vision." What about those who cannot see? Must they be denied those experiences that an unspoiled natural environment can yield to each of us who would seek them out? One of the answers to this question might lie in a self-guiding nature trail.</p>
+                <p>No one can ever know how much they are inspired by contact with nature. This is one of the unmeasurable influences that impinge on everyone's life to some degree or another. If it is valid for sighted people to receive such inspiration and stimulation, it is equally valid for the nearly half million blind people in the United States to participate in such an experience. A self-guiding nature trail may be the link between the blind and a meaningful experience in natural history. The same trail should be equally valuable in teaching sighted people to "see" nature through all their senses.</p>
+                <p>Aspen has such a trail. It was built by several citizens of Aspen, high school teachers and students. The trail is on Forest Service land, and was made possible by the enthusiastic cooperation of the rangers in Aspen—Harry Taylor, Mike Penfold and their hardworking crews. It has taken about two years to complete the trail, as it was necessary to be sure the trail would be a meaningful experience.</p>
+                <p>Those who have lost their sight prefer, quite naturally, to be as independent of others as possible. Blind persons reject the idea that there should be special facilities designed for their use. Such facilities tend to segregate the blind from their fellow men. With this in mind, the trail was designed to appeal and instruct all of those who would like to know more about a typical mountain environment. Everyone is invited to use the trail. Printed cards are found side by side with the Braille messages on the 23 signs that are placed along the trail.</p>
+                <p>For those blind persons who wish to use it, there is a nylon cord stretched between the trees and sign posts that parallel the trail. The cord helps in orientation, especially when the trail climbs or descends the wooded glacial moraine and crosses the boggy area. Every attempt was made to take advantage of the natural geological and biotic features of the landscape.</p>
+                <p>If the trail is to reflect nature then it must above all be a pathway through all of the natural micro-environments that can be found in the area. The trail winds for nearly a quarter of a mile through a dense spruce and fir forest, over a lateral glacial moraine, down to the edge of a shallow rushing stream and across a small alpine meadow.</p>
+                <p>Every effort was made to keep the trail as natural as possible; hence only hazardous objects were removed. The terrain was chosen to provide variety underfoot—stony ground, pine-needled carpeted paths, inclines, and even a small portion of a sphagnum bog. Here the ground is quite spongy and when one jumps upon it the matted moss quivers under one's feet. Wet feet are a quite natural by-product of such an experience.</p>
+                <p>Our observation of blind adults and blind children to date confirms our judgment in including such a phenomenon as a bog and a wet meadow. They are thrilled by the opportunity to get their feet wet and put our more fastidious sighted brethren to shame by their total disregard of a little water in the shoe.</p>
+                <p>For most of us the three senses—touch, hearing, and smell—are generally subordinated to the sense of sight. It is only when the sense of sight is lost that we grasp at contact with the outside world through our other senses. What was once an auxiliary sense now becomes a vital link with reality, with life itself. If tomorrow we were to lose our sight, we would listen as never before to sounds we have never heard. We would search out textures, shapes, and even become aware of the subtle differences in temperature of objects that we have never noticed before.</p>
+                <p>The tactile sense can be most useful to all of us when attempting to explore the mysteries of nature. The smoothness of a stream-washed granite boulder contrasted with the rough weathered texture of a granite outcrop tells us much about the forces that have been at work on these rocks. The plant kingdom yields many secrets to the touch—bark, leaves, flowers, ferns, mosses, lichens.</p>
+                <p>Likewise, our sense of smell gives us further clues to our environment. For example, many common plants can be identified by the average person with the help of his nose. We have all experienced the thrill of recalling some object or event, buried in the past, when our nostrils are assailed by an odor that we associate with that object or event. We can only guess at the importance the sense of smell plays in learning and recall.</p>
+                <p>The stream which bounds the trail on one side pervades the region with an ever varying background of sound; sound that is heard by most of us but not really listened to. The blind are acutely aware of the modulations of sound. The character of the stream alternates between placid stretches and small rock-strewn rapids, each adding its characteristic accompaniment to the other sounds of the forest. The wind in the spruces, firs and pines, and chirping of birds is always remarked upon by those who use the trail.</p>
+                <p>At one place the trail actually winds down to the water's edge and a sign invites the visitor to inspect the stream at close range. The gradation in the river-deposited material is pointed out at this point. Fine sand has been washed in among the roots of the grasses growing on a layer of loam which covers the meadow. The fine sand grades into a band of coarse sand which in turn grades into several bands of gravel, each larger in diameter than the previous one. By this time, hands and feet are in the shallow water and larger stream-worn boulders are encountered.</p>
+                <p>At certain times of the year, algae can be discovered growing on many of the boulders, providing an interesting tactile sensation for all. Such words as slimy that conjure up a host of sensations for most of us seem to be conspicuously absent from the vocabulary of most blind persons.</p>
+                <p>Beginning in June, a multitude of aquatic insect larvae can be found clinging on the bottom surface of many of the rocks along the shore. May Fly, Stone Fly nymphs, and Caddis Fly larvae are common here. The latter builds tubular-shaped houses of sand, and sometimes leaves and tiny sticks, familiar to trout and trout fishermen alike. It is usually at this point that a blind person suggests that a fishing rod would be an appropriate addition to the trail. This brings up a question that must be faced eventually, the possibility that vandalism may occur.</p>
+                <p>The trail is too new for the Forest Service to have had any experience with this problem as yet. We have anticipated the placement of mounted animals and birds, at appropriate places along the trail. They would be protected from the elements by being housed in small boxes, nailed to the trees. It is planned that a few of these might be tried this summer as an experiment. It is hoped that a careless person or potential vandal would be on his good behavior on such a trail.</p>
+                <p>One will not always be fortunate to hear birds at a given time of day along the trail, since birds are most active at dawn and dusk. This fact has prompted the development of a tape with prerecorded bird calls and brief descriptions of the birds and their habits. Complete tapes are to be developed describing each of the stations for those who cannot read Braille. The small battery-powered tape recorders will be supplied by the National Forest Service, and can be checked out from the Forest Ranger.</p>
+                <p>There are 23 stations along the trail at which a person may pause and read in print, or in Braille, about the plant and animal life inhabiting that region. The text at these stations was written by Dr. Alfred Etter, nationally known naturalist and conservationist. No one likes to be told everything, even on a nature trail. This is why the Braille cards and printed messages leave something to the imagination, and often pose questions.</p>
+                <p>No one can estimate how much creativity is lost to society when a man loses contact with the inspirations of nature. Perhaps individuals, organizations, and communities should consider the possibility of developing a self-guiding nature trail in their own communities.</p>
+                <p>The Aspen trail is regarded as a prototype or experimental trail and it is hoped that the lessons learned here can be applied to other trails in other regions. It is not beyond the realm of possibility that there may some day be a network of such trails across the country in woodlands, along streams, in the mountains and even the deserts.</p>
+            </div>`,
+            size: 'large'
+        },
+        {
+            id: 'braille-trail-mcluhan-2',
+            name: 'The Class of 1989',
+            type: 'text',
+            extension: 'txt',
+            panelSize: { width: 340, height: 360 },
+            content: `<div class="panel-text mcluhan-quote">
+                <p style="color: #1a237e;"><em>"The total environment is now the great teacher."</em></p>
+                <p style="color: #1a237e;"><em>"We are only beginning to realize what a tiny slice of human possibilities we now educate."</em></p>
+                <p style="color: #1a237e;"><em>"Training will be more concerned with training the senses and perceptions than with stuffing brains. Studies show a high correlation between sensory, bodily development—now largely neglected—and intelligence."</em></p>
+                <p style="text-align: right; font-size: 0.85em; color: #1a237e;"><em>— McLuhan and G. B. Leonard, "The Class of 1989"</em></p>
+            </div>`,
+            size: 'small'
         },
         {
             id: 'braille-trail-map',
             name: 'Trail Map',
-            type: 'image',
-            extension: 'gif',
-            url: 'https://www.ubu.com/aspen/aspen4/images/trailMap.gif',
-            panelSize: { width: 500, height: 450 },
-            content: `<div class="panel-text small">
-                <p><strong>Trail Map</strong></p>
-                <p>The Roaring Fork Braille Trail winds for nearly a quarter mile through spruce and fir forest, over a glacial moraine, down to stream edge, and across an alpine meadow.</p>
-            </div>`
-        },
-        {
-            id: 'braille-trail-stations-1-6',
-            name: 'Stations 1-6',
             type: 'text',
             extension: 'txt',
-            panelSize: { width: 640, height: 850 },
-            content: `<div class="panel-text" style="font-size: 0.88em; line-height: 1.6;">
-                <h3>Trail Stations 1-6</h3>
-
-                <p><strong>Station 1: Highway end of trail</strong></p>
-                <p>Welcome to the Roaring Fork Braille Trail! This trail through a spruce and fir forest is designed with two ideas in mind: that people need to know the feel of nature, and that the natural world needs people who understand it and will speak out for its protection. Though you are in the midst of some of the wildest country in America, and even though you may want to walk unaccompanied, you will be safe. You will be guided by a wire.</p>
-
-                <p><strong>Station 2: Bridge entrance, left</strong></p>
-                <p>Nature speaks to all of us. Each of you will bring back different impressions. Each of you will feel things differently, detect different odors, and hear different songs cast on the air by the birds or insects that will be your new companions. To put you completely at ease, there are no poisonous plants, insects, or reptiles. You are about to cross a thirty-foot bridge over the Roaring Fork River.</p>
-
-                <p><strong>Station 3: Mid-bridge, left</strong></p>
-                <p>The Roaring Fork is a mountain stream that tumbles over rocks, rapids, and waterfalls in its quest for the sea. Its waters come from melting snows and mountain storms, from altitudes above 14,000 feet, from the rooftop of America. Sixty miles from here, at Glenwood Springs, the Roaring Fork adds its waters to the famous Colorado River.</p>
-
-                <p><strong>Station 4: End of bridge, right</strong></p>
-                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide4.jpg" alt="Station 4" style="width: 100%; max-width: 280px; margin: 10px 0;">
-                <p>Reach out and feel the foliage of the fir trees. Its needles or leaves are flat and blunt-pointed, not at all prickly. Crush a leaf in your fingers and smell the balsam aroma. Vegetation, identified by its fragrance and feel, can serve anyone as a cheap altimeter in the mountains because different species grow at different elevations. Here you are at an altitude of 10,400 feet.</p>
-
-                <p><strong>Station 5: 8 steps, right</strong></p>
-                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide5.jpg" alt="Station 5" style="width: 100%; max-width: 280px; margin: 10px 0;">
-                <p>Meet the spruce. It is not so friendly as the fir. The leaves, or needles, are prickly. The stems from which the old needles have fallen are rough with little pegs. Spruce needles seem to be four-sided when you roll them in your fingers. There is a different smell, also. Spruce is less fragrant. Spruce and fir live together around the world in cool climates with abundant snow.</p>
-
-                <p><strong>Station 6: 15 steps, right</strong></p>
-                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide6.jpg" alt="Station 6" style="width: 100%; max-width: 280px; margin: 10px 0;">
-                <p>Handle the common juniper with care. It is even more prickly than the spruce. Never a tree, it spraggles about at the edges of the forest like a poorly arranged bouquet. Summer and winter, it provides a haven where small animals like squirrels and snowshoe rabbits can secrete themselves, guarded by its prickly needles.</p>
+            panelSize: { width: 260, height: 600 },
+            content: `<div class="panel-text braille-trail-map-panel">
+                <p class="byline" style="margin-bottom: 8px;">Trail Map · Click a station</p>
+                <svg viewBox="0 0 322 292" class="trail-map-svg" style="width: 100%; height: auto;">
+                    <path d="M0,280 Q80,270 120,240 Q160,210 180,180 Q200,150 240,140 Q280,130 322,120" fill="none" stroke="#b8d4e8" stroke-width="14" opacity="0.5"/>
+                    <path d="M280,270 L260,250 L220,240 L180,230 L160,200 L140,170 L120,150 L140,130 L160,110 L180,90 L200,70 L220,60 L240,70 L260,90 L270,110 L260,130 L240,150 L220,170 L200,190 L180,210 L160,230 L140,250 L120,270" fill="none" stroke="#2d5016" stroke-width="2.5" stroke-dasharray="5,3"/>
+                    <g class="trail-stations">
+                        <circle class="trail-station" data-station="1" cx="280" cy="270" r="8" onclick="brailleTrailGo(1)"/>
+                        <circle class="trail-station" data-station="2" cx="260" cy="250" r="6" onclick="brailleTrailGo(2)"/>
+                        <circle class="trail-station" data-station="3" cx="240" cy="240" r="6" onclick="brailleTrailGo(3)"/>
+                        <circle class="trail-station" data-station="4" cx="220" cy="235" r="6" onclick="brailleTrailGo(4)"/>
+                        <circle class="trail-station" data-station="5" cx="195" cy="225" r="6" onclick="brailleTrailGo(5)"/>
+                        <circle class="trail-station" data-station="6" cx="170" cy="210" r="6" onclick="brailleTrailGo(6)"/>
+                        <circle class="trail-station" data-station="7" cx="150" cy="190" r="6" onclick="brailleTrailGo(7)"/>
+                        <circle class="trail-station" data-station="8" cx="140" cy="165" r="6" onclick="brailleTrailGo(8)"/>
+                        <circle class="trail-station" data-station="9" cx="135" cy="140" r="6" onclick="brailleTrailGo(9)"/>
+                        <circle class="trail-station" data-station="10" cx="145" cy="115" r="6" onclick="brailleTrailGo(10)"/>
+                        <circle class="trail-station" data-station="11" cx="165" cy="95" r="6" onclick="brailleTrailGo(11)"/>
+                        <circle class="trail-station" data-station="12" cx="190" cy="80" r="6" onclick="brailleTrailGo(12)"/>
+                        <circle class="trail-station" data-station="13" cx="215" cy="70" r="6" onclick="brailleTrailGo(13)"/>
+                        <circle class="trail-station" data-station="14" cx="235" cy="65" r="6" onclick="brailleTrailGo(14)"/>
+                        <circle class="trail-station" data-station="15" cx="255" cy="75" r="6" onclick="brailleTrailGo(15)"/>
+                        <circle class="trail-station" data-station="16" cx="265" cy="95" r="6" onclick="brailleTrailGo(16)"/>
+                        <circle class="trail-station" data-station="17" cx="260" cy="118" r="6" onclick="brailleTrailGo(17)"/>
+                        <circle class="trail-station" data-station="18" cx="245" cy="140" r="6" onclick="brailleTrailGo(18)"/>
+                        <circle class="trail-station" data-station="19" cx="225" cy="158" r="6" onclick="brailleTrailGo(19)"/>
+                        <circle class="trail-station" data-station="20" cx="200" cy="175" r="6" onclick="brailleTrailGo(20)"/>
+                        <circle class="trail-station" data-station="21" cx="175" cy="195" r="6" onclick="brailleTrailGo(21)"/>
+                        <circle class="trail-station" data-station="22" cx="150" cy="220" r="6" onclick="brailleTrailGo(22)"/>
+                        <circle class="trail-station" data-station="23" cx="125" cy="250" r="8" onclick="brailleTrailGo(23)"/>
+                    </g>
+                    <text x="280" y="257" style="font-size: 8px; fill: #2d5016; font-weight: 600;">1</text>
+                    <text x="125" y="267" style="font-size: 8px; fill: #2d5016; font-weight: 600;">23</text>
+                </svg>
+                <p style="font-size: 0.75em; color: #888; text-align: center; margin-top: 5px;">Roaring Fork · 10,400 ft</p>
             </div>`,
-            size: 'large'
-        },
-        {
-            id: 'braille-trail-stations-7-12',
-            name: 'Stations 7-12',
-            type: 'text',
-            extension: 'txt',
-            panelSize: { width: 640, height: 850 },
-            content: `<div class="panel-text" style="font-size: 0.88em; line-height: 1.6;">
-                <h3>Trail Stations 7-12</h3>
-
-                <p><strong>Station 7: 11 steps, left</strong></p>
-                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide7.jpg" alt="Station 7" style="width: 100%; max-width: 280px; margin: 10px 0;">
-                <p>The spruce and fir have laid a carpet before you. Kneel down and finger the forest floor. Feel the millions of needles, the deep cushion they have built. It insulates the soil, holds moisture, and covers the mountains with a blanket of protection from heavy rain and freezing and thawing. The water of the Roaring Fork is clean and sparkling. The spruce and fir help keep it that way.</p>
-
-                <p><strong>Station 8: 7 steps, left</strong></p>
-                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide8.jpg" alt="Station 8" style="width: 100%; max-width: 280px; margin: 10px 0;">
-                <p>You are being watched—by a dozen eyes, at least. Squirrels and birds live in this woods. At the foot of this marker, you will find a squirrel "midden." Plunge your hands into it. It is cool and flaky, made up of dismembered spruce and fir cones. Each has been handled by a hungry squirrel searching for the seeds hidden beneath the cone scales.</p>
-
-                <p><strong>Station 9: 18 steps, left</strong></p>
-                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide9.jpg" alt="Station 9" style="width: 100%; max-width: 280px; margin: 10px 0;">
-                <p>Is the noise you hear the wind or the river? The roar of the Roaring Fork is muted now by the many trees that separate you from the river. On windy days, the wind may make a greater noise.</p>
-
-                <p><strong>Station 10: 11 steps, right</strong></p>
-                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide10.jpg" alt="Station 10" style="width: 100%; max-width: 280px; margin: 10px 0;">
-                <p>Kneel down and feel the remains of an old tree. The forests along the Roaring Fork were cut during the last century, but the stumps remain. Slowly nature returns them to the soil and new trees take their place. Feel the top of the stump carefully with your fingers. Can you feel the concentric rings? Each ring is a year's growth. Count them if you have the patience. (200 years, approximately)</p>
-
-                <p><strong>Station 11: 4 steps, right and left</strong></p>
-                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide11a.jpg" alt="Station 11" style="width: 100%; max-width: 280px; margin: 10px 0;">
-                <p>The trail narrows here to pass between two trees. Feel the trunk of the spruce on the left. It is scaly and rough. Then feel the trunk of the fir on the right. It is smooth and has little bumps on it which are often like blisters. They contain balsam oil, a rich, clear liquid used to mount biological specimens on microscope slides.</p>
-
-                <p><strong>Station 12: 11 steps, left</strong></p>
-                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide12.jpg" alt="Station 12" style="width: 100%; max-width: 180px; margin: 10px 0;">
-                <p>A rock is an unlikely place to start a garden, yet many wild gardens begin there. Feel the rock at your feet. It is not all rock. Part of it is covered with plant growth—a lichen, which is not really a single plant, but a company of plants, living and working together. It takes cooperation to make a living on granite. One is a green alga that can make food from sunlight; the other is a grey, white, or black fungus that holds moisture and provides support.</p>
-            </div>`,
-            size: 'large'
-        },
-        {
-            id: 'braille-trail-stations-13-18',
-            name: 'Stations 13-18',
-            type: 'text',
-            extension: 'txt',
-            panelSize: { width: 640, height: 850 },
-            content: `<div class="panel-text" style="font-size: 0.88em; line-height: 1.6;">
-                <h3>Trail Stations 13-18</h3>
-
-                <p><strong>Station 13: 12 steps, left</strong></p>
-                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide13.jpg" alt="Station 13" style="width: 100%; max-width: 180px; margin: 10px 0;">
-                <p>The rock before you is protected from the wind and sun. It receives a constant rain of organic matter from the trees above—needles, tiny but continual flakings from new twigs and old bark, pollen and fallen flowers, the excrement of insects and birds. Drought-resistant, acid-loving plants like blueberries grow on the rock. On such poor "land" they will make only tiny blueberries.</p>
-
-                <p><strong>Station 14: 13 steps, left</strong></p>
-                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide14.jpg" alt="Station 14" style="width: 100%; max-width: 280px; margin: 10px 0;">
-                <p>Perhaps you noticed a different feel in the path. You are standing on the moldering corpses of old trees. The wood has rotted with the help of moisture from a hillside seep and the continual digestive action of molds which convert dead wood into living tissue, occasionally even mushrooms. Smell the wet wood. No cleaner smell exists. Marvel that decay can be so clean.</p>
-
-                <p><strong>Station 15: 20 steps, left</strong></p>
-                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide15.jpg" alt="Station 15" style="width: 100%; max-width: 280px; margin: 10px 0;">
-                <p>Here is a log to sit on. Rest and listen for the sounds of the spruce and fir forest. What you hear will depend greatly upon the time of year, the time of day, and on whether it has rained. You may hear the chattering of the squirrel or the distant calling of an olive-sided flycatcher. The chicadee may call his name, or the dry nasal note of the nuthatch may be heard. Softest of all, audible only to the keenest ears, is the whispering flight of the hawk moth as it hovers at the mouth of a purple gentian, drinking.</p>
-
-                <p><strong>Station 16: 16 steps, right</strong></p>
-                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide16.jpg" alt="Station 16" style="width: 100%; max-width: 180px; margin: 10px 0;">
-                <p>At your feet is a rug. It is cool and full of water. It is a moss, called "sphagnum" or "peat" moss. Put your hands into the ever-wet, ever-cool tangle. Little wonder gardeners use this moss to hold water around the roots of plants. The next few feet of trail are covered with creeping wintergreen. It really is green all winter. In the fall it is covered with bright red berries. You may get a taste of wintergreen from its leaves.</p>
-
-                <p><strong>Station 17: 9 steps, right</strong></p>
-                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide17.jpg" alt="Station 17" style="width: 100%; max-width: 180px; margin: 10px 0;">
-                <p>At the base of this tree you will find a large wound in the trunk. It was put there by a porcupine, an animal characteristic of the spruce-fir forest. They subsist on the bark of trees in the winter, and sometimes cause considerable damage. Don't worry about encountering a porcupine. He will run, or rather, waddle, away from you. The next trail segment goes downhill toward the Roaring Fork.</p>
-
-                <p><strong>Station 18: 12 steps, left</strong></p>
-                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide18.jpg" alt="Station 18" style="width: 100%; max-width: 180px; margin: 10px 0;">
-                <p>The descent will remind you that a river is a living, working thing. It is continually deepening its valley. By carefully bending down you can put your hands in the cool water. You can feel stones polished and smoothed by water and washing sand. Given time the Roaring Fork will grind and roll these stones until there is nothing left except sand grains, silt, clay, and chemicals. These will be washed to the Colorado, through the Grand Canyon, to the Gulf of California and the Pacific.</p>
-            </div>`,
-            size: 'large'
-        },
-        {
-            id: 'braille-trail-stations-19-23',
-            name: 'Stations 19-23',
-            type: 'text',
-            extension: 'txt',
-            panelSize: { width: 640, height: 850 },
-            content: `<div class="panel-text" style="font-size: 0.88em; line-height: 1.6;">
-                <h3>Trail Stations 19-23</h3>
-
-                <p><strong>Station 19: 1 step, right</strong></p>
-                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide19.jpg" alt="Station 19" style="width: 100%; max-width: 180px; margin: 10px 0;">
-                <p>You may sit down on a little bench of soil deposited here during a period of high water on the Roaring Fork. This sandy soil offers a different kind of place for plants to grow. You can identify three kinds of bushes here. The first is willow, about waist high—you can tell it by its smooth, varnished stems. The next is bog birch, a little taller, its stem less smooth, almost sandy. The next, shrubby cinquefoil, is knee height. Brush your hand across the tops of its branches and feel the feathery foliage.</p>
-
-                <p><strong>Station 20: 15 steps, left</strong></p>
-                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide20.jpg" alt="Station 20" style="width: 100%; max-width: 280px; margin: 10px 0;">
-                <p>One tree that we have not mentioned stands before you. Grasp the bushy branches that feel for all the world like a bottle-brush. This is the lodgepole pine. Feel each cluster of needles. There are two in a cluster. Some pines have five. Feel along the branches for developing cones. The lodgepole grows on areas that are dry and sandy, on bare rock areas, and especially where fires have swept through. Its cones only open on the hottest and driest of sites, or when a fire comes close enough to greatly lower the humidity.</p>
-
-                <p><strong>Station 21: 10 steps, left</strong></p>
-                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide21.jpg" alt="Station 21" style="width: 100%; max-width: 180px; margin: 10px 0;">
-                <p>Jump on the soil. Note how springy it is. You are walking across the lower end of a bog, which is a wet area built up by the gradual addition of mats of moss and soil. If you will kneel down facing the wire, you can run your hand over some of these creations. Possibly you can find plants with triangular, three-sided stems. These are the sedges. There is a couplet that helps us remember, "Sedges have edges, and rushes are round."</p>
-
-                <p><strong>Station 22: 13 steps, right</strong></p>
-                <p>Before you is a box of cones. They are the fruiting bodies of the evergreens. They are of different sizes and shapes. Spruce cones may be two or three inches long, and cylindrical. When they are new, or wet, they are rolled up tightly and feel like a short cigar, but when they are dried out, the cone scales open outward and release the enclosed seed. Fir cones are very similar in appearance. Lodgepole cones are conical. In the three boxes on the right are the cones of spruce, fir, and lodgepole pine. In smaller boxes are the seeds of these same three trees. Can you identify them?</p>
-
-                <p><strong>Station 23: 15 steps, left</strong></p>
-                <img src="https://www.ubu.com/aspen/aspen4/images/trailGuide23.jpg" alt="Station 23" style="width: 100%; max-width: 180px; margin: 10px 0;">
-                <p>This is the last station. The largest tree along the Braille Trail stands in front of you. Reach around it. A tree is a remarkable thing, structured to solve many problems, yet somehow attractive to human beings and to many other forms of life besides. Some trees stand alone, but most are a part of a forest, as each of us is a part of a community of living things. We are all interdependent. Nature is constantly at work in many ways and in many images to carry on the continuity of life that makes this earth unique and interesting. We have many neighbors around us who were here long before we came. In our management of the earth we must make room for them.</p>
-            </div>`,
-            size: 'large'
-        },
-        {
-            id: 'braille-trail-mcluhan',
-            name: 'McLuhan on Touch',
-            type: 'text',
-            extension: 'txt',
-            panelSize: { width: 560, height: 600 },
-            content: `<div class="panel-text" style="font-size: 0.92em;">
-                <h3 style="color: #990000;">McLuhan on Touch</h3>
-                <p style="color: #990000;"><em>It may very well be that in our conscious inner lives, the interplay among our senses is what constitutes the sense of touch. Perhaps touch is not just skin contact with things, but the very life of things in the mind.</em></p>
-                <p style="color: #990000;"><em>It begins to be evident that touch is not skin but the interplay of the senses, and keeping in touch or getting in touch is a matter of a fruitful meeting of the senses, of sight translated into sound and sound into movement, and taste and smell. The common sense was for many centuries held to be the peculiar human power of translating one kind of experience of one sense into all the senses, and presenting the result continuously as a unified image to the mind.</em></p>
-                <p style="color: #990000;"><em>Fragmentation by means of visual stress occurs in that isolation of moment in time, or aspect in space, that is beyond the power of touch, or hearing, or smell, or movement. By imposing unvisualizable relationships that are the result of instant speed, electric technology dethrones the visual sense and restores us to the dominion of synesthesia, and the close interinvolvement of the other senses.</em></p>
-                <p style="text-align: right; color: #990000;"><em>— The Medium is the Massage</em></p>
-                <hr style="margin: 20px 0; border: none; border-top: 1px solid #999;">
-                <p style="color: #990000;"><em>The total environment is now the great teacher.</em></p>
-                <p style="color: #990000;"><em>We are only beginning to realize what a tiny slice of human possibilities we now educate.</em></p>
-                <p style="color: #990000;"><em>Training will be more concerned with training the senses and perceptions than with stuffing brains. Studies show a high correlation between sensory, bodily development—now largely neglected—and intelligence.</em></p>
-                <p style="text-align: right; color: #990000;"><em>— McLuhan and G. B. Leonard, The Class of 1989</em></p>
-            </div>`,
-            size: 'medium'
-        },
-        {
-            id: 'braille-trail-lewis-essay',
-            name: 'Robert Lewis Essay',
-            type: 'text',
-            extension: 'txt',
-            panelSize: { width: 640, height: 850 },
-            content: `<div class="panel-text" style="font-size: 0.88em; line-height: 1.6;">
-                <h3>The Braille Trail — by Robert B. Lewis</h3>
-                <p>The subtle impact of the natural environment upon the human mind was understood by the great California naturalist John Muir when he wrote, "The influence of pure nature permeates one's very flesh and bones... the mind is fertilized and stimulated and developed like sun-fed plants. All that we have seen here enables us to see with surer vision." What about those who cannot see? Must they be denied those experiences that an unspoiled natural environment can yield to each of us who would seek them out? One of the answers to this question might lie in a self-guiding nature trail.</p>
-                <p>No one can ever know how much they are inspired by contact with nature. This is one of the unmeasurable influences that impinge on everyone's life to some degree or another. If it is valid for sighted people to receive such inspiration and stimulation, it is equally valid for the nearly half million blind people in the United States to participate in such an experience.</p>
-                <p>Aspen has such a trail. It was built by several citizens of Aspen, high school teachers and students. The trail is on Forest Service land, and was made possible by the enthusiastic cooperation of the rangers in Aspen—Harry Taylor, Mike Penfold and their hardworking crews.</p>
-                <p>Those who have lost their sight prefer, quite naturally, to be as independent of others as possible. Blind persons reject the idea that there should be special facilities designed for their use. With this in mind, the trail was designed to appeal and instruct all of those who would like to know more about a typical mountain environment. Everyone is invited to use the trail. Printed cards are found side by side with the Braille messages on the 23 signs that are placed along the trail.</p>
-                <p>For those blind persons who wish to use it, there is a nylon cord stretched between the trees and sign posts that parallel the trail. Every effort was made to keep the trail as natural as possible; hence only hazardous objects were removed. The terrain was chosen to provide variety underfoot—stony ground, pine-needled carpeted paths, inclines, and even a small portion of a sphagnum bog.</p>
-                <p>For most of us the three senses—touch, hearing, and smell—are generally subordinated to the sense of sight. It is only when the sense of sight is lost that we grasp at contact with the outside world through our other senses. The tactile sense can be most useful to all of us when attempting to explore the mysteries of nature. The smoothness of a stream-washed granite boulder contrasted with the rough weathered texture of a granite outcrop tells us much about the forces that have been at work on these rocks.</p>
-                <p>No one can estimate how much creativity is lost to society when a man loses contact with the inspirations of nature. Perhaps individuals, organizations, and communities should consider the possibility of developing a self-guiding nature trail in their own communities. The Aspen trail is regarded as a prototype or experimental trail and it is hoped that the lessons learned here can be applied to other trails in other regions. It is not beyond the realm of possibility that there may some day be a network of such trails across the country in woodlands, along streams, in the mountains and even the deserts.</p>
-            </div>`,
-            size: 'large'
+            size: 'small'
         }
     ],
     '4-8': [

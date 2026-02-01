@@ -46,12 +46,12 @@ const issueContents = {
     4: [
         // MCLUHAN - Media/technology focus: medium-large with emphasis on key media works
         { number: 1, title: 'Box Container', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo1.gif', size: 120, aspectRatio: 0.8 },
-        { number: 2, title: 'The Medium Is<br>the Massage', imageUrl: 'https://www.ubu.com/aspen/aspen4/images/massage1.gif', size: 180, aspectRatio: 1.3 },
+        { number: 2, title: 'The Medium Is<br>the Massage', imageUrl: 'https://www.ubu.com/aspen/aspen4/images/massage1.gif', size: 90, aspectRatio: 1.3 },
         { number: 3, title: 'The TV Generation', imageUrl: 'https://www.ubu.com/aspen/aspen4/images/tvGeneration.jpg', size: 140, aspectRatio: 0.95 },
         { number: 4, title: 'Diary', imageUrl: 'https://ubu.com/aspen/aspen4/images/index4illo3.gif', size: 100, aspectRatio: 1.1 },
         { number: 5, title: 'The Electronics<br>of Music', imageUrl: ' https://www.ubu.com/aspen/aspen4/images/electronics2.jpg', size: 130, aspectRatio: 0.9 },
         { number: 6, title: 'A Recorded Sampler<br>of Electronic Music', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 150, aspectRatio: 1.0 },
-        { number: 7, title: 'The Braille Trail', imageUrl: 'https://www.ubu.com/aspen/aspen4/images/brailleCover.jpg', size: 90, aspectRatio: 1.15 },
+        { number: 7, title: 'The Braille Trail', imageUrl: 'https://www.ubu.com/aspen/aspen4/images/brailleCover.jpg', size: 180, aspectRatio: 1.15 },
         { number: 8, title: 'Psycles', imageUrl: 'https://www.ubu.com/aspen/aspen4/images/psycles1a.gif', size: 160, aspectRatio: 0.85 },
         { number: 9, title: 'Advertisements<br>Folder', imageUrl: 'https://www.ubu.com/aspen/advertisements/images/aspen5and6Ad.gif', size: 85, aspectRatio: 1.25 }
     ],

@@ -378,13 +378,22 @@ body.issue-4-active .folder-item[data-number="6"] .folder-icon {
 
 /* === ISSUE 4 IMAGE EFFECT: CRT/Terminal === */
 /* Terminal/monitor aesthetic - green tint, slight glow */
-body.issue-4-active img {
-    filter: contrast(1.15) brightness(1.1) saturate(0.7) sepia(0.15) hue-rotate(70deg) !important;
+/* Only apply to folder icons, not to content images in panels */
+body.issue-4-active .folder-item .folder-icon {
+    filter: contrast(1.2) brightness(1.1) saturate(0.7) sepia(0.15) hue-rotate(70deg) !important;
 }
 
-/* Apply effect to folder icons (more extreme) */
-body.issue-4-active .folder-item .folder-icon {
-    filter: contrast(1.25) brightness(1.15) saturate(0.6) sepia(0.2) hue-rotate(80deg) !important;
+/* Content images in panels - keep them clear and readable */
+body.issue-4-active .floating-panel img,
+body.issue-4-active .accordion-panel img,
+body.issue-4-active .panel-content img,
+body.issue-4-active .gallery-panel-display img {
+    filter: none !important;
+}
+
+/* Screensaver folder icons can have the effect */
+body.issue-4-active .screensaver .folder-icon {
+    filter: contrast(1.2) brightness(1.1) saturate(0.7) sepia(0.15) hue-rotate(70deg) !important;
 }
 
 

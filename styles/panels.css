@@ -553,7 +553,7 @@ body.issue-10-active .file-panel {
     margin-top: 2px;
     margin-bottom: 5px;
     font-size: 13px;
-    line-height: 1.35;
+    line-height: 1.25 !important;
     text-align: left;
 }
 
@@ -613,6 +613,59 @@ body.issue-10-active .file-panel {
     width: 100%;
     margin: 0.5rem 0;
     display: block;
+}
+
+/* Large standalone images following text need more spacing above */
+/* Target images that follow paragraphs, bylines, headings, etc. */
+.panel-text p + img,
+.panel-text .byline + img,
+.panel-text h1 + img,
+.panel-text h2 + img,
+.panel-text h3 + img,
+.panel-text h4 + img,
+.panel-text blockquote + img,
+.panel-text .lead + img,
+.panel-content p + img,
+.panel-content .byline + img {
+    margin-top: 1.2em;
+    margin-bottom: 0.8em;
+}
+
+/* Also handle images in divs that follow text (common pattern) */
+.panel-text p + div > img:only-child,
+.panel-text .byline + div > img:only-child,
+.panel-content p + div > img:only-child,
+.panel-content .byline + div > img:only-child {
+    margin-top: 1.2em;
+    margin-bottom: 0.8em;
+}
+
+/* Images inside figure elements following text */
+.panel-text p + figure > img,
+.panel-text .byline + figure > img,
+.panel-content p + figure > img,
+.panel-content .byline + figure > img {
+    margin-top: 0; /* figure handles spacing */
+}
+
+.panel-text p + figure,
+.panel-text .byline + figure,
+.panel-content p + figure,
+.panel-content .byline + figure {
+    margin-top: 1.2em;
+}
+
+/* Images followed by paragraphs (no caption) need bottom spacing */
+.panel-text img + p,
+.panel-content img + p {
+    margin-top: 1em;
+}
+
+/* Exclude images in grouped layouts - they have their own spacing */
+.images-row img,
+.images-grid-2x2 img {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
 }
 
 .panel-text .caption,
@@ -698,12 +751,20 @@ body.issue-10-active .file-panel {
     margin-bottom: 0.5em;
 }
 
-.panel-text ul {
-    margin: 0.5em 0 1em 1.5em;
-    padding: 0;
+/* Lists - no bullets, just indentation */
+.panel-text ul,
+.panel-text ol,
+.panel-content ul,
+.panel-content ol {
+    list-style: none;
+    margin: 0.5em 0 1em 0;
+    padding-left: 1.5em;
 }
 
-.panel-text ul li {
+.panel-text ul li,
+.panel-text ol li,
+.panel-content ul li,
+.panel-content ol li {
     margin-bottom: 0.3em;
 }
 

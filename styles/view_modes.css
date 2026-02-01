@@ -2034,15 +2034,15 @@ body .pane-folders-container.mode-list .accordion-panel .letterprint-body .lette
     position: relative !important;
 }
 
-/* Vertical separator line between columns */
+/* Vertical separator line between columns - full height since no headers */
 .pane-folders-container.mode-columns .column-panel:not(:last-child)::before {
     content: '';
     position: absolute;
     right: 0;
-    top: 20px;
-    bottom: 20px;
+    top: 0;
+    bottom: 0;
     width: 1px;
-    background: linear-gradient(180deg, transparent 0%, var(--theme-primary, rgba(128, 128, 128, 0.25)) 15%, var(--theme-primary, rgba(128, 128, 128, 0.25)) 85%, transparent 100%);
+    background: linear-gradient(180deg, transparent 0%, var(--theme-primary, rgba(128, 128, 128, 0.25)) 5%, var(--theme-primary, rgba(128, 128, 128, 0.25)) 95%, transparent 100%);
     pointer-events: none;
     z-index: 10;
 }
@@ -2071,14 +2071,6 @@ body .pane-folders-container.mode-list .accordion-panel .letterprint-body .lette
 
 .pane-folders-container.mode-columns #paneColumnsFiles.all-non-default-panels .file-content-preview {
     max-width: 600px !important;
-    width: 100% !important;
-}
-
-/* Keep files column header left-aligned regardless of content centering */
-.pane-folders-container.mode-columns #paneColumnsFiles .files-column-header,
-.pane-folders-container.mode-columns #paneColumnsFiles.all-non-default-panels .files-column-header {
-    align-self: stretch !important;
-    text-align: left !important;
     width: 100% !important;
 }
 
@@ -2111,44 +2103,8 @@ body .pane-folders-container.mode-list .accordion-panel .letterprint-body .lette
     background: var(--view-scrollbar-thumb-hover);
 }
 
-/* Column headers */
-.pane-folders-container.mode-columns .column-header,
-.pane-folders-container.mode-columns .issues-column-header,
-.pane-folders-container.mode-columns .items-column-header,
-.pane-folders-container.mode-columns .files-column-header {
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    padding: 12px 12px 16px 12px;
-    margin-bottom: 0;
-    border-bottom: none;
-    opacity: 0.6;
-    flex-shrink: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    min-height: 44px;
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    position: relative;
-}
-
-/* Subtle gradient line below column headers */
-.pane-folders-container.mode-columns .column-header::after,
-.pane-folders-container.mode-columns .issues-column-header::after,
-.pane-folders-container.mode-columns .items-column-header::after,
-.pane-folders-container.mode-columns .files-column-header::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 12px;
-    right: 12px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent 0%, var(--theme-primary, rgba(128, 128, 128, 0.3)) 10%, var(--theme-primary, rgba(128, 128, 128, 0.3)) 90%, transparent 100%);
-    opacity: 0.4;
-}
+/* Column headers - REMOVED (columns now scroll infinitely like list view)
+   Headers no longer created in JavaScript */
 
 /* Subtle separator - handled by ::before now */
 
@@ -3015,9 +2971,9 @@ body .pane-folders-container.mode-columns .letterprint-body > p:first-of-type::f
     display: flex !important;
     flex-direction: row !important;
     gap: 0 !important;
-    height: calc(100vh - 60px) !important;
+    height: 100% !important;
     overflow-x: auto !important;
-    padding-top: 60px !important;
+    padding-top: 0 !important;
 }
 
 .folders-container.mode-columns .column-panel {
@@ -3026,7 +2982,7 @@ body .pane-folders-container.mode-columns .letterprint-body > p:first-of-type::f
     min-width: 280px !important;
     max-width: 400px !important;
     border-right: 1px solid var(--view-column-border) !important;
-    padding: 12px !important;
+    padding: 0 12px !important;
     overflow-y: auto !important;
     background: var(--view-column-bg) !important;
 }
@@ -3168,16 +3124,6 @@ body .pane-folders-container.mode-columns .letterprint-body > p:first-of-type::f
     transition: all 0.2s ease;
 }
 
-.gallery-thumbnail-item:hover {
-    border-color: rgba(255, 255, 255, 0.3) !important;
-}
-
-.gallery-thumbnail-item.active {
-    animation: thumbnailActivePulse 1s ease-in-out infinite;
-    box-shadow:
-        0 0 25px var(--theme-hover-glow, rgba(255, 140, 0, 1)),
-        inset 0 0 20px var(--theme-hover-glow, rgba(255, 140, 0, 0.3));
-}
 
 /* === Gallery Preview === */
 .gallery-preview {
@@ -4035,16 +3981,6 @@ body.issue-10-active .pane-folders-container .folder-item {
 
     .pane-folders-container.mode-columns .folder-number {
         font-size: 0.65rem !important;
-    }
-
-    .pane-folders-container.mode-columns .column-header,
-    .pane-folders-container.mode-columns .issues-column-header,
-    .pane-folders-container.mode-columns .items-column-header,
-    .pane-folders-container.mode-columns .files-column-header {
-        font-size: 0.6rem !important;
-        padding: 6px 4px 10px 4px !important;
-        min-height: 36px !important;
-        box-sizing: border-box !important;
     }
 }
 

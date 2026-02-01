@@ -1606,23 +1606,9 @@ function reorganizeAsColumns(container, isMainDesktop) {
         border-right: 1px solid rgba(0, 0, 0, 0.1);
         display: flex;
         flex-direction: column;
-        padding: 12px;
+        padding: 0 12px;
         overflow-y: auto;
         `;
-
-        const issuesHeader = document.createElement('div');
-        issuesHeader.style.cssText = `
-        font-size: 0.7rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: rgba(0, 0, 0, 0.5);
-        padding: 8px 0;
-        margin-bottom: 8px;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-        `;
-        issuesHeader.textContent = 'ISSUES';
-        issuesColumn.appendChild(issuesHeader);
 
         // Column 2: Items (will be populated on issue click)
         const itemsColumn = document.createElement('div');
@@ -1633,25 +1619,11 @@ function reorganizeAsColumns(container, isMainDesktop) {
         border-right: 1px solid rgba(0, 0, 0, 0.1);
         display: flex;
         flex-direction: column;
-        padding: 12px;
+        padding: 0 12px;
         overflow-y: auto;
         `;
 
-        const itemsHeader = document.createElement('div');
-        itemsHeader.className = 'items-column-header';
-        itemsHeader.style.cssText = `
-        font-size: 0.7rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: rgba(0, 0, 0, 0.5);
-        padding: 8px 0;
-        margin-bottom: 8px;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-        `;
-        itemsHeader.textContent = 'ITEMS';
-        itemsColumn.appendChild(itemsHeader);
-
+        // Add placeholder text for items column
         const itemsPlaceholder = document.createElement('div');
         itemsPlaceholder.className = 'column-placeholder';
         itemsPlaceholder.style.cssText = `
@@ -1668,66 +1640,25 @@ function reorganizeAsColumns(container, isMainDesktop) {
         filesColumn.className = 'column-panel';
         filesColumn.id = 'desktopColumnsFiles';
         filesColumn.style.cssText = `
-            // flex: 1;
-            // min-width: 280px;
-            // display: flex;
-            // flex-direction: column;
-            // padding: 12px;
-            // overflow-y: auto;
-            `;
-
-        const filesHeader = document.createElement('div');
-        filesHeader.className = 'files-column-header';
-        filesHeader.style.cssText = `
-        font-size: 0.7rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: rgba(0, 0, 0, 0.5);
-        padding: 8px 0;
-        margin-bottom: 8px;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        padding: 0 12px;
         `;
-        filesHeader.textContent = 'FILES';
-        filesColumn.appendChild(filesHeader);
 
-        const filesPlaceholder = document.createElement('div');
-        filesPlaceholder.className = 'column-placeholder';
-        const initialTheme = issueThemes[currentIssueNumber] || issueThemes[1];
-        const initialThemeColor = initialTheme?.primaryColor || '#333333';
-        filesPlaceholder.style.cssText = `
-        padding: 12px;
-        font-size: 0.8rem;
-        color: ${initialThemeColor};
-        opacity: 0.6;
-        text-align: center;
-        `;
-        filesPlaceholder.textContent = 'Select an item to view files';
-        filesColumn.appendChild(filesPlaceholder);
+        // No placeholder for files column on desktop until an issue is selected
 
         // Function to populate items column for a given issue
         function populateItemsColumn(issueNum) {
-            // Clear items column (keep header)
-            while (itemsColumn.children.length > 1) {
-                itemsColumn.removeChild(itemsColumn.lastChild);
-            }
-            // Clear files column (keep header)
-            while (filesColumn.children.length > 1) {
-                filesColumn.removeChild(filesColumn.lastChild);
-            }
-
-            // Add files placeholder back
+            // Clear items column
+            itemsColumn.innerHTML = '';
+            // Clear files column and add placeholder for files
+            filesColumn.innerHTML = '';
             const newFilesPlaceholder = document.createElement('div');
             newFilesPlaceholder.className = 'column-placeholder';
-            const placeholderTheme = issueThemes[issueNum] || issueThemes[1];
-            const placeholderColor = placeholderTheme?.primaryColor || '#333333';
             newFilesPlaceholder.style.cssText = `
-        padding: 12px;
-        font-size: 0.8rem;
-        color: ${placeholderColor};
-        opacity: 0.6;
-        text-align: center;
-        `;
+            padding: 12px;
+            font-size: 0.8rem;
+            color: rgba(0, 0, 0, 0.4);
+            text-align: center;
+            `;
             newFilesPlaceholder.textContent = 'Select an item to view files';
             filesColumn.appendChild(newFilesPlaceholder);
 
@@ -1749,13 +1680,6 @@ function reorganizeAsColumns(container, isMainDesktop) {
             // Get theme colors for this issue
             const theme = issueThemes[issueNum];
             const themeColor = theme?.primaryColor || '#333333';
-
-            // Update items header color
-            const itemsHeaderEl = itemsColumn.querySelector('.items-column-header');
-            if (itemsHeaderEl) {
-                itemsHeaderEl.style.color = themeColor;
-                itemsHeaderEl.style.borderBottomColor = themeColor + '33';
-            }
 
             issueItems.forEach((itemData, idx) => {
                 const itemEl = document.createElement('div');
@@ -1863,17 +1787,8 @@ function reorganizeAsColumns(container, isMainDesktop) {
 
         // Function to populate files column for a given item
         function populateFilesColumn(issueNum, itemNum, themeColor) {
-            // Clear files column (keep header)
-            while (filesColumn.children.length > 1) {
-                filesColumn.removeChild(filesColumn.lastChild);
-            }
-
-            // Update files header color
-            const filesHeaderEl = filesColumn.querySelector('.files-column-header');
-            if (filesHeaderEl) {
-                filesHeaderEl.style.color = themeColor;
-                filesHeaderEl.style.borderBottomColor = themeColor + '33';
-            }
+            // Clear files column (no header now)
+            filesColumn.innerHTML = '';
 
             const key = `${issueNum}-${itemNum}`;
             const files = itemFiles[key];
@@ -2092,7 +2007,6 @@ function reorganizeAsColumns(container, isMainDesktop) {
     // Get theme for current issue
     const currentTheme = currentIssue && issueThemes[currentIssue] ? issueThemes[currentIssue] : null;
     const themeColor = currentTheme ? currentTheme.primaryColor : '#FF8C00';
-    const themeFadedColor = currentTheme ? currentTheme.primaryColor : '#FF8C00';
 
     // Track selected item
     let selectedItemNum = null;
@@ -2102,20 +2016,7 @@ function reorganizeAsColumns(container, isMainDesktop) {
     issuesColumn.className = 'column-panel';
     issuesColumn.id = 'paneColumnsIssues';
 
-    const issuesHeader = document.createElement('div');
-    issuesHeader.className = 'issues-column-header';
-    issuesHeader.style.cssText = `
-        font-size: 0.7rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: ${themeFadedColor};
-        padding: 8px 0;
-        margin-bottom: 8px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        `;
-    issuesHeader.textContent = 'ISSUES';
-    issuesColumn.appendChild(issuesHeader);
+    // No header - columns scroll infinitely like list view
 
     // Use global items array to build issues list with icons (filter only issues 1-10)
     const issueItemsList = items.filter(item => typeof item.number === 'number' && item.number >= 1 && item.number <= 10);
@@ -2220,47 +2121,19 @@ function reorganizeAsColumns(container, isMainDesktop) {
     itemsColumn.className = 'column-panel';
     itemsColumn.id = 'paneColumnsItems';
 
-    const itemsHeader = document.createElement('div');
-    itemsHeader.className = 'items-column-header';
-    itemsHeader.style.cssText = `
-        font-size: 0.7rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: ${themeFadedColor};
-        padding: 8px 0;
-        margin-bottom: 8px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        `;
-    itemsHeader.textContent = 'ITEMS';
-    itemsColumn.appendChild(itemsHeader);
+    // No header - columns scroll infinitely like list view
 
     // Third column: Show files for selected item (just names, no icons)
     const filesColumn = document.createElement('div');
     filesColumn.className = 'column-panel';
     filesColumn.id = 'paneColumnsFiles';
 
-    const filesHeader = document.createElement('div');
-    filesHeader.className = 'files-column-header';
-    filesHeader.style.cssText = `
-        font-size: 0.7rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: ${themeFadedColor};
-        padding: 8px 0;
-        margin-bottom: 8px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        `;
-    filesHeader.textContent = 'FILES';
-    filesColumn.appendChild(filesHeader);
+    // No header - columns scroll infinitely like list view
 
     // Function to populate files column with CONTENT (Issue Pane)
     function populateFilesColumn(itemNum) {
-        // Clear files column (keep header)
-        while (filesColumn.children.length > 1) {
-            filesColumn.removeChild(filesColumn.lastChild);
-        }
+        // Clear files column (no header now)
+        filesColumn.innerHTML = '';
 
         const key = `${currentIssueNumber}-${itemNum}`;
         const files = itemFiles[key];
@@ -2555,8 +2428,9 @@ function reorganizeAsGallery(container, isMainDesktop) {
         thumbnails.className = 'gallery-thumbnails';
         thumbnails.style.background = 'transparent';
 
-        // Add first item to preview-use proper folder-item structure
-        const firstItemData = issueItems[0];
+        // Add Issue 3 (index 2) as the default selected item in preview
+        const defaultIndex = 2; // Issue 3
+        const firstItemData = issueItems[defaultIndex] || issueItems[0];
         const previewItem = document.createElement('div');
         previewItem.className = 'folder-item';
         previewItem.dataset.issue = firstItemData?.number;
@@ -2629,18 +2503,11 @@ function reorganizeAsGallery(container, isMainDesktop) {
         align-items: center;
         justify-content: center;
         cursor: pointer;
-        transition: all 0.2s ease;
-        border: 3px solid transparent;
         padding: 0;
         background: transparent;
         overflow: visible;
         position: relative;
         `;
-
-            if (index === 0) {
-                thumbContainer.classList.add('active');
-                thumbContainer.style.borderColor = 'rgba(0, 0, 0, 0.3)';
-            }
 
             // Use proper folder-icon class so issue-specific CSS is applied
             const thumbIcon = document.createElement('div');
@@ -2651,17 +2518,19 @@ function reorganizeAsGallery(container, isMainDesktop) {
         background-size: cover;
         background-position: center;
         background-image: url('${imageUrl}');
-        background-color: #ccc;
         `;
             thumbContainer.appendChild(thumbIcon);
+
+            if (index === defaultIndex) {
+                thumbContainer.classList.add('active');
+            }
             
             // Click handler - single click opens the issue directly in gallery view
             thumbContainer.addEventListener('click', (e) => {
                 e.stopPropagation();
 
-                // Add selection styling
+                // Mark as active
                 thumbContainer.classList.add('active');
-                thumbContainer.style.borderColor = 'rgba(0, 0, 0, 0.3)';
 
                 // Open issue after brief visual feedback
                 setTimeout(() => {
@@ -2726,23 +2595,10 @@ function reorganizeAsGallery(container, isMainDesktop) {
                 // Update active thumbnail
                 thumbnails.querySelectorAll('.gallery-thumbnail-item').forEach(t => {
                     t.classList.remove('active');
-                    t.style.borderColor = 'transparent';
                 });
                 thumbContainer.classList.add('active');
-                thumbContainer.style.borderColor = 'rgba(0, 0, 0, 0.3)';
             });
 
-            // Hover effect
-            thumbContainer.addEventListener('mouseover', () => {
-                if (!thumbContainer.classList.contains('active')) {
-                    thumbContainer.style.borderColor = 'rgba(0, 0, 0, 0.2)';
-                }
-            });
-            thumbContainer.addEventListener('mouseout', () => {
-                if (!thumbContainer.classList.contains('active')) {
-                    thumbContainer.style.borderColor = 'transparent';
-                }
-            });
 
             thumbnails.appendChild(thumbContainer);
         });

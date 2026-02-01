@@ -50,6 +50,7 @@ MODULES=(
     "$SCRIPTS_DIR/features/paintMode.js"
     "$SCRIPTS_DIR/features/structuralPlay.js"
     "$SCRIPTS_DIR/features/uiEffects.js"
+    "$SCRIPTS_DIR/features/brailleTrail.js"
     "$SCRIPTS_DIR/core/initialization.js"
 )
 

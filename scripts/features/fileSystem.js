@@ -951,26 +951,53 @@ function removePanelPagination() {
     const pagination = document.querySelector('.panel-pagination');
     if (pagination) pagination.remove();
 }
-
-// Open series panels in a simple flowing grid layout
-function openSeriesPanels(files, itemNumber, viewportWidth) {
-    const gridGap = 20;
+// Open series panels in a responsive grid layout based on screen size
+function openSeriesPanels(files, itemNumber, viewportWidth, viewportHeight) {
     const margin = 40;
-    const cols = 4; // 4 panels per row
-    const cellWidth = 300;
-    const cellHeight = 380;
+    const topMargin = 60; // Space for header/breadcrumb
+    const bottomMargin = 40;
+    const gridGap = 20;
 
-    // Calculate starting position - center horizontally
+    // Calculate available space
+    const availableWidth = viewportWidth - (margin * 2);
+    const availableHeight = (viewportHeight || window.innerHeight) - topMargin - bottomMargin;
+
+    // Determine optimal grid dimensions based on file count and available space
+    const fileCount = files.length;
+    
+    // Calculate columns and rows to best fit available space
+    // Try to maintain roughly square-ish grid that fits on screen
+    let cols, rows;
+    
+    // Start with a reasonable estimate based on aspect ratio
+    const aspectRatio = availableWidth / availableHeight;
+    cols = Math.max(1, Math.ceil(Math.sqrt(fileCount * aspectRatio)));
+    rows = Math.ceil(fileCount / cols);
+    
+    // Adjust if we have too many columns for the content
+    while (cols > 1 && (cols - 1) * rows >= fileCount) {
+        cols--;
+        rows = Math.ceil(fileCount / cols);
+    }
+
+    // Calculate cell size based on available space and grid dimensions
+    const cellWidth = Math.floor((availableWidth - (cols - 1) * gridGap) / cols);
+    const cellHeight = Math.floor((availableHeight - (rows - 1) * gridGap) / rows);
+
+    // Calculate starting position to center the grid
     const totalGridWidth = cols * cellWidth + (cols - 1) * gridGap;
-    const startX = Math.max(margin, (viewportWidth - totalGridWidth) / 2);
-    const startY = 60;
+    const totalGridHeight = rows * cellHeight + (rows - 1) * gridGap;
+    const startX = margin + (availableWidth - totalGridWidth) / 2;
+    const startY = topMargin + (availableHeight - totalGridHeight) / 2;
 
-    // Open panels with staggered timing - simple sequential layout
+    // Open panels with staggered timing - position at grid cell centers
     files.forEach((file, index) => {
         setTimeout(() => {
             const row = Math.floor(index / cols);
             const col = index % cols;
 
+            // Position at the start of each grid cell
+            // Panels may overlap due to their individual sizes, but initial spots are on-screen
             const position = {
                 x: startX + col * (cellWidth + gridGap),
                 y: startY + row * (cellHeight + gridGap),
