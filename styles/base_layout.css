@@ -451,7 +451,7 @@ body {
         align-items: flex-start;
         gap: 8px;
         height: auto;
-        padding: 50px 16px 12px 16px; /* Extra top padding for phone notch/safe area */
+        padding: 12px 16px 12px 16px; /* Safe area handled by env(safe-area-inset-top) */
         /* Ensure header is above floating panels */
         position: relative;
         z-index: 10001;

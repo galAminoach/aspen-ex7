@@ -1045,7 +1045,7 @@ body.issue-10-active .file-panel {
         flex-direction: column;
         align-items: center;
         justify-content: flex-start;
-        padding: 50px 0 100px 0; /* Top padding so breadcrumb is visible */
+        padding: 0 0 100px 0; /* No top padding - panels scroll to header edge */
         gap: 40px; /* Large gap for comfortable finger scrolling between panels */
         overflow-x: hidden;
         overflow-y: auto;
@@ -1229,7 +1229,7 @@ body.issue-10-active .file-panel {
     .floating-panels-container {
         left: 10px;
         right: 10px;
-        padding: 50px 0 90px 0; /* Top padding so breadcrumb is visible */
+        padding: 0 0 90px 0; /* No top padding - panels scroll to header edge */
         gap: 40px; /* Same comfortable gap for finger scrolling */
     }
 
