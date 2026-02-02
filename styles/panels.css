@@ -945,6 +945,16 @@ body.issue-10-active .file-panel {
     }
 }
 
+/* === MOBILE: Fix issue pane header visibility === */
+/* On mobile Safari, transform on parent breaks position:fixed for children */
+/* Remove the transform to allow the status-bar to stay fixed to viewport */
+@media (max-width: 768px) {
+    .issue-pane.active .pane-window {
+        transform: none !important;
+        -webkit-transform: none !important;
+    }
+}
+
 /* ========================================
    PANEL CONTENT RESPONSIVENESS
    Ensure content is never cut off
@@ -1289,4 +1299,21 @@ body.issue-10-active .file-panel {
 /* Panel pagination indicator - hidden */
 .panel-pagination {
     display: none !important;
+}
+
+/* Gallery view captions - larger for readability */
+.gallery-panel-display .caption,
+.gallery-panel-display p.caption,
+.gallery-panel-display figcaption,
+.gallery-panel-display figure figcaption,
+.mode-gallery .caption,
+.mode-gallery p.caption,
+.pane-folders-container.mode-gallery .caption,
+.pane-folders-container.mode-gallery p.caption {
+    font-size: 1.15rem !important;
+    line-height: 1.1 !important;
+    margin-top: 0.1em !important;
+    margin-bottom: 0.9em !important;
+    font-style: italic !important;
+    opacity: 1 !important;
 }
