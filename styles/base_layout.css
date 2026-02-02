@@ -1050,28 +1050,28 @@ body {
 }
 
 @media (max-width: 768px) {
-    /* 1.2x text scaling for mobile */
+    /* 1.4x text scaling for main text on mobile */
     .header-title {
-        font-size: 3rem; /* 2.5rem * 1.2 */
+        font-size: 3rem; /* 2.5rem * 1.2 - keep header at 1.2x */
     }
 
     .header-subtitle {
-        font-size: 1.2rem; /* 1rem * 1.2 */
+        font-size: 1.2rem; /* 1rem * 1.2 - keep subtitle at 1.2x */
     }
 
     .text-block p {
-        font-size: 1.38rem; /* 1.15rem * 1.2 */
+        font-size: 2.52rem; /* 1.8rem * 1.4 */
         line-height: 1.55;
     }
 
     .text-block h1 {
-        font-size: 2.64rem; /* 2.2rem * 1.2 */
+        font-size: 2.64rem; /* 2.2rem * 1.2 - keep headings at 1.2x */
         margin: 0 0 40px 0;
     }
 
     .text-block h2,
     .text-block h3 {
-        font-size: 1.44rem; /* 1.2rem * 1.2 */
+        font-size: 1.44rem; /* 1.2rem * 1.2 - keep headings at 1.2x */
         margin: 30px 0 15px 0;
     }
 
@@ -1136,21 +1136,21 @@ body {
 }
 
 @media (max-width: 640px) {
-    /* 1.2x text scaling for small screens */
+    /* 1.4x text scaling for main text on small screens */
     .text-block p {
-        font-size: 1.26rem; /* 1.05rem * 1.2 */
+        font-size: 2.52rem; /* 1.8rem * 1.4 */
         line-height: 1.5;
         margin-bottom: 18px;
     }
 
     .text-block h1 {
-        font-size: 2.28rem; /* 1.9rem * 1.2 */
+        font-size: 2.28rem; /* 1.9rem * 1.2 - keep headings at 1.2x */
         margin: 0 0 35px 0;
     }
 
     .text-block h2,
     .text-block h3 {
-        font-size: 1.32rem; /* 1.1rem * 1.2 */
+        font-size: 1.32rem; /* 1.1rem * 1.2 - keep headings at 1.2x */
         margin: 25px 0 12px 0;
     }
 
@@ -1193,22 +1193,22 @@ body {
 }
 
 @media (max-width: 480px) {
-    /* 1.2x text scaling for small mobile */
+    /* 1.4x text scaling for main text on small mobile */
     .text-block p {
-        font-size: 1.14rem; /* 0.95rem * 1.2 */
+        font-size: 2.52rem; /* 1.8rem * 1.4 */
         line-height: 1.5;
         margin-bottom: 16px;
     }
 
     .text-block h1 {
-        font-size: 1.92rem; /* 1.6rem * 1.2 */
+        font-size: 1.92rem; /* 1.6rem * 1.2 - keep headings at 1.2x */
         margin: 0 0 30px 0;
         line-height: 1.25;
     }
 
     .text-block h2,
     .text-block h3 {
-        font-size: 1.2rem; /* 1rem * 1.2 */
+        font-size: 1.2rem; /* 1rem * 1.2 - keep headings at 1.2x */
         margin: 22px 0 10px 0;
         letter-spacing: 0.05em;
     }

@@ -528,8 +528,9 @@
         font-size: 14px;
     }
 
+    /* 1.4x scaling for main body text on mobile */
     .long-form-body {
-        font-size: 14px;
+        font-size: 18.2px !important; /* 13px * 1.4 */
         line-height: 1.65;
     }
 
@@ -568,8 +569,9 @@
         font-size: 13px;
     }
 
+    /* 1.4x scaling for main body text on small mobile */
     .long-form-body {
-        font-size: 13px;
+        font-size: 18.2px !important; /* 13px * 1.4 */
         line-height: 1.6;
     }
 

@@ -774,6 +774,8 @@ function openAllFilePanes(itemNumber) {
     // If only one file, center it on screen
     if (files.length === 1) {
         const file = files[0];
+        // Mark as single-panel item for CSS styling (taller on mobile)
+        file._isSinglePanelItem = true;
         // Use actual panel size if available, otherwise use defaults
         const panelWidth = file.panelSize?.width || 240;
         const panelHeight = file.panelSize?.height || 200;
@@ -1050,8 +1052,10 @@ function createFloatingPanelAtPosition(file, itemNumber, position) {
     const panel = document.createElement('div');
     // Add panelType class if specified (e.g., long-form-panel, audio-panel, letterprint-panel)
     const panelTypeClass = file.panelType ? ` ${file.panelType}` : '';
+    // Add single-panel-item class if this is the only panel for the item (for taller mobile panels)
+    const singlePanelClass = file._isSinglePanelItem ? ' single-panel-item' : '';
     // Add panel-animated class for issue-specific opening animations
-    panel.className = `file-panel${panelTypeClass} panel-animated`;
+    panel.className = `file-panel${panelTypeClass}${singlePanelClass} panel-animated`;
     // Use consistent ID based on issue, item, and file index for position saving
     const fileIndex = position.z % 1000; // Use z-index as proxy for file order
     panel.id = `panel-issue${currentIssueNumber}-item${itemNumber}-${fileIndex}`;

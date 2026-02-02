@@ -1045,7 +1045,7 @@ body.issue-10-active .file-panel {
         flex-direction: column;
         align-items: center;
         justify-content: flex-start;
-        padding: 0 0 100px 0; /* No top padding - panels scroll to header edge */
+        padding: 0 0 110px 0; /* No top padding - panels scroll to header edge */
         gap: 40px; /* Large gap for comfortable finger scrolling between panels */
         overflow-x: hidden;
         overflow-y: auto;
@@ -1082,6 +1082,16 @@ body.issue-10-active .file-panel {
         overflow: hidden;
         /* Reset any margin to ensure consistent gap */
         margin: 0 !important;
+    }
+
+    /* Single panel items - taller max-height, content scrolls to end */
+    .file-panel.single-panel-item {
+        max-height: 85vh !important;
+    }
+
+    /* Single panel items - content fills the taller panel */
+    .file-panel.single-panel-item .panel-content {
+        max-height: calc(85vh - 50px) !important;
     }
 
     /* Vinyl audio player - position at bottom of screen on mobile */
@@ -1213,12 +1223,13 @@ body.issue-10-active .file-panel {
         display: none !important;
     }
 
-    /* Panel typography - 1.2x scaling for mobile readability */
-    /* Original: xs=11, sm=12, base=14, md=15, lg=17 → scaled 1.2x */
+    /* Panel typography - 1.4x scaling for main text on mobile */
+    /* Original: xs=11, sm=12, base=14, md=15, lg=17 */
+    /* Only base (main body text) is scaled 1.4x, others stay at 1.2x */
     .panel-content {
         --panel-font-size-xs: 13.2px;
         --panel-font-size-sm: 14.4px;
-        --panel-font-size-base: 16.8px;
+        --panel-font-size-base: 18.2px; /* 13px * 1.4 */
         --panel-font-size-md: 18px;
         --panel-font-size-lg: 20.4px;
     }
@@ -1286,11 +1297,11 @@ body.issue-10-active .file-panel {
     }
 
     .panel-content {
-        /* 1.2x scaling for small mobile readability */
-        /* Original: xs=12, sm=13, base=15, md=16, lg=18 → scaled 1.2x */
+        /* 1.4x scaling for main text on small mobile */
+        /* Only base (main body text) is scaled 1.4x, others stay at 1.2x */
         --panel-font-size-xs: 14.4px;
         --panel-font-size-sm: 15.6px;
-        --panel-font-size-base: 18px;
+        --panel-font-size-base: 18.2px; /* 13px * 1.4 */
         --panel-font-size-md: 19.2px;
         --panel-font-size-lg: 21.6px;
     }

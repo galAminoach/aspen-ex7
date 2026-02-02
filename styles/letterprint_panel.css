@@ -346,9 +346,14 @@
         font-size: 1rem;
     }
 
+    /* 1.4x scaling for main body text on mobile */
     .letterprint-body {
-        font-size: 0.85rem;
+        font-size: 1.26rem !important; /* 0.9rem * 1.4 */
         text-align: left;
+    }
+
+    .letterprint-body p {
+        font-size: 1.26rem !important; /* 0.9rem * 1.4 */
     }
 
     .letterprint-verse {
@@ -379,11 +384,13 @@
         font-size: 0.9rem;
     }
 
+    /* 1.4x scaling for main body text on mobile */
     .letterprint-body {
-        font-size: 0.8rem;
+        font-size: 1.12rem !important; /* 0.8rem * 1.4 */
     }
 
     .letterprint-body p {
+        font-size: 1.12rem !important; /* 0.8rem * 1.4 */
         text-indent: 1em;
     }
 }

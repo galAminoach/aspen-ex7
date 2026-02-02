@@ -264,59 +264,109 @@
 }
 
 @media (max-width: 768px) {
-    /* 1.2x text scaling for mobile */
+    /* 1.4x text scaling for mobile (main body text only) */
     .panel-text {
-        font-size: 18.5px; /* 16px * 1.2 */
         padding: 15px;
-        /* overflow-y: auto;
-        -webkit-overflow-scrolling: touch; */
+        line-height: 1.35 !important;
     }
 
+    /* Target paragraphs directly to override inherited inline font-size */
+    .panel-text p {
+        font-size: 21px !important; /* 15px * 1.4 */
+        line-height: 1.35 !important;
+    }
+
+    /* Headings should be larger than main text (21px) */
     .panel-text h1 {
-        font-size: 2.16rem; /* 1.8rem * 1.2 */
+        font-size: 1.8rem !important; /* ~29px */
     }
 
-    .panel-text h2,
+    .panel-text h2 {
+        font-size: 1.5rem !important; /* ~24px */
+    }
+
     .panel-text h3 {
-        font-size: 19.2px; /* 16px * 1.2 */
+        font-size: 1.3rem !important; /* ~21px */
     }
 
     .panel-text-heading {
-        font-size: 1.44rem; /* 1.2rem * 1.2 */
+        font-size: 1.4rem !important;
     }
 
-    .byline {
-        font-size: 1.32rem; /* 1.1rem * 1.2 */
+    /* Keep bylines, captions, and small text at original size */
+    .panel-text p.byline,
+    .panel-text .byline,
+    p.byline {
+        font-size: 1.1rem !important;
+        line-height: 1.4 !important;
+    }
+
+    .panel-text .label-small,
+    .panel-text .text-small,
+    .panel-text p.label-small,
+    .panel-text p.text-small,
+    .panel-text .caption,
+    .panel-text figcaption,
+    .panel-text .section-divider {
+        font-size: 0.85rem !important;
+        line-height: 1.4 !important;
     }
 }
 
 @media (max-width: 480px) {
-    /* 1.2x text scaling for small mobile */
+    /* 1.4x text scaling for small mobile (main body text only) */
     .panel-text {
-        font-size: 18px; /* 15px * 1.2 */
+        font-size: 21px !important; /* 15px * 1.4 - !important to override inline styles */
         padding: 12px;
-        line-height: 1.55;
+        line-height: 1.35 !important;
     }
 
+    /* Target paragraphs directly to override inherited inline font-size */
+    .panel-text p {
+        font-size: 21px !important; /* 15px * 1.4 */
+        line-height: 1.35 !important;
+    }
+
+    /* Headings should be larger than main text (21px) */
     .panel-text h1 {
-        font-size: 1.92rem; /* 1.6rem * 1.2 */
+        font-size: 1.7rem !important; /* ~27px */
         margin: 0 0 16px 0;
     }
 
-    .panel-text h2,
+    .panel-text h2 {
+        font-size: 1.6rem !important; 
+        /* margin: 12px 0 7px 0; */
+        margin-bottom: 3rem;
+    }
+
     .panel-text h3 {
-        font-size: 18px; /* 15px * 1.2 */
-        margin: 12px 0 3px 0;
+        font-size: 1.3rem !important; 
+        /* margin: 12px 0 3px 0; */
+         margin-bottom: 3rem;
     }
 
     .panel-text-heading {
-        font-size: 1.32rem; /* 1.1rem * 1.2 */
+        font-size: 1.3rem !important;
         margin-bottom: 12px;
     }
 
-    .byline {
-        font-size: 1.2rem; /* 1rem * 1.2 */
+    /* Keep bylines, captions, and small text at original size */
+    .panel-text p.byline,
+    .panel-text .byline,
+    p.byline {
+        font-size: 1rem !important;
+        line-height: 1.4 !important;
         margin-top: 30px;
+    }
+
+    .panel-text .label-small,
+    .panel-text p.label-small,
+    .panel-text p.text-small,
+    .panel-text .text-small,
+    .panel-text .caption,
+    .panel-text figcaption,
+    .panel-text .section-divider {
+        font-size: 0.85rem !important;
     }
 
     .panel-text p {
