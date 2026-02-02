@@ -313,7 +313,8 @@
 
 .gallery-panel-display .panel-text h3 {
     font-size: 2rem !important;
-    margin-bottom: 0.3em !important;
+    line-height: 1.15 !important;
+    margin-bottom: 1.2em !important;
 }
 
 .gallery-panel-display .panel-text .byline {
@@ -322,11 +323,7 @@
     opacity: 0.7 !important;
 }
 
-.gallery-panel-display .panel-text p {
-    font-size: 1.1rem !important;
-    line-height: 1.8 !important;
-    margin-bottom: 1.2em !important;
-}
+/* Gallery text panel paragraph styles now defined in view_modes.css unified typography section */
 
 /* === List Styling - No Bullets, Just Indent === */
 .braille-trail-walk ul,
