@@ -84,12 +84,6 @@ body {
     cursor: pointer;
 }
 
-/* LOGO ANIMATION - Commented out for later use
-.status-logo.glitch {
-    animation: logoGlitch 0.4s;
-}
-*/
-
 /* === FOLDERS CONTAINER === */
 .folders-container {
     position: absolute;

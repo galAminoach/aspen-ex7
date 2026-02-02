@@ -1,7 +1,4 @@
-// ------------------------------------------------------------
-// issuePaneClose.js
 // Close issue pane and related functions
-// ------------------------------------------------------------
 
 // Expose to global scope for inline onclick handlers
 window.openIssueFromLink = openIssueFromLink;
@@ -69,10 +66,7 @@ function closeIssuePane(skipHistoryUpdate = false) {
         history.pushState({ issue: null }, '', window.location.pathname);
     }
 
-    // CRITICAL FIX: Refresh the desktop view mode
-    // When returning to desktop, we need to re-apply the current view mode
-    // to ensure the desktop items are shown (not the issue items from the pane)
-    // and that they are in the correct mode (Gallery, List, etc.)
+    // Refresh the desktop view mode when returning from an issue
     setTimeout(() => {
         // Force a refresh of the view mode on the desktop container
         if (typeof switchViewMode === 'function') {

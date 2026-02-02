@@ -403,38 +403,6 @@ body.issue-10-active .file-panel {
     transform: translate(-50%, -50%) rotate(-45deg);
 }
 
-/* COMMENTED OUT: Yellow minimize and green maximize button styles (not functional)
-/* Minus icon for minimize */
-/*
-.panel-control-btn.minimize::before {
-    content: '';
-    position: absolute;
-    width: 6px;
-    height: 1.5px;
-    background: #222222;
-}
-*/
-
-/* Plus icon for maximize */
-/*
-.panel-control-btn.maximize::before,
-.panel-control-btn.maximize::after {
-    content: '';
-    position: absolute;
-    background: #222222;
-}
-
-.panel-control-btn.maximize::before {
-    width: 6px;
-    height: 1.5px;
-}
-
-.panel-control-btn.maximize::after {
-    width: 1.5px;
-    height: 6px;
-}
-*/
-
 .panel-control-btn:hover {
     border-color: #000;
 }
@@ -613,6 +581,12 @@ body.issue-10-active .file-panel {
     width: 100%;
     margin: 0.5rem 0;
     display: block;
+}
+
+/* Allow floated images to override default block behavior */
+.panel-text img[style*="float"] {
+    width: auto;
+    display: inline;
 }
 
 /* Large standalone images following text need more spacing above */
@@ -1153,6 +1127,9 @@ body.issue-10-active .file-panel {
         position: relative;
         cursor: pointer;
         transition: transform 0.15s ease, filter 0.15s ease;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
     }
 
     .panel-control-btn:active {
@@ -1160,11 +1137,21 @@ body.issue-10-active .file-panel {
         filter: brightness(0.9);
     }
 
-    /* X icon - proportional to circle */
+    /* X icon - proportional to circle, ensure centering */
     .panel-control-btn.close::before,
     .panel-control-btn.close::after {
         width: 10px !important;
         height: 2px !important;
+        top: 50% !important;
+        left: 50% !important;
+    }
+
+    .panel-control-btn.close::before {
+        transform: translate(-50%, -50%) rotate(45deg) !important;
+    }
+
+    .panel-control-btn.close::after {
+        transform: translate(-50%, -50%) rotate(-45deg) !important;
     }
 
     /* Minimize - hide on mobile (not useful) */
@@ -1261,13 +1248,18 @@ body.issue-10-active .file-panel {
         width: 26px !important;
         height: 26px !important;
         flex-shrink: 0;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
     }
 
-    /* X icon - proportional to circle */
+    /* X icon - proportional to circle, ensure centering */
     .panel-control-btn.close::before,
     .panel-control-btn.close::after {
         width: 9px !important;
         height: 2px !important;
+        top: 50% !important;
+        left: 50% !important;
     }
 
     .file-panel .panel-content {

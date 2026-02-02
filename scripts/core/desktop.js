@@ -1,8 +1,4 @@
-// ------------------------------------------------------------
-// desktop.js
 // Desktop initialization, folder positioning, selection
-// Lines 3272-3903 from script-old.js
-// ------------------------------------------------------------
 
 let currentItem = null;
 let selectedFolderNumber = null;
@@ -377,7 +373,20 @@ function initDesktop() {
         folderItem.style.setProperty('--item-index', i);
 
         // Apply responsive scaling to folder size
-        const size = item.size * scaleFactor;
+        // On mobile: smaller icons for issues, bigger for about/doc items
+        let size;
+        const isAboutItem = item.number === 'doc1' || item.number === 'doc2' || item.number === 'doc3';
+        if (isMobile()) {
+            if (isAboutItem) {
+                // About docs - bigger on mobile
+                size = Math.min(45, (window.innerWidth - 40) / 3);
+            } else {
+                // Issue folders - smaller on mobile
+                size = Math.min(65, (window.innerWidth - 60) / 4);
+            }
+        } else {
+            size = item.size * scaleFactor;
+        }
         const aspectRatio = item.aspectRatio;
         const iconWidth = size;
         const iconHeight = size * aspectRatio;
@@ -389,26 +398,11 @@ function initDesktop() {
         const left = pos.x * containerWidth - iconWidth / 2;
         const top = pos.y * containerHeight - iconHeight / 2;
 
-
-        // let left = pos.x * containerWidth - iconWidth / 2;
-        // let top = pos.y * containerHeight - iconHeight / 2;
-
-        // // Check for saved position (use 'desktop' for main page folders)
-        // const folderId = `folder-desktop-${item.number}`;
-        // const savedPos = getSavedPosition('folder', folderId);
-        // if (savedPos && savedPos.left && savedPos.top) {
-        //     folderItem.style.cssText = `
-        //         left: ${savedPos.left};
-        //         top: ${savedPos.top};
-        //         --item-index: ${i};
-        //     `;
-        // } else {
         folderItem.style.cssText = `
                 left: ${left}px;
                 top: ${top}px;
                 --item-index: ${i};
             `;
-        // }
 
         const folderIcon = document.createElement('div');
         folderIcon.className = 'folder-icon';
@@ -588,34 +582,9 @@ function initDesktop() {
             }
         });
 
-        folderItem.addEventListener('click', (e) => {
-            e.stopPropagation();
-
-            // If in drag mode, don't open
-            if (isGlobalDragMode) return;
-
-            if (isMobile() || isTouchDevice) {
-                // On mobile: single tap opens directly
-                folderItem.classList.add('selected');
-                setTimeout(() => {
-                    openItem(item.number);
-                }, 150);
-            } else {
-                // On desktop: single click selects
-                selectFolder(item.number);
-            }
-        });
-
-        folderItem.addEventListener('dblclick', (e) => {
-            e.stopPropagation();
-            // Double click always opens (for desktop)
-            if (!isMobile() && !isTouchDevice) {
-                openItem(item.number);
-            }
-        });
-
         // Drag functionality - mouse for desktop
         let isDragging = false;
+        let hasMoved = false;
         let startX, startY, startLeft, startTop;
 
         folderItem.addEventListener('mousedown', (e) => {
@@ -627,6 +596,7 @@ function initDesktop() {
             }
 
             isDragging = true;
+            hasMoved = false;
             folderItem.classList.add('dragging');
             startX = e.clientX;
             startY = e.clientY;
@@ -645,6 +615,12 @@ function initDesktop() {
 
             const dx = e.clientX - startX;
             const dy = e.clientY - startY;
+
+            // Only count as moved if dragged more than 5px
+            if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+                hasMoved = true;
+            }
+
             folderItem.style.left = (startLeft + dx) + 'px';
             folderItem.style.top = (startTop + dy) + 'px';
         });
@@ -653,9 +629,24 @@ function initDesktop() {
             if (isDragging) {
                 isDragging = false;
                 folderItem.classList.remove('dragging');
-                // Save folder position after drag
-                savePosition('desktop-icon', item.number, folderItem.offsetLeft, folderItem.offsetTop);
+
+                if (hasMoved) {
+                    // Was a drag - save position
+                    savePosition('desktop-icon', item.number, folderItem.offsetLeft, folderItem.offsetTop);
+                } else {
+                    // Was a click - open item
+                    if (!isGlobalDragMode) {
+                        folderItem.classList.add('selected');
+                        openItem(item.number);
+                    }
+                }
+                hasMoved = false;
             }
+        });
+
+        folderItem.addEventListener('click', (e) => {
+            e.stopPropagation();
+            // Click is handled in mouseup to distinguish from drag
         });
 
         container.appendChild(folderItem);

@@ -1,23 +1,4 @@
-// ------------------------------------------------------------
-// ambientBehaviors.js
-// Ambient movement and behavior system for ASPEN Magazine
-// Separates GENERAL (all Aspen) from SPECIFIC (per-issue) behaviors
-// ------------------------------------------------------------
-
-// ============================================
-// AMBIENT BEHAVIORS SYSTEM
-// ============================================
-// This system creates the "alive" feeling in the interface.
-//
-// GENERAL BEHAVIORS: Apply to all of Aspen (neutral desktop)
-// - Subtle breathing/floating of folders
-// - Micro-movements that make the interface feel organic
-// - The "colony of bacteria" effect on the main desktop
-//
-// SPECIFIC BEHAVIORS: Apply only when inside a particular issue
-// - Each issue has its own movement personality
-// - Movement characteristics match the artistic theme
-// ============================================
+// Ambient movement behaviors
 
 let ambientAnimationFrame = null;
 let ambientActive = false;
@@ -1046,10 +1027,7 @@ function getCurrentBehaviorDescription() {
 
 // Initialize ambient behaviors on page load
 function initAmbientBehaviors() {
-    // Start with general behavior for desktop
     startAmbientBehaviors('general');
-
-    console.log('[Ambient] Initialized with GENERAL behavior:', GENERAL_BEHAVIOR.description);
 }
 
 // Export for use in other modules

@@ -1,11 +1,4 @@
-// ------------------------------------------------------------
-// desktopItems.js
-// Desktop items array for main page
-// Lines 286-302 from script-old.js
-// ------------------------------------------------------------
-
-// Desktop items (for main index page)
-// Varied sizes: huge (280-320), large (200-240), medium (150-180), small (100-130)
+// Desktop items data
 const items = [
     { number: 1, title: 'The Black Box', subtitle: 'Fall 1965', imageUrl: 'images/desktop/issue1.gif', size: 150, aspectRatio: 1.3 },
     { number: 2, title: 'The White Box', subtitle: 'Winter 1966', imageUrl: 'images/desktop/issue2.gif', size: 180, aspectRatio: 0.9 },

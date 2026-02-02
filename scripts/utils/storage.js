@@ -1,10 +1,4 @@
-// ------------------------------------------------------------
-// storage.js
-// Position saving/loading with sessionStorage
-// Positions persist during session but reset on page refresh
-// ------------------------------------------------------------
-
-// In-memory storage for icon positions (session-only, no localStorage)
+// Position storage
 const iconPositions = {};
 
 function savePosition(type, id, left, top) {

@@ -1074,3 +1074,143 @@ body.issue-7-active .file-panel.audio-panel .panel-header {
     overflow: hidden;
 }
 
+/* ========================================
+   INLINE AUDIO PLAYER (Mobile)
+   Expands within track item on tap
+   ======================================== */
+
+/* Track item expanded state */
+.track-item.expanded {
+    flex-direction: column;
+    align-items: stretch;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 6px;
+    padding-bottom: 12px;
+}
+
+/* Inline player container */
+.inline-audio-player {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    background: transparent;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Controls row */
+.inline-audio-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.inline-audio-controls .audio-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #444;
+    background: transparent;
+    color: #888;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+}
+
+.inline-audio-controls .audio-btn:active {
+    background: rgba(229, 57, 53, 0.2);
+    border-color: #E53935;
+    color: #E53935;
+}
+
+.inline-audio-controls .audio-btn.audio-play.playing {
+    background: rgba(229, 57, 53, 0.15);
+    border-color: #E53935;
+    color: #E53935;
+}
+
+/* Waveform in inline player */
+.inline-audio-player .audio-waveform {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    height: 30px;
+    gap: 2px;
+    cursor: pointer;
+}
+
+.inline-audio-player .waveform-bar {
+    width: 3px;
+    min-height: 3px;
+    background: #444;
+    border-radius: 1px;
+    transition: background 0.1s ease;
+}
+
+.inline-audio-player .audio-waveform.playing .waveform-bar {
+    animation: waveformPulse 0.5s ease-in-out infinite alternate;
+}
+
+/* Info row */
+.inline-audio-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.inline-audio-info .audio-time-display {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: #666;
+    letter-spacing: 0.03em;
+}
+
+.inline-audio-info .audio-volume-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.inline-audio-info .audio-vol-label {
+    font-family: 'Courier New', monospace;
+    font-size: 9px;
+    color: #555;
+    letter-spacing: 0.05em;
+}
+
+.inline-audio-info .audio-volume-slider {
+    width: 60px;
+    height: 2px;
+    background: #333;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    border-radius: 1px;
+}
+
+.inline-audio-info .audio-volume-slider::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    background: #E53935;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+/* Mobile-only: hide the separate vinyl player panel */
+@media (max-width: 768px) {
+    /* Don't show separate audio player panels on mobile - use inline instead */
+    .file-panel.vinyl-audio-player {
+        display: none !important;
+    }
+}
+

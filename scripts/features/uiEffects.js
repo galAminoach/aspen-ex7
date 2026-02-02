@@ -1,12 +1,4 @@
-// ------------------------------------------------------------
-// uiEffects.js
-// UI effects: logo glitch on mouse movement
-// Lines 10270-10342 from script-old.js
-// ------------------------------------------------------------
-
-// ============================================
-// LOGO GLITCH ON MOUSE MOVEMENT
-// ============================================
+// UI effects
 
 const logo = document.getElementById('logo');
 let lastMouseX = 0;
@@ -46,20 +38,14 @@ if (logo) {
             logo.classList.remove('glitch');
         }, 500);
 
-        // Navigation logic: Return to desktop
         const issuePane = document.getElementById('issuePane');
         if (issuePane && issuePane.classList.contains('active')) {
-            // Close pane if open
             if (typeof closeIssuePane === 'function') {
                 closeIssuePane();
             } else {
-                // Fallback if function not found (unlikely)
-                console.warn('closeIssuePane function not found');
                 issuePane.classList.remove('active');
             }
         } else {
-            // If already on desktop, maybe reset view or just do nothing (glitch only)
-            // Just ensuring hash is empty to be safe
             if (window.location.hash) {
                 history.pushState({ issue: null }, '', window.location.pathname);
             }

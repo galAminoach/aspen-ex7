@@ -1,12 +1,4 @@
-// ------------------------------------------------------------
-// filePreview.js
-// File preview close and navigation
-// Lines 9826-9977 from script-old.js
-// ------------------------------------------------------------
-
-// ============================================
-// FILE PREVIEW CLOSE & NAVIGATION
-// ============================================
+// File preview and navigation
 
 function clearFilesColumnView() {
     const filesColumn = document.querySelector('.files-column.active');
@@ -136,9 +128,7 @@ function displayFilesInIconView(itemNumber, containerSelector) {
             fileItem.classList.add('selected');
         });
 
-        // Double-click to open
         fileItem.addEventListener('dblclick', (e) => {
-            console.log('Double-click detected on file:', file.name, file);
             openFileWithSize(itemNumber, file.id, file.size);
         });
 

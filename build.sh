@@ -36,10 +36,10 @@ MODULES=(
     "$SCRIPTS_DIR/data/desktopItems.js"
     "$SCRIPTS_DIR/data/itemFiles.js"
     "$SCRIPTS_DIR/data/issueDescriptions.js"
+    "$SCRIPTS_DIR/data/issueThemes.js"
     "$SCRIPTS_DIR/core/descriptionPanel.js"
     "$SCRIPTS_DIR/core/viewsPanel.js"
     "$SCRIPTS_DIR/core/desktop.js"
-    "$SCRIPTS_DIR/data/issueThemes.js"
     "$SCRIPTS_DIR/core/issuePane.js"
     "$SCRIPTS_DIR/core/viewModes.js"
     "$SCRIPTS_DIR/core/issuePaneClose.js"
@@ -60,8 +60,8 @@ for module in "${MODULES[@]}"; do
         module_name=$(basename "$module" .js)
         echo "  ✓ Adding: $module"
         
-        # Skip the module header comments when concatenating
-        tail -n +7 "$module" >> "$OUTPUT_FILE"
+        # Concatenate the full file
+        cat "$module" >> "$OUTPUT_FILE"
         echo "" >> "$OUTPUT_FILE"
     else
         echo -e "${RED}  ✗ Missing: $module${NC}"

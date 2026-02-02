@@ -1,8 +1,4 @@
-// ------------------------------------------------------------
-// descriptionPanel.js
 // Issue description panel functions
-// Lines 3059-3120 from script-old.js
-// ------------------------------------------------------------
 
 // Define which items are "small text panel" type items
 // These items will show their content in the description panel instead of opening a floating panel

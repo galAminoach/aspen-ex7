@@ -1,12 +1,4 @@
-// ------------------------------------------------------------
-// fileSystem.js
 // File system: panels, dragging, display modes
-// Lines 7785-9825 from script-old.js
-// ------------------------------------------------------------
-
-// ============================================
-// FILE SYSTEM - Double-click file opening and preview
-// ============================================
 
 // Global function to scroll to a panel by file ID (used for in-content links on mobile)
 // On mobile, scrolls to the panel; on desktop, clicks the file element to open/focus it
@@ -26,18 +18,11 @@ function scrollToPanel(fileId) {
         }
 
         if (panel) {
-            // Scroll the panel into view
             panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            // Add a brief highlight effect
             panel.style.outline = '3px solid var(--theme-primary, #9370DB)';
             setTimeout(() => {
                 panel.style.outline = '';
             }, 1500);
-        } else {
-            console.log('Panel not found for fileId:', fileId);
-            // Log all panels for debugging
-            const allPanels = document.querySelectorAll('.file-panel');
-            console.log('Available panels:', Array.from(allPanels).map(p => p.id));
         }
     } else {
         // On desktop, click the file element to open/focus the panel
@@ -98,14 +83,6 @@ function getFileTypeClass(file) {
     if (file.type === 'video') return 'video';
     if (file.type === 'form') return 'text';
     if (file.type === 'ticket') return 'ticket';
-
-    // Then check panelType for content that uses text type but is actually audio/video
-    // if (file.panelType) {
-    //     if (file.panelType.includes('audio')) return 'audio';
-    //     if (file.panelType.includes('video')) return 'video';
-    //     if (file.panelType.includes('image')) return 'image';
-    //     if (file.panelType.includes('form')) return 'text';
-    // }
 
     // Default to text
     if (file.type === 'text') return 'text';
@@ -745,7 +722,11 @@ function openAllFilePanes(itemNumber) {
     const key = `${currentIssueNumber}-${itemNumber}`;
     const files = itemFiles[key];
     if (!files) {
-        console.log(`No files found for issue ${currentIssueNumber}, item ${itemNumber}`);
+        return;
+    }
+
+    // Check if this item is restricted from opening
+    if (isItemRestricted(currentIssueNumber, itemNumber)) {
         return;
     }
 
@@ -758,7 +739,6 @@ function openAllFilePanes(itemNumber) {
     // Check if panels for this item are already open
     const existingPanel = document.querySelector(`[id^="panel-issue${currentIssueNumber}-item${itemNumber}-"]`);
     if (existingPanel) {
-        console.log(`Panels for item ${itemNumber} already open`);
         return;
     }
 
@@ -1019,7 +999,6 @@ function openSeriesPanels(files, itemNumber, viewportWidth, viewportHeight) {
 function createFloatingPanelAtPosition(file, itemNumber, position) {
     const container = document.getElementById('floatingPanelsContainer');
     if (!container) {
-        console.error('Floating panels container not found!');
         return;
     }
 
@@ -1237,24 +1216,23 @@ function createFloatingPanelAtPosition(file, itemNumber, position) {
 
     // Store the size info on the file object for thumbnail matching
     file.panelSize = randomSize;
+
+    // Attach track item listeners for audio panels
+    attachTrackItemListeners(panel);
 }
 
 function openFileWithSize(itemNumber, fileId, sizeHint) {
-    console.log('openFileWithSize called:', itemNumber, fileId, sizeHint);
     const key = `${currentIssueNumber}-${itemNumber}`;
     const files = itemFiles[key];
     if (!files) {
-        console.error('No files found for issue', currentIssueNumber, 'item:', itemNumber);
         return;
     }
 
     const file = files.find(f => f.id === fileId);
     if (!file) {
-        console.error('File not found with id:', fileId);
         return;
     }
 
-    console.log('Creating floating panel for file:', file);
     // Create floating panel
     createFloatingPanel(file, itemNumber);
 }
@@ -1323,7 +1301,6 @@ const itemPanelGroups = {};
 function createFloatingPanel(file, itemNumber) {
     const container = document.getElementById('floatingPanelsContainer');
     if (!container) {
-        console.error('Floating panels container not found!');
         return;
     }
 
@@ -1499,14 +1476,12 @@ function createFloatingPanel(file, itemNumber) {
     file.panelSize = randomSize;
 
     // Attach double-click listeners to track items for audio player
-    console.log('Calling attachTrackItemListeners for panel:', panel.id, 'panelType:', file.panelType);
     attachTrackItemListeners(panel);
 }
 
 // Function to attach double-click listeners to track items
 function attachTrackItemListeners(panel) {
     const trackItems = panel.querySelectorAll('.track-item');
-    console.log('attachTrackItemListeners - Found track items:', trackItems.length, 'in panel:', panel.id);
 
     trackItems.forEach((trackItem, index) => {
         // Get track info - check both inside track-info and as siblings
@@ -1514,40 +1489,195 @@ function attachTrackItemListeners(panel) {
         const linkEl = trackItem.querySelector('.track-link');
         const subtitleEl = trackItem.querySelector('.track-subtitle');
 
-        // Get audio URL from href attribute
-        const audioUrl = linkEl ? linkEl.getAttribute('href') : null;
+        // Get audio URL from data attribute first, then fallback to link href
+        let audioUrl = trackItem.dataset.audioUrl || trackItem.getAttribute('data-audio-url');
+        if (!audioUrl && linkEl) {
+            audioUrl = linkEl.getAttribute('href');
+        }
 
-        console.log(`Track ${index}:`, {
-            title: titleEl?.textContent,
-            url: audioUrl,
-            linkEl: linkEl
-        });
+        // Also check for title/duration from data attributes
+        const dataTitle = trackItem.dataset.trackTitle || trackItem.getAttribute('data-track-title');
+        const dataDuration = trackItem.dataset.trackDuration || trackItem.getAttribute('data-track-duration');
 
         // Check if it's an audio file URL
         if (audioUrl && audioUrl !== '#') {
-            const trackTitle = titleEl ? titleEl.textContent.trim() : 'Audio Track';
-            const trackDuration = subtitleEl ? subtitleEl.textContent.trim() : '';
+            const trackTitle = dataTitle || (titleEl ? titleEl.textContent.trim() : 'Audio Track');
+            const trackDuration = dataDuration || (subtitleEl ? subtitleEl.textContent.trim() : '');
 
-            // Make track item draggable within panel
-            makeTrackItemDraggable(trackItem, trackTitle, trackDuration, audioUrl);
+            // Make track item draggable within panel (desktop only)
+            if (!isMobile()) {
+                makeTrackItemDraggable(trackItem, trackTitle, trackDuration, audioUrl);
+            }
 
-            // Double-click on track item opens player
+            // Double-click on track item opens player (desktop)
             trackItem.addEventListener('dblclick', (e) => {
+                if (isMobile()) return; // Mobile uses single tap
                 e.preventDefault();
                 e.stopPropagation();
-                console.log('Double-click detected, opening player for:', trackTitle);
                 openAudioPlayerPanel(trackTitle, trackDuration, audioUrl);
             });
 
-            // Single click for selection
+            // Single click/tap behavior
             trackItem.addEventListener('click', (e) => {
                 e.stopPropagation();
-                // Toggle selection
-                trackItems.forEach(t => t.classList.remove('selected'));
-                trackItem.classList.add('selected');
+
+                // On mobile, expand inline player instead of opening separate panel
+                if (isMobile()) {
+                    expandInlineAudioPlayer(trackItem, trackTitle, trackDuration, audioUrl);
+                } else {
+                    // Desktop: Toggle selection
+                    trackItems.forEach(t => t.classList.remove('selected'));
+                    trackItem.classList.add('selected');
+                }
             });
+
+            // Also add touchend for mobile in case click doesn't fire
+            trackItem.addEventListener('touchend', (e) => {
+                if (!isMobile()) return;
+                // Prevent double-firing with click
+                if (e.target.closest('.inline-audio-player')) return; // Don't trigger on player controls
+
+                e.preventDefault();
+                expandInlineAudioPlayer(trackItem, trackTitle, trackDuration, audioUrl);
+            }, { passive: false });
         }
     });
+}
+
+// Expand inline audio player within the track item (mobile)
+function expandInlineAudioPlayer(trackItem, title, duration, audioUrl) {
+    const parentPanel = trackItem.closest('.file-panel');
+
+    // Check if this track already has an expanded player
+    const existingPlayer = trackItem.querySelector('.inline-audio-player');
+    if (existingPlayer) {
+        // Collapse: remove the player
+        existingPlayer.remove();
+        trackItem.classList.remove('expanded');
+        return;
+    }
+
+    // Collapse any other expanded track in this panel
+    if (parentPanel) {
+        const otherExpanded = parentPanel.querySelectorAll('.track-item.expanded');
+        otherExpanded.forEach(item => {
+            const player = item.querySelector('.inline-audio-player');
+            if (player) player.remove();
+            item.classList.remove('expanded');
+        });
+    }
+
+    // Mark this track as expanded
+    trackItem.classList.add('expanded');
+
+    // Generate unique audio ID
+    const audioId = `inline-audio-${Date.now()}`;
+
+    // Generate waveform bars
+    const waveformBars = Array.from({ length: 25 }, (_, i) => {
+        const baseHeight = 3 + Math.random() * 12;
+        const delay = (i * 0.02).toFixed(3);
+        return `<div class="waveform-bar" style="height: ${baseHeight}px; animation-delay: ${delay}s"></div>`;
+    }).join('');
+
+    // Create inline player HTML
+    const playerHTML = `
+        <div class="inline-audio-player">
+            <div class="inline-audio-controls">
+                <button class="audio-btn audio-rewind" title="Rewind">⏮</button>
+                <button class="audio-btn audio-play" title="Play/Pause">▶</button>
+                <button class="audio-btn audio-forward" title="Forward">⏭</button>
+                <div class="audio-waveform">${waveformBars}</div>
+            </div>
+            <div class="inline-audio-info">
+                <span class="audio-time-display">0:00 / ${duration}</span>
+                <div class="audio-volume-group">
+                    <span class="audio-vol-label">VOL</span>
+                    <input type="range" class="audio-volume-slider" min="0" max="100" value="80">
+                </div>
+            </div>
+            <audio id="${audioId}" src="${audioUrl}" preload="metadata"></audio>
+        </div>
+    `;
+
+    // Insert player after the track item content
+    trackItem.insertAdjacentHTML('beforeend', playerHTML);
+
+    // Get elements
+    const playerEl = trackItem.querySelector('.inline-audio-player');
+    const playBtn = playerEl.querySelector('.audio-play');
+    const rewindBtn = playerEl.querySelector('.audio-rewind');
+    const forwardBtn = playerEl.querySelector('.audio-forward');
+    const audioEl = playerEl.querySelector(`#${audioId}`);
+    const waveformArea = playerEl.querySelector('.audio-waveform');
+    const timeDisplay = playerEl.querySelector('.audio-time-display');
+    const volumeSlider = playerEl.querySelector('.audio-volume-slider');
+
+    // Format time helper
+    function formatTime(seconds) {
+        if (isNaN(seconds)) return '0:00';
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    // Play/Pause button
+    playBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (audioEl.paused) {
+            audioEl.play().then(() => {
+                playBtn.textContent = '❚❚';
+                playBtn.classList.add('playing');
+                waveformArea.classList.add('playing');
+            }).catch(() => {});
+        } else {
+            audioEl.pause();
+            playBtn.textContent = '▶';
+            playBtn.classList.remove('playing');
+            waveformArea.classList.remove('playing');
+        }
+    });
+
+    // Rewind
+    rewindBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        audioEl.currentTime = Math.max(0, audioEl.currentTime - 10);
+    });
+
+    // Forward
+    forwardBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        audioEl.currentTime = Math.min(audioEl.duration || 0, audioEl.currentTime + 10);
+    });
+
+    // Time update
+    audioEl.addEventListener('timeupdate', () => {
+        const current = formatTime(audioEl.currentTime);
+        const total = formatTime(audioEl.duration) || duration;
+        timeDisplay.textContent = `${current} / ${total}`;
+
+        // Update waveform progress
+        if (audioEl.duration) {
+            const progress = (audioEl.currentTime / audioEl.duration) * 100;
+            waveformArea.style.setProperty('--progress', `${progress}%`);
+        }
+    });
+
+    // Volume
+    volumeSlider.addEventListener('input', (e) => {
+        e.stopPropagation();
+        audioEl.volume = e.target.value / 100;
+    });
+
+    // Audio ended
+    audioEl.addEventListener('ended', () => {
+        playBtn.textContent = '▶';
+        playBtn.classList.remove('playing');
+        waveformArea.classList.remove('playing');
+    });
+
+    // Set initial volume
+    audioEl.volume = 0.8;
 }
 
 // Make track items draggable - creates floating player when dropped outside panel
@@ -1648,7 +1778,6 @@ function openAudioPlayerPanelAtPosition(title, duration, audioUrl, x, y) {
     const sanitizedTitle = title.replace(/[^a-zA-Z0-9]/g, '').substring(0, 30).toLowerCase();
     const existingPanel = document.getElementById(`panel-audio-${sanitizedTitle}`);
     if (existingPanel) {
-        console.log(`Audio panel for ${title} already open`);
         return;
     }
 
@@ -1765,7 +1894,7 @@ function openAudioPlayerPanelAtPosition(title, duration, audioUrl, x, y) {
                 playBtn.classList.add('playing');
                 waveformArea.classList.add('playing');
                 if (vinylDisc) vinylDisc.classList.add('spinning');
-            }).catch(err => console.log('Play error:', err));
+            }).catch(() => {});
         } else {
             audioEl.pause();
             playBtn.textContent = '▶';
@@ -2172,8 +2301,7 @@ function getFormData() {
     try {
         const data = localStorage.getItem(FORM_STORAGE_KEY);
         return data ? JSON.parse(data) : {};
-    } catch (e) {
-        console.error('Error reading form data:', e);
+    } catch {
         return {};
     }
 }
@@ -2188,8 +2316,7 @@ function saveFormData(formId, data) {
         };
         localStorage.setItem(FORM_STORAGE_KEY, JSON.stringify(allData));
         return true;
-    } catch (e) {
-        console.error('Error saving form data:', e);
+    } catch {
         return false;
     }
 }
@@ -2201,8 +2328,7 @@ function clearFormData(formId) {
         delete allData[formId];
         localStorage.setItem(FORM_STORAGE_KEY, JSON.stringify(allData));
         return true;
-    } catch (e) {
-        console.error('Error clearing form data:', e);
+    } catch {
         return false;
     }
 }

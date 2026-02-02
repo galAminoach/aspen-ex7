@@ -3,8 +3,7 @@
    Used by .main-description-panel and .issue-description-panel
    ======================================== */
 
-/* CRITICAL: Hide main description panel when inside an issue */
-/* The main "Welcome to Aspen" panel should NEVER appear inside an issue */
+/* Hide main description panel when inside an issue */
 body[class*="issue-"] .main-description-panel {
     display: none !important;
 }
@@ -574,7 +573,6 @@ body.issue-10-active .issue-description-panel .panel-title {
         right: auto;
         max-width: 280px;
         min-width: 240px;
-        /* TODO: vh mabey?*/
         width: 280px;
     }
 

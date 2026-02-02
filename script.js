@@ -1,4 +1,4 @@
-// Mobile detection and responsive utilities
+// Device detection utilities
 const isMobile = () => {
     return window.innerWidth <= 768;
 };
@@ -34,6 +34,9 @@ window.addEventListener('touchstart', function onFirstTouch() {
 if (isTouchDevice) {
     document.body.classList.add('touch-device');
 }
+
+// Free-form mobile dragging
+
 
 let mobileGridState = {
     isActive: false,
@@ -116,10 +119,7 @@ function endMobileDrag(item) {
     mobileGridState.draggedItem = null;
 }
 
-
-// ========================================
-// GLOBAL DRAG MODE for mobile
-// ========================================
+// Global drag mode for mobile
 let isGlobalDragMode = false;
 let globalLongPressTimer = null;
 const GLOBAL_LONG_PRESS_DURATION = 500;
@@ -200,7 +200,7 @@ document.addEventListener('click', (e) => {
 
 // mobileSorting.js
 
-// In-memory storage for icon positions (session-only, no localStorage)
+// Position storage
 const iconPositions = {};
 
 function savePosition(type, id, left, top) {
@@ -268,7 +268,7 @@ function applySavedIssuePositions(issueNumber) {
 }
 
 
-// Items database
+// Issue contents data
 const issueContents = {
     1: [
         // GROUNDBREAKERS - Clean iPhone-like grid: uniform sizes, neat arrangement
@@ -371,7 +371,7 @@ const issueContents = {
     7: [
         // BRITISH - Elegant, refined: medium sizes with subtle variation, sophisticated
         { number: 1, title: 'Box', imageUrl: 'images/desktop/issue7.gif', size: 110, aspectRatio: 1.3 },
-        { number: 2, title: 'British Knickers', imageUrl: 'https://ubu.com/aspen/aspen6A/images/peace2.gif', size: 100, aspectRatio: 1.3 },
+        { number: 2, title: 'British Knickers', imageUrl: 'https://ubu.com/aspen/aspen7/images/knickers.gif', size: 100, aspectRatio: 1.3 },
         { number: 3, title: 'Order Form', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo3.gif', size: 85, aspectRatio: 1.0 },
         { number: 4, title: 'The Gay Atomic<br>Coloring Book', imageUrl: 'https://ubu.com/aspen/aspen7/images/gayAtomic1.gif', size: 130, aspectRatio: 1.2 },
         { number: 5, title: 'Five Essays and<br>One Fiction', iconType: 'essays', size: 115, aspectRatio: 0.9 },
@@ -435,9 +435,111 @@ const issueContents = {
     ]
 };
 
+// Define items that should not open panels
+// Format: { issueNumber: { itemNumber: 'never' | 'icons-only' } }
+const restrictedItems = {
+    1: {
+        3: 'never'  // Issue 1, Item 3 - never opens
+    },
+    2: {
+        // Only item 2 opens in all views (default behavior)
+        // Item 3 - opens only in icons view
+        1: 'never',
+        3: 'icons-only',
+        4: 'never',
+        5: 'never',
+        6: 'never',
+        7: 'never',
+        8: 'never',
+        9: 'never',
+        10: 'never'
+    },
+    3: {
+        6: 'icons-only',  // Item 6 - opens only in icons view
+        7: 'never',       // Item 7 - never opens
+        9: 'never',       // Item 9 - never opens
+        10: 'never',      // Item 10 - never opens
+        11: 'never'       // Item 11 - never opens
+    },
+    4: {
+        // Only items 1, 7, 12 open in all views
+        2: 'never',
+        3: 'never',
+        4: 'never',
+        5: 'never',
+        6: 'never',
+        8: 'never',
+        9: 'never'
+    },
+    5: {
+        // Only items 1, 16, 17 open in all views
+        2: 'never',
+        3: 'never',
+        4: 'never',
+        5: 'never',
+        6: 'never',
+        7: 'never',
+        8: 'never',
+        9: 'never',
+        10: 'never',
+        11: 'never',
+        12: 'never',
+        13: 'never',
+        14: 'never',
+        15: 'never',
+        18: 'never',
+        19: 'never',
+        20: 'never',
+        21: 'never',
+        22: 'never',
+        23: 'never',
+        24: 'never',
+        25: 'never',
+        26: 'never',
+        27: 'never',
+        28: 'never'
+    },
+    6: {
+        // Only items 1, 16, 17 open in all views (but issue 6 only has 15 items)
+        // So only item 1 opens
+        2: 'never',
+        3: 'never',
+        4: 'never',
+        5: 'never',
+        6: 'never',
+        7: 'never',
+        8: 'never',
+        9: 'never',
+        10: 'never',
+        11: 'never',
+        12: 'never',
+        13: 'never',
+        14: 'never',
+        15: 'never'
+    }
+};
 
-// Desktop items (for main index page)
-// Varied sizes: huge (280-320), large (200-240), medium (150-180), small (100-130)
+// Check if an item is restricted from opening
+function isItemRestricted(issueNumber, itemNumber) {
+    const issueRestrictions = restrictedItems[issueNumber];
+    if (!issueRestrictions) return false;
+
+    const restriction = issueRestrictions[itemNumber];
+    if (!restriction) return false;
+
+    if (restriction === 'never') return true;
+
+    if (restriction === 'icons-only') {
+        // Check current view mode - only allow in icons view
+        const viewMode = typeof currentViewMode !== 'undefined' ? currentViewMode : 'icons';
+        return viewMode !== 'icons';
+    }
+
+    return false;
+}
+
+
+// Desktop items data
 const items = [
     { number: 1, title: 'The Black Box', subtitle: 'Fall 1965', imageUrl: 'images/desktop/issue1.gif', size: 150, aspectRatio: 1.3 },
     { number: 2, title: 'The White Box', subtitle: 'Winter 1966', imageUrl: 'images/desktop/issue2.gif', size: 180, aspectRatio: 0.9 },
@@ -455,7 +557,7 @@ const items = [
 ];
 
 
-// Item files (documents attached to specific items in issues)
+// Item files database
 const itemFiles = {
 
     // ========================================
@@ -976,6 +1078,8 @@ he performs are his own.</figcaption>
 
                 <p>To complete the meal, fill the bread basket with crisp hot French or Italian bread, spread inside with marrow butter. A beautiful French mixed green salad. Loose and full with fine tarragon wine vinegar, real French olive oil, coarse salt, and ground fresh pepper, fresh herbs hopefully. Bring on tough Finnish crackers and English water crackers with a dessert cheese, like Danica or a good goat cheese, and fresh fruit. Pears, apples, grapes. A superb red Burgundy wine flowing right through to the end. What more.</p>
 
+                <br>
+                <br>
                 <h4>POT-AU-FEU ASPEN</h4>
                 <p><em>(For 12 hungry people—or adjust the recipe to fit the crowd.)</em></p>
 
@@ -1135,7 +1239,7 @@ he performs are his own.</figcaption>
     '1-7': [
         {
             id: 'configurations-intro',
-            name: 'Introduction',
+            name: 'Configurations of the New World',
             type: 'text',
             extension: 'txt',
             panelSize: { width: 620, height: 700 },
@@ -1156,7 +1260,9 @@ he performs are his own.</figcaption>
 
                 <p><em>The following excerpts preserve key passages from each presentation, offering a window into the intellectual ferment of a pivotal moment in design thinking.</em></p>
 
-                <h3>Featured Speakers:</h3>
+                <br>
+                <br>
+                <h4 style="font-weight: bold;">Featured Speakers:</h4>
                 <ul>
                     <li>Philip M. Hauser — Sociology, University of Chicago</li>
                     <li>Robert G.W. Theobald — British Socio-Economist</li>
@@ -1186,7 +1292,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Sociology, University of Chicago</p>
                 <p class="byline">"Implications of Population Changes"</p>
 
-                <img src="images/issue1/item7/configurations2.jpg" alt="Philip M. Hauser" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations2.jpg" alt="Philip M. Hauser" style="width:120px; float:right; margin-left: 2rem; margin-bottom: 1rem;">
 
                 <p>The transformation from small-scale to mass society is the fundamental fact of our time. For most of human history, people lived in communities where they knew their neighbors, understood their roles, and could grasp the workings of their world. Now we live among strangers, in cities of millions, governed by institutions too large to comprehend.</p>
 
@@ -1209,7 +1315,7 @@ he performs are his own.</figcaption>
                 <p class="byline">British Socio-Economist</p>
                 <p class="byline">"New Technologies and Institutional Change"</p>
 
-                <img src="images/issue1/item7/configurations3.jpg" alt="Robert G.W. Theobald" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations3.jpg" alt="Robert G.W. Theobald" style="width:120px; float:right; margin-left: 2rem; margin-bottom: 1rem;">
 
                 <p>We are entering an age when machines can do most of the work that humans have done throughout history. This is not a threat but an opportunity—the greatest opportunity in human history. For the first time, we can free people from toil and allow them to pursue work that is meaningful to them.</p>
 
@@ -1232,7 +1338,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Theologian, St. Peter's College</p>
                 <p class="byline">"The Human Imagination in the New Age"</p>
 
-                <img src="images/issue1/item7/configurations4.jpg" alt="Rev. William F. Lynch" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations4.jpg" alt="Rev. William F. Lynch" style="width:120px; float:right; margin-left: 2rem; margin-bottom: 1rem;">
 
                 <p>There is a tendency in our time to think that only the large is significant—that meaning resides in great systems, great organizations, great movements. This is a dangerous illusion. The imagination flourishes not in the large but in the particular, not in the system but in the detail.</p>
 
@@ -1255,7 +1361,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Architect-Planner, USC</p>
                 <p class="byline">"To Build Is Everything or Nothing Is Built"</p>
 
-                <img src="images/issue1/item7/configurations5.jpg" alt="Konrad Wachsmann" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations5.jpg" alt="Konrad Wachsmann" style="width:120px; float:right; margin-left: 2rem; margin-bottom: 1rem;">
 
                 <p>Building is not an individual act but a collective one. The architect who thinks of himself as a solitary genius, imposing his vision on passive materials, misunderstands the nature of his work. Every building is the product of countless decisions by countless people—engineers, craftsmen, suppliers, clients, regulators.</p>
 
@@ -1278,7 +1384,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Community Research & Development</p>
                 <p class="byline">"Columbia—A Garden to Grow People"</p>
 
-                <img src="images/issue1/item7/configurations6.jpg" alt="James W. Rouse" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations6.jpg" alt="James W. Rouse" style="width:120px; float:right; margin-left: 2rem; margin-bottom: 1rem;">
 
                 <p>We are building a new city called Columbia, between Baltimore and Washington, designed from the beginning to be a garden in which people can grow. It will eventually house 110,000 people, but it is not being designed by architects and planners alone. We have assembled a team of behavioral scientists—psychologists, sociologists, educators—to help us understand what people need from their environment.</p>
 
@@ -1301,7 +1407,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Architect, Progressive Architecture</p>
                 <p class="byline">"The Victory of Technique over Content"</p>
 
-                <img src="images/issue1/item7/configurations7.jpg" alt="Jan C. Rowan" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations7.jpg" alt="Jan C. Rowan" style="width:120px; float:right; margin-left: 2rem; margin-bottom: 1rem;">
 
                 <p>I have just returned from the New York World's Fair, that great celebration of American progress, and I am depressed. Not because the Fair lacks technical achievement—it has plenty of that—but because it reveals the emptiness at the heart of our civilization.</p>
 
@@ -1324,7 +1430,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Secretary of the Interior</p>
                 <p class="byline">"The New Conservation Can Succeed"</p>
 
-                <img src="images/issue1/item7/configurations8.jpg" alt="Stewart L. Udall" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations8.jpg" alt="Stewart L. Udall" style="width:120px; float:right; margin-left: 2rem; margin-bottom: 1rem;">
 
                 <p>The old conservation was about setting aside wilderness—keeping nature separate from human activity. The new conservation recognizes that we cannot separate ourselves from nature. We live in it, we depend on it, and what we do to it we do to ourselves.</p>
 
@@ -1347,7 +1453,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Director of Architecture, Museum of Modern Art</p>
                 <p class="byline">"The New Scale"</p>
 
-                <img src="images/issue1/item7/configurations9.jpg" alt="Arthur Drexler" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations9.jpg" alt="Arthur Drexler" style="width:120px; float:right; margin-left: 2rem; margin-bottom: 1rem;">
 
                 <p>Architecture has always been about making dreams visible. The difference now is scale. We can build larger than ever before, span greater distances, house more people. But size alone does not make architecture.</p>
 
@@ -1370,7 +1476,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Architect, Architectural Forum</p>
                 <p class="byline">"Lausanne 1964 Exposition"</p>
 
-                <img src="images/issue1/item7/configurations10.jpg" alt="Peter Blake" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations10.jpg" alt="Peter Blake" style="width:120px; float:right; margin-left: 2rem; margin-bottom: 1rem;">
 
                 <p>I want to propose a different way of thinking about cities. We have been trained to think of cities as collections of individual buildings, each designed by its own architect to express its own character. This approach has given us our present chaos—streets that are visual battlegrounds, where every building shouts to be heard above the others.</p>
 
@@ -1393,7 +1499,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Ruder & Finn Public Relations</p>
                 <p class="byline">"The New Motivations of Leadership"</p>
 
-                <img src="images/issue1/item7/configurations11.jpg" alt="David Finn" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations11.jpg" alt="David Finn" style="width:120px; float:right; margin-left: 2rem; margin-bottom: 1rem;">
 
                 <p>Something is changing in the boardrooms of America. Businessmen who have spent their lives pursuing profit are beginning to ask different questions. They have achieved wealth; now they want meaning. They have built corporations; now they want to build legacies.</p>
 
@@ -1416,7 +1522,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Rosenthal China Corporation</p>
                 <p class="byline">"Ethics and Power in Design"</p>
 
-                <img src="images/issue1/item7/configurations12.jpg" alt="Philip Rosenthal" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations12.jpg" alt="Philip Rosenthal" style="width:120px; float:right; margin-left: 2rem; margin-bottom: 1rem;">
 
                 <p>We need a new kind of snobbery. The old snobbery was about birth, about knowing the right people, about belonging to the right clubs. The new snobbery should be about beauty, about fitness, about doing things well.</p>
 
@@ -1439,7 +1545,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Architect, Conference Chairman</p>
                 <p class="byline">"U.S. — Us"</p>
 
-                <img src="images/issue1/item7/configurations13.jpg" alt="George Nelson" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations13.jpg" alt="George Nelson" style="width:120px; float:right; margin-left: 2rem; margin-bottom: 1rem;">
 
                 <p>I want to show you a film—or rather, an excerpt from a film I am making about America. It is a film about junk.</p>
 
@@ -1464,7 +1570,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Harvard Transport Research Program</p>
                 <p class="byline">"Urban Transportation in Perspective"</p>
 
-                <img src="images/issue1/item7/configurations14.jpg" alt="Martin Wohl" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations14.jpg" alt="Martin Wohl" style="width:120px; float:right; margin-left: 2rem; margin-bottom: 1rem;">
 
                 <p>There is much talk these days about mass transit—about subways and commuter rails and the need to reduce our dependence on the automobile. I want to offer a dissenting view.</p>
 
@@ -5422,13 +5528,15 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
         {
             id: 'british-knickers',
             name: 'British Knickers',
-            type: 'text',
-            extension: 'txt',
-            panelSize: { width: 440, height: 240 },
-            content: `<div class="panel-text small">
-                <p><strong>British Knickers.</strong> A sewing pattern created by fashion designer Ossie Clark. This functional artwork allows readers to create their own British-style undergarments.</p>
-            </div>`,
-            size: 'small'
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen7/images/knickers.gif',
+            panelType: 'artwork-panel',
+            panelSize: { width: 800, height: 1000 },
+            content: `<div class="panel-text">
+                <h3>British Knickers</h3>
+                <p class="byline">Ossie Clark</p>
+            </div>`
         }
     ],
     '7-4': [   
@@ -6271,7 +6379,7 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
 };
 
 
-// Issue descriptions - shown in collapsible panel when opening each issue
+// Issue descriptions data
 const issueDescriptions = {
     1: {
         label: 'NO.1',
@@ -6341,6 +6449,677 @@ function getIssueLabel(issueNumber) {
     return issueData ? issueData.label : `Issue ${issueNumber}`;
 }
 
+
+// Issue themes and visual identity
+
+// Open item
+function openItem(itemNumber) {
+    // Handle document files separately - open as floating panels
+    if (itemNumber === 'doc1' || itemNumber === 'doc2' || itemNumber === 'doc3') {
+        const docFiles = {
+            'doc1': {
+                name: 'About ASPEN.txt',
+                type: 'text',
+                content: `<h1>About ASPEN</h1>
+
+<p>Aspen was conceived by Phyllis Johnson, a former editor for Women's Wear Daily and Advertising Age. While wintering in Aspen, Colorado, she got the idea for a multimedia magazine, designed by artists, that would showcase "culture along with play." So in the winter of 1965, she published her first issue. "We wanted to get away from the bound magazine format, which is really quite restrictive," said Johnson.</p>
+<p>Each issue had a new designer and editor. "Aspen," Johnson said, "should be a time capsule of a certain period, point of view, or person." The subject matter of <a href="#" class="issue-link" data-issue="1" onclick="openIssueFromLink(event, 1)"><span class="issue-link-icon issue-1-icon"></span>issue number 1</a> and <a href="#" class="issue-link" data-issue="2" onclick="openIssueFromLink(event, 2)"><span class="issue-link-icon issue-2-icon"></span>issue number 2</a> stayed close to the magazine's namesake ski spa.</p>
+
+<p>Andy Warhol and David Dalton broke that mold with <a href="#" class="issue-link" data-issue="3" onclick="openIssueFromLink(event, 3)"><span class="issue-link-icon issue-3-icon"></span>issue number 3</a>, the superb Pop Art issue. Quentin Fiore designed <a href="#" class="issue-link" data-issue="4" onclick="openIssueFromLink(event, 4)"><span class="issue-link-icon issue-4-icon"></span>issue number 4</a>, a McLuhanesque look at our media-made society. The next issue, a double <a href="#" class="issue-link" data-issue="5" onclick="openIssueFromLink(event, 5)"><span class="issue-link-icon issue-5-icon"></span>issue number 5+6</a>, was an imaginative, wide-ranging look at conceptual art, minimalist art, and postmodern critical theory.</p>
+
+<p><a href="#" class="issue-link" data-issue="6" onclick="openIssueFromLink(event, 6)"><span class="issue-link-icon issue-6-icon"></span>Issue number 6A</a> was a review of the performance art scene centered at New York's Judson Gallery. <a href="#" class="issue-link" data-issue="7" onclick="openIssueFromLink(event, 7)"><span class="issue-link-icon issue-7-icon"></span>Issue number 7</a> explored new voices in British arts and culture. <a href="#" class="issue-link" data-issue="8" onclick="openIssueFromLink(event, 8)"><span class="issue-link-icon issue-8-icon"></span>Issue number 8</a>, designed by George Maciunas and edited by Dan Graham, was dominated by artists of the Fluxus group. <a href="#" class="issue-link" data-issue="9" onclick="openIssueFromLink(event, 9)"><span class="issue-link-icon issue-9-icon"></span>Issue number 9</a> plumbed the art and literature of the psychedelic drug movement. The last Aspen, <a href="#" class="issue-link" data-issue="10" onclick="openIssueFromLink(event, 10)"><span class="issue-link-icon issue-10-icon"></span>issue number 10</a>, was devoted to Asian art and philosophy.</p>
+
+<p>Perhaps Aspen was a folly, but it was a vastly pleasurable one, with a significant place in art history. Its contents are all but lost: few copies of Aspen have survived. The aim of this web site is to make these contents accessible again.</p>`
+            },
+            'doc2': {
+                name: 'About the Recordings.txt',
+                type: 'text',
+                content: `<h1>About the Phonograph Recordings</h1>
+<h3>What's in the Audio Exhibits</h3>
+
+<p>One of the most distinctive features of ASPEN Magazine was its inclusion of "flexidisc" phonograph recordings. Nearly every issue contained at least one recording, making ASPEN a pioneering multimedia publication that integrated sound into the reading experience.</p>
+
+<h2>| The Format</h2>
+<p>Flexidiscs were thin, flexible vinyl records that could fit into a magazine box without taking up much space. ASPEN used 8-inch flexidiscs as the primary format, though some issues also included standard 7-inch records. The format allowed for experimental recording and was perfect for the magazine's avant-garde aesthetic.</p>
+
+<h2>| The Recordings</h2>
+<p>ASPEN published 13 flexidiscs featuring 24 different artists. All recordings were created specifically for ASPEN, except for two: a jazz performance by the Bill Evans Trio and a reading by William S. Burroughs. The collection included:</p>
+
+<h2>| Experimental Music</h2>
+<p>John Cage: "Fontana Mix - Feed" (November 6, 1967) • Morton Feldman: "The King of Denmark" • La Monte Young: Multiple experimental compositions • Philip Glass: Minimalist compositions • John Tavener: "Three Songs for Surrealists" • Jackson MacLow: Chance-based compositions</p>
+
+<h2>| Jazz and Popular Music</h2>
+<p>Bill Evans Trio: Live jazz performance • John Cale (Velvet Underground): Guitar flexidisc with locked-groove experimental piece • Jazz performances from the Aspen Jazz Party</p>
+
+<h2>| Spoken Word and Literature</h2>
+<p>William S. Burroughs: Readings • Christopher Logue: Poetry readings • Various experimental poets and performers</p>
+
+<h2>| Electronic and Avant-Garde</h2>
+<p>La Monte Young: Pure electronic experimentation • Fluxus artists: Chance operations and sonic exploration • Experimental sound and performance pieces</p>
+
+<h2>| Psychedelic and Contemporary</h2>
+<p>Yoko Ono: Previously unreleased songs (Issue 7) • John Lennon: Contributions (Issue 7) • Spontaneous Sound: Improvised psychedelic recordings (Issue 9) • Musical scores and experimental pieces by various artists</p>
+
+<h2>| The Listening Experience</h2>
+<p>Each recording was carefully integrated with the visual and textual content of its issue. Some came with printed scores and instructions for listening. Others were meant to be experienced as standalone sonic events. The recordings transformed ASPEN from a visual publication into a truly multimedia experience.</p>
+
+<h2>| The Artists</h2>
+<p>The roster of artists who created recordings for ASPEN reads like a who's who of avant-garde and experimental music: John Cage, one of the century's most influential composers; La Monte Young, a pioneering minimalist; Morton Feldman, the serialist master; and many others who were pushing the boundaries of what music and sound could be.</p>
+
+<h2>| Historical Significance</h2>
+<p>ASPEN's phonograph recordings are historically important documents of 1960s experimental music and performance art. Many recordings were never released commercially and exist only in ASPEN issues. The collection represents a crucial moment in the history of sound art, when artists were discovering new ways to integrate audio into the broader art world.</p>
+
+<h2>| Where They Are Now</h2>
+<p>The complete audio archive of ASPEN is available at UbuWeb, presented in both RealAudio and MP3 formats. A total of forty audio exhibits preserve these groundbreaking recordings for contemporary audiences.</p>`
+            },
+            'doc3': {
+                name: 'About the Films.txt',
+                type: 'text',
+                content: `<h1>About the Films</h1>
+<h3>What's in the Movie Exhibits</h3>
+
+<p>ASPEN Magazine pioneered the inclusion of actual movie film in a magazine format. Each issue containing films included reels of Super-8 movie film that readers could project in their homes, transforming ASPEN into an immersive visual and cinematic experience.</p>
+
+<h2>The Format</h2>
+<p>ASPEN used Super-8 format, the popular home movie standard of the era. The films came as separate reels packed in the magazine box, ready to be projected. This was revolutionary—for the first time, a magazine could deliver actual moving images that the reader could experience as a complete film.</p>
+
+<h2>The Filmmakers and Films</h2>
+<p>ASPEN featured films by some of the most important avant-garde filmmakers of the 1960s:</p>
+
+<h3>Andy Warhol</h3>
+<p>"Kiss" (Issue 3): A flip-book version was also included • Other experimental films captured Warhol's radical approach to cinema</p>
+
+<h3>Jack Smith</h3>
+<p>"Buzzards Over Bagdad" (Issue 3): An avant-garde film examining surrealism and visual excess • Influential work in experimental cinema</p>
+
+<h3>Robert Rauschenberg</h3>
+<p>Experimental films exploring visual art and cinema • Works that challenged traditional film narrative</p>
+
+<h3>Hans Richter</h3>
+<p>Abstract and experimental cinema • Pioneer of visual music in film</p>
+
+<h3>Robert Morris</h3>
+<p>Conceptual and minimalist films • "Los Angeles Project" and other environmental works</p>
+
+<h3>Various Experimental Filmmakers</h3>
+<p>Nam June Paik: Video art and experimental cinema • Other avant-garde directors working in performance and experimental film</p>
+
+<h2>The Film Experiences</h2>
+<p>Each film was a complete artistic statement. Some were abstract, some were documentations of performances, some explored the very nature of film itself. By including actual films, ASPEN created a multimedia experience that couldn't be replicated in print.</p>
+
+<h2>Thematic Connections</h2>
+<p>The films in each ASPEN issue were carefully selected to complement the overall theme and vision of that edition. In the Pop Art issue (Issue 3), Warhol's films reflected the magazine's focus on visual culture and repetition. In the Fluxus issue, the films documented performance and conceptual art practices.</p>
+
+<h2>The Visual Language</h2>
+<p>These films represent a crucial moment in avant-garde cinema when filmmakers were moving away from narrative toward pure visual experimentation. Artists like Warhol, Rauschenberg, and others were using film as a medium for exploring time, repetition, and the nature of the image itself.</p>
+
+<h2>Preservation and Legacy</h2>
+<p>Super-8 film is fragile and degrades over time. Many ASPEN films survive in archives and museums, though some are at risk of being lost. The Whitechapel Gallery, MACBA in Barcelona, and other institutions preserve complete sets of ASPEN issues, ensuring that future generations can access these cinematic works.</p>
+
+<h2>Broader Impact</h2>
+<p>ASPEN's inclusion of films demonstrated that a magazine could be a multi-sensory experience integrating vision, sound, and 
+time. This concept influenced how we think about art 
+publications, multimedia experiences, and the integration of 
+different media formats. The magazine became a prototype for 
+multimedia art and publishing that continues to inspire 
+contemporary artists and designers.
+
+ACCESSING THE FILMS:
+While the original Super-8 reels are rare and valuable, many 
+ASPEN films have been digitized and can be viewed at UbuWeb, 
+the comprehensive online archive of ASPEN Magazine's complete 
+contents.`
+            }
+        };
+        
+        const doc = docFiles[itemNumber];
+        if (doc) {
+            createFloatingPanelForDocument(doc, itemNumber);
+        }
+        return;
+    }
+    
+    currentItem = items.find(i => i.number === itemNumber);
+    if (!currentItem) return;
+
+    // Open the issue pane with content
+    openIssuePane(itemNumber);
+}
+
+function createFloatingPanelForDocument(doc, docId) {
+    // Check if panel for this doc is already open
+    const existingPanel = document.querySelector(`[id^="panel-${docId}-"]`);
+    if (existingPanel) {
+        return;
+    }
+
+    const container = document.getElementById('floatingPanelsContainer');
+
+    // Define the files to open based on docId
+    const filesMap = {
+        'doc1': [
+            { name: 'About ASPEN', type: 'text', content: doc.content },
+        ],
+        'doc2': [
+            { name: 'Audio Exhibits', type: 'text', content: doc.content },
+        ],
+        'doc3': [
+            { name: 'Film Exhibits', type: 'text', content: doc.content },
+        ]
+    };
+    
+    const files = filesMap[docId] || [{ name: doc.name, type: 'text', content: doc.content }];
+
+    // Get colors based on current issue theme (use default for desktop documents)
+    const colors = getPanelColorsForIssue(currentIssueNumber);
+    
+    // Open all files
+    files.forEach((file, index) => {
+        setTimeout(() => {
+            const panel = document.createElement('div');
+            // Add panel-animated class for issue-specific opening animations
+            // Add about-panel class for distinct styling (larger, bolder text)
+            panel.className = 'file-panel panel-animated about-panel';
+            panel.id = `panel-${docId}-${index}`;
+            panel.dataset.groupId = docId;
+
+            // Fixed size for About panels - consistent every time
+            const size = { w: 600, h: 480 };
+
+            // On mobile, don't set any sizing - CSS handles full width and auto height
+            if (!isMobile()) {
+                panel.style.width = size.w + 'px';
+                panel.style.maxHeight = size.h + 'px';
+                // Check for saved position, otherwise center on screen
+                const savedPos = getSavedPosition('panel', panel.id);
+                if (savedPos) {
+                    panel.style.left = savedPos.left;
+                    panel.style.top = savedPos.top;
+                } else {
+                    const centerX = (window.innerWidth - size.w) / 2;
+                    const centerY = (window.innerHeight - size.h) / 2;
+                    panel.style.left = centerX + 'px';
+                    panel.style.top = centerY + 'px';
+                }
+                panel.style.overflow = 'auto';
+            }
+            panel.style.zIndex = 10000 + index;
+
+            panel.style.setProperty('--panel-border-color', colors.border);
+            panel.style.setProperty('--panel-glow-color-1', colors.glow1);
+            panel.style.setProperty('--panel-glow-color-2', colors.glow2);
+            panel.style.setProperty('--panel-bg-gradient', colors.bg);
+            panel.style.setProperty('--panel-shadow-color', colors.shadow);
+            
+            // Extract first line as heading
+            const lines = file.content.split('\n');
+            const heading = lines[0];
+            const bodyContent = lines.slice(2).join('\n');
+            
+            panel.innerHTML = `
+                <div class="panel-header">
+                    <div class="panel-controls">
+                        <button class="panel-control-btn close" title="Close"></button>
+                    </div>
+                </div>
+                <div class="panel-content">
+                    <div class="panel-text" style="white-space: normal;">
+                        <div class="panel-text-heading">${heading}</div>
+                        ${bodyContent}
+                    </div>
+                </div>
+                <div class="resize-handle right"></div>
+                <div class="resize-handle bottom"></div>
+                <div class="resize-handle corner"><svg class="resize-grip-svg" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 1L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 6L6 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 11L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 15L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            `;
+
+            container.appendChild(panel);
+
+            const closeBtn = panel.querySelector('.panel-control-btn.close');
+
+            closeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeFilePanel(panel.id);
+            });
+
+            makeElementDraggable(panel);
+        }, index * 100);
+    });
+}
+
+// Open issue pane
+let currentIssueItems = [];
+let currentIssueNumber = null;
+
+// ============================================
+// ISSUE THEMES - Complete visual identity for each issue
+// ============================================
+// Each issue has TWO types of properties:
+//
+// 1. VISUAL IDENTITY (colors, particles, etc.)
+//    - These define what the issue LOOKS like
+//
+// 2. BEHAVIORAL IDENTITY (movement, rhythm, personality)
+//    - These define how the issue FEELS/MOVES
+//    - Implemented in ambientBehaviors.js
+// ============================================
+
+const issueThemes = {
+    // ════════════════════════════════════════════════════════════
+    // ISSUE 1: BLACK BOX
+    // ════════════════════════════════════════════════════════════
+    // Visual: Bold monochrome, hard edges, brutalist
+    // Behavior: Mechanical precision - like a machine
+    // Movement feels: Sharp, deliberate, controlled, no randomness
+    1: {
+        name: 'Black Box',
+        // Visual Identity
+        primaryColor: '#FFFFFF',
+        secondaryColor: '#000000',
+        accentColor: '#126DFF',
+        backgroundColor: '#000000',
+        statusBarBg: 'rgba(0, 0, 0, 0.95)',
+        hoverGlow: 'rgba(255, 255, 255, 0.9)',
+        selectedGlow: 'rgba(18, 109, 255, 1)',
+        particleColors: ['rgba(255, 255, 255, 0.08)', 'rgba(18, 109, 255, 0.1)', 'rgba(255, 255, 255, 0.06)'],
+        // Behavioral Identity
+        animationSpeed: 'slow',
+        animationStyle: 'sharp',
+        behaviorDescription: 'Mechanical precision - sharp, deliberate, no randomness',
+        movementCharacter: 'machine'
+    },
+
+    // ════════════════════════════════════════════════════════════
+    // ISSUE 2: WHITE BOX
+    // ════════════════════════════════════════════════════════════
+    // Visual: Paper whites, warm gray, archival aesthetic
+    // Behavior: Scholarly stillness - like pages settling
+    // Movement feels: Gentle, quiet, contemplative, paper-like
+    2: {
+        name: 'White Box',
+        // Visual Identity
+        primaryColor: '#4A4A4A',
+        secondaryColor: '#FAFAF8',
+        accentColor: '#B8B8B0',
+        backgroundColor: '#FAFAF8',
+        statusBarBg: 'rgba(250, 250, 248, 0.95)',
+        hoverGlow: 'rgba(74, 74, 74, 0.15)',
+        selectedGlow: 'rgba(184, 184, 176, 0.4)',
+        particleColors: ['rgba(184, 184, 176, 0.06)', 'rgba(74, 74, 74, 0.04)', 'rgba(200, 200, 196, 0.05)'],
+        // Behavioral Identity
+        animationSpeed: 'gentle',
+        animationStyle: 'soft',
+        behaviorDescription: 'Scholarly stillness - gentle settling, paper-like quiet',
+        movementCharacter: 'paper'
+    },
+
+    // ════════════════════════════════════════════════════════════
+    // ISSUE 3: POP ART
+    // ════════════════════════════════════════════════════════════
+    // Visual: Saturated CMYK, comic book explosions
+    // Behavior: Comic energy - like a comic book panel
+    // Movement feels: Snappy, explosive, POW! BAM!, attention-grabbing
+    3: {
+        name: 'Pop Art',
+        // Visual Identity
+        primaryColor: '#FFED00',
+        secondaryColor: '#00D9FF',
+        accentColor: '#FFED00',
+        backgroundColor: '#FF1493',
+        statusBarBg: 'rgba(255, 20, 147, 0.95)',
+        hoverGlow: 'rgba(255, 0, 110, 0.9)',
+        selectedGlow: 'rgba(255, 237, 0, 0.9)',
+        particleColors: ['rgba(0, 217, 255, 0.2)', 'rgba(255, 0, 110, 0.2)', 'rgba(255, 237, 0, 0.18)'],
+        // Behavioral Identity
+        animationSpeed: 'fast',
+        animationStyle: 'pop',
+        behaviorDescription: 'Comic energy - snappy, explosive, attention-grabbing',
+        movementCharacter: 'comic'
+    },
+
+    // ════════════════════════════════════════════════════════════
+    // ISSUE 4: McLUHAN
+    // ════════════════════════════════════════════════════════════
+    // Visual: Terminal green, phosphor glow, circuit board
+    // Behavior: Digital glitch - like a CRT monitor
+    // Movement feels: Glitchy, scanlines, digital artifacts, stuttering
+    4: {
+        name: 'McLuhan',
+        // Visual Identity
+        primaryColor: '#00FF41',
+        secondaryColor: '#0047AB',
+        accentColor: '#FFED00',
+        backgroundColor: '#FFFFFF',
+        statusBarBg: 'rgba(255, 255, 255, 0.95)',
+        hoverGlow: 'rgba(0, 255, 65, 0.7)',
+        selectedGlow: 'rgba(0, 71, 171, 0.8)',
+        particleColors: ['rgba(0, 255, 65, 0.12)', 'rgba(0, 71, 171, 0.1)', 'rgba(255, 237, 0, 0.1)'],
+        // Behavioral Identity
+        animationSpeed: 'glitchy',
+        animationStyle: 'digital',
+        behaviorDescription: 'Digital glitch - terminal aesthetics, scan line artifacts',
+        movementCharacter: 'terminal'
+    },
+
+    // ════════════════════════════════════════════════════════════
+    // ISSUE 5: MINIMALISM
+    // ════════════════════════════════════════════════════════════
+    // Visual: Pure white, hairline black, mathematical grid
+    // Behavior: Grid precision - like a blueprint
+    // Movement feels: Mathematical, aligned, measured, intentional
+    5: {
+        name: 'Minimalism',
+        // Visual Identity
+        primaryColor: '#000000',
+        secondaryColor: '#A8A8A8',
+        accentColor: '#FFFFFF',
+        backgroundColor: '#FFFFFF',
+        statusBarBg: 'rgba(255, 255, 255, 0.95)',
+        hoverGlow: 'rgba(0, 0, 0, 0.15)',
+        selectedGlow: 'rgba(168, 168, 168, 0.3)',
+        particleColors: ['rgba(0, 0, 0, 0.03)', 'rgba(168, 168, 168, 0.04)', 'rgba(230, 230, 230, 0.05)'],
+        // Behavioral Identity
+        animationSpeed: 'precise',
+        animationStyle: 'geometric',
+        behaviorDescription: 'Grid precision - mathematical, aligned, measured',
+        movementCharacter: 'blueprint'
+    },
+
+    // ════════════════════════════════════════════════════════════
+    // ISSUE 6: PERFORMANCE ART
+    // ════════════════════════════════════════════════════════════
+    // Visual: Off-white kraft, red/blue stamps, photocopy gray
+    // Behavior: Theatrical presence - like a stage performance
+    // Movement feels: Dramatic, expressive, spotlight moments
+    6: {
+        name: 'Performance Art',
+        // Visual Identity
+        primaryColor: '#D93025',
+        secondaryColor: '#4285F4',
+        accentColor: '#665544',
+        backgroundColor: '#F5F2E8',
+        statusBarBg: 'rgba(245, 242, 232, 0.95)',
+        hoverGlow: 'rgba(217, 48, 37, 0.6)',
+        selectedGlow: 'rgba(66, 133, 244, 0.7)',
+        particleColors: ['rgba(217, 48, 37, 0.1)', 'rgba(66, 133, 244, 0.08)', 'rgba(102, 85, 68, 0.06)'],
+        // Behavioral Identity
+        animationSpeed: 'dramatic',
+        animationStyle: 'theatrical',
+        behaviorDescription: 'Theatrical presence - dramatic, expressive, spotlight moments',
+        movementCharacter: 'stage'
+    },
+
+    // ════════════════════════════════════════════════════════════
+    // ISSUE 7: BRITISH
+    // ════════════════════════════════════════════════════════════
+    // Visual: Mod brights, muted print-era tones, dog-ear fold
+    // Behavior: Refined floating - like paper in gentle wind
+    // Movement feels: Elegant, dignified, effortless lift
+    7: {
+        name: 'British',
+        // Visual Identity
+        primaryColor: '#E6332A',
+        secondaryColor: '#0072CE',
+        accentColor: '#FFD300',
+        backgroundColor: '#F0EDE5',
+        statusBarBg: 'rgba(240, 237, 229, 0.95)',
+        hoverGlow: 'rgba(230, 51, 42, 0.5)',
+        selectedGlow: 'rgba(0, 114, 206, 0.6)',
+        particleColors: ['rgba(230, 51, 42, 0.08)', 'rgba(0, 114, 206, 0.1)', 'rgba(255, 211, 0, 0.08)'],
+        // Behavioral Identity
+        animationSpeed: 'refined',
+        animationStyle: 'elegant',
+        behaviorDescription: 'Refined floating - elegant, dignified, effortless lift',
+        movementCharacter: 'wind'
+    },
+
+    // ════════════════════════════════════════════════════════════
+    // ISSUE 8: FLUXUS
+    // ════════════════════════════════════════════════════════════
+    // Visual: Manila tan, black ink, rubber-stamp aesthetic
+    // Behavior: Playful chaos - like a xerox machine gone wild
+    // Movement feels: Random, wobbling, copy errors, playful
+    8: {
+        name: 'Fluxus',
+        // Visual Identity
+        primaryColor: '#000000',
+        secondaryColor: '#D93025',
+        accentColor: '#4285F4',
+        backgroundColor: '#E8D5B7',
+        statusBarBg: 'rgba(232, 213, 183, 0.95)',
+        hoverGlow: 'rgba(0, 0, 0, 0.5)',
+        selectedGlow: 'rgba(217, 48, 37, 0.7)',
+        particleColors: ['rgba(0, 0, 0, 0.12)', 'rgba(217, 48, 37, 0.15)', 'rgba(66, 133, 244, 0.12)'],
+        // Behavioral Identity
+        animationSpeed: 'chaotic',
+        animationStyle: 'playful',
+        behaviorDescription: 'Playful chaos - xerox wobble, random stamps, copy errors',
+        movementCharacter: 'xerox'
+    },
+
+    // ════════════════════════════════════════════════════════════
+    // ISSUE 9: PSYCHEDELIC
+    // ════════════════════════════════════════════════════════════
+    // Visual: Neon colors on blue, liquid blob shapes
+    // Behavior: Liquid flow - like lava lamp blobs
+    // Movement feels: Swimming, morphing, pulsing, hypnotic waves
+    9: {
+        name: 'Psychedelic',
+        // Visual Identity
+        primaryColor: '#00FF00',
+        secondaryColor: '#FF00FF',
+        accentColor: '#00FFFF',
+        backgroundColor: '#0066FF',
+        statusBarBg: 'rgba(0, 102, 255, 0.95)',
+        hoverGlow: 'rgba(0, 255, 0, 0.8)',
+        selectedGlow: 'rgba(0, 255, 255, 0.8)',
+        particleColors: ['rgba(0, 255, 0, 0.25)', 'rgba(0, 255, 255, 0.2)', 'rgba(255, 0, 255, 0.25)', 'rgba(255, 100, 0, 0.2)'],
+        // Behavioral Identity
+        animationSpeed: 'psychedelic',
+        animationStyle: 'fluid',
+        behaviorDescription: 'Liquid flow - morphing, pulsing, hypnotic waves',
+        movementCharacter: 'lava'
+    },
+
+    // ════════════════════════════════════════════════════════════
+    // ISSUE 10: JAPANESE / ZEN
+    // ════════════════════════════════════════════════════════════
+    // Visual: Paper beige, ink black, vermilion seal
+    // Behavior: Zen balance - like leaves on water
+    // Movement feels: Meditative, gentle, purposeful, accepting imperfection
+    10: {
+        name: 'Japanese',
+        // Visual Identity
+        primaryColor: '#1A1A1A',
+        secondaryColor: '#CC3333',
+        accentColor: '#e80000',
+        backgroundColor: '#E8DCC8',
+        statusBarBg: 'rgba(232, 220, 200, 0.95)',
+        hoverGlow: 'rgba(204, 51, 51, 0.5)',
+        selectedGlow: 'rgba(177, 29, 0, 0.6)',
+        particleColors: ['rgba(26, 26, 26, 0.08)', 'rgba(204, 51, 51, 0.12)', 'rgba(74, 85, 104, 0.08)'],
+        // Behavioral Identity
+        animationSpeed: 'zen',
+        animationStyle: 'balanced',
+        behaviorDescription: 'Zen balance - meditative, gentle, purposeful stillness',
+        movementCharacter: 'water'
+    }
+};
+
+// Get panel colors based on current issue theme
+function getPanelColorsForIssue(issueNumber) {
+    // Define panel color schemes that match each issue's visual language
+    const panelSchemes = {
+        1: { // Black Box - White on black
+            border: 'rgba(255, 255, 255, 0.95)',
+            glow1: 'rgba(255, 255, 255, 0.9)',
+            glow2: 'rgba(255, 255, 255, 0.5)',
+            bg: '#1a1a1a',
+            shadow: 'rgba(255, 255, 255, 0.6)'
+        },
+        2: { // White Box - Dark text on white/cream, warm gray tones
+            border: 'rgba(51, 51, 51, 0.95)',
+            glow1: 'rgba(51, 51, 51, 0.3)',
+            glow2: 'rgba(100, 100, 100, 0.2)',
+            bg: '#f5f5f5',
+            shadow: 'rgba(51, 51, 51, 0.4)'
+        },
+        3: { // Pop Art - Hot pink/magenta
+            border: 'rgba(255, 0, 102, 0.95)',
+            glow1: 'rgba(255, 0, 102, 0.9)',
+            glow2: 'rgba(255, 0, 102, 0.5)',
+            bg: '#FF1493',
+            shadow: 'rgba(255, 0, 102, 0.6)'
+        },
+        4: { // McLuhan - Terminal green on dark
+            border: 'rgba(0, 255, 0, 0.95)',
+            glow1: 'rgba(0, 255, 0, 0.9)',
+            glow2: 'rgba(0, 255, 0, 0.5)',
+            bg: '#001a00',
+            shadow: 'rgba(0, 255, 0, 0.6)'
+        },
+        5: { // British - Royal blue/gold
+            border: 'rgba(0, 51, 153, 0.95)',
+            glow1: 'rgba(0, 51, 153, 0.9)',
+            glow2: 'rgba(218, 165, 32, 0.5)',
+            bg: '#000033',
+            shadow: 'rgba(0, 51, 153, 0.6)'
+        },
+        6: { // American - Red, white, blue
+            border: 'rgba(178, 34, 52, 0.95)',
+            glow1: 'rgba(178, 34, 52, 0.9)',
+            glow2: 'rgba(60, 59, 110, 0.5)',
+            bg: '#1a1a33',
+            shadow: 'rgba(178, 34, 52, 0.6)'
+        },
+        7: { // Italian - Green/white/red
+            border: 'rgba(0, 146, 70, 0.95)',
+            glow1: 'rgba(0, 146, 70, 0.9)',
+            glow2: 'rgba(206, 43, 55, 0.5)',
+            bg: '#001a0d',
+            shadow: 'rgba(0, 146, 70, 0.6)'
+        },
+        8: { // French - Tricolor blue
+            border: 'rgba(0, 35, 149, 0.95)',
+            glow1: 'rgba(0, 35, 149, 0.9)',
+            glow2: 'rgba(237, 41, 57, 0.5)',
+            bg: '#00112a',
+            shadow: 'rgba(0, 35, 149, 0.6)'
+        },
+        9: { // Psychedelic - Neon green on blue
+            border: 'rgba(0, 255, 0, 0.95)',
+            glow1: 'rgba(0, 255, 0, 0.9)',
+            glow2: 'rgba(0, 255, 255, 0.5)',
+            bg: '#0066FF',
+            shadow: 'rgba(0, 255, 0, 0.6)'
+        },
+        10: { // Letters - Red/orange
+            border: 'rgba(255, 69, 0, 0.95)',
+            glow1: 'rgba(255, 69, 0, 0.9)',
+            glow2: 'rgba(255, 140, 0, 0.5)',
+            bg: '#1a0a00',
+            shadow: 'rgba(255, 69, 0, 0.6)'
+        }
+    };
+
+    // Return the scheme for this issue, or default to amber
+    return panelSchemes[issueNumber] || {
+        border: 'rgba(255, 140, 0, 0.95)',
+        glow1: 'rgba(255, 140, 0, 0.9)',
+        glow2: 'rgba(255, 140, 0, 0.5)',
+        bg: '#0055FF',
+        // shadow: 'rgba(255, 140, 0, 0.6)'
+    };
+}
+
+// Apply issue theme - Complete visual transformation
+function applyIssueTheme(issueNumber) {
+    const theme = issueThemes[issueNumber];
+    if (!theme) return;
+
+    const issuePane = document.getElementById('issuePane');
+    const paneWindow = document.querySelector('.pane-window');
+    const paneHeader = document.querySelector('.pane-header');
+    const paneTitle = document.getElementById('paneTitle');
+    const paneContent = document.getElementById('paneContent');
+    const statusBar = document.querySelector('.status-bar');
+    const body = document.body;
+
+    // Remove all previous issue classes from body and issuePane
+    if (body) {
+        for (let i = 1; i <= 10; i++) {
+            body.classList.remove(`issue-${i}-active`);
+        }
+    }
+    if (issuePane) {
+        for (let i = 1; i <= 10; i++) {
+            issuePane.classList.remove(`issue-${i}-active`);
+        }
+    }
+
+    // Add current issue class to body and issue pane
+    if (body) {
+        body.classList.add(`issue-${issueNumber}-active`);
+        // No transition - instant theme change
+        body.style.transition = 'none';
+    }
+
+    // Apply theme to issue pane
+    if (issuePane) {
+        issuePane.classList.add(`issue-${issueNumber}-active`);
+    }
+
+    // Apply theme to pane window
+    if (paneWindow) {
+        paneWindow.style.background = 'transparent';
+    }
+
+    // Apply theme to pane content area
+    if (paneContent) {
+        paneContent.style.background = 'transparent';
+    }
+
+    // Apply status bar theme - transparent overlay that blends with background
+    if (statusBar) {
+        statusBar.style.background = 'rgba(0, 0, 0, 0.3)';
+        statusBar.style.borderBottomColor = `${theme.primaryColor}33`; // 20% opacity
+    }
+
+    // Apply pane header theme - transparent overlay that blends with background
+    if (paneHeader) {
+        paneHeader.style.background = 'rgba(0, 0, 0, 0.3)';
+        paneHeader.style.borderBottomColor = `${theme.primaryColor}33`;
+    }
+
+    if (paneTitle) {
+        paneTitle.style.color = theme.primaryColor;
+    }
+
+    // Apply theme CSS variables
+    document.documentElement.style.setProperty('--theme-primary', theme.primaryColor);
+    document.documentElement.style.setProperty('--theme-secondary', theme.secondaryColor);
+    document.documentElement.style.setProperty('--theme-accent', theme.accentColor);
+    document.documentElement.style.setProperty('--theme-bg', theme.backgroundColor);
+    document.documentElement.style.setProperty('--theme-hover-glow', theme.hoverGlow);
+    document.documentElement.style.setProperty('--theme-selected-glow', theme.selectedGlow);
+
+    // Update desktop particles with theme colors
+    updateParticlesForTheme(theme);
+}
+
+// Update particle colors based on theme
+function updateParticlesForTheme(theme) {
+    const particles = document.querySelectorAll('.particle');
+    if (theme.particleColors && particles.length > 0) {
+        particles.forEach((particle, index) => {
+            const colorIndex = index % theme.particleColors.length;
+            particle.style.background = `radial-gradient(circle, ${theme.particleColors[colorIndex]} 0%, transparent 70%)`;
+        });
+    }
+}
+
+
+// Issue description panel functions
 
 // Define which items are "small text panel" type items
 // These items will show their content in the description panel instead of opening a floating panel
@@ -6907,8 +7686,7 @@ window.addEventListener('resize', () => {
 });
 
 
-// Views Panel Functions - No longer creates floating panel
-// View buttons are now permanently in the header (.view-mode-container)
+// Views panel (view mode selector)
 function createViewsPanel() {
     // Remove any existing floating panel (legacy cleanup)
     const existingPanel = document.querySelector('.views-panel');
@@ -6941,6 +7719,8 @@ function closeViewsPanel() {
     document.body.classList.remove('views-panel-active');
 }
 
+
+// Desktop initialization, folder positioning, selection
 
 let currentItem = null;
 let selectedFolderNumber = null;
@@ -7315,7 +8095,20 @@ function initDesktop() {
         folderItem.style.setProperty('--item-index', i);
 
         // Apply responsive scaling to folder size
-        const size = item.size * scaleFactor;
+        // On mobile: smaller icons for issues, bigger for about/doc items
+        let size;
+        const isAboutItem = item.number === 'doc1' || item.number === 'doc2' || item.number === 'doc3';
+        if (isMobile()) {
+            if (isAboutItem) {
+                // About docs - bigger on mobile
+                size = Math.min(45, (window.innerWidth - 40) / 3);
+            } else {
+                // Issue folders - smaller on mobile
+                size = Math.min(65, (window.innerWidth - 60) / 4);
+            }
+        } else {
+            size = item.size * scaleFactor;
+        }
         const aspectRatio = item.aspectRatio;
         const iconWidth = size;
         const iconHeight = size * aspectRatio;
@@ -7327,26 +8120,11 @@ function initDesktop() {
         const left = pos.x * containerWidth - iconWidth / 2;
         const top = pos.y * containerHeight - iconHeight / 2;
 
-
-        // let left = pos.x * containerWidth - iconWidth / 2;
-        // let top = pos.y * containerHeight - iconHeight / 2;
-
-        // // Check for saved position (use 'desktop' for main page folders)
-        // const folderId = `folder-desktop-${item.number}`;
-        // const savedPos = getSavedPosition('folder', folderId);
-        // if (savedPos && savedPos.left && savedPos.top) {
-        //     folderItem.style.cssText = `
-        //         left: ${savedPos.left};
-        //         top: ${savedPos.top};
-        //         --item-index: ${i};
-        //     `;
-        // } else {
         folderItem.style.cssText = `
                 left: ${left}px;
                 top: ${top}px;
                 --item-index: ${i};
             `;
-        // }
 
         const folderIcon = document.createElement('div');
         folderIcon.className = 'folder-icon';
@@ -7526,34 +8304,9 @@ function initDesktop() {
             }
         });
 
-        folderItem.addEventListener('click', (e) => {
-            e.stopPropagation();
-
-            // If in drag mode, don't open
-            if (isGlobalDragMode) return;
-
-            if (isMobile() || isTouchDevice) {
-                // On mobile: single tap opens directly
-                folderItem.classList.add('selected');
-                setTimeout(() => {
-                    openItem(item.number);
-                }, 150);
-            } else {
-                // On desktop: single click selects
-                selectFolder(item.number);
-            }
-        });
-
-        folderItem.addEventListener('dblclick', (e) => {
-            e.stopPropagation();
-            // Double click always opens (for desktop)
-            if (!isMobile() && !isTouchDevice) {
-                openItem(item.number);
-            }
-        });
-
         // Drag functionality - mouse for desktop
         let isDragging = false;
+        let hasMoved = false;
         let startX, startY, startLeft, startTop;
 
         folderItem.addEventListener('mousedown', (e) => {
@@ -7565,6 +8318,7 @@ function initDesktop() {
             }
 
             isDragging = true;
+            hasMoved = false;
             folderItem.classList.add('dragging');
             startX = e.clientX;
             startY = e.clientY;
@@ -7583,6 +8337,12 @@ function initDesktop() {
 
             const dx = e.clientX - startX;
             const dy = e.clientY - startY;
+
+            // Only count as moved if dragged more than 5px
+            if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+                hasMoved = true;
+            }
+
             folderItem.style.left = (startLeft + dx) + 'px';
             folderItem.style.top = (startTop + dy) + 'px';
         });
@@ -7591,9 +8351,24 @@ function initDesktop() {
             if (isDragging) {
                 isDragging = false;
                 folderItem.classList.remove('dragging');
-                // Save folder position after drag
-                savePosition('desktop-icon', item.number, folderItem.offsetLeft, folderItem.offsetTop);
+
+                if (hasMoved) {
+                    // Was a drag - save position
+                    savePosition('desktop-icon', item.number, folderItem.offsetLeft, folderItem.offsetTop);
+                } else {
+                    // Was a click - open item
+                    if (!isGlobalDragMode) {
+                        folderItem.classList.add('selected');
+                        openItem(item.number);
+                    }
+                }
+                hasMoved = false;
             }
+        });
+
+        folderItem.addEventListener('click', (e) => {
+            e.stopPropagation();
+            // Click is handled in mouseup to distinguish from drag
         });
 
         container.appendChild(folderItem);
@@ -7661,685 +8436,7 @@ document.addEventListener('click', (e) => {
 });
 
 
-// Open item
-function openItem(itemNumber) {
-    // Handle document files separately - open as floating panels
-    if (itemNumber === 'doc1' || itemNumber === 'doc2' || itemNumber === 'doc3') {
-        const docFiles = {
-            'doc1': {
-                name: 'About ASPEN.txt',
-                type: 'text',
-                content: `<h1>About ASPEN</h1>
-
-<p>Aspen was conceived by Phyllis Johnson, a former editor for Women's Wear Daily and Advertising Age. While wintering in Aspen, Colorado, she got the idea for a multimedia magazine, designed by artists, that would showcase "culture along with play." So in the winter of 1965, she published her first issue. "We wanted to get away from the bound magazine format, which is really quite restrictive," said Johnson.</p>
-<p>Each issue had a new designer and editor. "Aspen," Johnson said, "should be a time capsule of a certain period, point of view, or person." The subject matter of <a href="#" class="issue-link" data-issue="1" onclick="openIssueFromLink(event, 1)"><span class="issue-link-icon issue-1-icon"></span>issue number 1</a> and <a href="#" class="issue-link" data-issue="2" onclick="openIssueFromLink(event, 2)"><span class="issue-link-icon issue-2-icon"></span>issue number 2</a> stayed close to the magazine's namesake ski spa.</p>
-
-<p>Andy Warhol and David Dalton broke that mold with <a href="#" class="issue-link" data-issue="3" onclick="openIssueFromLink(event, 3)"><span class="issue-link-icon issue-3-icon"></span>issue number 3</a>, the superb Pop Art issue. Quentin Fiore designed <a href="#" class="issue-link" data-issue="4" onclick="openIssueFromLink(event, 4)"><span class="issue-link-icon issue-4-icon"></span>issue number 4</a>, a McLuhanesque look at our media-made society. The next issue, a double <a href="#" class="issue-link" data-issue="5" onclick="openIssueFromLink(event, 5)"><span class="issue-link-icon issue-5-icon"></span>issue number 5+6</a>, was an imaginative, wide-ranging look at conceptual art, minimalist art, and postmodern critical theory.</p>
-
-<p><a href="#" class="issue-link" data-issue="6" onclick="openIssueFromLink(event, 6)"><span class="issue-link-icon issue-6-icon"></span>Issue number 6A</a> was a review of the performance art scene centered at New York's Judson Gallery. <a href="#" class="issue-link" data-issue="7" onclick="openIssueFromLink(event, 7)"><span class="issue-link-icon issue-7-icon"></span>Issue number 7</a> explored new voices in British arts and culture. <a href="#" class="issue-link" data-issue="8" onclick="openIssueFromLink(event, 8)"><span class="issue-link-icon issue-8-icon"></span>Issue number 8</a>, designed by George Maciunas and edited by Dan Graham, was dominated by artists of the Fluxus group. <a href="#" class="issue-link" data-issue="9" onclick="openIssueFromLink(event, 9)"><span class="issue-link-icon issue-9-icon"></span>Issue number 9</a> plumbed the art and literature of the psychedelic drug movement. The last Aspen, <a href="#" class="issue-link" data-issue="10" onclick="openIssueFromLink(event, 10)"><span class="issue-link-icon issue-10-icon"></span>issue number 10</a>, was devoted to Asian art and philosophy.</p>
-
-<p>Perhaps Aspen was a folly, but it was a vastly pleasurable one, with a significant place in art history. Its contents are all but lost: few copies of Aspen have survived. The aim of this web site is to make these contents accessible again.</p>`
-            },
-            'doc2': {
-                name: 'About the Recordings.txt',
-                type: 'text',
-                content: `<h1>About the Phonograph Recordings</h1>
-<h3>What's in the Audio Exhibits</h3>
-
-<p>One of the most distinctive features of ASPEN Magazine was its inclusion of "flexidisc" phonograph recordings. Nearly every issue contained at least one recording, making ASPEN a pioneering multimedia publication that integrated sound into the reading experience.</p>
-
-<h2>| The Format</h2>
-<p>Flexidiscs were thin, flexible vinyl records that could fit into a magazine box without taking up much space. ASPEN used 8-inch flexidiscs as the primary format, though some issues also included standard 7-inch records. The format allowed for experimental recording and was perfect for the magazine's avant-garde aesthetic.</p>
-
-<h2>| The Recordings</h2>
-<p>ASPEN published 13 flexidiscs featuring 24 different artists. All recordings were created specifically for ASPEN, except for two: a jazz performance by the Bill Evans Trio and a reading by William S. Burroughs. The collection included:</p>
-
-<h2>| Experimental Music</h2>
-<p>John Cage: "Fontana Mix - Feed" (November 6, 1967) • Morton Feldman: "The King of Denmark" • La Monte Young: Multiple experimental compositions • Philip Glass: Minimalist compositions • John Tavener: "Three Songs for Surrealists" • Jackson MacLow: Chance-based compositions</p>
-
-<h2>| Jazz and Popular Music</h2>
-<p>Bill Evans Trio: Live jazz performance • John Cale (Velvet Underground): Guitar flexidisc with locked-groove experimental piece • Jazz performances from the Aspen Jazz Party</p>
-
-<h2>| Spoken Word and Literature</h2>
-<p>William S. Burroughs: Readings • Christopher Logue: Poetry readings • Various experimental poets and performers</p>
-
-<h2>| Electronic and Avant-Garde</h2>
-<p>La Monte Young: Pure electronic experimentation • Fluxus artists: Chance operations and sonic exploration • Experimental sound and performance pieces</p>
-
-<h2>| Psychedelic and Contemporary</h2>
-<p>Yoko Ono: Previously unreleased songs (Issue 7) • John Lennon: Contributions (Issue 7) • Spontaneous Sound: Improvised psychedelic recordings (Issue 9) • Musical scores and experimental pieces by various artists</p>
-
-<h2>| The Listening Experience</h2>
-<p>Each recording was carefully integrated with the visual and textual content of its issue. Some came with printed scores and instructions for listening. Others were meant to be experienced as standalone sonic events. The recordings transformed ASPEN from a visual publication into a truly multimedia experience.</p>
-
-<h2>| The Artists</h2>
-<p>The roster of artists who created recordings for ASPEN reads like a who's who of avant-garde and experimental music: John Cage, one of the century's most influential composers; La Monte Young, a pioneering minimalist; Morton Feldman, the serialist master; and many others who were pushing the boundaries of what music and sound could be.</p>
-
-<h2>| Historical Significance</h2>
-<p>ASPEN's phonograph recordings are historically important documents of 1960s experimental music and performance art. Many recordings were never released commercially and exist only in ASPEN issues. The collection represents a crucial moment in the history of sound art, when artists were discovering new ways to integrate audio into the broader art world.</p>
-
-<h2>| Where They Are Now</h2>
-<p>The complete audio archive of ASPEN is available at UbuWeb, presented in both RealAudio and MP3 formats. A total of forty audio exhibits preserve these groundbreaking recordings for contemporary audiences.</p>`
-            },
-            'doc3': {
-                name: 'About the Films.txt',
-                type: 'text',
-                content: `<h1>About the Films</h1>
-<h3>What's in the Movie Exhibits</h3>
-
-<p>ASPEN Magazine pioneered the inclusion of actual movie film in a magazine format. Each issue containing films included reels of Super-8 movie film that readers could project in their homes, transforming ASPEN into an immersive visual and cinematic experience.</p>
-
-<h2>The Format</h2>
-<p>ASPEN used Super-8 format, the popular home movie standard of the era. The films came as separate reels packed in the magazine box, ready to be projected. This was revolutionary—for the first time, a magazine could deliver actual moving images that the reader could experience as a complete film.</p>
-
-<h2>The Filmmakers and Films</h2>
-<p>ASPEN featured films by some of the most important avant-garde filmmakers of the 1960s:</p>
-
-<h3>Andy Warhol</h3>
-<p>"Kiss" (Issue 3): A flip-book version was also included • Other experimental films captured Warhol's radical approach to cinema</p>
-
-<h3>Jack Smith</h3>
-<p>"Buzzards Over Bagdad" (Issue 3): An avant-garde film examining surrealism and visual excess • Influential work in experimental cinema</p>
-
-<h3>Robert Rauschenberg</h3>
-<p>Experimental films exploring visual art and cinema • Works that challenged traditional film narrative</p>
-
-<h3>Hans Richter</h3>
-<p>Abstract and experimental cinema • Pioneer of visual music in film</p>
-
-<h3>Robert Morris</h3>
-<p>Conceptual and minimalist films • "Los Angeles Project" and other environmental works</p>
-
-<h3>Various Experimental Filmmakers</h3>
-<p>Nam June Paik: Video art and experimental cinema • Other avant-garde directors working in performance and experimental film</p>
-
-<h2>The Film Experiences</h2>
-<p>Each film was a complete artistic statement. Some were abstract, some were documentations of performances, some explored the very nature of film itself. By including actual films, ASPEN created a multimedia experience that couldn't be replicated in print.</p>
-
-<h2>Thematic Connections</h2>
-<p>The films in each ASPEN issue were carefully selected to complement the overall theme and vision of that edition. In the Pop Art issue (Issue 3), Warhol's films reflected the magazine's focus on visual culture and repetition. In the Fluxus issue, the films documented performance and conceptual art practices.</p>
-
-<h2>The Visual Language</h2>
-<p>These films represent a crucial moment in avant-garde cinema when filmmakers were moving away from narrative toward pure visual experimentation. Artists like Warhol, Rauschenberg, and others were using film as a medium for exploring time, repetition, and the nature of the image itself.</p>
-
-<h2>Preservation and Legacy</h2>
-<p>Super-8 film is fragile and degrades over time. Many ASPEN films survive in archives and museums, though some are at risk of being lost. The Whitechapel Gallery, MACBA in Barcelona, and other institutions preserve complete sets of ASPEN issues, ensuring that future generations can access these cinematic works.</p>
-
-<h2>Broader Impact</h2>
-<p>ASPEN's inclusion of films demonstrated that a magazine could be a multi-sensory experience integrating vision, sound, and 
-time. This concept influenced how we think about art 
-publications, multimedia experiences, and the integration of 
-different media formats. The magazine became a prototype for 
-multimedia art and publishing that continues to inspire 
-contemporary artists and designers.
-
-ACCESSING THE FILMS:
-While the original Super-8 reels are rare and valuable, many 
-ASPEN films have been digitized and can be viewed at UbuWeb, 
-the comprehensive online archive of ASPEN Magazine's complete 
-contents.`
-            }
-        };
-        
-        const doc = docFiles[itemNumber];
-        if (doc) {
-            createFloatingPanelForDocument(doc, itemNumber);
-        }
-        return;
-    }
-    
-    currentItem = items.find(i => i.number === itemNumber);
-    if (!currentItem) return;
-
-    // Open the issue pane with content
-    openIssuePane(itemNumber);
-}
-
-function createFloatingPanelForDocument(doc, docId) {
-    // Check if panel for this doc is already open
-    const existingPanel = document.querySelector(`[id^="panel-${docId}-"]`);
-    if (existingPanel) {
-        console.log(`Panel for ${docId} already open`);
-        return;
-    }
-
-    const container = document.getElementById('floatingPanelsContainer');
-
-    // Define the files to open based on docId
-    const filesMap = {
-        'doc1': [
-            { name: 'About ASPEN', type: 'text', content: doc.content },
-        ],
-        'doc2': [
-            { name: 'Audio Exhibits', type: 'text', content: doc.content },
-        ],
-        'doc3': [
-            { name: 'Film Exhibits', type: 'text', content: doc.content },
-        ]
-    };
-    
-    const files = filesMap[docId] || [{ name: doc.name, type: 'text', content: doc.content }];
-
-    // Get colors based on current issue theme (use default for desktop documents)
-    const colors = getPanelColorsForIssue(currentIssueNumber);
-    
-    // Open all files
-    files.forEach((file, index) => {
-        setTimeout(() => {
-            const panel = document.createElement('div');
-            // Add panel-animated class for issue-specific opening animations
-            // Add about-panel class for distinct styling (larger, bolder text)
-            panel.className = 'file-panel panel-animated about-panel';
-            panel.id = `panel-${docId}-${index}`;
-            panel.dataset.groupId = docId;
-
-            // Fixed size for About panels - consistent every time
-            const size = { w: 600, h: 480 };
-
-            // On mobile, don't set any sizing - CSS handles full width and auto height
-            if (!isMobile()) {
-                panel.style.width = size.w + 'px';
-                panel.style.maxHeight = size.h + 'px';
-                // Check for saved position, otherwise center on screen
-                const savedPos = getSavedPosition('panel', panel.id);
-                if (savedPos) {
-                    panel.style.left = savedPos.left;
-                    panel.style.top = savedPos.top;
-                } else {
-                    const centerX = (window.innerWidth - size.w) / 2;
-                    const centerY = (window.innerHeight - size.h) / 2;
-                    panel.style.left = centerX + 'px';
-                    panel.style.top = centerY + 'px';
-                }
-                panel.style.overflow = 'auto';
-            }
-            panel.style.zIndex = 10000 + index;
-
-            panel.style.setProperty('--panel-border-color', colors.border);
-            panel.style.setProperty('--panel-glow-color-1', colors.glow1);
-            panel.style.setProperty('--panel-glow-color-2', colors.glow2);
-            panel.style.setProperty('--panel-bg-gradient', colors.bg);
-            panel.style.setProperty('--panel-shadow-color', colors.shadow);
-            
-            // Extract first line as heading
-            const lines = file.content.split('\n');
-            const heading = lines[0];
-            const bodyContent = lines.slice(2).join('\n');
-            
-            panel.innerHTML = `
-                <div class="panel-header">
-                    <div class="panel-controls">
-                        <button class="panel-control-btn close" title="Close"></button>
-                        <!-- COMMENTED OUT: Yellow minimize and green maximize buttons (not functional)
-                        <button class="panel-control-btn minimize" title="Minimize"></button>
-                        <button class="panel-control-btn maximize" title="Fullscreen"></button>
-                        -->
-                    </div>
-                </div>
-                <div class="panel-content">
-                    <div class="panel-text" style="white-space: normal;">
-                        <div class="panel-text-heading">${heading}</div>
-                        ${bodyContent}
-                    </div>
-                </div>
-                <div class="resize-handle right"></div>
-                <div class="resize-handle bottom"></div>
-                <div class="resize-handle corner"><svg class="resize-grip-svg" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 1L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 6L6 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 11L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 15L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-            `;
-
-            container.appendChild(panel);
-
-            const closeBtn = panel.querySelector('.panel-control-btn.close');
-            // COMMENTED OUT: Maximize button logic (not functional)
-            // const maxBtn = panel.querySelector('.panel-control-btn.maximize');
-
-            closeBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                closeFilePanel(panel.id);
-            });
-
-            // COMMENTED OUT: Maximize button event listener (not functional)
-            // maxBtn.addEventListener('click', (e) => {
-            //     e.stopPropagation();
-            //     togglePanelFullscreen(panel.id);
-            // });
-
-            makeElementDraggable(panel);
-        }, index * 100);
-    });
-}
-
-// Open issue pane
-let currentIssueItems = [];
-let currentIssueNumber = null;
-
-// ============================================
-// ISSUE THEMES - Complete visual identity for each issue
-// ============================================
-// Each issue has TWO types of properties:
-//
-// 1. VISUAL IDENTITY (colors, particles, etc.)
-//    - These define what the issue LOOKS like
-//
-// 2. BEHAVIORAL IDENTITY (movement, rhythm, personality)
-//    - These define how the issue FEELS/MOVES
-//    - Implemented in ambientBehaviors.js
-// ============================================
-
-const issueThemes = {
-    // ════════════════════════════════════════════════════════════
-    // ISSUE 1: BLACK BOX
-    // ════════════════════════════════════════════════════════════
-    // Visual: Bold monochrome, hard edges, brutalist
-    // Behavior: Mechanical precision - like a machine
-    // Movement feels: Sharp, deliberate, controlled, no randomness
-    1: {
-        name: 'Black Box',
-        // Visual Identity
-        primaryColor: '#FFFFFF',
-        secondaryColor: '#000000',
-        accentColor: '#126DFF',
-        backgroundColor: '#000000',
-        statusBarBg: 'rgba(0, 0, 0, 0.95)',
-        hoverGlow: 'rgba(255, 255, 255, 0.9)',
-        selectedGlow: 'rgba(18, 109, 255, 1)',
-        particleColors: ['rgba(255, 255, 255, 0.08)', 'rgba(18, 109, 255, 0.1)', 'rgba(255, 255, 255, 0.06)'],
-        // Behavioral Identity
-        animationSpeed: 'slow',
-        animationStyle: 'sharp',
-        behaviorDescription: 'Mechanical precision - sharp, deliberate, no randomness',
-        movementCharacter: 'machine'
-    },
-
-    // ════════════════════════════════════════════════════════════
-    // ISSUE 2: WHITE BOX
-    // ════════════════════════════════════════════════════════════
-    // Visual: Paper whites, warm gray, archival aesthetic
-    // Behavior: Scholarly stillness - like pages settling
-    // Movement feels: Gentle, quiet, contemplative, paper-like
-    2: {
-        name: 'White Box',
-        // Visual Identity
-        primaryColor: '#4A4A4A',
-        secondaryColor: '#FAFAF8',
-        accentColor: '#B8B8B0',
-        backgroundColor: '#FAFAF8',
-        statusBarBg: 'rgba(250, 250, 248, 0.95)',
-        hoverGlow: 'rgba(74, 74, 74, 0.15)',
-        selectedGlow: 'rgba(184, 184, 176, 0.4)',
-        particleColors: ['rgba(184, 184, 176, 0.06)', 'rgba(74, 74, 74, 0.04)', 'rgba(200, 200, 196, 0.05)'],
-        // Behavioral Identity
-        animationSpeed: 'gentle',
-        animationStyle: 'soft',
-        behaviorDescription: 'Scholarly stillness - gentle settling, paper-like quiet',
-        movementCharacter: 'paper'
-    },
-
-    // ════════════════════════════════════════════════════════════
-    // ISSUE 3: POP ART
-    // ════════════════════════════════════════════════════════════
-    // Visual: Saturated CMYK, comic book explosions
-    // Behavior: Comic energy - like a comic book panel
-    // Movement feels: Snappy, explosive, POW! BAM!, attention-grabbing
-    3: {
-        name: 'Pop Art',
-        // Visual Identity
-        primaryColor: '#FFED00',
-        secondaryColor: '#00D9FF',
-        accentColor: '#FFED00',
-        backgroundColor: '#FF1493',
-        statusBarBg: 'rgba(255, 20, 147, 0.95)',
-        hoverGlow: 'rgba(255, 0, 110, 0.9)',
-        selectedGlow: 'rgba(255, 237, 0, 0.9)',
-        particleColors: ['rgba(0, 217, 255, 0.2)', 'rgba(255, 0, 110, 0.2)', 'rgba(255, 237, 0, 0.18)'],
-        // Behavioral Identity
-        animationSpeed: 'fast',
-        animationStyle: 'pop',
-        behaviorDescription: 'Comic energy - snappy, explosive, attention-grabbing',
-        movementCharacter: 'comic'
-    },
-
-    // ════════════════════════════════════════════════════════════
-    // ISSUE 4: McLUHAN
-    // ════════════════════════════════════════════════════════════
-    // Visual: Terminal green, phosphor glow, circuit board
-    // Behavior: Digital glitch - like a CRT monitor
-    // Movement feels: Glitchy, scanlines, digital artifacts, stuttering
-    4: {
-        name: 'McLuhan',
-        // Visual Identity
-        primaryColor: '#00FF41',
-        secondaryColor: '#0047AB',
-        accentColor: '#FFED00',
-        backgroundColor: '#FFFFFF',
-        statusBarBg: 'rgba(255, 255, 255, 0.95)',
-        hoverGlow: 'rgba(0, 255, 65, 0.7)',
-        selectedGlow: 'rgba(0, 71, 171, 0.8)',
-        particleColors: ['rgba(0, 255, 65, 0.12)', 'rgba(0, 71, 171, 0.1)', 'rgba(255, 237, 0, 0.1)'],
-        // Behavioral Identity
-        animationSpeed: 'glitchy',
-        animationStyle: 'digital',
-        behaviorDescription: 'Digital glitch - terminal aesthetics, scan line artifacts',
-        movementCharacter: 'terminal'
-    },
-
-    // ════════════════════════════════════════════════════════════
-    // ISSUE 5: MINIMALISM
-    // ════════════════════════════════════════════════════════════
-    // Visual: Pure white, hairline black, mathematical grid
-    // Behavior: Grid precision - like a blueprint
-    // Movement feels: Mathematical, aligned, measured, intentional
-    5: {
-        name: 'Minimalism',
-        // Visual Identity
-        primaryColor: '#000000',
-        secondaryColor: '#A8A8A8',
-        accentColor: '#FFFFFF',
-        backgroundColor: '#FFFFFF',
-        statusBarBg: 'rgba(255, 255, 255, 0.95)',
-        hoverGlow: 'rgba(0, 0, 0, 0.15)',
-        selectedGlow: 'rgba(168, 168, 168, 0.3)',
-        particleColors: ['rgba(0, 0, 0, 0.03)', 'rgba(168, 168, 168, 0.04)', 'rgba(230, 230, 230, 0.05)'],
-        // Behavioral Identity
-        animationSpeed: 'precise',
-        animationStyle: 'geometric',
-        behaviorDescription: 'Grid precision - mathematical, aligned, measured',
-        movementCharacter: 'blueprint'
-    },
-
-    // ════════════════════════════════════════════════════════════
-    // ISSUE 6: PERFORMANCE ART
-    // ════════════════════════════════════════════════════════════
-    // Visual: Off-white kraft, red/blue stamps, photocopy gray
-    // Behavior: Theatrical presence - like a stage performance
-    // Movement feels: Dramatic, expressive, spotlight moments
-    6: {
-        name: 'Performance Art',
-        // Visual Identity
-        primaryColor: '#D93025',
-        secondaryColor: '#4285F4',
-        accentColor: '#665544',
-        backgroundColor: '#F5F2E8',
-        statusBarBg: 'rgba(245, 242, 232, 0.95)',
-        hoverGlow: 'rgba(217, 48, 37, 0.6)',
-        selectedGlow: 'rgba(66, 133, 244, 0.7)',
-        particleColors: ['rgba(217, 48, 37, 0.1)', 'rgba(66, 133, 244, 0.08)', 'rgba(102, 85, 68, 0.06)'],
-        // Behavioral Identity
-        animationSpeed: 'dramatic',
-        animationStyle: 'theatrical',
-        behaviorDescription: 'Theatrical presence - dramatic, expressive, spotlight moments',
-        movementCharacter: 'stage'
-    },
-
-    // ════════════════════════════════════════════════════════════
-    // ISSUE 7: BRITISH
-    // ════════════════════════════════════════════════════════════
-    // Visual: Mod brights, muted print-era tones, dog-ear fold
-    // Behavior: Refined floating - like paper in gentle wind
-    // Movement feels: Elegant, dignified, effortless lift
-    7: {
-        name: 'British',
-        // Visual Identity
-        primaryColor: '#E6332A',
-        secondaryColor: '#0072CE',
-        accentColor: '#FFD300',
-        backgroundColor: '#F0EDE5',
-        statusBarBg: 'rgba(240, 237, 229, 0.95)',
-        hoverGlow: 'rgba(230, 51, 42, 0.5)',
-        selectedGlow: 'rgba(0, 114, 206, 0.6)',
-        particleColors: ['rgba(230, 51, 42, 0.08)', 'rgba(0, 114, 206, 0.1)', 'rgba(255, 211, 0, 0.08)'],
-        // Behavioral Identity
-        animationSpeed: 'refined',
-        animationStyle: 'elegant',
-        behaviorDescription: 'Refined floating - elegant, dignified, effortless lift',
-        movementCharacter: 'wind'
-    },
-
-    // ════════════════════════════════════════════════════════════
-    // ISSUE 8: FLUXUS
-    // ════════════════════════════════════════════════════════════
-    // Visual: Manila tan, black ink, rubber-stamp aesthetic
-    // Behavior: Playful chaos - like a xerox machine gone wild
-    // Movement feels: Random, wobbling, copy errors, playful
-    8: {
-        name: 'Fluxus',
-        // Visual Identity
-        primaryColor: '#000000',
-        secondaryColor: '#D93025',
-        accentColor: '#4285F4',
-        backgroundColor: '#E8D5B7',
-        statusBarBg: 'rgba(232, 213, 183, 0.95)',
-        hoverGlow: 'rgba(0, 0, 0, 0.5)',
-        selectedGlow: 'rgba(217, 48, 37, 0.7)',
-        particleColors: ['rgba(0, 0, 0, 0.12)', 'rgba(217, 48, 37, 0.15)', 'rgba(66, 133, 244, 0.12)'],
-        // Behavioral Identity
-        animationSpeed: 'chaotic',
-        animationStyle: 'playful',
-        behaviorDescription: 'Playful chaos - xerox wobble, random stamps, copy errors',
-        movementCharacter: 'xerox'
-    },
-
-    // ════════════════════════════════════════════════════════════
-    // ISSUE 9: PSYCHEDELIC
-    // ════════════════════════════════════════════════════════════
-    // Visual: Neon colors on blue, liquid blob shapes
-    // Behavior: Liquid flow - like lava lamp blobs
-    // Movement feels: Swimming, morphing, pulsing, hypnotic waves
-    9: {
-        name: 'Psychedelic',
-        // Visual Identity
-        primaryColor: '#00FF00',
-        secondaryColor: '#FF00FF',
-        accentColor: '#00FFFF',
-        backgroundColor: '#0066FF',
-        statusBarBg: 'rgba(0, 102, 255, 0.95)',
-        hoverGlow: 'rgba(0, 255, 0, 0.8)',
-        selectedGlow: 'rgba(0, 255, 255, 0.8)',
-        particleColors: ['rgba(0, 255, 0, 0.25)', 'rgba(0, 255, 255, 0.2)', 'rgba(255, 0, 255, 0.25)', 'rgba(255, 100, 0, 0.2)'],
-        // Behavioral Identity
-        animationSpeed: 'psychedelic',
-        animationStyle: 'fluid',
-        behaviorDescription: 'Liquid flow - morphing, pulsing, hypnotic waves',
-        movementCharacter: 'lava'
-    },
-
-    // ════════════════════════════════════════════════════════════
-    // ISSUE 10: JAPANESE / ZEN
-    // ════════════════════════════════════════════════════════════
-    // Visual: Paper beige, ink black, vermilion seal
-    // Behavior: Zen balance - like leaves on water
-    // Movement feels: Meditative, gentle, purposeful, accepting imperfection
-    10: {
-        name: 'Japanese',
-        // Visual Identity
-        primaryColor: '#1A1A1A',
-        secondaryColor: '#CC3333',
-        accentColor: '#e80000',
-        backgroundColor: '#E8DCC8',
-        statusBarBg: 'rgba(232, 220, 200, 0.95)',
-        hoverGlow: 'rgba(204, 51, 51, 0.5)',
-        selectedGlow: 'rgba(177, 29, 0, 0.6)',
-        particleColors: ['rgba(26, 26, 26, 0.08)', 'rgba(204, 51, 51, 0.12)', 'rgba(74, 85, 104, 0.08)'],
-        // Behavioral Identity
-        animationSpeed: 'zen',
-        animationStyle: 'balanced',
-        behaviorDescription: 'Zen balance - meditative, gentle, purposeful stillness',
-        movementCharacter: 'water'
-    }
-};
-
-// Get panel colors based on current issue theme
-function getPanelColorsForIssue(issueNumber) {
-    // Define panel color schemes that match each issue's visual language
-    const panelSchemes = {
-        1: { // Black Box - White on black
-            border: 'rgba(255, 255, 255, 0.95)',
-            glow1: 'rgba(255, 255, 255, 0.9)',
-            glow2: 'rgba(255, 255, 255, 0.5)',
-            bg: '#1a1a1a',
-            shadow: 'rgba(255, 255, 255, 0.6)'
-        },
-        2: { // White Box - Dark text on white/cream, warm gray tones
-            border: 'rgba(51, 51, 51, 0.95)',
-            glow1: 'rgba(51, 51, 51, 0.3)',
-            glow2: 'rgba(100, 100, 100, 0.2)',
-            bg: '#f5f5f5',
-            shadow: 'rgba(51, 51, 51, 0.4)'
-        },
-        3: { // Pop Art - Hot pink/magenta
-            border: 'rgba(255, 0, 102, 0.95)',
-            glow1: 'rgba(255, 0, 102, 0.9)',
-            glow2: 'rgba(255, 0, 102, 0.5)',
-            bg: '#FF1493',
-            shadow: 'rgba(255, 0, 102, 0.6)'
-        },
-        4: { // McLuhan - Terminal green on dark
-            border: 'rgba(0, 255, 0, 0.95)',
-            glow1: 'rgba(0, 255, 0, 0.9)',
-            glow2: 'rgba(0, 255, 0, 0.5)',
-            bg: '#001a00',
-            shadow: 'rgba(0, 255, 0, 0.6)'
-        },
-        5: { // British - Royal blue/gold
-            border: 'rgba(0, 51, 153, 0.95)',
-            glow1: 'rgba(0, 51, 153, 0.9)',
-            glow2: 'rgba(218, 165, 32, 0.5)',
-            bg: '#000033',
-            shadow: 'rgba(0, 51, 153, 0.6)'
-        },
-        6: { // American - Red, white, blue
-            border: 'rgba(178, 34, 52, 0.95)',
-            glow1: 'rgba(178, 34, 52, 0.9)',
-            glow2: 'rgba(60, 59, 110, 0.5)',
-            bg: '#1a1a33',
-            shadow: 'rgba(178, 34, 52, 0.6)'
-        },
-        7: { // Italian - Green/white/red
-            border: 'rgba(0, 146, 70, 0.95)',
-            glow1: 'rgba(0, 146, 70, 0.9)',
-            glow2: 'rgba(206, 43, 55, 0.5)',
-            bg: '#001a0d',
-            shadow: 'rgba(0, 146, 70, 0.6)'
-        },
-        8: { // French - Tricolor blue
-            border: 'rgba(0, 35, 149, 0.95)',
-            glow1: 'rgba(0, 35, 149, 0.9)',
-            glow2: 'rgba(237, 41, 57, 0.5)',
-            bg: '#00112a',
-            shadow: 'rgba(0, 35, 149, 0.6)'
-        },
-        9: { // Psychedelic - Neon green on blue
-            border: 'rgba(0, 255, 0, 0.95)',
-            glow1: 'rgba(0, 255, 0, 0.9)',
-            glow2: 'rgba(0, 255, 255, 0.5)',
-            bg: '#0066FF',
-            shadow: 'rgba(0, 255, 0, 0.6)'
-        },
-        10: { // Letters - Red/orange
-            border: 'rgba(255, 69, 0, 0.95)',
-            glow1: 'rgba(255, 69, 0, 0.9)',
-            glow2: 'rgba(255, 140, 0, 0.5)',
-            bg: '#1a0a00',
-            shadow: 'rgba(255, 69, 0, 0.6)'
-        }
-    };
-
-    // Return the scheme for this issue, or default to amber
-    return panelSchemes[issueNumber] || {
-        border: 'rgba(255, 140, 0, 0.95)',
-        glow1: 'rgba(255, 140, 0, 0.9)',
-        glow2: 'rgba(255, 140, 0, 0.5)',
-        bg: '#0055FF',
-        // shadow: 'rgba(255, 140, 0, 0.6)'
-    };
-}
-
-// Apply issue theme - Complete visual transformation
-function applyIssueTheme(issueNumber) {
-    const theme = issueThemes[issueNumber];
-    if (!theme) return;
-
-    const issuePane = document.getElementById('issuePane');
-    const paneWindow = document.querySelector('.pane-window');
-    const paneHeader = document.querySelector('.pane-header');
-    const paneTitle = document.getElementById('paneTitle');
-    const paneContent = document.getElementById('paneContent');
-    const statusBar = document.querySelector('.status-bar');
-    const body = document.body;
-
-    // Remove all previous issue classes from body and issuePane
-    if (body) {
-        for (let i = 1; i <= 10; i++) {
-            body.classList.remove(`issue-${i}-active`);
-        }
-    }
-    if (issuePane) {
-        for (let i = 1; i <= 10; i++) {
-            issuePane.classList.remove(`issue-${i}-active`);
-        }
-    }
-
-    // Add current issue class to body and issue pane
-    if (body) {
-        body.classList.add(`issue-${issueNumber}-active`);
-        // No transition - instant theme change
-        body.style.transition = 'none';
-    }
-
-    // Apply theme to issue pane
-    if (issuePane) {
-        issuePane.classList.add(`issue-${issueNumber}-active`);
-    }
-
-    // Apply theme to pane window
-    if (paneWindow) {
-        paneWindow.style.background = 'transparent';
-    }
-
-    // Apply theme to pane content area
-    if (paneContent) {
-        paneContent.style.background = 'transparent';
-    }
-
-    // Apply status bar theme - transparent overlay that blends with background
-    if (statusBar) {
-        statusBar.style.background = 'rgba(0, 0, 0, 0.3)';
-        statusBar.style.borderBottomColor = `${theme.primaryColor}33`; // 20% opacity
-    }
-
-    // Apply pane header theme - transparent overlay that blends with background
-    if (paneHeader) {
-        paneHeader.style.background = 'rgba(0, 0, 0, 0.3)';
-        paneHeader.style.borderBottomColor = `${theme.primaryColor}33`;
-    }
-
-    if (paneTitle) {
-        paneTitle.style.color = theme.primaryColor;
-    }
-
-    // Apply theme CSS variables
-    document.documentElement.style.setProperty('--theme-primary', theme.primaryColor);
-    document.documentElement.style.setProperty('--theme-secondary', theme.secondaryColor);
-    document.documentElement.style.setProperty('--theme-accent', theme.accentColor);
-    document.documentElement.style.setProperty('--theme-bg', theme.backgroundColor);
-    document.documentElement.style.setProperty('--theme-hover-glow', theme.hoverGlow);
-    document.documentElement.style.setProperty('--theme-selected-glow', theme.selectedGlow);
-
-    // Update desktop particles with theme colors
-    updateParticlesForTheme(theme);
-}
-
-// Update particle colors based on theme
-function updateParticlesForTheme(theme) {
-    const particles = document.querySelectorAll('.particle');
-    if (theme.particleColors && particles.length > 0) {
-        particles.forEach((particle, index) => {
-            const colorIndex = index % theme.particleColors.length;
-            particle.style.background = `radial-gradient(circle, ${theme.particleColors[colorIndex]} 0%, transparent 70%)`;
-        });
-    }
-}
-
+// Open issue pane functionality
 
 // Track desktop panels that should be preserved when navigating to issues
 let desktopPanelsHidden = false;
@@ -8480,13 +8577,13 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             // On mobile, use uniform sizes for clean grid layout
             if (isMobileView) {
                 const screenWidth = window.innerWidth;
-                // Issue 5+6 (Minimalism) - smaller icons for compact display
-                if (issueNumber === 5 || issueNumber === 6) {
+                // Issue 5 (Minimalism) - smaller icons for compact display
+                if (issueNumber === 5) {
                     const mobileIconSize = Math.min(38, (screenWidth - 40) / 6);
                     return mobileIconSize;
                 }
-                // Other issues - standard mobile size
-                const mobileIconSize = Math.min(80, (screenWidth - 60) / 3.5);
+                // Other issues - smaller mobile size for better fit
+                const mobileIconSize = Math.min(65, (screenWidth - 60) / 4);
                 return mobileIconSize;
             }
 
@@ -8538,9 +8635,9 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                 const cols = 3;
                 const rows = Math.ceil(numItems / cols);
                 const cellW = usableWidth / cols;
-                // Issue 5+6 - fixed row height for compact layout
+                // Issue 5 (Minimalism) - fixed row height for compact layout
                 // Other issues - distribute evenly
-                const cellH = (issueNumber === 5 || issueNumber === 6) ? 75 : (usableHeight / rows);
+                const cellH = (issueNumber === 5) ? 75 : (usableHeight / rows);
 
                 for (let i = 0; i < numItems; i++) {
                     const col = i % cols;
@@ -8931,7 +9028,11 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
 
             // Get position from layout
             let left = positions[i].x - iconWidth / 2;
-            let top = positions[i].y - iconHeight / 2;
+            // On mobile, align icons by top edge so rows are even
+            // On desktop, center vertically for artistic layouts
+            let top = isMobileView
+                ? positions[i].y - size / 2  // Align by top using uniform size
+                : positions[i].y - iconHeight / 2;  // Center by actual height
 
             // Keep within bounds (respect padding on all sides)
             left = Math.max(paddingLeft, Math.min(containerWidth - iconWidth - paddingRight, left));
@@ -8958,8 +9059,8 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                 itemContentType = item.iconType;
             }
             // Detect content type from files
-            // Skip coloring-book-panel items - they should use the item's imageUrl instead of an icon
-            else if (files && files.length > 0 && !(files[0].panelType && files[0].panelType.includes('coloring-book'))) {
+            // Skip coloring-book-panel and artwork-panel items - they should use the item's imageUrl instead of an icon
+            else if (files && files.length > 0 && !(files[0].panelType && (files[0].panelType.includes('coloring-book') || files[0].panelType.includes('artwork')))) {
                 const firstFile = files[0];
                 if (firstFile.panelType) {
                     if (firstFile.panelType.includes('audio')) itemContentType = 'audio';
@@ -9312,6 +9413,8 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
 }
 
 
+// View modes: icons, list, columns, gallery
+
 // Select folder in pane
 let selectedPaneFolderNumber = null;
 function selectPaneFolder(folderNumber) {
@@ -9382,18 +9485,14 @@ let currentViewMode = 'icons';
 // Manual function removed-no longer needed without dropdown
 
 function setViewModeManual(mode) {
-    console.log('=== setViewModeManual called with mode:', mode);
-
     switchViewMode(mode);
 
     // Update active state on icon buttons
     const viewButtons = document.querySelectorAll('.view-icon-btn');
-    console.log('Found view icon buttons:', viewButtons.length);
     viewButtons.forEach(btn => {
         btn.classList.remove('active');
         if (btn.dataset.mode === mode) {
             btn.classList.add('active');
-            console.log('Set active on mode:', mode);
         }
     });
 }
@@ -9401,8 +9500,6 @@ function setViewModeManual(mode) {
 // Dropdown event listeners removed-no longer needed with icon buttons
 
 function switchViewMode(mode) {
-    console.log('Switching to mode:', mode);
-
     // Check if we are in item deep-dive view
     const paneContent = document.getElementById('paneContent');
     if (paneContent && paneContent.classList.contains('item-view-active')) {
@@ -9440,7 +9537,6 @@ function switchViewMode(mode) {
     if (isMainDesktop) {
         container = document.getElementById('foldersContainer');
         if (!container) {
-            console.log('No container found');
             return;
         }
         // Add pane-folders-container class so the existing CSS works
@@ -9449,8 +9545,6 @@ function switchViewMode(mode) {
         // In an issue
         container = document.getElementById('paneFoldersContainer');
     }
-
-    console.log('Container found, switching mode, isMainDesktop:', isMainDesktop);
 
     // Issue-specific view transition effects
     if (paneWindow) {
@@ -9542,11 +9636,6 @@ function switchViewMode(mode) {
         mainDescriptionPanel.style.display = (mode === 'icons' && isMainDesktop) ? '' : 'none';
     }
 
-    // Restore panels from gallery area when leaving gallery view
-    // if (currentViewMode !== 'gallery' || mode !== 'gallery') {
-    //     restoreFilePanelsFromGalleryArea();
-    // }
-
     // Save the currently open item number before switching views
     // This allows us to restore the open item state in the new view
     const savedOpenItemNumber = (typeof currentOpenItemNumber !== 'undefined') ? currentOpenItemNumber : null;
@@ -9610,8 +9699,6 @@ function switchViewMode(mode) {
     if (!isMainDesktop && savedOpenItemNumber !== null) {
         restoreOpenItemInView(mode, savedOpenItemNumber, container);
     }
-
-    console.log('Mode switch complete');
 }
 
 // Restore the open item state when switching between view modes
@@ -9763,8 +9850,6 @@ function createItemIcon(itemData, issueNum, scaledWidth, scaledHeight) {
 }
 
 function reorganizeAsIcons(container) {
-    console.log('reorganizeAsIcons called-restoring original free-form layout');
-
     // Calculate responsive scale factor (same as desktop)
     const baseWidth = 1920;
     const currentWidth = window.innerWidth;
@@ -9816,7 +9901,6 @@ function reorganizeAsIcons(container) {
             }
         }
     });
-    console.log('Icons mode-images restored for', items.length, 'items');
 }
 
 // Reattach event listeners to folder items (for drag, select, etc.)
@@ -10137,8 +10221,6 @@ function makeNearbyFoldersScared(draggedItem) {
 }
 
 function reorganizeAsList(container, isMainDesktop) {
-    console.log('reorganizeAsList called, isMainDesktop:', isMainDesktop);
-
     // Clear container
     container.innerHTML = '';
 
@@ -10159,12 +10241,9 @@ function reorganizeAsList(container, isMainDesktop) {
         ? items.filter(item => typeof item.number === 'number' && item.number >= 1 && item.number <= 10)
         : currentIssueItems;
 
-    console.log(`Building list from ${isMainDesktop ? 'global items' : 'currentIssueItems'}, count:`, activeItems.length);
-
     // Build items from activeItems array
     activeItems.forEach((itemData, i) => {
         try {
-            console.log(`Processing item ${i}:`, itemData.number, itemData.title);
             // Wrapper for the item and its potential expanded list
             // We will insert the list item, and the file list will be inserted after it
             const listItem = document.createElement('div');
@@ -10339,11 +10418,10 @@ function reorganizeAsList(container, isMainDesktop) {
         });
 
         container.appendChild(listItem);
-        } catch (error) {
-            console.error(`Error processing item ${i}:`, itemData, error);
+        } catch {
+            // Skip item on error
         }
     });
-    console.log('List reorganization complete');
 }
 
 // Helper function to generate file content HTML
@@ -10377,6 +10455,11 @@ function generateFileContent(file, issueNumber) {
 // Accordion Panel Toggle Function for List View
 // Shows file tree first, then clicking a file opens ONE full-width panel below it
 function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
+    // Check if this item is restricted from opening in list/columns view
+    if (typeof isItemRestricted === 'function' && isItemRestricted(issueNumber, itemNumber)) {
+        return;
+    }
+
     const container = itemRow.parentNode;
     const nextSibling = itemRow.nextElementSibling;
     const isExpanded = itemRow.classList.contains('expanded');
@@ -10887,8 +10970,6 @@ function getFileIconChar(type) {
 
 
 function reorganizeAsColumns(container, isMainDesktop) {
-    console.log('reorganizeAsColumns called, isMainDesktop:', isMainDesktop);
-
     // For main desktop, create a proper 3-column finder-style layout with interactive navigation
     if (isMainDesktop) {
         container.innerHTML = '';
@@ -11187,7 +11268,6 @@ function reorganizeAsColumns(container, isMainDesktop) {
 
         // Use global items array to build issues list (filter only issues 1-10)
         const issueItemsList = items.filter(item => typeof item.number === 'number' && item.number >= 1 && item.number <= 10);
-        console.log('Building columns from global items array, issue count:', issueItemsList.length);
 
         // Add each issue as a row item
         issueItemsList.forEach((itemData, i) => {
@@ -11294,8 +11374,6 @@ function reorganizeAsColumns(container, isMainDesktop) {
         container.appendChild(issuesColumn);
         container.appendChild(itemsColumn);
         container.appendChild(filesColumn);
-
-        console.log('Desktop columns reorganization complete, issues:', issueItemsList.length);
         return;
     }
 
@@ -11443,6 +11521,23 @@ function reorganizeAsColumns(container, isMainDesktop) {
         // Clear files column (no header now)
         filesColumn.innerHTML = '';
 
+        // Check if this item is restricted from showing content in columns view
+        if (typeof isItemRestricted === 'function' && isItemRestricted(currentIssueNumber, itemNum)) {
+            const restrictedMsg = document.createElement('div');
+            restrictedMsg.className = 'column-placeholder';
+            restrictedMsg.style.cssText = `
+                padding: 40px 20px;
+                font-size: 0.85rem;
+                color: ${themeColor};
+                opacity: 0.5;
+                text-align: center;
+                font-style: italic;
+            `;
+            restrictedMsg.textContent = 'View in Icons mode to open this item';
+            filesColumn.appendChild(restrictedMsg);
+            return;
+        }
+
         const key = `${currentIssueNumber}-${itemNum}`;
         const files = itemFiles[key];
 
@@ -11581,7 +11676,6 @@ function reorganizeAsColumns(container, isMainDesktop) {
     }
 
     // Add current issue items to second column
-    console.log('Building items column from currentIssueItems, count:', currentIssueItems.length);
     currentIssueItems.forEach((itemData, idx) => {
         const itemEl = document.createElement('div');
         itemEl.className = 'folder-item pane-column-item';
@@ -11704,20 +11798,15 @@ function reorganizeAsColumns(container, isMainDesktop) {
     container.appendChild(issuesColumn);
     container.appendChild(itemsColumn);
     container.appendChild(filesColumn);
-
-    console.log('Issue pane columns reorganization complete');
 }
 
 function reorganizeAsGallery(container, isMainDesktop) {
-    console.log('reorganizeAsGallery called, isMainDesktop:', isMainDesktop);
-
     // For main desktop, build gallery with same layout as issues (preview + info + thumbnails)
     if (isMainDesktop) {
         container.innerHTML = '';
 
         // Use global items array (filter to issues 1-10)
         const issueItems = items.filter(item => typeof item.number === 'number' && item.number >= 1 && item.number <= 10);
-        console.log('Building desktop gallery from global items array, count:', issueItems.length);
 
         // Create main content area (for preview + thumbnails)
         const mainContent = document.createElement('div');
@@ -11917,14 +12006,11 @@ function reorganizeAsGallery(container, isMainDesktop) {
         container.appendChild(mainContent);
         container.appendChild(info);
 
-        console.log('Desktop gallery reorganization complete');
         return;
     }
 
     // For issues, use currentIssueItems array
-    console.log('Building gallery from currentIssueItems, count:', currentIssueItems.length);
     if (currentIssueItems.length === 0) {
-        console.error('No items found for gallery');
         return;
     }
 
@@ -12070,8 +12156,6 @@ function reorganizeAsGallery(container, isMainDesktop) {
             updatePaneTitleBreadcrumb(currentIssueNumber, firstItemData.number, itemTitle);
         }
     }
-
-    console.log('Gallery reorganization complete');
 }
 
 // Show item files in the gallery preview area with swipe carousel navigation
@@ -12410,6 +12494,9 @@ function openIssueFromLink(event, issueNumber) {
     openIssuePane(issueNumber);
 }
 
+// Close issue pane and related functions
+
+// Expose to global scope for inline onclick handlers
 window.openIssueFromLink = openIssueFromLink;
 
 // Close issue pane
@@ -12475,10 +12562,7 @@ function closeIssuePane(skipHistoryUpdate = false) {
         history.pushState({ issue: null }, '', window.location.pathname);
     }
 
-    // CRITICAL FIX: Refresh the desktop view mode
-    // When returning to desktop, we need to re-apply the current view mode
-    // to ensure the desktop items are shown (not the issue items from the pane)
-    // and that they are in the correct mode (Gallery, List, etc.)
+    // Refresh the desktop view mode when returning from an issue
     setTimeout(() => {
         // Force a refresh of the view mode on the desktop container
         if (typeof switchViewMode === 'function') {
@@ -12611,9 +12695,7 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
-// ============================================
-// FILE SYSTEM - Double-click file opening and preview
-// ============================================
+// File system: panels, dragging, display modes
 
 // Global function to scroll to a panel by file ID (used for in-content links on mobile)
 // On mobile, scrolls to the panel; on desktop, clicks the file element to open/focus it
@@ -12633,18 +12715,11 @@ function scrollToPanel(fileId) {
         }
 
         if (panel) {
-            // Scroll the panel into view
             panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            // Add a brief highlight effect
             panel.style.outline = '3px solid var(--theme-primary, #9370DB)';
             setTimeout(() => {
                 panel.style.outline = '';
             }, 1500);
-        } else {
-            console.log('Panel not found for fileId:', fileId);
-            // Log all panels for debugging
-            const allPanels = document.querySelectorAll('.file-panel');
-            console.log('Available panels:', Array.from(allPanels).map(p => p.id));
         }
     } else {
         // On desktop, click the file element to open/focus the panel
@@ -12705,14 +12780,6 @@ function getFileTypeClass(file) {
     if (file.type === 'video') return 'video';
     if (file.type === 'form') return 'text';
     if (file.type === 'ticket') return 'ticket';
-
-    // Then check panelType for content that uses text type but is actually audio/video
-    // if (file.panelType) {
-    //     if (file.panelType.includes('audio')) return 'audio';
-    //     if (file.panelType.includes('video')) return 'video';
-    //     if (file.panelType.includes('image')) return 'image';
-    //     if (file.panelType.includes('form')) return 'text';
-    // }
 
     // Default to text
     if (file.type === 'text') return 'text';
@@ -13352,7 +13419,11 @@ function openAllFilePanes(itemNumber) {
     const key = `${currentIssueNumber}-${itemNumber}`;
     const files = itemFiles[key];
     if (!files) {
-        console.log(`No files found for issue ${currentIssueNumber}, item ${itemNumber}`);
+        return;
+    }
+
+    // Check if this item is restricted from opening
+    if (isItemRestricted(currentIssueNumber, itemNumber)) {
         return;
     }
 
@@ -13365,7 +13436,6 @@ function openAllFilePanes(itemNumber) {
     // Check if panels for this item are already open
     const existingPanel = document.querySelector(`[id^="panel-issue${currentIssueNumber}-item${itemNumber}-"]`);
     if (existingPanel) {
-        console.log(`Panels for item ${itemNumber} already open`);
         return;
     }
 
@@ -13626,7 +13696,6 @@ function openSeriesPanels(files, itemNumber, viewportWidth, viewportHeight) {
 function createFloatingPanelAtPosition(file, itemNumber, position) {
     const container = document.getElementById('floatingPanelsContainer');
     if (!container) {
-        console.error('Floating panels container not found!');
         return;
     }
 
@@ -13844,24 +13913,23 @@ function createFloatingPanelAtPosition(file, itemNumber, position) {
 
     // Store the size info on the file object for thumbnail matching
     file.panelSize = randomSize;
+
+    // Attach track item listeners for audio panels
+    attachTrackItemListeners(panel);
 }
 
 function openFileWithSize(itemNumber, fileId, sizeHint) {
-    console.log('openFileWithSize called:', itemNumber, fileId, sizeHint);
     const key = `${currentIssueNumber}-${itemNumber}`;
     const files = itemFiles[key];
     if (!files) {
-        console.error('No files found for issue', currentIssueNumber, 'item:', itemNumber);
         return;
     }
 
     const file = files.find(f => f.id === fileId);
     if (!file) {
-        console.error('File not found with id:', fileId);
         return;
     }
 
-    console.log('Creating floating panel for file:', file);
     // Create floating panel
     createFloatingPanel(file, itemNumber);
 }
@@ -13930,7 +13998,6 @@ const itemPanelGroups = {};
 function createFloatingPanel(file, itemNumber) {
     const container = document.getElementById('floatingPanelsContainer');
     if (!container) {
-        console.error('Floating panels container not found!');
         return;
     }
 
@@ -14106,14 +14173,12 @@ function createFloatingPanel(file, itemNumber) {
     file.panelSize = randomSize;
 
     // Attach double-click listeners to track items for audio player
-    console.log('Calling attachTrackItemListeners for panel:', panel.id, 'panelType:', file.panelType);
     attachTrackItemListeners(panel);
 }
 
 // Function to attach double-click listeners to track items
 function attachTrackItemListeners(panel) {
     const trackItems = panel.querySelectorAll('.track-item');
-    console.log('attachTrackItemListeners - Found track items:', trackItems.length, 'in panel:', panel.id);
 
     trackItems.forEach((trackItem, index) => {
         // Get track info - check both inside track-info and as siblings
@@ -14121,40 +14186,195 @@ function attachTrackItemListeners(panel) {
         const linkEl = trackItem.querySelector('.track-link');
         const subtitleEl = trackItem.querySelector('.track-subtitle');
 
-        // Get audio URL from href attribute
-        const audioUrl = linkEl ? linkEl.getAttribute('href') : null;
+        // Get audio URL from data attribute first, then fallback to link href
+        let audioUrl = trackItem.dataset.audioUrl || trackItem.getAttribute('data-audio-url');
+        if (!audioUrl && linkEl) {
+            audioUrl = linkEl.getAttribute('href');
+        }
 
-        console.log(`Track ${index}:`, {
-            title: titleEl?.textContent,
-            url: audioUrl,
-            linkEl: linkEl
-        });
+        // Also check for title/duration from data attributes
+        const dataTitle = trackItem.dataset.trackTitle || trackItem.getAttribute('data-track-title');
+        const dataDuration = trackItem.dataset.trackDuration || trackItem.getAttribute('data-track-duration');
 
         // Check if it's an audio file URL
         if (audioUrl && audioUrl !== '#') {
-            const trackTitle = titleEl ? titleEl.textContent.trim() : 'Audio Track';
-            const trackDuration = subtitleEl ? subtitleEl.textContent.trim() : '';
+            const trackTitle = dataTitle || (titleEl ? titleEl.textContent.trim() : 'Audio Track');
+            const trackDuration = dataDuration || (subtitleEl ? subtitleEl.textContent.trim() : '');
 
-            // Make track item draggable within panel
-            makeTrackItemDraggable(trackItem, trackTitle, trackDuration, audioUrl);
+            // Make track item draggable within panel (desktop only)
+            if (!isMobile()) {
+                makeTrackItemDraggable(trackItem, trackTitle, trackDuration, audioUrl);
+            }
 
-            // Double-click on track item opens player
+            // Double-click on track item opens player (desktop)
             trackItem.addEventListener('dblclick', (e) => {
+                if (isMobile()) return; // Mobile uses single tap
                 e.preventDefault();
                 e.stopPropagation();
-                console.log('Double-click detected, opening player for:', trackTitle);
                 openAudioPlayerPanel(trackTitle, trackDuration, audioUrl);
             });
 
-            // Single click for selection
+            // Single click/tap behavior
             trackItem.addEventListener('click', (e) => {
                 e.stopPropagation();
-                // Toggle selection
-                trackItems.forEach(t => t.classList.remove('selected'));
-                trackItem.classList.add('selected');
+
+                // On mobile, expand inline player instead of opening separate panel
+                if (isMobile()) {
+                    expandInlineAudioPlayer(trackItem, trackTitle, trackDuration, audioUrl);
+                } else {
+                    // Desktop: Toggle selection
+                    trackItems.forEach(t => t.classList.remove('selected'));
+                    trackItem.classList.add('selected');
+                }
             });
+
+            // Also add touchend for mobile in case click doesn't fire
+            trackItem.addEventListener('touchend', (e) => {
+                if (!isMobile()) return;
+                // Prevent double-firing with click
+                if (e.target.closest('.inline-audio-player')) return; // Don't trigger on player controls
+
+                e.preventDefault();
+                expandInlineAudioPlayer(trackItem, trackTitle, trackDuration, audioUrl);
+            }, { passive: false });
         }
     });
+}
+
+// Expand inline audio player within the track item (mobile)
+function expandInlineAudioPlayer(trackItem, title, duration, audioUrl) {
+    const parentPanel = trackItem.closest('.file-panel');
+
+    // Check if this track already has an expanded player
+    const existingPlayer = trackItem.querySelector('.inline-audio-player');
+    if (existingPlayer) {
+        // Collapse: remove the player
+        existingPlayer.remove();
+        trackItem.classList.remove('expanded');
+        return;
+    }
+
+    // Collapse any other expanded track in this panel
+    if (parentPanel) {
+        const otherExpanded = parentPanel.querySelectorAll('.track-item.expanded');
+        otherExpanded.forEach(item => {
+            const player = item.querySelector('.inline-audio-player');
+            if (player) player.remove();
+            item.classList.remove('expanded');
+        });
+    }
+
+    // Mark this track as expanded
+    trackItem.classList.add('expanded');
+
+    // Generate unique audio ID
+    const audioId = `inline-audio-${Date.now()}`;
+
+    // Generate waveform bars
+    const waveformBars = Array.from({ length: 25 }, (_, i) => {
+        const baseHeight = 3 + Math.random() * 12;
+        const delay = (i * 0.02).toFixed(3);
+        return `<div class="waveform-bar" style="height: ${baseHeight}px; animation-delay: ${delay}s"></div>`;
+    }).join('');
+
+    // Create inline player HTML
+    const playerHTML = `
+        <div class="inline-audio-player">
+            <div class="inline-audio-controls">
+                <button class="audio-btn audio-rewind" title="Rewind">⏮</button>
+                <button class="audio-btn audio-play" title="Play/Pause">▶</button>
+                <button class="audio-btn audio-forward" title="Forward">⏭</button>
+                <div class="audio-waveform">${waveformBars}</div>
+            </div>
+            <div class="inline-audio-info">
+                <span class="audio-time-display">0:00 / ${duration}</span>
+                <div class="audio-volume-group">
+                    <span class="audio-vol-label">VOL</span>
+                    <input type="range" class="audio-volume-slider" min="0" max="100" value="80">
+                </div>
+            </div>
+            <audio id="${audioId}" src="${audioUrl}" preload="metadata"></audio>
+        </div>
+    `;
+
+    // Insert player after the track item content
+    trackItem.insertAdjacentHTML('beforeend', playerHTML);
+
+    // Get elements
+    const playerEl = trackItem.querySelector('.inline-audio-player');
+    const playBtn = playerEl.querySelector('.audio-play');
+    const rewindBtn = playerEl.querySelector('.audio-rewind');
+    const forwardBtn = playerEl.querySelector('.audio-forward');
+    const audioEl = playerEl.querySelector(`#${audioId}`);
+    const waveformArea = playerEl.querySelector('.audio-waveform');
+    const timeDisplay = playerEl.querySelector('.audio-time-display');
+    const volumeSlider = playerEl.querySelector('.audio-volume-slider');
+
+    // Format time helper
+    function formatTime(seconds) {
+        if (isNaN(seconds)) return '0:00';
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    // Play/Pause button
+    playBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (audioEl.paused) {
+            audioEl.play().then(() => {
+                playBtn.textContent = '❚❚';
+                playBtn.classList.add('playing');
+                waveformArea.classList.add('playing');
+            }).catch(() => {});
+        } else {
+            audioEl.pause();
+            playBtn.textContent = '▶';
+            playBtn.classList.remove('playing');
+            waveformArea.classList.remove('playing');
+        }
+    });
+
+    // Rewind
+    rewindBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        audioEl.currentTime = Math.max(0, audioEl.currentTime - 10);
+    });
+
+    // Forward
+    forwardBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        audioEl.currentTime = Math.min(audioEl.duration || 0, audioEl.currentTime + 10);
+    });
+
+    // Time update
+    audioEl.addEventListener('timeupdate', () => {
+        const current = formatTime(audioEl.currentTime);
+        const total = formatTime(audioEl.duration) || duration;
+        timeDisplay.textContent = `${current} / ${total}`;
+
+        // Update waveform progress
+        if (audioEl.duration) {
+            const progress = (audioEl.currentTime / audioEl.duration) * 100;
+            waveformArea.style.setProperty('--progress', `${progress}%`);
+        }
+    });
+
+    // Volume
+    volumeSlider.addEventListener('input', (e) => {
+        e.stopPropagation();
+        audioEl.volume = e.target.value / 100;
+    });
+
+    // Audio ended
+    audioEl.addEventListener('ended', () => {
+        playBtn.textContent = '▶';
+        playBtn.classList.remove('playing');
+        waveformArea.classList.remove('playing');
+    });
+
+    // Set initial volume
+    audioEl.volume = 0.8;
 }
 
 // Make track items draggable - creates floating player when dropped outside panel
@@ -14255,7 +14475,6 @@ function openAudioPlayerPanelAtPosition(title, duration, audioUrl, x, y) {
     const sanitizedTitle = title.replace(/[^a-zA-Z0-9]/g, '').substring(0, 30).toLowerCase();
     const existingPanel = document.getElementById(`panel-audio-${sanitizedTitle}`);
     if (existingPanel) {
-        console.log(`Audio panel for ${title} already open`);
         return;
     }
 
@@ -14372,7 +14591,7 @@ function openAudioPlayerPanelAtPosition(title, duration, audioUrl, x, y) {
                 playBtn.classList.add('playing');
                 waveformArea.classList.add('playing');
                 if (vinylDisc) vinylDisc.classList.add('spinning');
-            }).catch(err => console.log('Play error:', err));
+            }).catch(() => {});
         } else {
             audioEl.pause();
             playBtn.textContent = '▶';
@@ -14779,8 +14998,7 @@ function getFormData() {
     try {
         const data = localStorage.getItem(FORM_STORAGE_KEY);
         return data ? JSON.parse(data) : {};
-    } catch (e) {
-        console.error('Error reading form data:', e);
+    } catch {
         return {};
     }
 }
@@ -14795,8 +15013,7 @@ function saveFormData(formId, data) {
         };
         localStorage.setItem(FORM_STORAGE_KEY, JSON.stringify(allData));
         return true;
-    } catch (e) {
-        console.error('Error saving form data:', e);
+    } catch {
         return false;
     }
 }
@@ -14808,8 +15025,7 @@ function clearFormData(formId) {
         delete allData[formId];
         localStorage.setItem(FORM_STORAGE_KEY, JSON.stringify(allData));
         return true;
-    } catch (e) {
-        console.error('Error clearing form data:', e);
+    } catch {
         return false;
     }
 }
@@ -14968,9 +15184,7 @@ createFloatingPanel = function(file, itemNumber) {
 };
 
 
-// ============================================
-// FILE PREVIEW CLOSE & NAVIGATION
-// ============================================
+// File preview and navigation
 
 function clearFilesColumnView() {
     const filesColumn = document.querySelector('.files-column.active');
@@ -15100,9 +15314,7 @@ function displayFilesInIconView(itemNumber, containerSelector) {
             fileItem.classList.add('selected');
         });
 
-        // Double-click to open
         fileItem.addEventListener('dblclick', (e) => {
-            console.log('Double-click detected on file:', file.name, file);
             openFileWithSize(itemNumber, file.id, file.size);
         });
 
@@ -15127,20 +15339,7 @@ function exitIconFolderView() {
 }
 
 
-// ============================================
-// AMBIENT BEHAVIORS SYSTEM
-// ============================================
-// This system creates the "alive" feeling in the interface.
-//
-// GENERAL BEHAVIORS: Apply to all of Aspen (neutral desktop)
-// - Subtle breathing/floating of folders
-// - Micro-movements that make the interface feel organic
-// - The "colony of bacteria" effect on the main desktop
-//
-// SPECIFIC BEHAVIORS: Apply only when inside a particular issue
-// - Each issue has its own movement personality
-// - Movement characteristics match the artistic theme
-// ============================================
+// Ambient movement behaviors
 
 let ambientAnimationFrame = null;
 let ambientActive = false;
@@ -16169,10 +16368,7 @@ function getCurrentBehaviorDescription() {
 
 // Initialize ambient behaviors on page load
 function initAmbientBehaviors() {
-    // Start with general behavior for desktop
     startAmbientBehaviors('general');
-
-    console.log('[Ambient] Initialized with GENERAL behavior:', GENERAL_BEHAVIOR.description);
 }
 
 // Export for use in other modules
@@ -16185,9 +16381,7 @@ window.initAmbientBehaviors = initAmbientBehaviors;
 window.getCurrentBehaviorDescription = getCurrentBehaviorDescription;
 
 
-// ============================================
-// SCREENSAVER SYSTEM - BOUNCING FOLDERS
-// ============================================
+// Screensaver system
 
 let screensaverTimeout;
 let screensaverActive = false;
@@ -16497,6 +16691,9 @@ screensaverEl.addEventListener('click', () => {
 resetScreensaverTimer();
 
 
+// Coloring book / paint mode
+
+let paintModeActive = false;
 let paintCanvas = null;
 let paintCtx = null;
 let isPainting = false;
@@ -16946,6 +17143,7 @@ if (document.readyState === 'loading') {
     initColoringBookPainting();
 }
 
+// Structural Play interactive game
 const structuralPlayDialogue = [
     { speaker: 'A', line: '"Do you know who I am?"' },
     { speaker: 'B', line: '"Do you know who I am?"' },
@@ -17164,9 +17362,7 @@ if (document.readyState === 'loading') {
     initStructuralPlayObserver();
 }
 
-// ============================================
-// LOGO GLITCH ON MOUSE MOVEMENT
-// ============================================
+// UI effects
 
 const logo = document.getElementById('logo');
 let lastMouseX = 0;
@@ -17206,20 +17402,14 @@ if (logo) {
             logo.classList.remove('glitch');
         }, 500);
 
-        // Navigation logic: Return to desktop
         const issuePane = document.getElementById('issuePane');
         if (issuePane && issuePane.classList.contains('active')) {
-            // Close pane if open
             if (typeof closeIssuePane === 'function') {
                 closeIssuePane();
             } else {
-                // Fallback if function not found (unlikely)
-                console.warn('closeIssuePane function not found');
                 issuePane.classList.remove('active');
             }
         } else {
-            // If already on desktop, maybe reset view or just do nothing (glitch only)
-            // Just ensuring hash is empty to be safe
             if (window.location.hash) {
                 history.pushState({ issue: null }, '', window.location.pathname);
             }
@@ -17258,7 +17448,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 
-// Station data with sensory information
+// Braille Trail interactive feature
 const brailleTrailStations = {
     1: {
         title: "Highway End of Trail",
@@ -17624,6 +17814,8 @@ document.addEventListener('DOMContentLoaded', () => {
     observer.observe(document.body, { childList: true, subtree: true });
 });
 
+// Page initialization and URL hash navigation
+
 // Initialize issue page function
 function initIssuePage(issueNumber) {
     currentIssueNumber = issueNumber;
@@ -17963,3 +18155,125 @@ if (typeof PAGE_MODE !== 'undefined' && PAGE_MODE === 'issue' && typeof CURRENT_
     // Check for initial hash after desktop is initialized
     handleInitialHash();
 }
+
+// ========================================
+// MOBILE AUDIO TRACK - Global Event Delegation
+// Handles taps on .track-item elements to expand inline player
+// ========================================
+(function() {
+    if (!isMobile()) return; // Only on mobile
+
+    document.addEventListener('click', function(e) {
+        // Find if we clicked on a track item or inside one
+        const trackItem = e.target.closest('.track-item');
+        if (!trackItem) return;
+
+        // Don't trigger if clicking on the inline player controls
+        if (e.target.closest('.inline-audio-player')) return;
+
+        // Get audio data from the track item
+        const audioUrl = trackItem.dataset.audioUrl || trackItem.getAttribute('data-audio-url');
+        if (!audioUrl) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        const title = trackItem.dataset.trackTitle || trackItem.getAttribute('data-track-title') || 'Audio Track';
+        const duration = trackItem.dataset.trackDuration || trackItem.getAttribute('data-track-duration') || '';
+
+        // Toggle inline player
+        const existingPlayer = trackItem.querySelector('.inline-audio-player');
+        if (existingPlayer) {
+            // Collapse
+            existingPlayer.remove();
+            trackItem.classList.remove('expanded');
+            return;
+        }
+
+        // Collapse any other expanded tracks in the same panel
+        const parentPanel = trackItem.closest('.file-panel');
+        if (parentPanel) {
+            parentPanel.querySelectorAll('.track-item.expanded').forEach(item => {
+                const player = item.querySelector('.inline-audio-player');
+                if (player) {
+                    // Stop audio if playing
+                    const audio = player.querySelector('audio');
+                    if (audio) audio.pause();
+                    player.remove();
+                }
+                item.classList.remove('expanded');
+            });
+        }
+
+        // Expand this track
+        trackItem.classList.add('expanded');
+
+        const audioId = `inline-audio-${Date.now()}`;
+        const waveformBars = Array.from({ length: 25 }, (_, i) => {
+            const h = 3 + Math.random() * 12;
+            return `<div class="waveform-bar" style="height:${h}px"></div>`;
+        }).join('');
+
+        const playerHTML = `
+            <div class="inline-audio-player">
+                <div class="inline-audio-controls">
+                    <button class="audio-btn audio-play" type="button">▶</button>
+                    <div class="audio-waveform">${waveformBars}</div>
+                </div>
+                <div class="inline-audio-info">
+                    <span class="audio-time-display">0:00 / ${duration}</span>
+                    <input type="range" class="audio-volume-slider" min="0" max="100" value="80">
+                </div>
+                <audio id="${audioId}" src="${audioUrl}" preload="metadata"></audio>
+            </div>
+        `;
+
+        trackItem.insertAdjacentHTML('beforeend', playerHTML);
+
+        // Setup player controls
+        const playerEl = trackItem.querySelector('.inline-audio-player');
+        const playBtn = playerEl.querySelector('.audio-play');
+        const audioEl = playerEl.querySelector('audio');
+        const waveformArea = playerEl.querySelector('.audio-waveform');
+        const timeDisplay = playerEl.querySelector('.audio-time-display');
+        const volumeSlider = playerEl.querySelector('.audio-volume-slider');
+
+        function formatTime(s) {
+            if (isNaN(s)) return '0:00';
+            return Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+        }
+
+        playBtn.addEventListener('click', function(ev) {
+            ev.stopPropagation();
+            if (audioEl.paused) {
+                audioEl.play().then(() => {
+                    playBtn.textContent = '❚❚';
+                    playBtn.classList.add('playing');
+                    waveformArea.classList.add('playing');
+                }).catch(() => {});
+            } else {
+                audioEl.pause();
+                playBtn.textContent = '▶';
+                playBtn.classList.remove('playing');
+                waveformArea.classList.remove('playing');
+            }
+        });
+
+        audioEl.addEventListener('timeupdate', function() {
+            timeDisplay.textContent = formatTime(audioEl.currentTime) + ' / ' + (formatTime(audioEl.duration) || duration);
+        });
+
+        audioEl.addEventListener('ended', function() {
+            playBtn.textContent = '▶';
+            playBtn.classList.remove('playing');
+            waveformArea.classList.remove('playing');
+        });
+
+        volumeSlider.addEventListener('input', function(ev) {
+            ev.stopPropagation();
+            audioEl.volume = ev.target.value / 100;
+        });
+
+        audioEl.volume = 0.8;
+    }, true); // Use capture phase
+})();

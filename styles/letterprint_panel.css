@@ -1179,10 +1179,7 @@ body.issue-3-active .gallery-letterprint-panel,
     box-shadow: none !important;
 }
 
-/* ========================================
-   COLUMNS VIEW OVERRIDE - CRITICAL FIX
-   Disable all float/positioning that causes overlap
-   ======================================== */
+/* Columns view override - disable float/positioning that causes overlap */
 
 /* Disable drop cap float in columns view for ALL issues */
 .pane-folders-container.mode-columns .letterprint-body > p:first-of-type::first-letter,
@@ -1235,12 +1232,7 @@ body .pane-folders-container.mode-columns .letterprint-body > p:first-of-type::f
     margin-right: 0.2em !important;
 }
 
-/* =====================================
-   CRITICAL: Override .panel-content in columns view
-   The HTML content contains .letterprint-panel > .panel-content
-   which has max-height, width, and overflow constraints
-   that break the columns view layout completely
-   ===================================== */
+/* Override .panel-content constraints in columns view */
 .pane-folders-container.mode-columns .panel-content,
 .pane-folders-container.mode-columns .letterprint-panel .panel-content,
 .pane-folders-container.mode-columns .letterprint-panel > .panel-content,

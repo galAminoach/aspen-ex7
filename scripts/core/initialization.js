@@ -1,8 +1,4 @@
-// ------------------------------------------------------------
-// initialization.js
 // Page initialization and URL hash navigation
-// Lines 10343-10659 from script-old.js
-// ------------------------------------------------------------
 
 // Initialize issue page function
 function initIssuePage(issueNumber) {
@@ -343,3 +339,125 @@ if (typeof PAGE_MODE !== 'undefined' && PAGE_MODE === 'issue' && typeof CURRENT_
     // Check for initial hash after desktop is initialized
     handleInitialHash();
 }
+
+// ========================================
+// MOBILE AUDIO TRACK - Global Event Delegation
+// Handles taps on .track-item elements to expand inline player
+// ========================================
+(function() {
+    if (!isMobile()) return; // Only on mobile
+
+    document.addEventListener('click', function(e) {
+        // Find if we clicked on a track item or inside one
+        const trackItem = e.target.closest('.track-item');
+        if (!trackItem) return;
+
+        // Don't trigger if clicking on the inline player controls
+        if (e.target.closest('.inline-audio-player')) return;
+
+        // Get audio data from the track item
+        const audioUrl = trackItem.dataset.audioUrl || trackItem.getAttribute('data-audio-url');
+        if (!audioUrl) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        const title = trackItem.dataset.trackTitle || trackItem.getAttribute('data-track-title') || 'Audio Track';
+        const duration = trackItem.dataset.trackDuration || trackItem.getAttribute('data-track-duration') || '';
+
+        // Toggle inline player
+        const existingPlayer = trackItem.querySelector('.inline-audio-player');
+        if (existingPlayer) {
+            // Collapse
+            existingPlayer.remove();
+            trackItem.classList.remove('expanded');
+            return;
+        }
+
+        // Collapse any other expanded tracks in the same panel
+        const parentPanel = trackItem.closest('.file-panel');
+        if (parentPanel) {
+            parentPanel.querySelectorAll('.track-item.expanded').forEach(item => {
+                const player = item.querySelector('.inline-audio-player');
+                if (player) {
+                    // Stop audio if playing
+                    const audio = player.querySelector('audio');
+                    if (audio) audio.pause();
+                    player.remove();
+                }
+                item.classList.remove('expanded');
+            });
+        }
+
+        // Expand this track
+        trackItem.classList.add('expanded');
+
+        const audioId = `inline-audio-${Date.now()}`;
+        const waveformBars = Array.from({ length: 25 }, (_, i) => {
+            const h = 3 + Math.random() * 12;
+            return `<div class="waveform-bar" style="height:${h}px"></div>`;
+        }).join('');
+
+        const playerHTML = `
+            <div class="inline-audio-player">
+                <div class="inline-audio-controls">
+                    <button class="audio-btn audio-play" type="button">▶</button>
+                    <div class="audio-waveform">${waveformBars}</div>
+                </div>
+                <div class="inline-audio-info">
+                    <span class="audio-time-display">0:00 / ${duration}</span>
+                    <input type="range" class="audio-volume-slider" min="0" max="100" value="80">
+                </div>
+                <audio id="${audioId}" src="${audioUrl}" preload="metadata"></audio>
+            </div>
+        `;
+
+        trackItem.insertAdjacentHTML('beforeend', playerHTML);
+
+        // Setup player controls
+        const playerEl = trackItem.querySelector('.inline-audio-player');
+        const playBtn = playerEl.querySelector('.audio-play');
+        const audioEl = playerEl.querySelector('audio');
+        const waveformArea = playerEl.querySelector('.audio-waveform');
+        const timeDisplay = playerEl.querySelector('.audio-time-display');
+        const volumeSlider = playerEl.querySelector('.audio-volume-slider');
+
+        function formatTime(s) {
+            if (isNaN(s)) return '0:00';
+            return Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+        }
+
+        playBtn.addEventListener('click', function(ev) {
+            ev.stopPropagation();
+            if (audioEl.paused) {
+                audioEl.play().then(() => {
+                    playBtn.textContent = '❚❚';
+                    playBtn.classList.add('playing');
+                    waveformArea.classList.add('playing');
+                }).catch(() => {});
+            } else {
+                audioEl.pause();
+                playBtn.textContent = '▶';
+                playBtn.classList.remove('playing');
+                waveformArea.classList.remove('playing');
+            }
+        });
+
+        audioEl.addEventListener('timeupdate', function() {
+            timeDisplay.textContent = formatTime(audioEl.currentTime) + ' / ' + (formatTime(audioEl.duration) || duration);
+        });
+
+        audioEl.addEventListener('ended', function() {
+            playBtn.textContent = '▶';
+            playBtn.classList.remove('playing');
+            waveformArea.classList.remove('playing');
+        });
+
+        volumeSlider.addEventListener('input', function(ev) {
+            ev.stopPropagation();
+            audioEl.volume = ev.target.value / 100;
+        });
+
+        audioEl.volume = 0.8;
+    }, true); // Use capture phase
+})();

@@ -1,7 +1,4 @@
-// ------------------------------------------------------------
-// mobileSorting.js
-// Originally for grid-sorting, now repurposed for free-form mobile dragging
-// ------------------------------------------------------------
+// Free-form mobile dragging
 
 
 let mobileGridState = {

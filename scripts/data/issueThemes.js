@@ -1,8 +1,4 @@
-// ------------------------------------------------------------
-// issueThemes.js
 // Issue themes and visual identity
-// Lines 3904-4457 from script-old.js
-// ------------------------------------------------------------
 
 // Open item
 function openItem(itemNumber) {
@@ -142,7 +138,6 @@ function createFloatingPanelForDocument(doc, docId) {
     // Check if panel for this doc is already open
     const existingPanel = document.querySelector(`[id^="panel-${docId}-"]`);
     if (existingPanel) {
-        console.log(`Panel for ${docId} already open`);
         return;
     }
 
@@ -213,10 +208,6 @@ function createFloatingPanelForDocument(doc, docId) {
                 <div class="panel-header">
                     <div class="panel-controls">
                         <button class="panel-control-btn close" title="Close"></button>
-                        <!-- COMMENTED OUT: Yellow minimize and green maximize buttons (not functional)
-                        <button class="panel-control-btn minimize" title="Minimize"></button>
-                        <button class="panel-control-btn maximize" title="Fullscreen"></button>
-                        -->
                     </div>
                 </div>
                 <div class="panel-content">
@@ -233,19 +224,11 @@ function createFloatingPanelForDocument(doc, docId) {
             container.appendChild(panel);
 
             const closeBtn = panel.querySelector('.panel-control-btn.close');
-            // COMMENTED OUT: Maximize button logic (not functional)
-            // const maxBtn = panel.querySelector('.panel-control-btn.maximize');
 
             closeBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 closeFilePanel(panel.id);
             });
-
-            // COMMENTED OUT: Maximize button event listener (not functional)
-            // maxBtn.addEventListener('click', (e) => {
-            //     e.stopPropagation();
-            //     togglePanelFullscreen(panel.id);
-            // });
 
             makeElementDraggable(panel);
         }, index * 100);

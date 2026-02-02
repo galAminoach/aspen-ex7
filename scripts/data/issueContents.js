@@ -1,10 +1,4 @@
-// ------------------------------------------------------------
-// issueContents.js
-// Issue contents data structure
-// Lines 132-285 from script-old.js
-// ------------------------------------------------------------
-
-// Items database
+// Issue contents data
 const issueContents = {
     1: [
         // GROUNDBREAKERS - Clean iPhone-like grid: uniform sizes, neat arrangement
@@ -107,7 +101,7 @@ const issueContents = {
     7: [
         // BRITISH - Elegant, refined: medium sizes with subtle variation, sophisticated
         { number: 1, title: 'Box', imageUrl: 'images/desktop/issue7.gif', size: 110, aspectRatio: 1.3 },
-        { number: 2, title: 'British Knickers', imageUrl: 'https://ubu.com/aspen/aspen6A/images/peace2.gif', size: 100, aspectRatio: 1.3 },
+        { number: 2, title: 'British Knickers', imageUrl: 'https://ubu.com/aspen/aspen7/images/knickers.gif', size: 100, aspectRatio: 1.3 },
         { number: 3, title: 'Order Form', imageUrl: 'https://ubu.com/aspen/aspen7/images/index7illo3.gif', size: 85, aspectRatio: 1.0 },
         { number: 4, title: 'The Gay Atomic<br>Coloring Book', imageUrl: 'https://ubu.com/aspen/aspen7/images/gayAtomic1.gif', size: 130, aspectRatio: 1.2 },
         { number: 5, title: 'Five Essays and<br>One Fiction', iconType: 'essays', size: 115, aspectRatio: 0.9 },
@@ -170,4 +164,107 @@ const issueContents = {
         { number: 14, title: 'Subscription Form', iconType: 'form', noContent: true, size: 100, aspectRatio: 1.0 }
     ]
 };
+
+// Define items that should not open panels
+// Format: { issueNumber: { itemNumber: 'never' | 'icons-only' } }
+const restrictedItems = {
+    1: {
+        3: 'never'  // Issue 1, Item 3 - never opens
+    },
+    2: {
+        // Only item 2 opens in all views (default behavior)
+        // Item 3 - opens only in icons view
+        1: 'never',
+        3: 'icons-only',
+        4: 'never',
+        5: 'never',
+        6: 'never',
+        7: 'never',
+        8: 'never',
+        9: 'never',
+        10: 'never'
+    },
+    3: {
+        6: 'icons-only',  // Item 6 - opens only in icons view
+        7: 'never',       // Item 7 - never opens
+        9: 'never',       // Item 9 - never opens
+        10: 'never',      // Item 10 - never opens
+        11: 'never'       // Item 11 - never opens
+    },
+    4: {
+        // Only items 1, 7, 12 open in all views
+        2: 'never',
+        3: 'never',
+        4: 'never',
+        5: 'never',
+        6: 'never',
+        8: 'never',
+        9: 'never'
+    },
+    5: {
+        // Only items 1, 16, 17 open in all views
+        2: 'never',
+        3: 'never',
+        4: 'never',
+        5: 'never',
+        6: 'never',
+        7: 'never',
+        8: 'never',
+        9: 'never',
+        10: 'never',
+        11: 'never',
+        12: 'never',
+        13: 'never',
+        14: 'never',
+        15: 'never',
+        18: 'never',
+        19: 'never',
+        20: 'never',
+        21: 'never',
+        22: 'never',
+        23: 'never',
+        24: 'never',
+        25: 'never',
+        26: 'never',
+        27: 'never',
+        28: 'never'
+    },
+    6: {
+        // Only items 1, 16, 17 open in all views (but issue 6 only has 15 items)
+        // So only item 1 opens
+        2: 'never',
+        3: 'never',
+        4: 'never',
+        5: 'never',
+        6: 'never',
+        7: 'never',
+        8: 'never',
+        9: 'never',
+        10: 'never',
+        11: 'never',
+        12: 'never',
+        13: 'never',
+        14: 'never',
+        15: 'never'
+    }
+};
+
+// Check if an item is restricted from opening
+function isItemRestricted(issueNumber, itemNumber) {
+    const issueRestrictions = restrictedItems[issueNumber];
+    if (!issueRestrictions) return false;
+
+    const restriction = issueRestrictions[itemNumber];
+    if (!restriction) return false;
+
+    if (restriction === 'never') return true;
+
+    if (restriction === 'icons-only') {
+        // Check current view mode - only allow in icons view
+        const viewMode = typeof currentViewMode !== 'undefined' ? currentViewMode : 'icons';
+        return viewMode !== 'icons';
+    }
+
+    return false;
+}
 

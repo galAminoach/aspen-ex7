@@ -1,7 +1,4 @@
-// ------------------------------------------------------------
-// paintMode.js
-// Coloring book feature - paint on the page with issue colors
-// ------------------------------------------------------------
+// Coloring book / paint mode
 
 let paintModeActive = false;
 let paintCanvas = null;

@@ -1,10 +1,4 @@
-// ------------------------------------------------------------
-// deviceDetection.js
-// Mobile/tablet detection and touch capability
-// Lines 1-31 from script-old.js
-// ------------------------------------------------------------
-
-// Mobile detection and responsive utilities
+// Device detection utilities
 const isMobile = () => {
     return window.innerWidth <= 768;
 };

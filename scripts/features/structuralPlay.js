@@ -1,9 +1,4 @@
-// ------------------------------------------------------------
-// structuralPlay.js
-// Interactive game for Structural Play #3 by Brian O'Doherty
-// ------------------------------------------------------------
-
-// Dialogue lines from the performance
+// Structural Play interactive game
 const structuralPlayDialogue = [
     { speaker: 'A', line: '"Do you know who I am?"' },
     { speaker: 'B', line: '"Do you know who I am?"' },

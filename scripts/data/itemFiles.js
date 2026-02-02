@@ -1,10 +1,4 @@
-// ------------------------------------------------------------
-// itemFiles.js
-// Item files database (documents per issue item)
-// Lines 303-2994 from script-old.js
-// ------------------------------------------------------------
-
-// Item files (documents attached to specific items in issues)
+// Item files database
 const itemFiles = {
 
     // ========================================
@@ -60,8 +54,6 @@ const itemFiles = {
                 <p>Sure enough, you can travel in space, using mathematics as a springboard, and you can produce music with an I.B.M. machine, but in my book, the boys in the Model Ts didn't do too bad by ear.</p>
                 <p>I've seen a performer under this contemporary approach virtually wear out a trumpet in one chorus, playing everything from a bass part to a piccolo part on the same instrument.</p>
                 <p>Man, was I amazed! However, I'd much rather hear a guy like Beiderbecke play just one note, within the staff, or anywhere else for that matter. Jazz is Jazz. Mostly, I guess it's what people think it is. Some think it's taking a horn apart and putting it back together in one chorus of sixteen measures and some think it's holding a long, high note (preferably a little flat and without vibrato) for thirtytwo measures—and the longer you hold it the sooner it'll fit.</p>
-                <p>And techniques? Wow! But it's like Joe Marsala once said—"If you don't care what notes you use, who can't have a technique?"</p>
-                <p>The distance between notes has always seemed of importance to me—both up and down and sideways. Nowadays, they just bunch 'em up in all directions and goddam!</p>
 
                 <p>MY FAVORITE WAY OF listening to most of today's output is with a pair of tight-fitting earplugs and a pair of dark glasses, so you can't see anything much either, and then proceed to get loaded.
                 Rock and Roll has something, though— namely, the dancers—and one can get his kicks out of trying to think up some practical use for the twist.</p>
@@ -525,6 +517,8 @@ he performs are his own.</figcaption>
 
                 <p>To complete the meal, fill the bread basket with crisp hot French or Italian bread, spread inside with marrow butter. A beautiful French mixed green salad. Loose and full with fine tarragon wine vinegar, real French olive oil, coarse salt, and ground fresh pepper, fresh herbs hopefully. Bring on tough Finnish crackers and English water crackers with a dessert cheese, like Danica or a good goat cheese, and fresh fruit. Pears, apples, grapes. A superb red Burgundy wine flowing right through to the end. What more.</p>
 
+                <br>
+                <br>
                 <h4>POT-AU-FEU ASPEN</h4>
                 <p><em>(For 12 hungry people—or adjust the recipe to fit the crowd.)</em></p>
 
@@ -684,12 +678,12 @@ he performs are his own.</figcaption>
     '1-7': [
         {
             id: 'configurations-intro',
-            name: 'Introduction',
+            name: 'Configurations',
             type: 'text',
             extension: 'txt',
             panelSize: { width: 620, height: 700 },
             content: `<div class="panel-text">
-                <h2>Configurations of the New World</h2>
+                <h2>Configurations of the New&nbsp;World</h2>
                 <p class="byline">13 excerpts from the 15th International Design Conference in Aspen</p>
                 <p class="byline">June 20-25, 1965</p>
 
@@ -705,7 +699,9 @@ he performs are his own.</figcaption>
 
                 <p><em>The following excerpts preserve key passages from each presentation, offering a window into the intellectual ferment of a pivotal moment in design thinking.</em></p>
 
-                <h3>Featured Speakers:</h3>
+                <br>
+                <br>
+                <h4 style="font-weight: bold;">Featured Speakers:</h4>
                 <ul>
                     <li>Philip M. Hauser — Sociology, University of Chicago</li>
                     <li>Robert G.W. Theobald — British Socio-Economist</li>
@@ -735,7 +731,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Sociology, University of Chicago</p>
                 <p class="byline">"Implications of Population Changes"</p>
 
-                <img src="images/issue1/item7/configurations2.jpg" alt="Philip M. Hauser" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations2.jpg" alt="Philip M. Hauser" style="width:120px; float:right; margin-left: 3rem; margin-bottom: 1rem;">
 
                 <p>The transformation from small-scale to mass society is the fundamental fact of our time. For most of human history, people lived in communities where they knew their neighbors, understood their roles, and could grasp the workings of their world. Now we live among strangers, in cities of millions, governed by institutions too large to comprehend.</p>
 
@@ -758,7 +754,7 @@ he performs are his own.</figcaption>
                 <p class="byline">British Socio-Economist</p>
                 <p class="byline">"New Technologies and Institutional Change"</p>
 
-                <img src="images/issue1/item7/configurations3.jpg" alt="Robert G.W. Theobald" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations3.jpg" alt="Robert G.W. Theobald" style="width:120px; float:right; margin-left: 3rem; margin-bottom: 1rem;">
 
                 <p>We are entering an age when machines can do most of the work that humans have done throughout history. This is not a threat but an opportunity—the greatest opportunity in human history. For the first time, we can free people from toil and allow them to pursue work that is meaningful to them.</p>
 
@@ -781,7 +777,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Theologian, St. Peter's College</p>
                 <p class="byline">"The Human Imagination in the New Age"</p>
 
-                <img src="images/issue1/item7/configurations4.jpg" alt="Rev. William F. Lynch" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations4.jpg" alt="Rev. William F. Lynch" style="width:120px; float:right; margin-left: 3rem; margin-bottom: 1rem;">
 
                 <p>There is a tendency in our time to think that only the large is significant—that meaning resides in great systems, great organizations, great movements. This is a dangerous illusion. The imagination flourishes not in the large but in the particular, not in the system but in the detail.</p>
 
@@ -804,7 +800,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Architect-Planner, USC</p>
                 <p class="byline">"To Build Is Everything or Nothing Is Built"</p>
 
-                <img src="images/issue1/item7/configurations5.jpg" alt="Konrad Wachsmann" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations5.jpg" alt="Konrad Wachsmann" style="width:120px; float:right; margin-left: 3rem; margin-bottom: 1rem;">
 
                 <p>Building is not an individual act but a collective one. The architect who thinks of himself as a solitary genius, imposing his vision on passive materials, misunderstands the nature of his work. Every building is the product of countless decisions by countless people—engineers, craftsmen, suppliers, clients, regulators.</p>
 
@@ -827,7 +823,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Community Research & Development</p>
                 <p class="byline">"Columbia—A Garden to Grow People"</p>
 
-                <img src="images/issue1/item7/configurations6.jpg" alt="James W. Rouse" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations6.jpg" alt="James W. Rouse" style="width:120px; float:right; margin-left: 3rem; margin-bottom: 1rem;">
 
                 <p>We are building a new city called Columbia, between Baltimore and Washington, designed from the beginning to be a garden in which people can grow. It will eventually house 110,000 people, but it is not being designed by architects and planners alone. We have assembled a team of behavioral scientists—psychologists, sociologists, educators—to help us understand what people need from their environment.</p>
 
@@ -850,7 +846,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Architect, Progressive Architecture</p>
                 <p class="byline">"The Victory of Technique over Content"</p>
 
-                <img src="images/issue1/item7/configurations7.jpg" alt="Jan C. Rowan" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations7.jpg" alt="Jan C. Rowan" style="width:120px; float:right; margin-left: 3rem; margin-bottom: 1rem;">
 
                 <p>I have just returned from the New York World's Fair, that great celebration of American progress, and I am depressed. Not because the Fair lacks technical achievement—it has plenty of that—but because it reveals the emptiness at the heart of our civilization.</p>
 
@@ -873,7 +869,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Secretary of the Interior</p>
                 <p class="byline">"The New Conservation Can Succeed"</p>
 
-                <img src="images/issue1/item7/configurations8.jpg" alt="Stewart L. Udall" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations8.jpg" alt="Stewart L. Udall" style="width:120px; float:right; margin-left: 3rem; margin-bottom: 1rem;">
 
                 <p>The old conservation was about setting aside wilderness—keeping nature separate from human activity. The new conservation recognizes that we cannot separate ourselves from nature. We live in it, we depend on it, and what we do to it we do to ourselves.</p>
 
@@ -896,7 +892,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Director of Architecture, Museum of Modern Art</p>
                 <p class="byline">"The New Scale"</p>
 
-                <img src="images/issue1/item7/configurations9.jpg" alt="Arthur Drexler" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations9.jpg" alt="Arthur Drexler" style="width:120px; float:right; margin-left: 3rem; margin-bottom: 1rem;">
 
                 <p>Architecture has always been about making dreams visible. The difference now is scale. We can build larger than ever before, span greater distances, house more people. But size alone does not make architecture.</p>
 
@@ -919,7 +915,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Architect, Architectural Forum</p>
                 <p class="byline">"Lausanne 1964 Exposition"</p>
 
-                <img src="images/issue1/item7/configurations10.jpg" alt="Peter Blake" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations10.jpg" alt="Peter Blake" style="width:120px; float:right; margin-left: 3rem; margin-bottom: 1rem;">
 
                 <p>I want to propose a different way of thinking about cities. We have been trained to think of cities as collections of individual buildings, each designed by its own architect to express its own character. This approach has given us our present chaos—streets that are visual battlegrounds, where every building shouts to be heard above the others.</p>
 
@@ -942,7 +938,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Ruder & Finn Public Relations</p>
                 <p class="byline">"The New Motivations of Leadership"</p>
 
-                <img src="images/issue1/item7/configurations11.jpg" alt="David Finn" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations11.jpg" alt="David Finn" style="width:120px; float:right; margin-left: 3rem; margin-bottom: 1rem;">
 
                 <p>Something is changing in the boardrooms of America. Businessmen who have spent their lives pursuing profit are beginning to ask different questions. They have achieved wealth; now they want meaning. They have built corporations; now they want to build legacies.</p>
 
@@ -965,7 +961,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Rosenthal China Corporation</p>
                 <p class="byline">"Ethics and Power in Design"</p>
 
-                <img src="images/issue1/item7/configurations12.jpg" alt="Philip Rosenthal" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations12.jpg" alt="Philip Rosenthal" style="width:120px; float:right; margin-left: 3rem; margin-bottom: 1rem;">
 
                 <p>We need a new kind of snobbery. The old snobbery was about birth, about knowing the right people, about belonging to the right clubs. The new snobbery should be about beauty, about fitness, about doing things well.</p>
 
@@ -988,7 +984,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Architect, Conference Chairman</p>
                 <p class="byline">"U.S. — Us"</p>
 
-                <img src="images/issue1/item7/configurations13.jpg" alt="George Nelson" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations13.jpg" alt="George Nelson" style="width:120px; float:right; margin-left: 3rem; margin-bottom: 1rem;">
 
                 <p>I want to show you a film—or rather, an excerpt from a film I am making about America. It is a film about junk.</p>
 
@@ -1013,7 +1009,7 @@ he performs are his own.</figcaption>
                 <p class="byline">Harvard Transport Research Program</p>
                 <p class="byline">"Urban Transportation in Perspective"</p>
 
-                <img src="images/issue1/item7/configurations14.jpg" alt="Martin Wohl" style="width:120px; float:right; margin: 0 0 1rem 1rem;">
+                <img src="images/issue1/item7/configurations14.jpg" alt="Martin Wohl" style="width:120px; float:right; margin-left: 3rem; margin-bottom: 1rem;">
 
                 <p>There is much talk these days about mass transit—about subways and commuter rails and the need to reduce our dependence on the automobile. I want to offer a dissenting view.</p>
 
@@ -4971,13 +4967,15 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
         {
             id: 'british-knickers',
             name: 'British Knickers',
-            type: 'text',
-            extension: 'txt',
-            panelSize: { width: 440, height: 240 },
-            content: `<div class="panel-text small">
-                <p><strong>British Knickers.</strong> A sewing pattern created by fashion designer Ossie Clark. This functional artwork allows readers to create their own British-style undergarments.</p>
-            </div>`,
-            size: 'small'
+            type: 'image',
+            extension: 'gif',
+            url: 'https://ubu.com/aspen/aspen7/images/knickers.gif',
+            panelType: 'artwork-panel',
+            panelSize: { width: 800, height: 1000 },
+            content: `<div class="panel-text">
+                <h3>British Knickers</h3>
+                <p class="byline">Ossie Clark</p>
+            </div>`
         }
     ],
     '7-4': [   

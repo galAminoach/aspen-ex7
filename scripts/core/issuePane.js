@@ -1,8 +1,4 @@
-// ------------------------------------------------------------
-// issuePane.js
 // Open issue pane functionality
-// Lines 4458-4928 from script-old.js
-// ------------------------------------------------------------
 
 // Track desktop panels that should be preserved when navigating to issues
 let desktopPanelsHidden = false;
@@ -143,13 +139,13 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             // On mobile, use uniform sizes for clean grid layout
             if (isMobileView) {
                 const screenWidth = window.innerWidth;
-                // Issue 5+6 (Minimalism) - smaller icons for compact display
-                if (issueNumber === 5 || issueNumber === 6) {
+                // Issue 5 (Minimalism) - smaller icons for compact display
+                if (issueNumber === 5) {
                     const mobileIconSize = Math.min(38, (screenWidth - 40) / 6);
                     return mobileIconSize;
                 }
-                // Other issues - standard mobile size
-                const mobileIconSize = Math.min(80, (screenWidth - 60) / 3.5);
+                // Other issues - smaller mobile size for better fit
+                const mobileIconSize = Math.min(65, (screenWidth - 60) / 4);
                 return mobileIconSize;
             }
 
@@ -201,9 +197,9 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                 const cols = 3;
                 const rows = Math.ceil(numItems / cols);
                 const cellW = usableWidth / cols;
-                // Issue 5+6 - fixed row height for compact layout
+                // Issue 5 (Minimalism) - fixed row height for compact layout
                 // Other issues - distribute evenly
-                const cellH = (issueNumber === 5 || issueNumber === 6) ? 75 : (usableHeight / rows);
+                const cellH = (issueNumber === 5) ? 75 : (usableHeight / rows);
 
                 for (let i = 0; i < numItems; i++) {
                     const col = i % cols;
@@ -594,7 +590,11 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
 
             // Get position from layout
             let left = positions[i].x - iconWidth / 2;
-            let top = positions[i].y - iconHeight / 2;
+            // On mobile, align icons by top edge so rows are even
+            // On desktop, center vertically for artistic layouts
+            let top = isMobileView
+                ? positions[i].y - size / 2  // Align by top using uniform size
+                : positions[i].y - iconHeight / 2;  // Center by actual height
 
             // Keep within bounds (respect padding on all sides)
             left = Math.max(paddingLeft, Math.min(containerWidth - iconWidth - paddingRight, left));
@@ -621,8 +621,8 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                 itemContentType = item.iconType;
             }
             // Detect content type from files
-            // Skip coloring-book-panel items - they should use the item's imageUrl instead of an icon
-            else if (files && files.length > 0 && !(files[0].panelType && files[0].panelType.includes('coloring-book'))) {
+            // Skip coloring-book-panel and artwork-panel items - they should use the item's imageUrl instead of an icon
+            else if (files && files.length > 0 && !(files[0].panelType && (files[0].panelType.includes('coloring-book') || files[0].panelType.includes('artwork')))) {
                 const firstFile = files[0];
                 if (firstFile.panelType) {
                     if (firstFile.panelType.includes('audio')) itemContentType = 'audio';

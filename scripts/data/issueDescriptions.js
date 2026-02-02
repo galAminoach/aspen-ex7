@@ -1,10 +1,4 @@
-// ------------------------------------------------------------
-// issueDescriptions.js
-// Issue descriptions shown in panels
-// Lines 2995-3058 from script-old.js
-// ------------------------------------------------------------
-
-// Issue descriptions - shown in collapsible panel when opening each issue
+// Issue descriptions data
 const issueDescriptions = {
     1: {
         label: 'NO.1',

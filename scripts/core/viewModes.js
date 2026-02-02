@@ -1,8 +1,4 @@
-// ------------------------------------------------------------
-// viewModes.js
 // View modes: icons, list, columns, gallery
-// Lines 4929-6667 from script-old.js
-// ------------------------------------------------------------
 
 // Select folder in pane
 let selectedPaneFolderNumber = null;
@@ -74,18 +70,14 @@ let currentViewMode = 'icons';
 // Manual function removed-no longer needed without dropdown
 
 function setViewModeManual(mode) {
-    console.log('=== setViewModeManual called with mode:', mode);
-
     switchViewMode(mode);
 
     // Update active state on icon buttons
     const viewButtons = document.querySelectorAll('.view-icon-btn');
-    console.log('Found view icon buttons:', viewButtons.length);
     viewButtons.forEach(btn => {
         btn.classList.remove('active');
         if (btn.dataset.mode === mode) {
             btn.classList.add('active');
-            console.log('Set active on mode:', mode);
         }
     });
 }
@@ -93,8 +85,6 @@ function setViewModeManual(mode) {
 // Dropdown event listeners removed-no longer needed with icon buttons
 
 function switchViewMode(mode) {
-    console.log('Switching to mode:', mode);
-
     // Check if we are in item deep-dive view
     const paneContent = document.getElementById('paneContent');
     if (paneContent && paneContent.classList.contains('item-view-active')) {
@@ -132,7 +122,6 @@ function switchViewMode(mode) {
     if (isMainDesktop) {
         container = document.getElementById('foldersContainer');
         if (!container) {
-            console.log('No container found');
             return;
         }
         // Add pane-folders-container class so the existing CSS works
@@ -141,8 +130,6 @@ function switchViewMode(mode) {
         // In an issue
         container = document.getElementById('paneFoldersContainer');
     }
-
-    console.log('Container found, switching mode, isMainDesktop:', isMainDesktop);
 
     // Issue-specific view transition effects
     if (paneWindow) {
@@ -234,11 +221,6 @@ function switchViewMode(mode) {
         mainDescriptionPanel.style.display = (mode === 'icons' && isMainDesktop) ? '' : 'none';
     }
 
-    // Restore panels from gallery area when leaving gallery view
-    // if (currentViewMode !== 'gallery' || mode !== 'gallery') {
-    //     restoreFilePanelsFromGalleryArea();
-    // }
-
     // Save the currently open item number before switching views
     // This allows us to restore the open item state in the new view
     const savedOpenItemNumber = (typeof currentOpenItemNumber !== 'undefined') ? currentOpenItemNumber : null;
@@ -302,8 +284,6 @@ function switchViewMode(mode) {
     if (!isMainDesktop && savedOpenItemNumber !== null) {
         restoreOpenItemInView(mode, savedOpenItemNumber, container);
     }
-
-    console.log('Mode switch complete');
 }
 
 // Restore the open item state when switching between view modes
@@ -455,8 +435,6 @@ function createItemIcon(itemData, issueNum, scaledWidth, scaledHeight) {
 }
 
 function reorganizeAsIcons(container) {
-    console.log('reorganizeAsIcons called-restoring original free-form layout');
-
     // Calculate responsive scale factor (same as desktop)
     const baseWidth = 1920;
     const currentWidth = window.innerWidth;
@@ -508,7 +486,6 @@ function reorganizeAsIcons(container) {
             }
         }
     });
-    console.log('Icons mode-images restored for', items.length, 'items');
 }
 
 // Reattach event listeners to folder items (for drag, select, etc.)
@@ -829,8 +806,6 @@ function makeNearbyFoldersScared(draggedItem) {
 }
 
 function reorganizeAsList(container, isMainDesktop) {
-    console.log('reorganizeAsList called, isMainDesktop:', isMainDesktop);
-
     // Clear container
     container.innerHTML = '';
 
@@ -851,12 +826,9 @@ function reorganizeAsList(container, isMainDesktop) {
         ? items.filter(item => typeof item.number === 'number' && item.number >= 1 && item.number <= 10)
         : currentIssueItems;
 
-    console.log(`Building list from ${isMainDesktop ? 'global items' : 'currentIssueItems'}, count:`, activeItems.length);
-
     // Build items from activeItems array
     activeItems.forEach((itemData, i) => {
         try {
-            console.log(`Processing item ${i}:`, itemData.number, itemData.title);
             // Wrapper for the item and its potential expanded list
             // We will insert the list item, and the file list will be inserted after it
             const listItem = document.createElement('div');
@@ -1031,11 +1003,10 @@ function reorganizeAsList(container, isMainDesktop) {
         });
 
         container.appendChild(listItem);
-        } catch (error) {
-            console.error(`Error processing item ${i}:`, itemData, error);
+        } catch {
+            // Skip item on error
         }
     });
-    console.log('List reorganization complete');
 }
 
 // Helper function to generate file content HTML
@@ -1069,6 +1040,11 @@ function generateFileContent(file, issueNumber) {
 // Accordion Panel Toggle Function for List View
 // Shows file tree first, then clicking a file opens ONE full-width panel below it
 function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
+    // Check if this item is restricted from opening in list/columns view
+    if (typeof isItemRestricted === 'function' && isItemRestricted(issueNumber, itemNumber)) {
+        return;
+    }
+
     const container = itemRow.parentNode;
     const nextSibling = itemRow.nextElementSibling;
     const isExpanded = itemRow.classList.contains('expanded');
@@ -1579,8 +1555,6 @@ function getFileIconChar(type) {
 
 
 function reorganizeAsColumns(container, isMainDesktop) {
-    console.log('reorganizeAsColumns called, isMainDesktop:', isMainDesktop);
-
     // For main desktop, create a proper 3-column finder-style layout with interactive navigation
     if (isMainDesktop) {
         container.innerHTML = '';
@@ -1879,7 +1853,6 @@ function reorganizeAsColumns(container, isMainDesktop) {
 
         // Use global items array to build issues list (filter only issues 1-10)
         const issueItemsList = items.filter(item => typeof item.number === 'number' && item.number >= 1 && item.number <= 10);
-        console.log('Building columns from global items array, issue count:', issueItemsList.length);
 
         // Add each issue as a row item
         issueItemsList.forEach((itemData, i) => {
@@ -1986,8 +1959,6 @@ function reorganizeAsColumns(container, isMainDesktop) {
         container.appendChild(issuesColumn);
         container.appendChild(itemsColumn);
         container.appendChild(filesColumn);
-
-        console.log('Desktop columns reorganization complete, issues:', issueItemsList.length);
         return;
     }
 
@@ -2135,6 +2106,23 @@ function reorganizeAsColumns(container, isMainDesktop) {
         // Clear files column (no header now)
         filesColumn.innerHTML = '';
 
+        // Check if this item is restricted from showing content in columns view
+        if (typeof isItemRestricted === 'function' && isItemRestricted(currentIssueNumber, itemNum)) {
+            const restrictedMsg = document.createElement('div');
+            restrictedMsg.className = 'column-placeholder';
+            restrictedMsg.style.cssText = `
+                padding: 40px 20px;
+                font-size: 0.85rem;
+                color: ${themeColor};
+                opacity: 0.5;
+                text-align: center;
+                font-style: italic;
+            `;
+            restrictedMsg.textContent = 'View in Icons mode to open this item';
+            filesColumn.appendChild(restrictedMsg);
+            return;
+        }
+
         const key = `${currentIssueNumber}-${itemNum}`;
         const files = itemFiles[key];
 
@@ -2273,7 +2261,6 @@ function reorganizeAsColumns(container, isMainDesktop) {
     }
 
     // Add current issue items to second column
-    console.log('Building items column from currentIssueItems, count:', currentIssueItems.length);
     currentIssueItems.forEach((itemData, idx) => {
         const itemEl = document.createElement('div');
         itemEl.className = 'folder-item pane-column-item';
@@ -2396,20 +2383,15 @@ function reorganizeAsColumns(container, isMainDesktop) {
     container.appendChild(issuesColumn);
     container.appendChild(itemsColumn);
     container.appendChild(filesColumn);
-
-    console.log('Issue pane columns reorganization complete');
 }
 
 function reorganizeAsGallery(container, isMainDesktop) {
-    console.log('reorganizeAsGallery called, isMainDesktop:', isMainDesktop);
-
     // For main desktop, build gallery with same layout as issues (preview + info + thumbnails)
     if (isMainDesktop) {
         container.innerHTML = '';
 
         // Use global items array (filter to issues 1-10)
         const issueItems = items.filter(item => typeof item.number === 'number' && item.number >= 1 && item.number <= 10);
-        console.log('Building desktop gallery from global items array, count:', issueItems.length);
 
         // Create main content area (for preview + thumbnails)
         const mainContent = document.createElement('div');
@@ -2609,14 +2591,11 @@ function reorganizeAsGallery(container, isMainDesktop) {
         container.appendChild(mainContent);
         container.appendChild(info);
 
-        console.log('Desktop gallery reorganization complete');
         return;
     }
 
     // For issues, use currentIssueItems array
-    console.log('Building gallery from currentIssueItems, count:', currentIssueItems.length);
     if (currentIssueItems.length === 0) {
-        console.error('No items found for gallery');
         return;
     }
 
@@ -2762,8 +2741,6 @@ function reorganizeAsGallery(container, isMainDesktop) {
             updatePaneTitleBreadcrumb(currentIssueNumber, firstItemData.number, itemTitle);
         }
     }
-
-    console.log('Gallery reorganization complete');
 }
 
 // Show item files in the gallery preview area with swipe carousel navigation

@@ -1,12 +1,4 @@
-// ------------------------------------------------------------
-// screensaver.js
-// Screensaver system with bouncing folders
-// Lines 9978-10269 from script-old.js
-// ------------------------------------------------------------
-
-// ============================================
-// SCREENSAVER SYSTEM - BOUNCING FOLDERS
-// ============================================
+// Screensaver system
 
 let screensaverTimeout;
 let screensaverActive = false;

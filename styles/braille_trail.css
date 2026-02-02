@@ -88,15 +88,18 @@
 }
 
 .accordion-panel .braille-trail-walk .trail-nav a {
-    padding: 8px 16px !important;
-    background: rgba(0,0,0,0.05) !important;
-    border-radius: 4px !important;
-    transition: background 0.2s !important;
+    padding: 4px 0 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    border-bottom: 1px solid currentColor !important;
+    transition: opacity 0.2s !important;
+    opacity: 0.8 !important;
 }
 
 .accordion-panel .braille-trail-walk .trail-nav a:hover {
-    background: rgba(0,0,0,0.1) !important;
+    background: transparent !important;
     text-decoration: none !important;
+    opacity: 1 !important;
 }
 
 /* Trail Map panel in accordion */
@@ -139,10 +142,20 @@
 
 .pane-folders-container.mode-columns .braille-trail-walk .trail-nav a,
 .column-panel .braille-trail-walk .trail-nav a {
-    padding: 6px 12px !important;
-    background: rgba(0,0,0,0.05) !important;
-    border-radius: 3px !important;
+    padding: 4px 0 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    border-bottom: 1px solid currentColor !important;
     font-size: 0.9em !important;
+    transition: opacity 0.2s !important;
+    opacity: 0.8 !important;
+}
+
+.pane-folders-container.mode-columns .braille-trail-walk .trail-nav a:hover,
+.column-panel .braille-trail-walk .trail-nav a:hover {
+    background: transparent !important;
+    text-decoration: none !important;
+    opacity: 1 !important;
 }
 
 /* Trail Map in columns */
@@ -196,17 +209,18 @@
 }
 
 .gallery-panel-display .braille-trail-walk .trail-nav a {
-    padding: 12px 24px !important;
-    background: #ff5900 !important;
-    color: white !important;
-    border-radius: 4px !important;
+    padding: 4px 0 !important;
+    background: transparent !important;
+    color: inherit !important;
+    border-radius: 0 !important;
+    border-bottom: 1px solid currentColor !important;
     font-weight: 600 !important;
-    transition: background 0.2s, transform 0.2s !important;
+    transition: opacity 0.2s !important;
+    opacity: 0.8 !important;
 }
 
 .gallery-panel-display .braille-trail-walk .trail-nav a:hover {
-    background: #e65000 !important;
-    transform: translateY(-1px) !important;
+    opacity: 1 !important;
     text-decoration: none !important;
 }
 

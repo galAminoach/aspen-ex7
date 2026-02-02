@@ -1,13 +1,4 @@
-// ------------------------------------------------------------
-// dragMode.js
-// Global drag mode for mobile devices
-// Lines 32-95 from script-old.js
-// ------------------------------------------------------------
-
-
-// ========================================
-// GLOBAL DRAG MODE for mobile
-// ========================================
+// Global drag mode for mobile
 let isGlobalDragMode = false;
 let globalLongPressTimer = null;
 const GLOBAL_LONG_PRESS_DURATION = 500;

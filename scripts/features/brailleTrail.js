@@ -1,10 +1,4 @@
-// ========================================
-// BRAILLE TRAIL - Interactive Nature Walk
-// 23 stations of sensory discovery
-// Location: scripts/features/brailleTrail.js
-// ========================================
-
-// Station data with sensory information
+// Braille Trail interactive feature
 const brailleTrailStations = {
     1: {
         title: "Highway End of Trail",

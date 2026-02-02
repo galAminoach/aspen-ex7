@@ -163,6 +163,17 @@
    IMAGES AND FIGCAPTIONS
    ---------------------------------------- */
 
+/* Image rendering quality - prevent blurry images */
+img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    -ms-interpolation-mode: nearest-neighbor;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+}
+
 /* Image constraints - all views */
 .accordion-panel .panel-content img,
 .file-content-preview img,
@@ -2272,6 +2283,11 @@ body .pane-folders-container.mode-list .accordion-panel .letterprint-body .lette
 body.issue-1-active .pane-folders-container.mode-columns .folder-item,
 body.issue-1-active .pane-folders-container.mode-columns .folder-item:nth-child(3n),
 body.issue-1-active .pane-folders-container.mode-columns .folder-item:nth-child(n),
+body.issue-2-active .pane-folders-container.mode-columns .folder-item,
+body.issue-2-active .pane-folders-container.mode-columns .folder-item:nth-child(4n+1),
+body.issue-2-active .pane-folders-container.mode-columns .folder-item:nth-child(4n+2),
+body.issue-2-active .pane-folders-container.mode-columns .folder-item:nth-child(4n+3),
+body.issue-2-active .pane-folders-container.mode-columns .folder-item:nth-child(4n+4),
 body.issue-3-active .pane-folders-container.mode-columns .folder-item,
 body.issue-3-active .pane-folders-container.mode-columns .folder-item:nth-child(5n+1),
 body.issue-3-active .pane-folders-container.mode-columns .folder-item:nth-child(5n+2),
@@ -2279,6 +2295,13 @@ body.issue-3-active .pane-folders-container.mode-columns .folder-item:nth-child(
 body.issue-3-active .pane-folders-container.mode-columns .folder-item:nth-child(5n+4),
 body.issue-3-active .pane-folders-container.mode-columns .folder-item:nth-child(5n+5),
 body.issue-3-active .pane-folders-container.mode-columns .folder-item:nth-child(4n),
+body.issue-5-active .pane-folders-container.mode-columns .folder-item,
+body.issue-6-active .pane-folders-container.mode-columns .folder-item,
+body.issue-6-active .pane-folders-container.mode-columns .folder-item:nth-child(5n+1),
+body.issue-6-active .pane-folders-container.mode-columns .folder-item:nth-child(5n+2),
+body.issue-6-active .pane-folders-container.mode-columns .folder-item:nth-child(5n+3),
+body.issue-6-active .pane-folders-container.mode-columns .folder-item:nth-child(5n+4),
+body.issue-6-active .pane-folders-container.mode-columns .folder-item:nth-child(5n+5),
 body.issue-7-active .pane-folders-container.mode-columns .folder-item,
 body.issue-8-active .pane-folders-container.mode-columns .folder-item {
     animation: none !important;
@@ -2290,7 +2313,10 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-item {
 }
 
 body.issue-1-active .pane-folders-container.mode-columns .folder-label,
+body.issue-2-active .pane-folders-container.mode-columns .folder-label,
 body.issue-3-active .pane-folders-container.mode-columns .folder-label,
+body.issue-5-active .pane-folders-container.mode-columns .folder-label,
+body.issue-6-active .pane-folders-container.mode-columns .folder-label,
 body.issue-7-active .pane-folders-container.mode-columns .folder-label,
 body.issue-8-active .pane-folders-container.mode-columns .folder-label {
     position: relative !important;
@@ -2313,8 +2339,7 @@ body.issue-1-active .pane-folders-container.mode-columns .folder-item * {
 }
 
 /* === Columns Mode Content Typography === */
-/* CRITICAL: Force single column layout in columns view - override accordion 2-column */
-/* Universal override - target ALL descendants to prevent any multi-column inheritance */
+/* Force single column layout in columns view */
 .pane-folders-container.mode-columns .file-content-preview,
 .pane-folders-container.mode-columns .file-content-preview *,
 .pane-folders-container.mode-columns #paneColumnsFiles,
@@ -2367,8 +2392,7 @@ body.issue-1-active .pane-folders-container.mode-columns .folder-item * {
     columns: 1 !important;
 }
 
-/* CRITICAL: Letterprint panels need block layout, not flex */
-/* Flex layout causes severe text overlap with letterprint content */
+/* Letterprint panels need block layout */
 .pane-folders-container.mode-columns .file-content-preview:has(.letterprint-panel) .content-wrapper,
 .pane-folders-container.mode-columns .file-content-preview .content-wrapper:has(.letterprint-panel),
 .pane-folders-container.mode-columns .file-content-preview.letterprint-panel .content-wrapper,
@@ -2394,11 +2418,11 @@ body.issue-1-active .pane-folders-container.mode-columns .folder-item * {
 /* Images */
 .pane-folders-container.mode-columns .file-content-preview img,
 .pane-folders-container.mode-columns #paneColumnsFiles img {
-    max-width: min(100%, 500px) !important;
+    max-width: min(100%, 700px) !important;
     max-height: 70vh !important;
     height: auto !important;
     display: block !important;
-    margin: 0 0 0.7em 0 !important;
+    margin: 0 0 1.5em 0 !important;
     border-radius: 0;
     box-shadow: none;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -2406,14 +2430,26 @@ body.issue-1-active .pane-folders-container.mode-columns .folder-item * {
     flex: 0 1 auto;
 }
 
+/* Center images in series-panel (item 17) in columns view */
+.pane-folders-container.mode-columns .file-content-preview.series-panel,
+.pane-folders-container.mode-columns .file-content-preview.series-panel .content-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+}
+
+.pane-folders-container.mode-columns .file-content-preview.series-panel img,
+.pane-folders-container.mode-columns .file-content-preview .series-panel img,
+.pane-folders-container.mode-columns .file-content-preview .series-text img {
+    margin: 0 auto 1.5em auto !important;
+    display: block !important;
+}
+
 .pane-folders-container.mode-columns .file-content-preview .content-text {
     flex: 1 1 250px;
     min-width: 200px;
 }
 
-.pane-folders-container.mode-columns #paneColumnsFiles img:hover {
-    transform: scale(1.02);
-}
 
 /* Blockquotes */
 .pane-folders-container.mode-columns .file-content-preview blockquote {
@@ -2542,9 +2578,7 @@ body .pane-folders-container.mode-columns .letterprint-body > p:first-of-type::f
     max-width: 100% !important;
 }
 
-/* CRITICAL FIX: Ensure all letterprint elements are block-level in columns view */
-/* This prevents overlap caused by float, flex, and absolute positioning */
-/* Using position: static to ensure normal document flow */
+/* Ensure all letterprint elements are block-level in columns view */
 .pane-folders-container.mode-columns .file-content-preview .letterprint-panel,
 .pane-folders-container.mode-columns .file-content-preview .letterprint-body,
 .pane-folders-container.mode-columns .file-content-preview .letterprint-body > *,
@@ -2613,11 +2647,7 @@ body .pane-folders-container.mode-columns .letterprint-body > p:first-of-type::f
     text-align: center !important;
 }
 
-/* =====================================
-   CRITICAL FIX: Panel-content inside columns view
-   The letterprint HTML contains nested .letterprint-panel > .panel-content
-   These have styles from letterprint_panel.css that break in columns view
-   ===================================== */
+/* Panel-content inside columns view */
 .pane-folders-container.mode-columns .file-content-preview .content-text .panel-content,
 .pane-folders-container.mode-columns .file-content-preview .content-text .letterprint-panel .panel-content,
 .pane-folders-container.mode-columns .file-content-preview .panel-content,
@@ -4229,6 +4259,18 @@ body.issue-10-active .pane-folders-container .folder-item {
     padding: 5px 10px !important;
     box-sizing: border-box !important;
     flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* Mobile: series-panel header needs more height for larger touch buttons */
+@media (max-width: 768px) {
+    .series-panel .panel-header {
+        height: auto !important;
+        min-height: 40px !important;
+        max-height: none !important;
+        padding: 8px 10px !important;
+    }
 }
 
 .series-panel .panel-content {
