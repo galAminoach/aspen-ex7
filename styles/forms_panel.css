@@ -227,9 +227,19 @@
     width: 18px;
     height: 18px;
     margin: 0;
-    accent-color: #1a1a1a;
     cursor: pointer;
     flex-shrink: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    border: 2px solid var(--theme-primary, #1a1a1a);
+    border-radius: 2px;
+    background: transparent;
+    box-sizing: border-box;
+}
+
+.form-inline-check-row input[type="checkbox"]:checked,
+.form-inline-check-row input[type="radio"]:checked {
+    background: var(--theme-primary, #1a1a1a);
 }
 
 .form-spacer {
@@ -677,8 +687,17 @@
     height: 20px;
     margin-top: 2px;
     flex-shrink: 0;
-    accent-color: #1a1a1a;
     cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    border: 2px solid var(--theme-primary, #1a1a1a);
+    border-radius: 2px;
+    background: transparent;
+    box-sizing: border-box;
+}
+
+.form-checkbox-option input[type="checkbox"]:checked {
+    background: var(--theme-primary, #1a1a1a);
 }
 
 .form-checkbox-option span {
@@ -714,6 +733,45 @@
 .form-checkbox-option .form-fill-input.medium:focus {
     outline: none;
     background: transparent;
+}
+
+/* === CHECKBOX GRID (e.g. NEW SUBSCRIPTION / RENEWAL) === */
+.form-checkbox-grid {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #1a1a1a;
+}
+
+.form-checkbox-grid label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.form-checkbox-grid input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    border: 2px solid var(--theme-primary, #1a1a1a);
+    border-radius: 2px;
+    background: transparent;
+    box-sizing: border-box;
+}
+
+.form-checkbox-grid input[type="checkbox"]:checked {
+    background: var(--theme-primary, #1a1a1a);
 }
 
 /* === FORM SECTIONS === */
