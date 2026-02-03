@@ -262,10 +262,10 @@ const issueThemes = {
     1: {
         name: 'Black Box',
         // Visual Identity
-        primaryColor: '#FFFFFF',
-        secondaryColor: '#000000',
+        primaryColor: '#FAFAFA',
+        secondaryColor: '#0A0A0A',
         accentColor: '#126DFF',
-        backgroundColor: '#000000',
+        backgroundColor: '#0A0A0A',
         statusBarBg: 'rgba(0, 0, 0, 0.95)',
         hoverGlow: 'rgba(255, 255, 255, 0.9)',
         selectedGlow: 'rgba(18, 109, 255, 1)',
@@ -337,7 +337,7 @@ const issueThemes = {
         primaryColor: '#00FF41',
         secondaryColor: '#0047AB',
         accentColor: '#FFED00',
-        backgroundColor: '#FFFFFF',
+        backgroundColor: '#FAFAFA',
         statusBarBg: 'rgba(255, 255, 255, 0.95)',
         hoverGlow: 'rgba(0, 255, 65, 0.7)',
         selectedGlow: 'rgba(0, 71, 171, 0.8)',
@@ -358,10 +358,10 @@ const issueThemes = {
     5: {
         name: 'Minimalism',
         // Visual Identity
-        primaryColor: '#000000',
+        primaryColor: '#0A0A0A',
         secondaryColor: '#A8A8A8',
-        accentColor: '#FFFFFF',
-        backgroundColor: '#FFFFFF',
+        accentColor: '#FAFAFA',
+        backgroundColor: '#FAFAFA',
         statusBarBg: 'rgba(255, 255, 255, 0.95)',
         hoverGlow: 'rgba(0, 0, 0, 0.15)',
         selectedGlow: 'rgba(168, 168, 168, 0.3)',
@@ -430,7 +430,7 @@ const issueThemes = {
     8: {
         name: 'Fluxus',
         // Visual Identity
-        primaryColor: '#000000',
+        primaryColor: '#0A0A0A',
         secondaryColor: '#D93025',
         accentColor: '#4285F4',
         backgroundColor: '#E8D5B7',

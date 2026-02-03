@@ -279,7 +279,7 @@ body.issue-6-active .view-mode-container .view-icon-btn:hover {
 body.issue-6-active .view-mode-container .view-icon-btn.active {
     background: #D93025 !important;
     border-color: #D93025 !important;
-    color: #FFFFFF !important;
+    color: #FAFAFA !important;
     box-shadow: 2px 2px 0 #4285F4 !important;
 }
 

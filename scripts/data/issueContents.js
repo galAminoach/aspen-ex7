@@ -135,7 +135,7 @@ const issueContents = {
     9: [
         // PSYCHEDELIC - Organic, flowing: varied sizes with natural, dreamy variation
         { number: 1, title: 'Dream of<br>Goeralegan', imageUrl: 'images/issue9/item1.gif', size: 165, aspectRatio: 1.1, noContent: true },
-        { number: 2, title: 'From The Invasion of<br>Thunderbolt Pagoda', imageUrl: 'https://ubu.com/aspen/aspen9/images/invasion1.jpg', size: 100, aspectRatio: 1.4 },
+        { number: 2, title: 'From The Invasion of<br>Thunderbolt Pagoda', mobileTitle: 'Thunderbolt Pagoda', imageUrl: 'https://ubu.com/aspen/aspen9/images/invasion1.jpg', size: 100, aspectRatio: 1.4 },
         { number: 3, title: 'Musical Scores<br>and Glyphs', imageUrl: 'images/issue9/item3.png', size: 145, aspectRatio: 0.75, noContent: true },
         { number: 4, title: 'Triptych', imageUrl: 'https://ubu.com/aspen/aspen9/images/triptych1.jpg', size: 120, aspectRatio: 1.4, noContent: true },
         { number: 5, title: 'Lumagraphs', imageUrl: 'images/issue9/item5.jpg', size: 90, aspectRatio: 1.1, noContent: true },
@@ -200,7 +200,7 @@ const restrictedItems = {
         9: 'never'
     },
     5: {
-        // Only items 1, 16, 17 open in all views
+        // Only items 1, 16 open in all views; item 17 opens except gallery
         2: 'never',
         3: 'never',
         4: 'never',
@@ -215,6 +215,7 @@ const restrictedItems = {
         13: 'never',
         14: 'never',
         15: 'never',
+        17: 'not-gallery',
         18: 'never',
         19: 'never',
         20: 'never',
@@ -244,6 +245,22 @@ const restrictedItems = {
         13: 'never',
         14: 'never',
         15: 'never'
+    },
+    7: {
+        // Items 1, 3, 4 open in all views
+        // Item 2 opens only in icons and gallery views (not list/columns)
+        // Item 10 opens only in icons view
+        2: 'icons-and-gallery',
+        5: 'never',
+        6: 'never',
+        7: 'never',
+        8: 'never',
+        9: 'never',
+        10: 'icons-only',
+        11: 'never',
+        12: 'never',
+        13: 'never',
+        14: 'never'
     },
     9: {
         // Only item 2 opens, in icons and gallery views

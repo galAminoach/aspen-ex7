@@ -302,8 +302,8 @@ body.issue-7-active .accordion-panel .panel-content h3 {
 /* === PANEL HEADER - Letterprint Style === */
 /* body.issue-7-active .file-panel.audio-panel > .panel-header,
 .issue-7-view .file-panel.audio-panel > .panel-header {
-    background: #FFFFFF !important;
-    border: 3px solid #000000 !important;
+    background: #FAFAFA !important;
+    border: 3px solid #0A0A0A !important;
     border-bottom: none !important;
     padding: 8px 12px;
     box-shadow: none !important;
@@ -324,8 +324,8 @@ body.issue-7-active .file-panel.audio-panel .panel-control-btn,
 /* === PANEL CONTENT - Letterprint Style with White Background === */
 /* body.issue-7-active .file-panel.audio-panel > .panel-content,
 .issue-7-view .file-panel.audio-panel > .panel-content {
-    background: #FFFFFF !important;
-    border: 3px solid #000000 !important;
+    background: #FAFAFA !important;
+    border: 3px solid #0A0A0A !important;
     border-top: none !important;
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
     padding: 32px 36px;
@@ -398,7 +398,7 @@ body.issue-7-active .track-link,
 body.issue-7-active .track-link:hover,
 .issue-7-view .track-link:hover {
     background: #1a1a1a;
-    color: #FFFFFF;
+    color: #FAFAFA;
 } */
 
 /* === ALBUM ART === */
@@ -428,7 +428,7 @@ body.issue-7-active .album-title::before,
 /* === VIEW BUTTONS - British Mod / Union Jack === */
 /* Mod style with bold red, white, blue */
 body.issue-7-active .view-mode-container .view-icon-btn {
-    background: #FFFFFF !important;
+    background: #FAFAFA !important;
     border: 2px solid #0072CE !important;
     color: #0072CE !important;
     border-radius: 2px !important;
@@ -437,13 +437,13 @@ body.issue-7-active .view-mode-container .view-icon-btn {
 
 body.issue-7-active .view-mode-container .view-icon-btn:hover {
     background: #0072CE !important;
-    color: #FFFFFF !important;
+    color: #FAFAFA !important;
 }
 
 body.issue-7-active .view-mode-container .view-icon-btn.active {
     background: #E6332A !important;
     border-color: #E6332A !important;
-    color: #FFFFFF !important;
+    color: #FAFAFA !important;
 }
 
 /* ========================================
@@ -454,7 +454,7 @@ body.issue-7-active .view-mode-container .view-icon-btn.active {
 /* === BASE COLORING BOOK PANEL === */
 body.issue-7-active .file-panel.coloring-book-panel,
 .issue-7-view .file-panel.coloring-book-panel {
-    background: #FFFFFF !important;
+    background: #FAFAFA !important;
     border: 1px solid #1a1a1a !important;
     border-radius: 0 !important;
     box-shadow: none !important;
@@ -464,7 +464,7 @@ body.issue-7-active .file-panel.coloring-book-panel,
 /* === PANEL HEADER - Minimal top bar === */
 body.issue-7-active .file-panel.coloring-book-panel .panel-header,
 .issue-7-view .file-panel.coloring-book-panel .panel-header {
-    background: #FFFFFF !important;
+    background: #FAFAFA !important;
     border-bottom: 1px solid #1a1a1a !important;
     padding: 6px 10px !important;
     min-height: auto !important;
@@ -498,7 +498,7 @@ body.issue-7-active .file-panel.coloring-book-panel .panel-control-btn.close:hov
 body.issue-7-active .file-panel.coloring-book-panel .panel-control-btn.close:hover::after,
 .issue-7-view .file-panel.coloring-book-panel .panel-control-btn.close:hover::before,
 .issue-7-view .file-panel.coloring-book-panel .panel-control-btn.close:hover::after {
-    background: #FFFFFF !important;
+    background: #FAFAFA !important;
 }
 
 /* === PANEL TITLE - Clean typography === */
@@ -520,7 +520,7 @@ body.issue-7-active .file-panel.coloring-book-panel .panel-title-left,
 /* === PANEL CONTENT - Clean white background === */
 body.issue-7-active .file-panel.coloring-book-panel .panel-content,
 .issue-7-view .file-panel.coloring-book-panel .panel-content {
-    background: #FFFFFF !important;
+    background: #FAFAFA !important;
     padding: 12px !important;
 }
 
@@ -581,7 +581,7 @@ body.issue-7-active .folder-item[data-number="4"] .folder-icon,
     border-radius: 0 !important;
     border: 2px solid #E6332A !important;
     box-shadow: none !important;
-    background-color: #FFFFFF !important;
+    background-color: #FAFAFA !important;
     background-size: 85% !important;
     background-position: center !important;
     background-repeat: no-repeat !important;

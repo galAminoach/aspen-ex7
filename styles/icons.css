@@ -446,7 +446,7 @@ body.issue-2-active .folder-item.file-item.text .folder-icon {
         2% 58%, 8% 48%, 5% 35%, 12% 22%,
         20% 12%, 30% 15%, 35% 5%, 44% 8%
     ) !important;
-    border: 5px solid #000000 !important;
+    border: 5px solid #0A0A0A !important;
     box-shadow: 0 6px 0 #DC143C, 0 6px 15px rgba(0, 0, 0, 0.3) !important;
 } */
 
@@ -630,7 +630,7 @@ body.issue-10-active .folder-item.file-item.letterprint .folder-icon {
 
 /* Issue-specific stamp colors for letterprint icons */
 body.issue-1-active .folder-item.file-item.letterprint .folder-icon::after {
-    background: #ffffff;
+    background: #FAFAFA;
 }
 body.issue-2-active .folder-item.file-item.letterprint .folder-icon::after {
     background: #333333;
@@ -645,12 +645,12 @@ body.issue-4-active .folder-item.file-item.letterprint .folder-icon::after {
     box-shadow: 0 0 10px #00ff41;
 }
 body.issue-5-active .folder-item.file-item.letterprint .folder-icon::after {
-    background: #000000;
+    background: #0A0A0A;
     clip-path: none;
     /* Square stamp for Bauhaus */
 }
 body.issue-6-active .folder-item.file-item.letterprint .folder-icon::after {
-    background: #000000;
+    background: #0A0A0A;
     opacity: 0.7;
 }
 body.issue-7-active .folder-item.file-item.letterprint .folder-icon::after {
@@ -1044,12 +1044,12 @@ body.issue-9-active .folder-item.file-item.registration .folder-icon {
 
 .file-item.audio .file-type-badge {
     background: var(--theme-badge-audio, linear-gradient(135deg, #FF00FF 0%, #FF1493 100%));
-    color: #FFFFFF;
+    color: #FAFAFA;
 }
 
 .file-item.video .file-type-badge {
     background: var(--theme-badge-video, linear-gradient(135deg, #FF4444 0%, #FF8800 100%));
-    color: #FFFFFF;
+    color: #FAFAFA;
 }
 
 .file-item.image .file-type-badge {
@@ -1060,7 +1060,7 @@ body.issue-9-active .folder-item.file-item.registration .folder-icon {
 
 .file-item.pdf .file-type-badge {
     background: var(--theme-badge-pdf, linear-gradient(135deg, #FF4444 0%, #FF6600 100%));
-    color: #FFFFFF;
+    color: #FAFAFA;
 }
 
 .file-item.folder .file-type-badge {
@@ -1071,7 +1071,7 @@ body.issue-9-active .folder-item.file-item.registration .folder-icon {
 .file-item.document .file-type-badge,
 .file-item.unknown .file-type-badge {
     background: var(--theme-badge-other, linear-gradient(135deg, #CCCCCC 0%, #888888 100%));
-    color: #FFFFFF;
+    color: #FAFAFA;
 }
 
 /* ========================================

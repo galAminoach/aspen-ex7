@@ -165,7 +165,11 @@ function navigateToItem(itemNumber) {
     // Get item name from issueContents
     const issueItems = issueContents[currentIssueNumber] || [];
     const currentItem = issueItems.find(i => i.number === itemNumber);
-    const itemName = currentItem ? currentItem.title.replace(/<br>/g, ' ') : '';
+    // Use mobileTitle on mobile if available, otherwise use regular title
+    const isMobileView = typeof isMobile === 'function' && isMobile();
+    const itemName = currentItem
+        ? (isMobileView && currentItem.mobileTitle ? currentItem.mobileTitle : currentItem.title.replace(/<br>/g, ' '))
+        : '';
     const displayItemName = itemName ? `${itemNumber}. ${itemName}` : `Item ${itemNumber}`;
 
     // Add marker class to pane content
@@ -607,8 +611,8 @@ function displayFilesAsGallery(itemNumber, files, container) {
                 width: 100%;
                 height: 100%;
                 overflow-y: auto;
-                background: rgba(255,255,255,0.9);
-                color: #000;
+                background: rgba(250,250,250,0.9);
+                color: #0A0A0A;
                 padding: 40px;
                 border-radius: 4px;
                 box-shadow: 0 4px 20px rgba(0,0,0,0.3);
@@ -687,7 +691,7 @@ function displayFilesAsGallery(itemNumber, files, container) {
             if (file.type === 'text') iconChar = 'txt';
 
             thumb.textContent = iconChar;
-            thumb.style.color = '#fff';
+            thumb.style.color = '#FAFAFA';
             thumb.style.fontSize = '1.5rem';
         }
 

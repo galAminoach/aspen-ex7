@@ -843,7 +843,7 @@ body {
     font-weight: 700;
     padding: 8px 16px;
     background: rgba(0, 0, 0, 0.5);
-    color: white;
+    color: #FAFAFA;
     border-radius: 20px;
     z-index: 10;
     font-family: 'Inter', sans-serif;
@@ -1093,6 +1093,10 @@ body {
         transform: none !important;
         -webkit-transform: none !important;
     }
+    .desktop-bottom-bar {
+         padding-top: max(4px, env(safe-area-inset-top, 12px)) !important;
+        padding-bottom: 6px !important;
+    }       
 
     /* Header: ensure it's fixed to viewport, not just parent */
     .issue-pane .status-bar.issue-header {
@@ -1103,8 +1107,8 @@ body {
         z-index: 10002 !important; /* Above floating-panels-container z-index: 10000-10001 */
         flex-shrink: 0 !important;
         /* Add safe area padding for iPhone notch/dynamic island */
-        padding-top: max(12px, env(safe-area-inset-top, 12px)) !important;
-        padding-bottom: 8px !important;
+        padding-top: max(4px, env(safe-area-inset-top, 12px)) !important;
+        padding-bottom: 6px !important;
         /* Ensure background is solid, not transparent */
         background: inherit;
     }

@@ -256,7 +256,7 @@ body.paint-mode-active.issue-10-active {
 .paint-btn {
     background: transparent;
     border: 1px solid rgba(255, 255, 255, 0.3);
-    color: #fff;
+    color: #FAFAFA;
     padding: 5px 12px;
     border-radius: 15px;
     font-size: 12px;

@@ -353,7 +353,7 @@
 /* Issue 3 - Pop Art: Halftone effect */
 .issue-3-hover:hover .folder-icon::after {
     background:
-        repeating-conic-gradient(#000 0% 25%, transparent 0% 50%) 50% / 4px 4px,
+        repeating-conic-gradient(#0A0A0A 0% 25%, transparent 0% 50%) 50% / 4px 4px,
         rgba(0, 0, 0, 0.1) !important;
     mix-blend-mode: multiply;
 }

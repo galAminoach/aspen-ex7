@@ -7,11 +7,11 @@
 /* === BACKGROUND & BASE === */
 body.issue-1-active,
 .issue-pane.issue-1-active {
-    background: #000000 !important;
+    background: #0A0A0A !important;
 }
 
 body.issue-1-active .status-bar {
-    background: #000000 !important;
+    background: #0A0A0A !important;
 }
 
 /* === BORDERS === */
@@ -25,7 +25,7 @@ body.issue-1-active .list-header {
 body.issue-1-active .pane-title,
 body.issue-1-active .issue-date-display,
 body.issue-1-active .status-bar > div {
-    color: #FFFFFF !important;
+    color: #FAFAFA !important;
 }
 
 /* === FOLDER FRAMES === */
@@ -34,7 +34,7 @@ body.issue-1-active .folder-icon,
 .desktop .folder-item[data-issue="1"] .folder-icon,
 .pane-column-issue[data-issue="1"] .folder-icon,
 .screensaver .folder-item[data-issue="1"] .folder-icon {
-    background-color: #000000 !important;
+    background-color: #0A0A0A !important;
     background-size: cover !important;
     background-position: center center !important;
     filter: grayscale(100%) !important;
@@ -210,7 +210,7 @@ body.issue-1-active .folder-item:nth-child(3n) {
 /* === SCREENSAVER === */
 /* Issue 1: Mechanical, synchronized, precise - sharp angles and hard contrasts */
 .screensaver-issue-1 {
-    background: #000000 !important;
+    background: #0A0A0A !important;
 }
 
 .screensaver-issue-1 .screensaver-folder {
@@ -337,22 +337,22 @@ body.issue-1-active .letterprint-signature {
 /* === VIEW BUTTONS - Brutalist Black Box === */
 /* Bold white border, hard edges, mechanical feel - matches brutalist folder icons */
 body.issue-1-active .view-mode-container .view-icon-btn {
-    background: #000000 !important;
+    background: #0A0A0A !important;
     border: 2px solid rgba(255, 255, 255, 0.5) !important;
-    color: #FFFFFF !important;
+    color: #FAFAFA !important;
     border-radius: 0 !important;
 }
 
 body.issue-1-active .view-mode-container .view-icon-btn:hover {
     background: rgba(255, 255, 255, 0.15) !important;
-    border-color: #FFFFFF !important;
+    border-color: #FAFAFA !important;
     box-shadow: 0 0 10px rgba(255, 255, 255, 0.3) !important;
 }
 
 body.issue-1-active .view-mode-container .view-icon-btn.active {
-    background: #FFFFFF !important;
-    border-color: #FFFFFF !important;
-    color: #000000 !important;
+    background: #FAFAFA !important;
+    border-color: #FAFAFA !important;
+    color: #0A0A0A !important;
     box-shadow: 0 0 15px rgba(255, 255, 255, 0.5) !important;
 }
 
@@ -401,7 +401,7 @@ body.issue-1-active .pane-folders-container.mode-columns .letterprint-byline,
 body.issue-1-active .pane-folders-container.mode-columns .letterprint-body,
 body.issue-1-active .pane-folders-container.mode-columns .letterprint-body p,
 body.issue-1-active .pane-folders-container.mode-columns .letterprint-signature {
-    color: #FFFFFF !important;
+    color: #FAFAFA !important;
 }
 
 /* Invert letterhead and signature images in columns view */

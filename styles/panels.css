@@ -14,8 +14,8 @@
 /* === FILE PANEL BASE === */
 .file-panel {
     position: fixed;
-    background: var(--theme-bg, #FFFFFF);
-    border: 3px solid var(--theme-primary, #000000);
+    background: var(--theme-bg, #FAFAFA);
+    border: 3px solid var(--theme-primary, #0A0A0A);
     border-radius: 0px;
     box-shadow: none;
     pointer-events: auto;
@@ -404,12 +404,12 @@ body.issue-10-active .file-panel {
 }
 
 .panel-control-btn:hover {
-    border-color: #000;
+    border-color: #0A0A0A;
 }
 
 .panel-control-btn:hover::before,
 .panel-control-btn:hover::after {
-    background: #000;
+    background: #0A0A0A;
 }
 
 
@@ -462,12 +462,12 @@ body.issue-10-active .file-panel {
     --panel-spacing-xl: 24px;
 
     /* Colors */
-    --panel-color-text: #000000;
+    --panel-color-text: #0A0A0A;
     --panel-color-text-muted: #808080;
     --panel-color-link: #0000FF;
     --panel-color-link-hover: #FF0000;
     --panel-color-bg-gray: #C0C0C0;
-    --panel-color-bg-white: #FFFFFF;
+    --panel-color-bg-white: #FAFAFA;
     --panel-color-border: #808080;
     --panel-color-border-light: #DFDFDF;
 }
@@ -493,7 +493,7 @@ body.issue-10-active .file-panel {
     right: 0;
     padding: 8px 12px;
     background: rgba(0, 0, 0, 0.7);
-    color: #ffffff;
+    color: #FAFAFA;
     font-size: 0.75rem;
     text-align: center;
 }

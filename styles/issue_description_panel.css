@@ -14,7 +14,7 @@ body[class*="issue-"] .main-description-panel {
     top: 80px;
     left: 20px;
     z-index: 10100;
-    background: #FFFFFF;
+    background: #FAFAFA;
     border: 2px solid #1a1a1a;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     max-width: 480px;
@@ -70,7 +70,7 @@ body[class*="issue-"] .main-description-panel {
 
 .description-panel .panel-toggle-btn:hover {
     background: #1a1a1a;
-    color: #FFFFFF;
+    color: #FAFAFA;
 }
 
 /* === SHARED PANEL CONTENT === */
@@ -200,7 +200,7 @@ body[class*="issue-"] .main-description-panel {
 
 /* === ISSUE 1: Black Box === */
 body.issue-1-active .issue-description-panel {
-    background: #000000;
+    background: #0A0A0A;
     border: 2px solid rgba(255, 255, 255, 0.3);
 }
 body.issue-1-active .issue-description-panel .panel-header {
@@ -208,21 +208,21 @@ body.issue-1-active .issue-description-panel .panel-header {
 }
 body.issue-1-active .issue-description-panel .panel-body {
     background: transparent;
-    color: #FFFFFF;
+    color: #FAFAFA;
 }
 body.issue-1-active .issue-description-panel .panel-toggle-btn {
     border-color: rgba(255, 255, 255, 0.5);
-    color: #FFFFFF;
+    color: #FAFAFA;
 }
 body.issue-1-active .issue-description-panel .panel-toggle-btn:hover {
-    background: #FFFFFF;
-    color: #000000;
+    background: #FAFAFA;
+    color: #0A0A0A;
 }
 body.issue-1-active .issue-description-panel .resize-grip-svg {
-    color: #FFFFFF;
+    color: #FAFAFA;
 }
 body.issue-1-active .issue-description-panel .panel-title {
-    color: #FFFFFF;
+    color: #FAFAFA;
 }
 body.issue-1-active .issue-description-panel.minimized {
     border: 2px solid rgba(255, 255, 255, 0.3);
@@ -246,7 +246,7 @@ body.issue-2-active .issue-description-panel .panel-toggle-btn {
 }
 body.issue-2-active .issue-description-panel .panel-toggle-btn:hover {
     background: #666666;
-    color: #FFFFFF;
+    color: #FAFAFA;
 }
 body.issue-2-active .issue-description-panel .resize-grip-svg {
     color: #666666;
@@ -266,7 +266,7 @@ body.issue-3-active .issue-description-panel .panel-header {
 body.issue-3-active .issue-description-panel .panel-body {
     background: transparent;
     color: #FFFF00;
-    text-shadow: 1px 1px 0 #000000;
+    text-shadow: 1px 1px 0 #0A0A0A;
 }
 body.issue-3-active .issue-description-panel .panel-toggle-btn {
     border-color:#FFFF00; /* Yellow */
@@ -293,26 +293,26 @@ body.issue-4-active .issue-description-panel .panel-header {
 }
 body.issue-4-active .issue-description-panel .panel-body {
     background: transparent;
-    color: #000000;
+    color: #0A0A0A;
 }
 body.issue-4-active .issue-description-panel .panel-toggle-btn {
-    border-color: #000000;
-    color: #000000;
+    border-color: #0A0A0A;
+    color: #0A0A0A;
 }
 body.issue-4-active .issue-description-panel .panel-toggle-btn:hover {
-    background: #000000;
+    background: #0A0A0A;
     color: #ff5900;
 }
 body.issue-4-active .issue-description-panel .resize-grip-svg {
-    color: #000000;
+    color: #0A0A0A;
 }
 body.issue-4-active .issue-description-panel .panel-title {
-    color: #000000;
+    color: #0A0A0A;
 }
 
 /* === ISSUE 5: Minimalism === */
 body.issue-5-active .issue-description-panel {
-    background: #FFFFFF;
+    background: #FAFAFA;
     border: 1px solid rgba(0, 0, 0, 0.9);
 }
 body.issue-5-active .issue-description-panel .panel-header {
@@ -320,22 +320,22 @@ body.issue-5-active .issue-description-panel .panel-header {
 }
 body.issue-5-active .issue-description-panel .panel-body {
     background: transparent;
-    color: #000000;
+    color: #0A0A0A;
 }
 body.issue-5-active .issue-description-panel .panel-toggle-btn {
-    border-color: #000000;
-    color: #000000;
+    border-color: #0A0A0A;
+    color: #0A0A0A;
     border-width: 1px;
 }
 body.issue-5-active .issue-description-panel .panel-toggle-btn:hover {
-    background: #000000;
-    color: #FFFFFF;
+    background: #0A0A0A;
+    color: #FAFAFA;
 }
 body.issue-5-active .issue-description-panel .resize-grip-svg {
-    color: #000000;
+    color: #0A0A0A;
 }
 body.issue-5-active .issue-description-panel .panel-title {
-    color: #000000;
+    color: #0A0A0A;
 }
 
 /* === ISSUE 6: Performance Art === */
@@ -395,28 +395,28 @@ body.issue-7-active .issue-description-panel .panel-title {
 /* === ISSUE 8: Fluxus === */
 body.issue-8-active .issue-description-panel {
     background: #E8D5B7;
-    border-color: #000000;
+    border-color: #0A0A0A;
 }
 body.issue-8-active .issue-description-panel .panel-header {
     background: transparent;
 }
 body.issue-8-active .issue-description-panel .panel-body {
     background: transparent;
-    color: #000000;
+    color: #0A0A0A;
 }
 body.issue-8-active .issue-description-panel .panel-toggle-btn {
-    border-color: #000000;
-    color: #000000;
+    border-color: #0A0A0A;
+    color: #0A0A0A;
 }
 body.issue-8-active .issue-description-panel .panel-toggle-btn:hover {
-    background: #000000;
+    background: #0A0A0A;
     color: #E8D5B7;
 }
 body.issue-8-active .issue-description-panel .resize-grip-svg {
-    color: #000000;
+    color: #0A0A0A;
 }
 body.issue-8-active .issue-description-panel .panel-title {
-    color: #000000;
+    color: #0A0A0A;
 }
 
 /* === ISSUE 9: Psychedelia === */
@@ -429,21 +429,21 @@ body.issue-9-active .issue-description-panel .panel-header {
 }
 body.issue-9-active .issue-description-panel .panel-body {
     background: transparent;
-    color: #FFFFFF;
+    color: #FAFAFA;
 }
 body.issue-9-active .issue-description-panel .panel-toggle-btn {
-    border-color: #FFFFFF;
-    color: #FFFFFF;
+    border-color: #FAFAFA;
+    color: #FAFAFA;
 }
 body.issue-9-active .issue-description-panel .panel-toggle-btn:hover {
-    background: #FFFFFF;
+    background: #FAFAFA;
     color: #0066FF;
 }
 body.issue-9-active .issue-description-panel .resize-grip-svg {
-    color: #FFFFFF;
+    color: #FAFAFA;
 }
 body.issue-9-active .issue-description-panel .panel-title {
-    color: #FFFFFF;
+    color: #FAFAFA;
 }
 
 /* === ISSUE 10: Asia/Japanese === */

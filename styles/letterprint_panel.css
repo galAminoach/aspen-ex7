@@ -40,7 +40,7 @@
     font-weight: 900;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #000000;
+    color: #0A0A0A;
     margin: 0 0 6px 0;
 }
 
@@ -69,7 +69,7 @@
     letter-spacing: 0.06em;
     line-height: 1.2;
     margin: 0 0 10px 0;
-    color: #000000;
+    color: #0A0A0A;
 
 }
 
@@ -418,8 +418,8 @@
 
 /* Panel header matches the letterprint width */
 .file-panel.letterprint-panel > .panel-header {
-    background: #FFFFFF;
-    border: 3px solid #000000;
+    background: #FAFAFA;
+    border: 3px solid #0A0A0A;
     border-bottom: none;
     padding: 8px 12px;
     cursor: grab;
@@ -638,10 +638,10 @@
 @media (max-width: 768px) {
     /* Letterprint panels should have consistent height on mobile */
     .file-panel.letterprint-panel {
-        height: 85vh !important;
+        height: 70vh !important;
         padding-bottom: 25px;
         /* min-height: 83vh !important; */
-        max-height: 85vh !important;
+        max-height: 70vh !important;
     }
 
     /* Override fixed width for mobile */
@@ -702,9 +702,9 @@
 
 @media (max-width: 480px) {
     .file-panel.letterprint-panel {
-        height: 83vh !important;
-        min-height: 83vh !important;
-        max-height: 83vh !important;
+        height: 70vh !important;
+        min-height: 70vh !important;
+        max-height: 70vh !important;
     }
 }
 
@@ -802,7 +802,7 @@ body.issue-3-active .letterprint-page-number::after,
 .issue-3-view .letterprint-page-number::after {
     content: '★';
     color: #FFED00;
-    text-shadow: 1px 1px 0 #000000;
+    text-shadow: 1px 1px 0 #0A0A0A;
 }
 
 /* === DIVIDERS === */

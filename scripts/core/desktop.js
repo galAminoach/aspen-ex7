@@ -436,7 +436,7 @@ function initDesktop() {
             };
             img.onerror = () => {
                 folderIcon.style.backgroundColor = '#999';
-                folderIcon.innerHTML = '<div style="color: white; font-size: 24px; font-weight: bold;">?</div>';
+                folderIcon.innerHTML = '<div style="color: #FAFAFA; font-size: 24px; font-weight: bold;">?</div>';
             };
             img.src = item.imageUrl;
         }

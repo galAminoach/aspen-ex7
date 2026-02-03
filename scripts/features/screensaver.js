@@ -36,7 +36,7 @@ function activateScreensaver() {
         screensaverEl.classList.add(`screensaver-issue-${currentIssueNumber}`);
     } else {
         // Neutral desktop screensaver
-        screensaverEl.style.background = '#FFFFFF';
+        screensaverEl.style.background = '#FAFAFA';
         screensaverEl.className = 'screensaver active';
     }
 

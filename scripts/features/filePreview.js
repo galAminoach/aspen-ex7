@@ -30,7 +30,7 @@ function displayFilesInIconView(itemNumber, containerSelector) {
     // Update the pane title with breadcrumb navigation using current issue theme
     const paneTitle = document.getElementById('paneTitle');
     const theme = issueThemes[currentIssueNumber];
-    const primaryColor = theme ? theme.primaryColor : '#000000';
+    const primaryColor = theme ? theme.primaryColor : '#0A0A0A';
 
     // Create breadcrumb with minimal style - entire thing is clickable to go back
     paneTitle.innerHTML = `<span style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease;" id="navBreadcrumb">

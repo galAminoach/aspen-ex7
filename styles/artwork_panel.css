@@ -6,7 +6,7 @@
 
 /* === BASE PANEL STRUCTURE === */
 .file-panel.artwork-panel {
-    background: #FFFFFF;
+    background: #FAFAFA;
     border: 2px solid #1a1a1a;
     border-radius: 0;
     box-shadow: none;
@@ -52,13 +52,13 @@
 
 .file-panel.artwork-panel .panel-control-btn.close:hover::before,
 .file-panel.artwork-panel .panel-control-btn.close:hover::after {
-    background: #FFFFFF;
+    background: #FAFAFA;
 }
 
 /* === PANEL CONTENT - White padding frame === */
 .file-panel.artwork-panel .panel-content {
     padding: 40px 20px 20px 20px;
-    background: #FFFFFF;
+    background: #FAFAFA;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -128,7 +128,7 @@
 
 .artwork-description {
     padding: 16px 20px 20px 20px;
-    background: #FFFFFF;
+    background: #FAFAFA;
     font-family: 'EB Garamond', Georgia, serif;
     font-size: 15px;
     line-height: 1.5;

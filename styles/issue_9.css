@@ -29,7 +29,7 @@ body.issue-9-active .pane-title {
 }
 
 body.issue-9-active .file-label {
-    color: #FFFFFF;
+    color: #FAFAFA;
     text-shadow:
         2px 2px 4px rgba(0, 0, 0, 0.9),
         0 0 12px rgba(255, 0, 255, 0.6),
@@ -456,7 +456,7 @@ body.issue-9-active .screensaver {
 
 /* === PANEL STYLING === */
 body.issue-9-active .file-panel {
-    background: #FFFFFF !important;
+    background: #FAFAFA !important;
     border-radius: 0px;
     box-shadow:
         0 8px 24px rgba(0, 0, 0, 0.5),
@@ -485,15 +485,15 @@ body.issue-9-active .file-panel.dragging {
 }
 
 body.issue-9-active .file-panel .panel-header {
-    background: #FFFFFF !important;
+    background: #FAFAFA !important;
 }
 
 body.issue-9-active .file-panel .panel-content {
-    background: #FFFFFF !important;
+    background: #FAFAFA !important;
 }
 
 body.issue-9-active .file-panel .panel-text {
-    background: #FFFFFF !important;
+    background: #FAFAFA !important;
 }
 
 body.issue-9-active .panel-control-btn {
@@ -623,12 +623,12 @@ body.issue-9-active .view-mode-container .view-icon-btn:hover {
 body.issue-9-active .view-mode-container .view-icon-btn.active {
     background: rgba(0, 255, 0, 0.4) !important;
     border: 2px solid #00FF00 !important;
-    color: #FFFFFF !important;
+    color: #FAFAFA !important;
     box-shadow: 0 0 25px rgba(0, 255, 0, 0.6) !important;
 }
 
 body.issue-9-active .view-mode-container .view-icon-btn.active svg {
-    filter: drop-shadow(0 0 5px #FFFFFF);
+    filter: drop-shadow(0 0 5px #FAFAFA);
 }
 
 /* === ISSUE 9 IMAGE EFFECT: Psychedelic Color Shift === */
@@ -672,7 +672,7 @@ body.issue-9-active .folder-item[data-number="7"] .folder-icon::after {
 
 /* === THUNDERBOLT PAGODA CONTENT STYLING === */
 .thunderbolt-pagoda {
-    background: #FFFFFF;
+    background: #FAFAFA;
     padding: 20px;
     font-family: "Trebuchet MS", "Arial", "Geneva", sans-serif;
 }
@@ -685,9 +685,9 @@ body.issue-9-active .folder-item[data-number="7"] .folder-icon::after {
 .thunderbolt-pagoda .thunderbolt-title-img {
     max-width: 200px;
     height: auto;
-    border: 1px solid #000;
+    border: 1px solid #0A0A0A;
     padding: 10px;
-    background: #FFFFFF;
+    background: #FAFAFA;
     filter: none !important;
     animation: none !important;
 }

@@ -9,7 +9,7 @@
     min-width: 280px;
     max-width: 420px;
     border: 2px solid #1a1a1a !important;
-    background: #FFFFFF;
+    background: #FAFAFA;
 }
 
 /* === SMALL TEXT PANEL HEADER === */
@@ -19,7 +19,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    background: #FFFFFF;
+    background: #FAFAFA;
 }
 
 /* Close button - uses base styles from panels.css */
@@ -30,7 +30,7 @@
 
 .file-panel.small-text-panel .panel-control-btn.close:hover::before,
 .file-panel.small-text-panel .panel-control-btn.close:hover::after {
-    background: #FFFFFF !important;
+    background: #FAFAFA !important;
 } */
 
 /* Panel header name */
@@ -65,14 +65,14 @@
 /* === ISSUE 3: Pop Art Theme === */
 body.issue-3-active .file-panel:has(.panel-text.small),
 .issue-3-view .file-panel:has(.panel-text.small) {
-    background: #FFFFFF !important;
-    border-color: #000000 !important;
+    background: #FAFAFA !important;
+    border-color: #0A0A0A !important;
     max-width: none !important;
 }
 
 body.issue-3-active .file-panel:has(.panel-text.small) .panel-header,
 .issue-3-view .file-panel:has(.panel-text.small) .panel-header {
-    background: #FFFFFF !important;
+    background: #FAFAFA !important;
 }
 
 body.issue-3-active .file-panel:has(.panel-text.small) .panel-header-name,

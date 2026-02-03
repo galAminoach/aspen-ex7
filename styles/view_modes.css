@@ -106,6 +106,22 @@
     line-height: 1.3 !important;
 }
 
+/* h3 - Schema/Poem headers (normal weight) */
+h3.schema-poem-header,
+.accordion-panel h3.schema-poem-header,
+.accordion-panel .panel-content h3.schema-poem-header,
+.accordion-panel .panel-content .panel-text h3.schema-poem-header,
+.file-content-preview h3.schema-poem-header,
+.pane-folders-container.mode-columns .file-content-preview h3.schema-poem-header {
+    font-weight: 400 !important;
+    font-size: 1.1em !important;
+    margin-bottom: 0.8em !important;
+}
+.gallery-panel-display h3.schema-poem-header,
+.panel-content h3.schema-poem-header {
+     font-size: 0.7em !important;
+}
+
 /* ----------------------------------------
    PARAGRAPHS - Body text
    ---------------------------------------- */
@@ -490,7 +506,7 @@ img {
 .status-bar .view-mode-container .view-icon-btn.active {
     background: var(--theme-primary, #1a1a1a);
     border-color: var(--theme-primary, #1a1a1a);
-    color: var(--theme-bg, #FFFFFF);
+    color: var(--theme-bg, #FAFAFA);
     opacity: 1;
 }
 
@@ -1069,12 +1085,12 @@ body:has(.issue-pane.active .pane-folders-container.mode-gallery) .floating-pane
 }
 
 .accordion-panel .panel-control-btn:hover {
-    border-color: #000;
+    border-color: #0A0A0A;
 }
 
 .accordion-panel .panel-control-btn:hover::before,
 .accordion-panel .panel-control-btn:hover::after {
-    background: #000;
+    background: #0A0A0A;
 }
 
 .accordion-panel .panel-header-name {
@@ -1817,7 +1833,7 @@ body.issue-3-active .gallery-panel-display .panel-text.small p,
     top: 0;
     align-self: start;
     z-index: 50;
-    background: #000;
+    background: #0A0A0A;
     padding: 20px 0 0 0;
 }
 
@@ -2496,13 +2512,41 @@ body.issue-1-active .pane-folders-container.mode-columns .folder-item * {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
+    justify-content: center !important;
 }
 
 .pane-folders-container.mode-columns .file-content-preview.series-panel img,
 .pane-folders-container.mode-columns .file-content-preview .series-panel img,
 .pane-folders-container.mode-columns .file-content-preview .series-text img {
-    margin: 0 auto 1.5em auto !important;
+    margin: 0 auto !important;
     display: block !important;
+}
+
+/* Center the image wrapper/container in series-panel */
+.pane-folders-container.mode-columns .file-content-preview.series-panel .centered-content,
+.pane-folders-container.mode-columns .file-content-preview.series-panel .panel-content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Center headline and add padding to text in series-panel columns view */
+.pane-folders-container.mode-columns .file-content-preview.series-panel h2,
+.pane-folders-container.mode-columns .file-content-preview.series-panel h3,
+.pane-folders-container.mode-columns .file-content-preview.series-panel h3.file-title,
+.pane-folders-container.mode-columns .file-content-preview .series-text h2,
+.pane-folders-container.mode-columns .file-content-preview .series-text h3 {
+    text-align: center !important;
+    width: 100% !important;
+    padding-top: 1em !important;
+}
+
+.pane-folders-container.mode-columns .file-content-preview.series-panel .series-text,
+.pane-folders-container.mode-columns .file-content-preview .series-text {
+    padding: 1.5em 2em !important;
 }
 
 .pane-folders-container.mode-columns .file-content-preview .content-text {
@@ -3064,7 +3108,7 @@ body .pane-folders-container.mode-columns .letterprint-body > p:first-of-type::f
 
 .pane-folders-container.mode-columns .form-btn:hover {
     background: var(--theme-primary) !important;
-    color: var(--theme-bg, #fff) !important;
+    color: var(--theme-bg, #FAFAFA) !important;
 }
 
 /* === Desktop Columns View === */
@@ -4268,16 +4312,16 @@ body.issue-10-active .pane-folders-container .folder-item {
    ======================================== */
 
 .series-panel {
-    background: #FFFFFF !important;
-    border: 1px solid #000000 !important;
+    background: #FAFAFA !important;
+    border: 1px solid #0A0A0A !important;
     box-shadow: none !important;
     overflow: hidden !important;
 }
 
 .series-panel .panel-header {
-    background: #FFFFFF !important;
-    border-bottom: 1px solid #000000 !important;
-    color: #000000 !important;
+    background: #FAFAFA !important;
+    border-bottom: 1px solid #0A0A0A !important;
+    color: #0A0A0A !important;
     height: 30px !important;
     min-height: 30px !important;
     max-height: 30px !important;
@@ -4299,7 +4343,7 @@ body.issue-10-active .pane-folders-container .folder-item {
 }
 
 .series-panel .panel-content {
-    background: #FFFFFF !important;
+    background: #FAFAFA !important;
     padding: 0 !important;
     flex: 1 1 auto !important;
     max-height: none !important;
@@ -4371,13 +4415,33 @@ body.issue-10-active .pane-folders-container .folder-item {
 
 /* Accordion view for series panels */
 .accordion-panel.series-panel {
-    background: #FFFFFF !important;
-    border: 1px solid #000000 !important;
+    background: #FAFAFA !important;
+    border: 1px solid #0A0A0A !important;
     margin-bottom: 8px !important;
 }
 
-.accordion-panel.series-panel .panel-content img {
+.accordion-panel.series-panel .panel-content .content-area,
+.accordion-panel.coloring-book-panel .panel-content .content-area {
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+}
+
+.accordion-panel.series-panel .panel-content img,
+.accordion-panel.series-panel .panel-content .content-area img,
+.accordion-panel.series-panel .panel-content .content-wrapper img,
+.accordion-panel.series-panel .panel-content .content-area > img {
     filter: grayscale(1) contrast(1.1) !important;
+    padding: 0.5em 0 !important;
+    margin: 0 auto !important;
+}
+
+.accordion-panel.coloring-book-panel .panel-content img,
+.accordion-panel.coloring-book-panel .panel-content .content-area img,
+.accordion-panel.coloring-book-panel .panel-content .content-wrapper img,
+.accordion-panel.coloring-book-panel .panel-content .content-area > img {
+    padding: 0.5em 0 !important;
+    margin: 0 auto !important;
 }
 
 /* ========================================
@@ -4410,20 +4474,20 @@ body.issue-6-active .column-panel .panel-content .panel-text {
 
 .game-panel {
     background: #F5F5F5 !important;
-    border: 2px solid #000000 !important;
-    box-shadow: 4px 4px 0 #000000 !important;
+    border: 2px solid #0A0A0A !important;
+    box-shadow: 4px 4px 0 #0A0A0A !important;
     overflow: visible !important;
 }
 
 .game-panel .panel-header {
-    background: #000000 !important;
-    color: #FFFFFF !important;
+    background: #0A0A0A !important;
+    color: #FAFAFA !important;
     border-bottom: none !important;
     padding: 8px 12px !important;
 }
 
 .game-panel .panel-header .panel-title {
-    color: #FFFFFF !important;
+    color: #FAFAFA !important;
     font-weight: 700 !important;
     letter-spacing: 0.15em !important;
 }
@@ -4444,7 +4508,7 @@ body.issue-6-active .column-panel .panel-content .panel-text {
 .game-header {
     text-align: center !important;
     padding-bottom: 10px !important;
-    border-bottom: 1px solid #000000 !important;
+    border-bottom: 1px solid #0A0A0A !important;
     width: 100% !important;
 }
 
@@ -4453,7 +4517,7 @@ body.issue-6-active .column-panel .panel-content .panel-text {
     letter-spacing: 0.2em !important;
     margin: 0 0 5px 0 !important;
     font-weight: 700 !important;
-    color: #000000 !important;
+    color: #0A0A0A !important;
 }
 
 .game-header .byline {
@@ -4467,8 +4531,8 @@ body.issue-6-active .column-panel .panel-content .panel-text {
     position: relative !important;
     width: 300px !important;
     height: 300px !important;
-    background: #FFFFFF !important;
-    border: 2px solid #000000 !important;
+    background: #FAFAFA !important;
+    border: 2px solid #0A0A0A !important;
     margin: 10px 0 !important;
 }
 
@@ -4528,15 +4592,15 @@ body.issue-6-active .column-panel .panel-content .panel-text {
 }
 
 .performer-a {
-    background: #FFFFFF !important;
-    border: 3px solid #000000 !important;
-    color: #000000 !important;
+    background: #FAFAFA !important;
+    border: 3px solid #0A0A0A !important;
+    color: #0A0A0A !important;
 }
 
 .performer-b {
-    background: #000000 !important;
-    border: 3px solid #000000 !important;
-    color: #FFFFFF !important;
+    background: #0A0A0A !important;
+    border: 3px solid #0A0A0A !important;
+    color: #FAFAFA !important;
 }
 
 .performer.placed {
@@ -4548,8 +4612,8 @@ body.issue-6-active .column-panel .panel-content .panel-text {
     width: 100% !important;
     min-height: 60px !important;
     padding: 15px !important;
-    background: #FFFFFF !important;
-    border: 1px solid #000000 !important;
+    background: #FAFAFA !important;
+    border: 1px solid #0A0A0A !important;
     text-align: center !important;
     margin-top: 50px !important;
 }
@@ -4557,7 +4621,7 @@ body.issue-6-active .column-panel .panel-content .panel-text {
 .dialogue-line {
     font-size: 1rem !important;
     font-style: italic !important;
-    color: #000000 !important;
+    color: #0A0A0A !important;
     margin: 0 !important;
     line-height: 1.5 !important;
 }
@@ -4578,8 +4642,8 @@ body.issue-6-active .column-panel .panel-content .panel-text {
 
 .game-btn {
     padding: 10px 25px !important;
-    background: #FFFFFF !important;
-    border: 2px solid #000000 !important;
+    background: #FAFAFA !important;
+    border: 2px solid #0A0A0A !important;
     font-size: 0.85rem !important;
     font-weight: 700 !important;
     letter-spacing: 0.1em !important;
@@ -4588,8 +4652,8 @@ body.issue-6-active .column-panel .panel-content .panel-text {
 }
 
 .game-btn:hover {
-    background: #000000 !important;
-    color: #FFFFFF !important;
+    background: #0A0A0A !important;
+    color: #FAFAFA !important;
 }
 
 .game-btn:active {
@@ -4611,8 +4675,8 @@ body.issue-6-active .column-panel .panel-content .panel-text {
 /* Accordion view for game panel */
 .accordion-panel.game-panel {
     background: #F5F5F5 !important;
-    border: 2px solid #000000 !important;
-    box-shadow: 4px 4px 0 #000000 !important;
+    border: 2px solid #0A0A0A !important;
+    box-shadow: 4px 4px 0 #0A0A0A !important;
 }
 
 .accordion-panel.game-panel .panel-content {

@@ -3787,7 +3787,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                 <p>2 If a given variant-poem is attempted to be set up by the editor following the logic step-by-step (linearly), it would be found impossible to compose a completed version of the poem as each of the component lines of exact data requiring completion (in terms of specific numbers and percentages) would be contingently determined by every other number and percentage which itself in turn would be determined by the other numbers or percentages, ad infinitum.</p>
                 <p>3 It would be possible to 'compose' the entire set of permutationally possible poems and to select the applicable variant(s) with the aid of a computer which could 'see' the ensemble instantly.</p>
 
-                <h3 style="margin-top: 2.5em; margin-bottom: 0.8em; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; text-align: center; font-size: 0.9em;">SCHEMA:</h3>
+                <h3 class="schema-poem-header" style="margin-top: 2.5em; margin-bottom: 0.8em; text-transform: uppercase; letter-spacing: 0.1em; text-align: center; font-size: 0.9em;">SCHEMA:</h3>
                 <div class="schema-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.4em 2em; font-size: 0.95em; line-height: 1.5; max-width: fit-content; margin: 0 auto;">
                     <span style="text-align: right;">(number of)</span><span>adjectives</span>
                     <span style="text-align: right;">(number of)</span><span>adverbs</span>
@@ -3820,37 +3820,37 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     <span style="text-align: right;">(number of)</span><span>words not italicized</span>
                 </div>
 
-                <h3 style="margin-top: 2.5em; margin-bottom: 0.8em; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; text-align: center; font-size: 0.9em;">POEM:</h3>
-                <div class="poem-values" style="font-size: 0.95em; line-height: 1.6; text-align: center;">
-                    <p style="margin: 0.3em 0;">35 adjectives</p>
-                    <p style="margin: 0.3em 0;">7 adverbs</p>
-                    <p style="margin: 0.3em 0;">35.52% area not occupied by type</p>
-                    <p style="margin: 0.3em 0;">64.48% area occupied by type</p>
-                    <p style="margin: 0.3em 0;">1 column</p>
-                    <p style="margin: 0.3em 0;">5 conjunctions</p>
-                    <p style="margin: 0.3em 0;">.0025 cm. depression of type into surface of page</p>
-                    <p style="margin: 0.3em 0;">0 gerunds</p>
-                    <p style="margin: 0.3em 0;">4 infinitives</p>
-                    <p style="margin: 0.3em 0;">1512 letters of alphabet</p>
-                    <p style="margin: 0.3em 0;">46 lines</p>
-                    <p style="margin: 0.3em 0;">0 mathematical symbols</p>
-                    <p style="margin: 0.3em 0;">Warren's Olde Style paper stock</p>
-                    <p style="margin: 0.3em 0;">Universal Medium Extended typeface</p>
-                    <p style="margin: 0.3em 0;">63 nouns</p>
-                    <p style="margin: 0.3em 0;">35 numbers</p>
-                    <p style="margin: 0.3em 0;">99 cm. perimeter of page</p>
-                    <p style="margin: 0.3em 0;">9.9 grams weight of page</p>
-                    <p style="margin: 0.3em 0;">2 participles</p>
-                    <p style="margin: 0.3em 0;">44 prepositions</p>
-                    <p style="margin: 0.3em 0;">4 pronouns</p>
-                    <p style="margin: 0.3em 0;">45 punctuation marks</p>
-                    <p style="margin: 0.3em 0;">0 sentences</p>
-                    <p style="margin: 0.3em 0;">1 verb</p>
-                    <p style="margin: 0.3em 0;">299 words</p>
-                    <p style="margin: 0.3em 0;">35 words capitalized</p>
-                    <p style="margin: 0.3em 0;">0 words italicized</p>
-                    <p style="margin: 0.3em 0;">264 words not capitalized</p>
-                    <p style="margin: 0.3em 0;">299 words not italicized</p>
+                <h3 class="schema-poem-header" style="margin-top: 2.5em; margin-bottom: 0.8em; text-transform: uppercase; letter-spacing: 0.1em; text-align: center; font-size: 0.9em;">POEM:</h3>
+                <div class="poem-values" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.4em 2em; font-size: 0.95em; line-height: 1.5; max-width: fit-content; margin: 0 auto;">
+                    <span style="text-align: right;">35</span><span>adjectives</span>
+                    <span style="text-align: right;">7</span><span>adverbs</span>
+                    <span style="text-align: right;">35.52%</span><span>area not occupied by type</span>
+                    <span style="text-align: right;">64.48%</span><span>area occupied by type</span>
+                    <span style="text-align: right;">1</span><span>column</span>
+                    <span style="text-align: right;">5</span><span>conjunctions</span>
+                    <span style="text-align: right;">.0025 cm.</span><span>depression of type into surface of page</span>
+                    <span style="text-align: right;">0</span><span>gerunds</span>
+                    <span style="text-align: right;">4</span><span>infinitives</span>
+                    <span style="text-align: right;">1512</span><span>letters of alphabet</span>
+                    <span style="text-align: right;">46</span><span>lines</span>
+                    <span style="text-align: right;">0</span><span>mathematical symbols</span>
+                    <span style="text-align: right;">Warren's Olde Style</span><span>paper stock</span>
+                    <span style="text-align: right;">Universal Medium Extended</span><span>typeface</span>
+                    <span style="text-align: right;">63</span><span>nouns</span>
+                    <span style="text-align: right;">35</span><span>numbers</span>
+                    <span style="text-align: right;">99 cm.</span><span>perimeter of page</span>
+                    <span style="text-align: right;">9.9 grams</span><span>weight of page</span>
+                    <span style="text-align: right;">2</span><span>participles</span>
+                    <span style="text-align: right;">44</span><span>prepositions</span>
+                    <span style="text-align: right;">4</span><span>pronouns</span>
+                    <span style="text-align: right;">45</span><span>punctuation marks</span>
+                    <span style="text-align: right;">0</span><span>sentences</span>
+                    <span style="text-align: right;">1</span><span>verb</span>
+                    <span style="text-align: right;">299</span><span>words</span>
+                    <span style="text-align: right;">35</span><span>words capitalized</span>
+                    <span style="text-align: right;">0</span><span>words italicized</span>
+                    <span style="text-align: right;">264</span><span>words not capitalized</span>
+                    <span style="text-align: right;">299</span><span>words not italicized</span>
                 </div>
             </div>`,
             size: 'large'
@@ -3966,11 +3966,11 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                         <div style="margin-top: 1em;">open inside</div>
                         <div>open outside</div>
                     </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #000; width: 60px; height: 60px;">
-                        <div style="border: 1px solid #000; display: flex; align-items: center; justify-content: center;">D</div>
-                        <div style="border: 1px solid #000; display: flex; align-items: center; justify-content: center;">C</div>
-                        <div style="border: 1px solid #000; display: flex; align-items: center; justify-content: center;">A</div>
-                        <div style="border: 1px solid #000; display: flex; align-items: center; justify-content: center;">B</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #0A0A0A; width: 60px; height: 60px;">
+                        <div style="border: 1px solid #0A0A0A; display: flex; align-items: center; justify-content: center;">D</div>
+                        <div style="border: 1px solid #0A0A0A; display: flex; align-items: center; justify-content: center;">C</div>
+                        <div style="border: 1px solid #0A0A0A; display: flex; align-items: center; justify-content: center;">A</div>
+                        <div style="border: 1px solid #0A0A0A; display: flex; align-items: center; justify-content: center;">B</div>
                     </div>
                     <div style="text-align: left; font-size: 0.9em;">
                         <div>open outside</div>

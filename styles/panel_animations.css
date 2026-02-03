@@ -53,7 +53,7 @@ body.issue-1-active .file-panel.panel-animated::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: white;
+    background: #FAFAFA;
     animation: flashFade-issue1 0.5s ease-out forwards;
     pointer-events: none;
     z-index: 100;
@@ -485,7 +485,7 @@ body.issue-1-active .issue-description-panel.panel-animated::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: white;
+    background: #FAFAFA;
     animation: flashFade-issue1 0.7s ease-out forwards;
     pointer-events: none;
     z-index: 100;

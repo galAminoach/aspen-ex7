@@ -340,7 +340,7 @@
 }
 
 .track-item:hover .track-title {
-    color: #fff;
+    color: #FAFAFA;
 }
 
 /* === TRACK SUBTITLE (Duration) === */
@@ -469,7 +469,7 @@
     font-size: 1.4rem;
     background: #E53935;
     border-color: #E53935;
-    color: white;
+    color: #FAFAFA;
     border-radius: 50%;
 }
 
@@ -822,7 +822,7 @@ body.issue-7-active .file-panel.audio-panel .panel-header {
     font-family: 'Inter', sans-serif;
     font-size: 4px;
     font-weight: 700;
-    color: white;
+    color: #FAFAFA;
     letter-spacing: 0.2px;
 }
 

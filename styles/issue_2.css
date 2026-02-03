@@ -232,7 +232,7 @@ body.issue-2-active .pane-folders-container.mode-list .folder-item.selected + .f
 
 body.issue-2-active .long-form-panel .panel-content,
 .issue-2-view .long-form-panel .panel-content {
-    background: #FFFFFF;
+    background: #FAFAFA;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04),
                 0 2px 8px rgba(0, 0, 0, 0.02);
     border: 1px solid rgba(0, 0, 0, 0.06);
@@ -376,7 +376,7 @@ body.issue-2-active .view-mode-container .view-icon-btn:hover {
 body.issue-2-active .view-mode-container .view-icon-btn.active {
     background: #4A4A4A !important;
     border-color: #4A4A4A !important;
-    color: #FFFFFF !important;
+    color: #FAFAFA !important;
 }
 
 /* === ISSUE 2 IMAGE EFFECT: Soft Sepia Paper === */

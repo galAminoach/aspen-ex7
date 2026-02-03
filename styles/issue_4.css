@@ -7,13 +7,13 @@
 /* === BACKGROUND & BASE === */
 body.issue-4-active,
 .issue-pane.issue-4-active {
-    background: #FFFFFF !important;
+    background: #FAFAFA !important;
     background: #ff5900 !important;
 
 }
 
 body.issue-4-active .status-bar {
-    background: #FFFFFF !important;
+    background: #FAFAFA !important;
      background: #ff5900 !important;
 }
 
@@ -28,7 +28,7 @@ body.issue-4-active .list-header {
 body.issue-4-active .pane-title,
 body.issue-4-active .issue-date-display,
 body.issue-4-active .status-bar > div {
-    color: #000000 !important;
+    color: #0A0A0A !important;
 }
 
 /* === FOLDER FRAMES === */
@@ -358,7 +358,7 @@ body.issue-4-active .view-mode-container .view-icon-btn:hover {
 body.issue-4-active .view-mode-container .view-icon-btn.active {
     background: #00FF41 !important;
     border-color: #00FF41 !important;
-    color: #000000 !important;
+    color: #0A0A0A !important;
     box-shadow: 0 0 20px rgba(0, 255, 65, 0.6) !important;
 }
 

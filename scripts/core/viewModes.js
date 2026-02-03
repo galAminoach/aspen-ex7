@@ -362,8 +362,8 @@ function getItemContentType(issueNum, itemNum, itemData) {
     const files = itemFiles[itemKey];
     let contentType = null;
 
-    // Skip coloring-book-panel items - they should use the item's imageUrl instead of an icon
-    if (files && files.length > 0 && !(files[0].panelType && files[0].panelType.includes('coloring-book'))) {
+    // Skip coloring-book-panel and artwork-panel items - they should use the item's imageUrl instead of an icon
+    if (files && files.length > 0 && !(files[0].panelType && (files[0].panelType.includes('coloring-book') || files[0].panelType.includes('artwork')))) {
         const firstFile = files[0];
         if (firstFile.panelType) {
             if (firstFile.panelType.includes('audio')) contentType = 'audio';
@@ -390,29 +390,51 @@ function createItemIcon(itemData, issueNum, scaledWidth, scaledHeight) {
     const contentType = getItemContentType(issueNum, itemData.number, itemData);
 
     if (contentType) {
-        // Create file-icon-wrapper for CSS-based icons (same as issuePane.js)
-        const iconWrapper = document.createElement('div');
-        iconWrapper.className = 'file-icon-wrapper';
-        iconWrapper.style.cssText = `
-            width: ${scaledWidth}px;
-            height: ${scaledHeight}px;
-        `;
+        // Special icon types that use background-image from CSS (not file-icon-wrapper)
+        const cssBackgroundIconTypes = ['series', 'game', 'poetry', 'score', 'conceptual'];
 
-        icon.style.cssText = `
-            width: ${scaledWidth}px;
-            height: ${scaledHeight}px;
-            min-width: ${scaledWidth}px;
-            min-height: ${scaledHeight}px;
-            background: transparent;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex: 0 0 auto;
-            border-radius: 4px;
-        `;
+        if (cssBackgroundIconTypes.includes(contentType)) {
+            // These icons use CSS background-image, don't set background or add wrapper
+            icon.style.cssText = `
+                width: ${scaledWidth}px;
+                height: ${scaledHeight}px;
+                min-width: ${scaledWidth}px;
+                min-height: ${scaledHeight}px;
+                border: none;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex: 0 0 auto;
+                border-radius: 4px;
+                background-size: contain;
+                background-position: center;
+                background-repeat: no-repeat;
+            `;
+        } else {
+            // Create file-icon-wrapper for CSS-based icons (same as issuePane.js)
+            const iconWrapper = document.createElement('div');
+            iconWrapper.className = 'file-icon-wrapper';
+            iconWrapper.style.cssText = `
+                width: ${scaledWidth}px;
+                height: ${scaledHeight}px;
+            `;
 
-        icon.appendChild(iconWrapper);
+            icon.style.cssText = `
+                width: ${scaledWidth}px;
+                height: ${scaledHeight}px;
+                min-width: ${scaledWidth}px;
+                min-height: ${scaledHeight}px;
+                background: transparent;
+                border: none;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex: 0 0 auto;
+                border-radius: 4px;
+            `;
+
+            icon.appendChild(iconWrapper);
+        }
         icon.dataset.contentType = contentType;
         icon.classList.add(`content-type-${contentType}`);
     } else {
@@ -1056,7 +1078,7 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
     const isExpanded = itemRow.classList.contains('expanded');
 
     const theme = issueThemes[issueNumber];
-    const themeColor = theme ? theme.primaryColor : '#000000';
+    const themeColor = theme ? theme.primaryColor : '#0A0A0A';
 
     // Update breadcrumb to show selected item (even when collapsing, show the item that was interacted with)
     if (typeof updatePaneTitleBreadcrumb === 'function' && itemData) {
@@ -1108,8 +1130,8 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
             // Apply theme styling
             const theme = issueThemes[issueNumber];
             const themeColor = theme ? theme.primaryColor : '#3d2b0f';
-            const themeBg = theme ? (theme.bgColor || '#FFFFFF') : '#FFFFFF';
-            const themeBorder = theme ? theme.borderColor || themeColor : '#000000';
+            const themeBg = theme ? (theme.bgColor || '#FAFAFA') : '#FAFAFA';
+            const themeBorder = theme ? theme.borderColor || themeColor : '#0A0A0A';
 
             // Extract title from content (h2 or h3)
             let titleText = '';
@@ -1234,11 +1256,17 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
         `;
 
         // Filter out files whose name matches the item title (they're redundant)
+        // But only if there's a single file - for multi-file items with same name, show all using listName
         // Also filter out letterprint-image-panel files (they'll be combined with their pages)
-        const displayFiles = files.filter(file =>
-            file.name.trim().toLowerCase() !== itemTitle.toLowerCase() &&
-            file.panelType !== 'letterprint-image-panel'
-        );
+        const allSameName = files.length > 1 && files.every(f => f.name.trim().toLowerCase() === itemTitle.toLowerCase());
+        const displayFiles = files.filter(file => {
+            // Always filter out letterprint-image-panel
+            if (file.panelType === 'letterprint-image-panel') return false;
+            // If all files have the same name as item title, keep them all (use listName for display)
+            if (allSameName) return true;
+            // Otherwise filter out files matching item title
+            return file.name.trim().toLowerCase() !== itemTitle.toLowerCase();
+        });
 
         // Create a map to find the next letterprint-image for each letterprint-panel
         const letterprintImageMap = {};
@@ -1347,8 +1375,8 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
 function openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileListContainer) {
     const theme = issueThemes[issueNumber];
     const themeColor = theme ? theme.primaryColor : '#FF8C00';
-    const themeBg = theme ? (theme.bgColor || '#FFFFFF') : '#FFFFFF';
-    const themeBorder = theme ? theme.borderColor || themeColor : '#000000';
+    const themeBg = theme ? (theme.bgColor || '#FAFAFA') : '#FAFAFA';
+    const themeBorder = theme ? theme.borderColor || themeColor : '#0A0A0A';
 
     // Check if this row already has a panel open (toggle behavior)
     const isAlreadyOpen = fileRow.classList.contains('panel-open');
@@ -1392,8 +1420,8 @@ function openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileList
         }
     }
 
-    // Handle special types (audio, video, letterprint, etc.) - no 3-column layout
-    const nonDefaultPanelTypes = ['letterprint', 'audio-panel', 'small-text'];
+    // Handle special types (audio, video, letterprint, series, coloring-book, etc.) - no 3-column layout
+    const nonDefaultPanelTypes = ['letterprint', 'audio-panel', 'small-text', 'series-panel', 'coloring-book-panel'];
     const hasNonDefaultPanel = file.panelType && nonDefaultPanelTypes.some(pt => file.panelType.includes(pt));
     // Also check for small text panels by size or content class
     const isSmallTextPanel = file.size === 'small' || (file.content && file.content.includes('panel-text small'));
@@ -2387,7 +2415,7 @@ function reorganizeAsColumns(container, isMainDesktop) {
     const filesPlaceholder = document.createElement('div');
     filesPlaceholder.className = 'column-placeholder';
     const paneTheme = issueThemes[currentIssueNumber] || issueThemes[1];
-    const paneThemeColor = paneTheme?.primaryColor || '#FFFFFF';
+    const paneThemeColor = paneTheme?.primaryColor || '#FAFAFA';
     filesPlaceholder.style.cssText = `
         padding: 12px;
         font-size: 0.8rem;
@@ -2667,6 +2695,7 @@ function reorganizeAsGallery(container, isMainDesktop) {
         thumbContainer.className = isRestricted
             ? 'gallery-thumbnail-item folder-item non-clickable'
             : `gallery-thumbnail-item folder-item issue-${currentIssueNumber}-hover`;
+        thumbContainer.dataset.number = itemData.number;
         thumbContainer.style.cssText = `
         width: ${thumbSize}px;
         height: ${thumbSize}px;

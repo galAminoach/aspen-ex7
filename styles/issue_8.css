@@ -358,7 +358,7 @@ body.issue-8-active .pane-folders-container.mode-list .folder-item.selected + .f
 /* Accordion panel styling for Issue 8 - transparent background and uses theme text color */
 body.issue-8-active .accordion-panel {
     background: rgba(217, 48, 37, 0.2) !important;
-    color: #000000 !important;
+    color: #0A0A0A !important;
 }
 
 body.issue-8-active .accordion-panel .panel-content,
@@ -366,7 +366,7 @@ body.issue-8-active .accordion-panel .panel-content p,
 body.issue-8-active .accordion-panel .panel-content h1,
 body.issue-8-active .accordion-panel .panel-content h2,
 body.issue-8-active .accordion-panel .panel-content h3 {
-    color: #000000 !important;
+    color: #0A0A0A !important;
 }
 
 /* === LIST MODE - Scale the folder tab === */
@@ -393,8 +393,8 @@ body.issue-8-active .pane-folders-container.mode-columns .folder-icon::before {
 /* Manila folder, xerox aesthetic, playful chaos */
 body.issue-8-active .view-mode-container .view-icon-btn {
     background: #E8D5B7 !important;
-    border: 2px dashed #000000 !important;
-    color: #000000 !important;
+    border: 2px dashed #0A0A0A !important;
+    color: #0A0A0A !important;
     border-radius: 2px !important;
     transition: all 0.15s ease !important;
 }
@@ -405,8 +405,8 @@ body.issue-8-active .view-mode-container .view-icon-btn:hover {
 }
 
 body.issue-8-active .view-mode-container .view-icon-btn.active {
-    background: #000000 !important;
-    border-color: #000000 !important;
+    background: #0A0A0A !important;
+    border-color: #0A0A0A !important;
     color: #E8D5B7 !important;
     box-shadow: 2px 2px 0 #D93025 !important;
     transform: rotate(1deg) !important;
@@ -436,9 +436,9 @@ body.issue-8-active .folder-item[data-number="6"] .folder-icon::after {
     transform: rotate(-15deg);
     font-family: serif;
     font-size: 16px;
-    color: #000000;
+    color: #0A0A0A;
     padding: 3px 5px;
-    border: 1.5px solid #000000;
+    border: 1.5px solid #0A0A0A;
     border-radius: 2px;
     background: rgba(255, 255, 255, 0.7) !important;
     z-index: 10;

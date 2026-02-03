@@ -8,7 +8,7 @@
 .long-form-panel {
     display: flex;
     flex-direction: column;
-    background: var(--panel-color-bg-white, #FFFFFF);
+    background: var(--panel-color-bg-white, #FAFAFA);
     width: 100%;
     height: 100%;
     min-height: 0;
@@ -50,7 +50,7 @@
     font-weight: 500;
     font-style: italic;
     margin: 0;
-    color: var(--panel-color-text, #000000);
+    color: var(--panel-color-text, #0A0A0A);
 }
 
 .long-form-author {
@@ -79,7 +79,7 @@
     font-family: 'EB Garamond', Georgia, serif;
     font-size: var(--panel-font-size-base, 13px);
     line-height: 1.6;
-    color: var(--panel-color-text, #000000);
+    color: var(--panel-color-text, #0A0A0A);
 }
 
 .long-form-body p {
@@ -106,7 +106,7 @@
     font-weight: 700;
     font-style: italic;
     margin: var(--panel-spacing-lg, 16px) 0 var(--panel-spacing-sm, 8px) 0;
-    color: var(--panel-color-text, #000000);
+    color: var(--panel-color-text, #0A0A0A);
 }
 
 /* === IMAGE BLOCKS === */
@@ -244,7 +244,7 @@
     text-transform: uppercase;
     letter-spacing: 0.1em;
     margin-bottom: var(--panel-spacing-xs, 4px);
-    color: var(--panel-color-text, #000000);
+    color: var(--panel-color-text, #0A0A0A);
 }
 
 .long-form-body .form-group label.inline,
@@ -267,8 +267,8 @@
     font-family: 'EB Garamond', Georgia, serif;
     font-size: var(--panel-font-size-base, 13px);
     border: 2px solid var(--panel-color-border, #808080);
-    background: var(--panel-color-bg-white, #FFFFFF);
-    color: var(--panel-color-text, #000000);
+    background: var(--panel-color-bg-white, #FAFAFA);
+    color: var(--panel-color-text, #0A0A0A);
     box-sizing: border-box;
     transition: border-color 0.2s ease;
 }
@@ -293,8 +293,8 @@
     font-family: 'EB Garamond', Georgia, serif;
     font-size: var(--panel-font-size-base, 13px);
     border: 2px solid var(--panel-color-border, #808080);
-    background: var(--panel-color-bg-white, #FFFFFF);
-    color: var(--panel-color-text, #000000);
+    background: var(--panel-color-bg-white, #FAFAFA);
+    color: var(--panel-color-text, #0A0A0A);
     box-sizing: border-box;
     min-height: 80px;
     resize: vertical;
@@ -318,8 +318,8 @@
     font-family: 'EB Garamond', Georgia, serif;
     font-size: var(--panel-font-size-base, 13px);
     border: 2px solid var(--panel-color-border, #808080);
-    background: var(--panel-color-bg-white, #FFFFFF);
-    color: var(--panel-color-text, #000000);
+    background: var(--panel-color-bg-white, #FAFAFA);
+    color: var(--panel-color-text, #0A0A0A);
     box-sizing: border-box;
     cursor: pointer;
     transition: border-color 0.2s ease;
@@ -399,14 +399,14 @@
     letter-spacing: 0.1em;
     border: 2px solid var(--theme-primary, #0055FF);
     background: var(--theme-primary, #0055FF);
-    color: #FFFFFF;
+    color: #FAFAFA;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .long-form-body button:hover {
-    background: var(--panel-color-text, #000000);
-    border-color: var(--panel-color-text, #000000);
+    background: var(--panel-color-text, #0A0A0A);
+    border-color: var(--panel-color-text, #0A0A0A);
 }
 
 .long-form-body button:active {
@@ -415,14 +415,14 @@
 
 .long-form-body button.secondary {
     background: transparent;
-    color: var(--panel-color-text, #000000);
+    color: var(--panel-color-text, #0A0A0A);
     border-color: var(--panel-color-border, #808080);
 }
 
 .long-form-body button.secondary:hover {
-    background: var(--panel-color-text, #000000);
-    color: #FFFFFF;
-    border-color: var(--panel-color-text, #000000);
+    background: var(--panel-color-text, #0A0A0A);
+    color: #FAFAFA;
+    border-color: var(--panel-color-text, #0A0A0A);
 }
 
 /* === ORDER FORM SPECIFIC === */
@@ -432,7 +432,7 @@
     font-weight: 900;
     line-height: 0.85;
     margin-bottom: var(--panel-spacing-lg, 16px);
-    color: var(--panel-color-text, #000000);
+    color: var(--panel-color-text, #0A0A0A);
 }
 
 .long-form-body .order-form-rates {

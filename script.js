@@ -405,7 +405,7 @@ const issueContents = {
     9: [
         // PSYCHEDELIC - Organic, flowing: varied sizes with natural, dreamy variation
         { number: 1, title: 'Dream of<br>Goeralegan', imageUrl: 'images/issue9/item1.gif', size: 165, aspectRatio: 1.1, noContent: true },
-        { number: 2, title: 'From The Invasion of<br>Thunderbolt Pagoda', imageUrl: 'https://ubu.com/aspen/aspen9/images/invasion1.jpg', size: 100, aspectRatio: 1.4 },
+        { number: 2, title: 'From The Invasion of<br>Thunderbolt Pagoda', mobileTitle: 'Thunderbolt Pagoda', imageUrl: 'https://ubu.com/aspen/aspen9/images/invasion1.jpg', size: 100, aspectRatio: 1.4 },
         { number: 3, title: 'Musical Scores<br>and Glyphs', imageUrl: 'images/issue9/item3.png', size: 145, aspectRatio: 0.75, noContent: true },
         { number: 4, title: 'Triptych', imageUrl: 'https://ubu.com/aspen/aspen9/images/triptych1.jpg', size: 120, aspectRatio: 1.4, noContent: true },
         { number: 5, title: 'Lumagraphs', imageUrl: 'images/issue9/item5.jpg', size: 90, aspectRatio: 1.1, noContent: true },
@@ -470,7 +470,7 @@ const restrictedItems = {
         9: 'never'
     },
     5: {
-        // Only items 1, 16, 17 open in all views
+        // Only items 1, 16 open in all views; item 17 opens except gallery
         2: 'never',
         3: 'never',
         4: 'never',
@@ -485,6 +485,7 @@ const restrictedItems = {
         13: 'never',
         14: 'never',
         15: 'never',
+        17: 'not-gallery',
         18: 'never',
         19: 'never',
         20: 'never',
@@ -514,6 +515,22 @@ const restrictedItems = {
         13: 'never',
         14: 'never',
         15: 'never'
+    },
+    7: {
+        // Items 1, 3, 4 open in all views
+        // Item 2 opens only in icons and gallery views (not list/columns)
+        // Item 10 opens only in icons view
+        2: 'icons-and-gallery',
+        5: 'never',
+        6: 'never',
+        7: 'never',
+        8: 'never',
+        9: 'never',
+        10: 'icons-only',
+        11: 'never',
+        12: 'never',
+        13: 'never',
+        14: 'never'
     },
     9: {
         // Only item 2 opens, in icons and gallery views
@@ -4408,7 +4425,7 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                 <p>2 If a given variant-poem is attempted to be set up by the editor following the logic step-by-step (linearly), it would be found impossible to compose a completed version of the poem as each of the component lines of exact data requiring completion (in terms of specific numbers and percentages) would be contingently determined by every other number and percentage which itself in turn would be determined by the other numbers or percentages, ad infinitum.</p>
                 <p>3 It would be possible to 'compose' the entire set of permutationally possible poems and to select the applicable variant(s) with the aid of a computer which could 'see' the ensemble instantly.</p>
 
-                <h3 style="margin-top: 2.5em; margin-bottom: 0.8em; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; text-align: center; font-size: 0.9em;">SCHEMA:</h3>
+                <h3 class="schema-poem-header" style="margin-top: 2.5em; margin-bottom: 0.8em; text-transform: uppercase; letter-spacing: 0.1em; text-align: center; font-size: 0.9em;">SCHEMA:</h3>
                 <div class="schema-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.4em 2em; font-size: 0.95em; line-height: 1.5; max-width: fit-content; margin: 0 auto;">
                     <span style="text-align: right;">(number of)</span><span>adjectives</span>
                     <span style="text-align: right;">(number of)</span><span>adverbs</span>
@@ -4441,37 +4458,37 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                     <span style="text-align: right;">(number of)</span><span>words not italicized</span>
                 </div>
 
-                <h3 style="margin-top: 2.5em; margin-bottom: 0.8em; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; text-align: center; font-size: 0.9em;">POEM:</h3>
-                <div class="poem-values" style="font-size: 0.95em; line-height: 1.6; text-align: center;">
-                    <p style="margin: 0.3em 0;">35 adjectives</p>
-                    <p style="margin: 0.3em 0;">7 adverbs</p>
-                    <p style="margin: 0.3em 0;">35.52% area not occupied by type</p>
-                    <p style="margin: 0.3em 0;">64.48% area occupied by type</p>
-                    <p style="margin: 0.3em 0;">1 column</p>
-                    <p style="margin: 0.3em 0;">5 conjunctions</p>
-                    <p style="margin: 0.3em 0;">.0025 cm. depression of type into surface of page</p>
-                    <p style="margin: 0.3em 0;">0 gerunds</p>
-                    <p style="margin: 0.3em 0;">4 infinitives</p>
-                    <p style="margin: 0.3em 0;">1512 letters of alphabet</p>
-                    <p style="margin: 0.3em 0;">46 lines</p>
-                    <p style="margin: 0.3em 0;">0 mathematical symbols</p>
-                    <p style="margin: 0.3em 0;">Warren's Olde Style paper stock</p>
-                    <p style="margin: 0.3em 0;">Universal Medium Extended typeface</p>
-                    <p style="margin: 0.3em 0;">63 nouns</p>
-                    <p style="margin: 0.3em 0;">35 numbers</p>
-                    <p style="margin: 0.3em 0;">99 cm. perimeter of page</p>
-                    <p style="margin: 0.3em 0;">9.9 grams weight of page</p>
-                    <p style="margin: 0.3em 0;">2 participles</p>
-                    <p style="margin: 0.3em 0;">44 prepositions</p>
-                    <p style="margin: 0.3em 0;">4 pronouns</p>
-                    <p style="margin: 0.3em 0;">45 punctuation marks</p>
-                    <p style="margin: 0.3em 0;">0 sentences</p>
-                    <p style="margin: 0.3em 0;">1 verb</p>
-                    <p style="margin: 0.3em 0;">299 words</p>
-                    <p style="margin: 0.3em 0;">35 words capitalized</p>
-                    <p style="margin: 0.3em 0;">0 words italicized</p>
-                    <p style="margin: 0.3em 0;">264 words not capitalized</p>
-                    <p style="margin: 0.3em 0;">299 words not italicized</p>
+                <h3 class="schema-poem-header" style="margin-top: 2.5em; margin-bottom: 0.8em; text-transform: uppercase; letter-spacing: 0.1em; text-align: center; font-size: 0.9em;">POEM:</h3>
+                <div class="poem-values" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.4em 2em; font-size: 0.95em; line-height: 1.5; max-width: fit-content; margin: 0 auto;">
+                    <span style="text-align: right;">35</span><span>adjectives</span>
+                    <span style="text-align: right;">7</span><span>adverbs</span>
+                    <span style="text-align: right;">35.52%</span><span>area not occupied by type</span>
+                    <span style="text-align: right;">64.48%</span><span>area occupied by type</span>
+                    <span style="text-align: right;">1</span><span>column</span>
+                    <span style="text-align: right;">5</span><span>conjunctions</span>
+                    <span style="text-align: right;">.0025 cm.</span><span>depression of type into surface of page</span>
+                    <span style="text-align: right;">0</span><span>gerunds</span>
+                    <span style="text-align: right;">4</span><span>infinitives</span>
+                    <span style="text-align: right;">1512</span><span>letters of alphabet</span>
+                    <span style="text-align: right;">46</span><span>lines</span>
+                    <span style="text-align: right;">0</span><span>mathematical symbols</span>
+                    <span style="text-align: right;">Warren's Olde Style</span><span>paper stock</span>
+                    <span style="text-align: right;">Universal Medium Extended</span><span>typeface</span>
+                    <span style="text-align: right;">63</span><span>nouns</span>
+                    <span style="text-align: right;">35</span><span>numbers</span>
+                    <span style="text-align: right;">99 cm.</span><span>perimeter of page</span>
+                    <span style="text-align: right;">9.9 grams</span><span>weight of page</span>
+                    <span style="text-align: right;">2</span><span>participles</span>
+                    <span style="text-align: right;">44</span><span>prepositions</span>
+                    <span style="text-align: right;">4</span><span>pronouns</span>
+                    <span style="text-align: right;">45</span><span>punctuation marks</span>
+                    <span style="text-align: right;">0</span><span>sentences</span>
+                    <span style="text-align: right;">1</span><span>verb</span>
+                    <span style="text-align: right;">299</span><span>words</span>
+                    <span style="text-align: right;">35</span><span>words capitalized</span>
+                    <span style="text-align: right;">0</span><span>words italicized</span>
+                    <span style="text-align: right;">264</span><span>words not capitalized</span>
+                    <span style="text-align: right;">299</span><span>words not italicized</span>
                 </div>
             </div>`,
             size: 'large'
@@ -4587,11 +4604,11 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
                         <div style="margin-top: 1em;">open inside</div>
                         <div>open outside</div>
                     </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #000; width: 60px; height: 60px;">
-                        <div style="border: 1px solid #000; display: flex; align-items: center; justify-content: center;">D</div>
-                        <div style="border: 1px solid #000; display: flex; align-items: center; justify-content: center;">C</div>
-                        <div style="border: 1px solid #000; display: flex; align-items: center; justify-content: center;">A</div>
-                        <div style="border: 1px solid #000; display: flex; align-items: center; justify-content: center;">B</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #0A0A0A; width: 60px; height: 60px;">
+                        <div style="border: 1px solid #0A0A0A; display: flex; align-items: center; justify-content: center;">D</div>
+                        <div style="border: 1px solid #0A0A0A; display: flex; align-items: center; justify-content: center;">C</div>
+                        <div style="border: 1px solid #0A0A0A; display: flex; align-items: center; justify-content: center;">A</div>
+                        <div style="border: 1px solid #0A0A0A; display: flex; align-items: center; justify-content: center;">B</div>
                     </div>
                     <div style="text-align: left; font-size: 0.9em;">
                         <div>open outside</div>
@@ -6712,10 +6729,10 @@ const issueThemes = {
     1: {
         name: 'Black Box',
         // Visual Identity
-        primaryColor: '#FFFFFF',
-        secondaryColor: '#000000',
+        primaryColor: '#FAFAFA',
+        secondaryColor: '#0A0A0A',
         accentColor: '#126DFF',
-        backgroundColor: '#000000',
+        backgroundColor: '#0A0A0A',
         statusBarBg: 'rgba(0, 0, 0, 0.95)',
         hoverGlow: 'rgba(255, 255, 255, 0.9)',
         selectedGlow: 'rgba(18, 109, 255, 1)',
@@ -6787,7 +6804,7 @@ const issueThemes = {
         primaryColor: '#00FF41',
         secondaryColor: '#0047AB',
         accentColor: '#FFED00',
-        backgroundColor: '#FFFFFF',
+        backgroundColor: '#FAFAFA',
         statusBarBg: 'rgba(255, 255, 255, 0.95)',
         hoverGlow: 'rgba(0, 255, 65, 0.7)',
         selectedGlow: 'rgba(0, 71, 171, 0.8)',
@@ -6808,10 +6825,10 @@ const issueThemes = {
     5: {
         name: 'Minimalism',
         // Visual Identity
-        primaryColor: '#000000',
+        primaryColor: '#0A0A0A',
         secondaryColor: '#A8A8A8',
-        accentColor: '#FFFFFF',
-        backgroundColor: '#FFFFFF',
+        accentColor: '#FAFAFA',
+        backgroundColor: '#FAFAFA',
         statusBarBg: 'rgba(255, 255, 255, 0.95)',
         hoverGlow: 'rgba(0, 0, 0, 0.15)',
         selectedGlow: 'rgba(168, 168, 168, 0.3)',
@@ -6880,7 +6897,7 @@ const issueThemes = {
     8: {
         name: 'Fluxus',
         // Visual Identity
-        primaryColor: '#000000',
+        primaryColor: '#0A0A0A',
         secondaryColor: '#D93025',
         accentColor: '#4285F4',
         backgroundColor: '#E8D5B7',
@@ -8165,7 +8182,7 @@ function initDesktop() {
             };
             img.onerror = () => {
                 folderIcon.style.backgroundColor = '#999';
-                folderIcon.innerHTML = '<div style="color: white; font-size: 24px; font-weight: bold;">?</div>';
+                folderIcon.innerHTML = '<div style="color: #FAFAFA; font-size: 24px; font-weight: bold;">?</div>';
             };
             img.src = item.imageUrl;
         }
@@ -9166,7 +9183,7 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
                 };
                 img.onerror = () => {
                     folderIcon.style.backgroundColor = '#999';
-                    folderIcon.innerHTML = '<div style="color: white; font-size: 24px; font-weight: bold;">?</div>';
+                    folderIcon.innerHTML = '<div style="color: #FAFAFA; font-size: 24px; font-weight: bold;">?</div>';
                 };
                 img.src = item.imageUrl;
             }
@@ -9799,8 +9816,8 @@ function getItemContentType(issueNum, itemNum, itemData) {
     const files = itemFiles[itemKey];
     let contentType = null;
 
-    // Skip coloring-book-panel items - they should use the item's imageUrl instead of an icon
-    if (files && files.length > 0 && !(files[0].panelType && files[0].panelType.includes('coloring-book'))) {
+    // Skip coloring-book-panel and artwork-panel items - they should use the item's imageUrl instead of an icon
+    if (files && files.length > 0 && !(files[0].panelType && (files[0].panelType.includes('coloring-book') || files[0].panelType.includes('artwork')))) {
         const firstFile = files[0];
         if (firstFile.panelType) {
             if (firstFile.panelType.includes('audio')) contentType = 'audio';
@@ -9827,29 +9844,51 @@ function createItemIcon(itemData, issueNum, scaledWidth, scaledHeight) {
     const contentType = getItemContentType(issueNum, itemData.number, itemData);
 
     if (contentType) {
-        // Create file-icon-wrapper for CSS-based icons (same as issuePane.js)
-        const iconWrapper = document.createElement('div');
-        iconWrapper.className = 'file-icon-wrapper';
-        iconWrapper.style.cssText = `
-            width: ${scaledWidth}px;
-            height: ${scaledHeight}px;
-        `;
+        // Special icon types that use background-image from CSS (not file-icon-wrapper)
+        const cssBackgroundIconTypes = ['series', 'game', 'poetry', 'score', 'conceptual'];
 
-        icon.style.cssText = `
-            width: ${scaledWidth}px;
-            height: ${scaledHeight}px;
-            min-width: ${scaledWidth}px;
-            min-height: ${scaledHeight}px;
-            background: transparent;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex: 0 0 auto;
-            border-radius: 4px;
-        `;
+        if (cssBackgroundIconTypes.includes(contentType)) {
+            // These icons use CSS background-image, don't set background or add wrapper
+            icon.style.cssText = `
+                width: ${scaledWidth}px;
+                height: ${scaledHeight}px;
+                min-width: ${scaledWidth}px;
+                min-height: ${scaledHeight}px;
+                border: none;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex: 0 0 auto;
+                border-radius: 4px;
+                background-size: contain;
+                background-position: center;
+                background-repeat: no-repeat;
+            `;
+        } else {
+            // Create file-icon-wrapper for CSS-based icons (same as issuePane.js)
+            const iconWrapper = document.createElement('div');
+            iconWrapper.className = 'file-icon-wrapper';
+            iconWrapper.style.cssText = `
+                width: ${scaledWidth}px;
+                height: ${scaledHeight}px;
+            `;
 
-        icon.appendChild(iconWrapper);
+            icon.style.cssText = `
+                width: ${scaledWidth}px;
+                height: ${scaledHeight}px;
+                min-width: ${scaledWidth}px;
+                min-height: ${scaledHeight}px;
+                background: transparent;
+                border: none;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex: 0 0 auto;
+                border-radius: 4px;
+            `;
+
+            icon.appendChild(iconWrapper);
+        }
         icon.dataset.contentType = contentType;
         icon.classList.add(`content-type-${contentType}`);
     } else {
@@ -10493,7 +10532,7 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
     const isExpanded = itemRow.classList.contains('expanded');
 
     const theme = issueThemes[issueNumber];
-    const themeColor = theme ? theme.primaryColor : '#000000';
+    const themeColor = theme ? theme.primaryColor : '#0A0A0A';
 
     // Update breadcrumb to show selected item (even when collapsing, show the item that was interacted with)
     if (typeof updatePaneTitleBreadcrumb === 'function' && itemData) {
@@ -10545,8 +10584,8 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
             // Apply theme styling
             const theme = issueThemes[issueNumber];
             const themeColor = theme ? theme.primaryColor : '#3d2b0f';
-            const themeBg = theme ? (theme.bgColor || '#FFFFFF') : '#FFFFFF';
-            const themeBorder = theme ? theme.borderColor || themeColor : '#000000';
+            const themeBg = theme ? (theme.bgColor || '#FAFAFA') : '#FAFAFA';
+            const themeBorder = theme ? theme.borderColor || themeColor : '#0A0A0A';
 
             // Extract title from content (h2 or h3)
             let titleText = '';
@@ -10671,11 +10710,17 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
         `;
 
         // Filter out files whose name matches the item title (they're redundant)
+        // But only if there's a single file - for multi-file items with same name, show all using listName
         // Also filter out letterprint-image-panel files (they'll be combined with their pages)
-        const displayFiles = files.filter(file =>
-            file.name.trim().toLowerCase() !== itemTitle.toLowerCase() &&
-            file.panelType !== 'letterprint-image-panel'
-        );
+        const allSameName = files.length > 1 && files.every(f => f.name.trim().toLowerCase() === itemTitle.toLowerCase());
+        const displayFiles = files.filter(file => {
+            // Always filter out letterprint-image-panel
+            if (file.panelType === 'letterprint-image-panel') return false;
+            // If all files have the same name as item title, keep them all (use listName for display)
+            if (allSameName) return true;
+            // Otherwise filter out files matching item title
+            return file.name.trim().toLowerCase() !== itemTitle.toLowerCase();
+        });
 
         // Create a map to find the next letterprint-image for each letterprint-panel
         const letterprintImageMap = {};
@@ -10784,8 +10829,8 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
 function openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileListContainer) {
     const theme = issueThemes[issueNumber];
     const themeColor = theme ? theme.primaryColor : '#FF8C00';
-    const themeBg = theme ? (theme.bgColor || '#FFFFFF') : '#FFFFFF';
-    const themeBorder = theme ? theme.borderColor || themeColor : '#000000';
+    const themeBg = theme ? (theme.bgColor || '#FAFAFA') : '#FAFAFA';
+    const themeBorder = theme ? theme.borderColor || themeColor : '#0A0A0A';
 
     // Check if this row already has a panel open (toggle behavior)
     const isAlreadyOpen = fileRow.classList.contains('panel-open');
@@ -10829,8 +10874,8 @@ function openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileList
         }
     }
 
-    // Handle special types (audio, video, letterprint, etc.) - no 3-column layout
-    const nonDefaultPanelTypes = ['letterprint', 'audio-panel', 'small-text'];
+    // Handle special types (audio, video, letterprint, series, coloring-book, etc.) - no 3-column layout
+    const nonDefaultPanelTypes = ['letterprint', 'audio-panel', 'small-text', 'series-panel', 'coloring-book-panel'];
     const hasNonDefaultPanel = file.panelType && nonDefaultPanelTypes.some(pt => file.panelType.includes(pt));
     // Also check for small text panels by size or content class
     const isSmallTextPanel = file.size === 'small' || (file.content && file.content.includes('panel-text small'));
@@ -11824,7 +11869,7 @@ function reorganizeAsColumns(container, isMainDesktop) {
     const filesPlaceholder = document.createElement('div');
     filesPlaceholder.className = 'column-placeholder';
     const paneTheme = issueThemes[currentIssueNumber] || issueThemes[1];
-    const paneThemeColor = paneTheme?.primaryColor || '#FFFFFF';
+    const paneThemeColor = paneTheme?.primaryColor || '#FAFAFA';
     filesPlaceholder.style.cssText = `
         padding: 12px;
         font-size: 0.8rem;
@@ -12104,6 +12149,7 @@ function reorganizeAsGallery(container, isMainDesktop) {
         thumbContainer.className = isRestricted
             ? 'gallery-thumbnail-item folder-item non-clickable'
             : `gallery-thumbnail-item folder-item issue-${currentIssueNumber}-hover`;
+        thumbContainer.dataset.number = itemData.number;
         thumbContainer.style.cssText = `
         width: ${thumbSize}px;
         height: ${thumbSize}px;
@@ -12926,7 +12972,11 @@ function navigateToItem(itemNumber) {
     // Get item name from issueContents
     const issueItems = issueContents[currentIssueNumber] || [];
     const currentItem = issueItems.find(i => i.number === itemNumber);
-    const itemName = currentItem ? currentItem.title.replace(/<br>/g, ' ') : '';
+    // Use mobileTitle on mobile if available, otherwise use regular title
+    const isMobileView = typeof isMobile === 'function' && isMobile();
+    const itemName = currentItem
+        ? (isMobileView && currentItem.mobileTitle ? currentItem.mobileTitle : currentItem.title.replace(/<br>/g, ' '))
+        : '';
     const displayItemName = itemName ? `${itemNumber}. ${itemName}` : `Item ${itemNumber}`;
 
     // Add marker class to pane content
@@ -13368,8 +13418,8 @@ function displayFilesAsGallery(itemNumber, files, container) {
                 width: 100%;
                 height: 100%;
                 overflow-y: auto;
-                background: rgba(255,255,255,0.9);
-                color: #000;
+                background: rgba(250,250,250,0.9);
+                color: #0A0A0A;
                 padding: 40px;
                 border-radius: 4px;
                 box-shadow: 0 4px 20px rgba(0,0,0,0.3);
@@ -13448,7 +13498,7 @@ function displayFilesAsGallery(itemNumber, files, container) {
             if (file.type === 'text') iconChar = 'txt';
 
             thumb.textContent = iconChar;
-            thumb.style.color = '#fff';
+            thumb.style.color = '#FAFAFA';
             thumb.style.fontSize = '1.5rem';
         }
 
@@ -15292,7 +15342,7 @@ function displayFilesInIconView(itemNumber, containerSelector) {
     // Update the pane title with breadcrumb navigation using current issue theme
     const paneTitle = document.getElementById('paneTitle');
     const theme = issueThemes[currentIssueNumber];
-    const primaryColor = theme ? theme.primaryColor : '#000000';
+    const primaryColor = theme ? theme.primaryColor : '#0A0A0A';
 
     // Create breadcrumb with minimal style - entire thing is clickable to go back
     paneTitle.innerHTML = `<span style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease;" id="navBreadcrumb">
@@ -16495,7 +16545,7 @@ function activateScreensaver() {
         screensaverEl.classList.add(`screensaver-issue-${currentIssueNumber}`);
     } else {
         // Neutral desktop screensaver
-        screensaverEl.style.background = '#FFFFFF';
+        screensaverEl.style.background = '#FAFAFA';
         screensaverEl.className = 'screensaver active';
     }
 

@@ -8,7 +8,7 @@
 .file-panel:has(.form-panel) {
     max-width: 480px;
     border: 2px solid #1a1a1a !important;
-    background: #FFFFFF !important;
+    background: #FAFAFA !important;
     border-radius: 0 !important;
     box-shadow: none !important;
 }
@@ -21,7 +21,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    background: #FFFFFF !important;
+    background: #FAFAFA !important;
 }
 
 /* Close button - uses base styles from panels.css */
@@ -48,7 +48,7 @@
     min-height: auto;
     padding: 0 !important;
     padding-top: 10px;
-    background: #FFFFFF;
+    background: #FAFAFA;
     overflow-x: hidden;
     overflow-y: auto;
     width: 100%;
@@ -60,7 +60,7 @@
     display: block;
     width: 100% !important;
     max-width: 100% !important;
-    background: #FFFFFF;
+    background: #FAFAFA;
     box-sizing: border-box;
 }
 
@@ -439,12 +439,12 @@
 
 .form-btn:hover {
     background: #1a1a1a;
-    color: #FFFFFF;
+    color: #FAFAFA;
 }
 
 .form-btn.primary {
     background: #1a1a1a;
-    color: #FFFFFF;
+    color: #FAFAFA;
 }
 
 .form-btn.primary:hover {

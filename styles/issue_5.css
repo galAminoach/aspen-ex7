@@ -7,11 +7,11 @@
 /* === BACKGROUND & BASE === */
 body.issue-5-active,
 .issue-pane.issue-5-active {
-    background: #FFFFFF !important;
+    background: #FAFAFA !important;
 }
 
 body.issue-5-active .status-bar {
-    background: #FFFFFF !important;
+    background: #FAFAFA !important;
 }
 
 /* === BORDERS === */
@@ -86,6 +86,23 @@ body.issue-5-active .gallery-thumbnail-item > div,
     box-shadow: none !important;
 }
 
+/* Gallery mode - circular vinyl record icons for audio recordings */
+body.issue-5-active .gallery-thumbnail-item[data-number="4"],
+body.issue-5-active .gallery-thumbnail-item[data-number="5"],
+body.issue-5-active .gallery-thumbnail-item[data-number="6"],
+body.issue-5-active .gallery-thumbnail-item[data-number="12"],
+body.issue-5-active .gallery-thumbnail-item[data-number="13"],
+body.issue-5-active .gallery-thumbnail-item[data-number="24"],
+body.issue-5-active .gallery-thumbnail-item[data-number="4"] > div,
+body.issue-5-active .gallery-thumbnail-item[data-number="5"] > div,
+body.issue-5-active .gallery-thumbnail-item[data-number="6"] > div,
+body.issue-5-active .gallery-thumbnail-item[data-number="12"] > div,
+body.issue-5-active .gallery-thumbnail-item[data-number="13"] > div,
+body.issue-5-active .gallery-thumbnail-item[data-number="24"] > div {
+    border-radius: 50% !important;
+    border: none !important;
+}
+
 /* === AMBIENT FOLDER MOVEMENT === */
 /* Issue 5: Minimalism - Almost NO movement, just very slow synchronized breathing */
 body.issue-5-active .folder-item {
@@ -113,11 +130,11 @@ body.issue-5-active .folder-item {
     left: 0;
     right: 0;
     bottom: 0;
-    border: 1px solid #000000;
+    border: 1px solid #0A0A0A;
     pointer-events: none;
     background:
-        repeating-linear-gradient(90deg, #000 0, #000 1px, transparent 1px, transparent 10px),
-        repeating-linear-gradient(0deg, #000 0, #000 1px, transparent 1px, transparent 10px);
+        repeating-linear-gradient(90deg, #0A0A0A 0, #0A0A0A 1px, transparent 1px, transparent 10px),
+        repeating-linear-gradient(0deg, #0A0A0A 0, #0A0A0A 1px, transparent 1px, transparent 10px);
     opacity: 0.3;
 }
 
@@ -145,7 +162,7 @@ body.issue-5-active .folder-item {
 /* === SCREENSAVER === */
 /* Issue 5: Minimalism - Grid-based, precise, almost no movement */
 .screensaver-issue-5 {
-    background: #FFFFFF !important;
+    background: #FAFAFA !important;
 }
 
 .screensaver-issue-5 .screensaver-folder {
@@ -256,9 +273,9 @@ body.issue-5-active .pane-folders-container.mode-list .folder-item.selected + .f
 /* === VIEW BUTTONS - Blueprint / Technical Drawing === */
 /* Pure minimalism - hairline borders, mathematical precision */
 body.issue-5-active .view-mode-container .view-icon-btn {
-    background: #FFFFFF !important;
-    border: 1px solid #000000 !important;
-    color: #000000 !important;
+    background: #FAFAFA !important;
+    border: 1px solid #0A0A0A !important;
+    color: #0A0A0A !important;
     border-radius: 0 !important;
 }
 
@@ -268,9 +285,9 @@ body.issue-5-active .view-mode-container .view-icon-btn:hover {
 }
 
 body.issue-5-active .view-mode-container .view-icon-btn.active {
-    background: #000000 !important;
-    border-color: #000000 !important;
-    color: #FFFFFF !important;
+    background: #0A0A0A !important;
+    border-color: #0A0A0A !important;
+    color: #FAFAFA !important;
 }
 
 /* === ISSUE 5 IMAGE EFFECT: Clean Grayscale === */
