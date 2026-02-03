@@ -1756,3 +1756,113 @@ body.issue-10-active {
     --theme-file-pdf-glow: rgba(220, 38, 38, 0.15);
     --file-icon-radius: 6px;
 }
+
+/* ========================================
+   NON-CLICKABLE ITEMS (Restricted)
+   Items that have no content or are restricted should not appear clickable
+   ======================================== */
+
+.folder-item.non-clickable,
+.folder-item.no-content {
+    cursor: default !important;
+    pointer-events: auto;
+}
+
+.folder-item.non-clickable:hover .folder-icon,
+.folder-item.non-clickable:hover .file-icon-wrapper,
+.folder-item.no-content:hover .folder-icon,
+.folder-item.no-content:hover .file-icon-wrapper {
+    transform: none !important;
+    box-shadow: none !important;
+    border-color: inherit !important;
+}
+
+.folder-item.non-clickable:hover .file-type-badge,
+.folder-item.no-content:hover .file-type-badge {
+    transform: none !important;
+}
+
+/* Prevent selection styling on non-clickable items */
+.folder-item.non-clickable.selected,
+.folder-item.no-content.selected {
+    background: transparent !important;
+}
+
+.folder-item.non-clickable.selected .folder-icon,
+.folder-item.non-clickable.selected .file-icon-wrapper,
+.folder-item.no-content.selected .folder-icon,
+.folder-item.no-content.selected .file-icon-wrapper {
+    transform: none !important;
+    box-shadow: none !important;
+    border-color: inherit !important;
+}
+
+/* Override file-item hover effects for non-clickable items */
+.file-item.non-clickable:hover .file-icon-wrapper,
+.file-item.no-content:hover .file-icon-wrapper {
+    border-color: var(--theme-file-audio-border, rgba(100, 100, 100, 0.3)) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 var(--theme-file-audio-highlight, rgba(255, 255, 255, 0.05)) !important;
+    transform: none !important;
+}
+
+/* Disable issue-specific hover animations for non-clickable items */
+.folder-item.non-clickable:hover,
+.folder-item.no-content:hover,
+.non-clickable.issue-1-hover:hover,
+.non-clickable.issue-2-hover:hover,
+.non-clickable.issue-3-hover:hover,
+.non-clickable.issue-4-hover:hover,
+.non-clickable.issue-5-hover:hover,
+.non-clickable.issue-6-hover:hover,
+.non-clickable.issue-7-hover:hover,
+.non-clickable.issue-8-hover:hover,
+.non-clickable.issue-9-hover:hover,
+.non-clickable.issue-10-hover:hover {
+    animation: none !important;
+    transform: none !important;
+}
+
+/* Disable hover effects on folder-icon pseudo-elements for non-clickable */
+.folder-item.non-clickable:hover .folder-icon::before,
+.folder-item.non-clickable:hover .folder-icon::after,
+.folder-item.no-content:hover .folder-icon::before,
+.folder-item.no-content:hover .folder-icon::after {
+    animation: none !important;
+    opacity: 0 !important;
+}
+
+/* Override issue-specific hover effects for non-clickable items in issue panes */
+/* These selectors match the specificity of issue_N.css hover rules */
+body[class*="issue-"] .folder-item.non-clickable:hover,
+body[class*="issue-"] .folder-item.no-content:hover {
+    animation: none !important;
+    transform: none !important;
+}
+
+body[class*="issue-"] .folder-item.non-clickable:hover .folder-icon,
+body[class*="issue-"] .folder-item.no-content:hover .folder-icon {
+    filter: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+body[class*="issue-"] .folder-item.non-clickable:hover .folder-icon::before,
+body[class*="issue-"] .folder-item.non-clickable:hover .folder-icon::after,
+body[class*="issue-"] .folder-item.no-content:hover .folder-icon::before,
+body[class*="issue-"] .folder-item.no-content:hover .folder-icon::after {
+    animation: none !important;
+    background: transparent !important;
+    opacity: 0 !important;
+}
+
+/* Issue pane mode-specific overrides */
+body[class*="issue-"] .pane-folders-container .folder-item.non-clickable:hover,
+body[class*="issue-"] .pane-folders-container .folder-item.no-content:hover {
+    background: transparent !important;
+}
+
+body[class*="issue-"] .pane-folders-container .folder-item.non-clickable:hover .folder-icon,
+body[class*="issue-"] .pane-folders-container .folder-item.no-content:hover .folder-icon {
+    filter: none !important;
+}

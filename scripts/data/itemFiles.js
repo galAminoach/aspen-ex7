@@ -95,22 +95,15 @@ const itemFiles = {
                 <div class="images-row" style="margin: 0 0 20px 0;">
                     <figure>
                         <img src="images/issue1/item2/jazz3.1.jpg" alt="John Coltrane">
-                        <figcaption><strong>JOHN COLTRANE</strong><br>"If you can hear, this music will
-make you think of a lot of weird and
-wonderful things. You might even
-become one of them"—LeRoi Jones.</figcaption>
+                        <figcaption><strong>JOHN COLTRANE</strong></figcaption>
                     </figure>
                     <figure>
                         <img src="images/issue1/item2/jazz3.2.jpg" alt="Miles Davis">
-                        <figcaption><strong>MILES DAVIS</strong><br>The most individual trumpet
-stylist in years and a great
-discoverer of talent.</figcaption>
+                        <figcaption><strong>MILES DAVIS</strong></figcaption>
                     </figure>
                     <figure>
                         <img src="images/issue1/item2/jazz3.3.jpg" alt="Horace Silver">
-                        <figcaption><strong>HORACE SILVER</strong><br>The Duke Ellington of this generation.
-Virtually all the compositions
-he performs are his own.</figcaption>
+                        <figcaption><strong>HORACE SILVER</strong></figcaption>
                     </figure>
                 </div>
 
@@ -162,19 +155,19 @@ he performs are his own.</figcaption>
                 <div class="images-grid-2x2" style="margin: 0 0 20px 0;">
                     <figure>
                         <img src="images/issue1/item2/jazz5.1.jpg" alt="Louis Armstrong">
-                        <figcaption><strong>LOUIS ARMSTRONG</strong><br>What can you say about a man who is already a legend?</figcaption>
+                        <figcaption><strong>LOUIS ARMSTRONG</strong></figcaption>
                     </figure>
                     <figure>
                         <img src="images/issue1/item2/jazz5.2.jpg" alt="Jack Teagarden">
-                        <figcaption><strong>JACK TEAGARDEN</strong><br>A great singer and trombonist, a very warm, personal musician.</figcaption>
+                        <figcaption><strong>JACK TEAGARDEN</strong></figcaption>
                     </figure>
                     <figure>
                         <img src="images/issue1/item2/jazz5.3.jpg" alt="Barney Bigard">
-                        <figcaption><strong>BARNEY BIGARD</strong><br>Important formative influence in the early Armstrong and Ellington bands.</figcaption>
+                        <figcaption><strong>BARNEY BIGARD</strong></figcaption>
                     </figure>
                     <figure>
                         <img src="images/issue1/item2/jazz5.4.jpg" alt="Dizzy Gillespie">
-                        <figcaption><strong>DIZZY GILLESPIE</strong><br>Dizzy like a fox, they call him.</figcaption>
+                        <figcaption><strong>DIZZY GILLESPIE</strong></figcaption>
                     </figure>
                 </div>
 
@@ -193,19 +186,19 @@ he performs are his own.</figcaption>
                 <div class="images-grid-2x2" style="margin: 20px 0;">
                     <figure>
                         <img src="images/issue1/item2/jazz6.1.jpg" alt="Clifford Brown">
-                        <figcaption><strong>CLIFFORD BROWN</strong><br>Genius nipped in the bud in a car accident.</figcaption>
+                        <figcaption><strong>CLIFFORD BROWN</strong></figcaption>
                     </figure>
                     <figure>
                         <img src="images/issue1/item2/jazz6.2.jpg" alt="Stan Getz">
-                        <figcaption><strong>STAN GETZ</strong><br>Tremendous virility and range of expression. One of the Jazz Greats.</figcaption>
+                        <figcaption><strong>STAN GETZ</strong></figcaption>
                     </figure>
                     <figure>
                         <img src="images/issue1/item2/jazz6.3.jpg" alt="Duke Ellington">
-                        <figcaption><strong>DUKE ELLINGTON</strong><br>Not only a great composer, but one of the great leaders of men.</figcaption>
+                        <figcaption><strong>DUKE ELLINGTON</strong></figcaption>
                     </figure>
                     <figure>
                         <img src="images/issue1/item2/jazz6.4.jpg" alt="Bill Evans">
-                        <figcaption><strong>BILL EVANS</strong><br>He should be the direction pointer for jazz.</figcaption>
+                        <figcaption><strong>BILL EVANS</strong></figcaption>
                     </figure>
                 </div>
 
@@ -503,7 +496,7 @@ he performs are his own.</figcaption>
                 <hr>
 
                 <h3 class="centered">A BENEDICT BUFFET:</h3>
-                <p class="centered caption">The beautiful meal in one soup.</p>
+                <p class="centered subtitle">The beautiful meal in one soup.</p>
 
                 <p>Although one of the best cooks in Aspen, Fabie Benedict maintains she hates to cook and her idea of a perfect party is an alfresco luncheon on the terrace. However, a wintry Benedict menu is apt to be this one, cooked entirely the day ahead so the hostess can swoop home from a horseback expedition, the office or whatever and serve supper for twelve—and scarcely enter the kitchen. Mrs. Benedict rarely serves canapes because they "spoil appetites for the real repast."</p>
 
@@ -1033,7 +1026,7 @@ he performs are his own.</figcaption>
             content: `<div class="letterprint-panel">
                 <div class="panel-content">
                     <header class="letterprint-letterhead">
-                        <img src="images/issue1/item8/letterhead.gif" alt="ASPEN Letterhead">
+                        <img src="images/issue1/item8/letterhead.png" alt="ASPEN Letterhead"><br>
                         <div class="letterprint-title-block">
                             <h1 class="letterprint-title">A Letter from Phyllis Johnson</h1>
                             <p class="letterprint-byline"><em>Original format: Single letter-size sheet.</em></p>
@@ -1053,9 +1046,8 @@ he performs are his own.</figcaption>
                         <p>We hope you like our idea. We're enclosing a subscription envelope in case you know someone who might make good use of it.</p>
 
                         <div class="letterprint-signature">
-                            Sincerely,<br><br>
-                            <img src="images/issue1/item8/sig.gif" alt="Phyllis Johnson signature" class="signature"><br>
-                            Phyllis Johnson
+                            Sincerely,<br>
+                            <img src="images/issue1/item8/sig.png" alt="Phyllis Johnson signature" class="signature"><br>
                         </div>
                     </article>
                 </div>
@@ -1299,50 +1291,9 @@ he performs are his own.</figcaption>
             type: 'text',
             extension: 'txt',
             panelType: 'audio-panel',
-            panelSize: { width: 460, height: 560 },
-            content: `<div class="audio-panel">
-                <div class="audio-body">
-                    <section class="audio-artist-section">
-                        <div class="artist-header">
-                            <div class="album-art-container">
-                                <img src="https://ubu.com/aspen/aspen2/images/index2illo1.gif" alt="Vinyl Record" class="audio-album-art">
-                                <div class="audio-vinyl-deco"></div>
-                            </div>
-                            <div class="artist-info">
-                                <h2 class="artist-name">Daniel Kunin</h2>
-                                <p class="album-title">performs <strong>Works by Alexander Scriabin</strong></p>
-                                <p class="album-credits">8" 33⅓ rpm Stereophonic Flexi-Disc<br>Recorded March 23, 1966 at Steinway Hall</p>
-                            </div>
-                        </div>
-                        <div class="track-list">
-                            <div class="track-item">
-                                <div class="track-info">
-                                    <span class="track-title">Introduction (narration by Faubion Bowers)</span>
-                                    <span class="track-subtitle">0:54</span>
-                                </div>
-                            </div>
-                            <div class="track-item">
-                                <div class="track-info">
-                                    <span class="track-title">Prelude E Major, Op. 11, No. 9</span>
-                                    <span class="track-subtitle">1:32</span>
-                                </div>
-                            </div>
-                            <div class="track-item">
-                                <div class="track-info">
-                                    <span class="track-title">Prelude G♭ Major, Op. 11, No. 13</span>
-                                    <span class="track-subtitle">1:10</span>
-                                </div>
-                            </div>
-                            <div class="track-item">
-                                <div class="track-info">
-                                    <span class="track-title">Prelude D♭ Major, Op. 11, No. 15</span>
-                                    <span class="track-subtitle">1:37</span>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-            </div>`,
+            panelSize: { width: 380, height: 520 },
+            panelTitle: { left: '♫ Audio', right: 'SIDE A' },
+            content: `<div class="audio-panel"><div class="audio-body"><section class="audio-artist-section"><div class="artist-header"><div class="album-art-container"><img src="https://ubu.com/aspen/aspen2/images/audio2a.gif" alt="Vinyl Record" class="audio-album-art"><div class="audio-vinyl-deco"></div></div><div class="artist-info"><h2 class="artist-name">Daniel Kunin</h2><p class="album-title"><em>performs</em> <strong>Works by Alexander Scriabin</strong></p><p class="album-credits">8" 33⅓ rpm Stereophonic Flexi-Disc<br>Recorded March 23, 1966 at Steinway Hall</p></div></div><div class="track-list"><div class="track-item" data-audio-url="https://ubu.com/media/sound/aspen/mp3/scriabinPrelIntro.mp3" data-track-title="Introduction (narration by Faubion Bowers)" data-track-duration="0:54"><div class="track-info"><span class="track-title"><em>Introduction (narration by Faubion Bowers)</em></span><span class="track-subtitle">0:54</span></div><span class="track-play-icon">▶</span></div><div class="track-item" data-audio-url="https://ubu.com/media/sound/aspen/mp3/scriabinPrel1.mp3" data-track-title="Prelude E Major, Op. 11, No. 9" data-track-duration="1:32"><div class="track-info"><span class="track-title"><em>Prelude E Major, Op. 11, No. 9</em></span><span class="track-subtitle">1:32</span></div><span class="track-play-icon">▶</span></div><div class="track-item" data-audio-url="https://ubu.com/media/sound/aspen/mp3/scriabinPrel2.mp3" data-track-title="Prelude G♭ Major, Op. 11, No. 13" data-track-duration="1:10"><div class="track-info"><span class="track-title"><em>Prelude G♭ Major, Op. 11, No. 13</em></span><span class="track-subtitle">1:10</span></div><span class="track-play-icon">▶</span></div><div class="track-item" data-audio-url="https://ubu.com/media/sound/aspen/mp3/scriabinPrel3.mp3" data-track-title="Prelude D♭ Major, Op. 11, No. 15" data-track-duration="1:37"><div class="track-info"><span class="track-title"><em>Prelude D♭ Major, Op. 11, No. 15</em></span><span class="track-subtitle">1:37</span></div><span class="track-play-icon">▶</span></div><div class="track-item" data-audio-url="https://ubu.com/media/sound/aspen/mp3/scriabinPrelAfter.mp3" data-track-title="Afterword (narration by Faubion Bowers)" data-track-duration="0:31"><div class="track-info"><span class="track-title"><em>Afterword (narration by Faubion Bowers)</em></span><span class="track-subtitle">0:31</span></div><span class="track-play-icon">▶</span></div></div></section></div></div>`,
             size: 'medium'
         },
         {
@@ -1351,38 +1302,9 @@ he performs are his own.</figcaption>
             type: 'text',
             extension: 'txt',
             panelType: 'audio-panel',
-            panelSize: { width: 460, height: 480 },
-            content: `<div class="audio-panel">
-                <div class="audio-body">
-                    <section class="audio-artist-section">
-                        <div class="artist-header">
-                            <div class="album-art-container">
-                                <img src="https://ubu.com/aspen/aspen2/images/index2illo1.gif" alt="Vinyl Record" class="audio-album-art">
-                                <div class="audio-vinyl-deco"></div>
-                            </div>
-                            <div class="artist-info">
-                                <h2 class="artist-name">Daniel Kunin</h2>
-                                <p class="album-title">performs <strong>Works by Alexander Scriabin</strong></p>
-                                <p class="album-credits">Recorded March 23, 1966 at Steinway Hall</p>
-                            </div>
-                        </div>
-                        <div class="track-list">
-                            <div class="track-item">
-                                <div class="track-info">
-                                    <span class="track-title">Introduction (narration by Faubion Bowers)</span>
-                                    <span class="track-subtitle">1:00</span>
-                                </div>
-                            </div>
-                            <div class="track-item">
-                                <div class="track-info">
-                                    <span class="track-title"><strong>Tenth Sonata, Op. 70</strong></span>
-                                    <span class="track-subtitle">12:35</span>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-            </div>`,
+            panelSize: { width: 380, height: 400 },
+            panelTitle: { left: '♫ Audio', right: 'SIDE B' },
+            content: `<div class="audio-panel"><div class="audio-body"><section class="audio-artist-section"><div class="artist-header"><div class="album-art-container"><img src="https://ubu.com/aspen/aspen2/images/audio2b.gif" alt="Vinyl Record" class="audio-album-art"><div class="audio-vinyl-deco"></div></div><div class="artist-info"><h2 class="artist-name">Daniel Kunin</h2><p class="album-title"><em>performs</em> <strong>Works by Alexander Scriabin</strong></p><p class="album-credits">Recorded March 23, 1966 at Steinway Hall</p></div></div><div class="track-list"><div class="track-item" data-audio-url="https://ubu.com/media/sound/aspen/mp3/scriabinSonataIntro.mp3" data-track-title="Introduction (narration by Faubion Bowers)" data-track-duration="1:00"><div class="track-info"><span class="track-title"><em>Introduction (narration by Faubion Bowers)</em></span><span class="track-subtitle">1:00</span></div><span class="track-play-icon">▶</span></div><div class="track-item" data-audio-url="https://ubu.com/media/sound/aspen/mp3/scriabinSonata.mp3" data-track-title="Tenth Sonata, Op. 70" data-track-duration="12:35"><div class="track-info"><span class="track-title"><em>Tenth Sonata, Op. 70</em></span><span class="track-subtitle">12:35</span></div><span class="track-play-icon">▶</span></div></div></section></div></div>`,
             size: 'medium'
         }
     ],
@@ -2329,12 +2251,11 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
     '3-8': [
         {
             id: 'powers-collection-intro',
-            name: 'Powers Collection',
+            name: "12 Paintings from the Powers' Collection",
             type: 'text',
             extension: 'txt',
             panelSize: { width: 440, height: 480 },
             content: `<div class="panel-text">
-                <h2>12 Paintings from the Powers Collection</h2>
                 <p class="byline">Annotated by Thomas Powers</p>
                 <p>Twelve cards reproducing artworks in the collection of Thomas Powers, with artist statements and collector's annotations on the reverse of each card.</p>
                 <p>This collection represents the cutting edge of 1960s art: Pop Art, Op Art, Abstract Expressionism, and Minimalism—all represented through high-quality reproductions.</p>
@@ -5426,14 +5347,33 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
     '9-2': [
         {
             id: 'thunderbolt-pagoda',
-            name: 'Thunderbolt Pagoda',
+            name: 'From The Invasion of Thunderbolt Pagoda',
             type: 'text',
-            extension: 'txt',
-            panelSize: { width: 480, height: 280 },
-            content: `<div class="panel-text small">
-                <p><strong>From The Invasion of Thunderbolt Pagoda.</strong> Color photographs by Ira Cohen and Bill Devore documenting psychedelic visual material. These mylar-warped images create hallucinatory portraits.</p>
+            extension: 'html',
+            panelSize: { width: 550, height: 750 },
+            resizable: true,
+            content: `<div class="panel-text thunderbolt-pagoda">
+                <div class="thunderbolt-header">
+                    <img src="https://ubu.com/aspen/aspen9/images/invasionTitle.gif" alt="from The Invasion of Thunderbolt Pagoda" class="thunderbolt-title-img">
+                </div>
+                <p class="thunderbolt-byline">by Ira Cohen & Bill DeVore</p>
+                <p class="thunderbolt-cast-title">Cast</p>
+                <table class="thunderbolt-cast">
+                    <tr><td>Pedro Arbol de Pera</td><td>Rosalind</td></tr>
+                    <tr><td>Hakim Kahn</td><td>Fun Fan Sheba</td></tr>
+                    <tr><td>Jack Smith</td><td>Robert LaVigne</td></tr>
+                    <tr><td>Kirk Wood</td><td>Joanne Montpetit</td></tr>
+                </table>
+                <div class="thunderbolt-gallery">
+                    <div class="thunderbolt-img-wrap"><img src="https://ubu.com/aspen/aspen9/images/invasion1.jpg"><span class="thunderbolt-caption">At the court of the Yellow Emperor, the Magoon Traveler & Lady Firefly appear in the Hall of Unconscious Magnetism.</span></div>
+                    <div class="thunderbolt-img-wrap"><img src="https://ubu.com/aspen/aspen9/images/invasion2.jpg"><span class="thunderbolt-caption">Acupuncture having failed, the Imperial Wizard sends his Astral Body to another dimension.</span></div>
+                    <div class="thunderbolt-img-wrap"><img src="https://ubu.com/aspen/aspen9/images/invasion3.jpg"><span class="thunderbolt-caption">In the Second Void ancient sorcerers tend the emanations of dreaming animals & plants that creep</span></div>
+                    <div class="thunderbolt-img-wrap"><img src="https://ubu.com/aspen/aspen9/images/invasion4.jpg"><span class="thunderbolt-caption">Queen Bone and The White Cobra are drawn by Magnetic Graphite into the Matrix of Destiny.</span></div>
+                    <div class="thunderbolt-img-wrap"><img src="https://ubu.com/aspen/aspen9/images/invasion5.jpg"><span class="thunderbolt-caption">The Spirits of the Black Stone separate Matter from Form dreaming of invisibility.</span></div>
+                    <div class="thunderbolt-img-wrap"><img src="https://ubu.com/aspen/aspen9/images/invasion6.jpg"><span class="thunderbolt-caption">Maya wakes to papayas in a ghostly light.</span></div>
+                </div>
             </div>`,
-            size: 'small'
+            size: 'large'
         }
     ],
     '9-3': [

@@ -149,6 +149,11 @@ function createFileElement(file, itemNumber) {
 
 // Helper function: Navigate to item and display its files with current view mode
 function navigateToItem(itemNumber) {
+    // Check if item is restricted - if so, don't navigate
+    if (typeof isItemRestricted === 'function' && isItemRestricted(currentIssueNumber, itemNumber)) {
+        return;
+    }
+
     const currentMode = currentViewMode;
 
     // Update breadcrumb with current issue theme colors
@@ -1524,6 +1529,9 @@ function attachTrackItemListeners(panel) {
             // Single click/tap behavior
             trackItem.addEventListener('click', (e) => {
                 e.stopPropagation();
+
+                // Don't trigger on player controls
+                if (e.target.closest('.inline-audio-player')) return;
 
                 // On mobile, expand inline player instead of opening separate panel
                 if (isMobile()) {

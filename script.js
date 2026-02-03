@@ -301,7 +301,7 @@ const issueContents = {
         { number: 5, title: 'The View from<br>the Dance Floor', imageUrl: 'images/issue3/aspen-letter-item5.png?v=5', size: 130, aspectRatio: 1.0 },
         { number: 6, title: 'Peter Walker &<br>John Cale Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 85, aspectRatio: 1.0 },
         { number: 7, title: 'Homeward Bound:<br>The Rand House', imageUrl: 'https://www.ubu.com/aspen/aspen3/images/randHouse1.jpg', size: 120, aspectRatio: 1.0 },
-        { number: 8, title: 'Art Reproductions', imageUrl: 'https://www.ubu.com/aspen/aspen3/images/powersLichtenstein.gif', size: 160, aspectRatio: 1.0 },
+        { number: 8, title: "12 Paintings from<br>the Powers' Collection", mobileTitle: "Powers' Collection", imageUrl: 'https://www.ubu.com/aspen/aspen3/images/powersLichtenstein.gif', size: 160, aspectRatio: 1.0 },
         { number: 9, title: 'Underground Film<br>Flip Book', imageUrl: 'https://www.ubu.com/aspen/aspen3/images/flipbookImages/kiss02.gif', size: 90, aspectRatio: 1.0 },
         { number: 10, title: 'Ten Trip<br>Ticket Book', imageUrl: 'images/issue3/aspen-ticket-item10.png', size: 105, aspectRatio: 1.0 },
         { number: 11, title: 'The Plastic Exploding<br>Inevitable', imageUrl: 'https://www.ubu.com/aspen/aspen3/images/index3illo5.gif', size: 145, aspectRatio: 1.0 },
@@ -404,18 +404,18 @@ const issueContents = {
     ],
     9: [
         // PSYCHEDELIC - Organic, flowing: varied sizes with natural, dreamy variation
-        { number: 1, title: 'Dream of<br>Goeralegan', imageUrl: 'images/issue9/item1.gif', size: 165, aspectRatio: 1.1},
+        { number: 1, title: 'Dream of<br>Goeralegan', imageUrl: 'images/issue9/item1.gif', size: 165, aspectRatio: 1.1, noContent: true },
         { number: 2, title: 'From The Invasion of<br>Thunderbolt Pagoda', imageUrl: 'https://ubu.com/aspen/aspen9/images/invasion1.jpg', size: 100, aspectRatio: 1.4 },
-        { number: 3, title: 'Musical Scores<br>and Glyphs', imageUrl: 'images/issue9/item3.png', size: 145, aspectRatio: 0.75 },
-        { number: 4, title: 'Triptych', imageUrl: 'https://ubu.com/aspen/aspen9/images/triptych1.jpg', size: 120, aspectRatio: 1.4 },
-        { number: 5, title: 'Lumagraphs', imageUrl: 'images/issue9/item5.jpg', size: 90, aspectRatio: 1.1 },
-        { number: 6, title: 'Benno<br>Friedman\'s Westerns', imageUrl: 'https://ubu.com/aspen/aspen9/images/benno_02.jpg', size: 110, aspectRatio: 1.15 },
-        { number: 7, title: 'Letter to<br>Diane and Shelley', imageUrl: 'https://ubu.com/aspen/aspen9/images/vali3.jpg', size: 155, aspectRatio: 0.7 },
-        { number: 8, title: 'Poetry Sheet', imageUrl: 'https://ubu.com/aspen/aspen9/images/poetryMalanga_02.jpg', size: 85, aspectRatio: 1.3 },
-        { number: 9, title: 'The Soul of the Word', imageUrl: 'https://ubu.com/aspen/aspen9/images/soul1.gif', size: 175, aspectRatio: 0.9 },
-        { number: 10, title: 'Dream Music', imageUrl: 'https://ubu.com/aspen/aspen9/images/riley.gif', size: 105, aspectRatio: 1 },
-        { number: 11, title: 'Audio: Joyous Lake', imageUrl: 'https://ubu.com/aspen/aspen9/images/audio9a.gif', size: 150, aspectRatio: 0.9 },
-        { number: 12, title: 'Sentimental<br>Metaphrastic', imageUrl: 'https://ubu.com/aspen/aspen9/images/sentimental1.jpg', size: 75, aspectRatio: 1.1 }
+        { number: 3, title: 'Musical Scores<br>and Glyphs', imageUrl: 'images/issue9/item3.png', size: 145, aspectRatio: 0.75, noContent: true },
+        { number: 4, title: 'Triptych', imageUrl: 'https://ubu.com/aspen/aspen9/images/triptych1.jpg', size: 120, aspectRatio: 1.4, noContent: true },
+        { number: 5, title: 'Lumagraphs', imageUrl: 'images/issue9/item5.jpg', size: 90, aspectRatio: 1.1, noContent: true },
+        { number: 6, title: 'Benno<br>Friedman\'s Westerns', imageUrl: 'https://ubu.com/aspen/aspen9/images/benno_02.jpg', size: 110, aspectRatio: 1.15, noContent: true },
+        { number: 7, title: 'Letter to<br>Diane and Shelley', imageUrl: 'https://ubu.com/aspen/aspen9/images/vali3.jpg', size: 155, aspectRatio: 0.7, noContent: true },
+        { number: 8, title: 'Poetry Sheet', imageUrl: 'https://ubu.com/aspen/aspen9/images/poetryMalanga_02.jpg', size: 85, aspectRatio: 1.3, noContent: true },
+        { number: 9, title: 'The Soul of the Word', imageUrl: 'https://ubu.com/aspen/aspen9/images/soul1.gif', size: 175, aspectRatio: 0.9, noContent: true },
+        { number: 10, title: 'Dream Music', imageUrl: 'https://ubu.com/aspen/aspen9/images/riley.gif', size: 105, aspectRatio: 1, noContent: true },
+        { number: 11, title: 'Audio: Joyous Lake', imageUrl: 'https://ubu.com/aspen/aspen9/images/audio9a.gif', size: 150, aspectRatio: 0.9, noContent: true },
+        { number: 12, title: 'Sentimental<br>Metaphrastic', imageUrl: 'https://ubu.com/aspen/aspen9/images/sentimental1.jpg', size: 75, aspectRatio: 1.1, noContent: true }
     ],
     10: [
         // JAPANESE - Small, harmonious: zen-like consistency, tranquil uniform sizes
@@ -436,23 +436,21 @@ const issueContents = {
 };
 
 // Define items that should not open panels
-// Format: { issueNumber: { itemNumber: 'never' | 'icons-only' } }
+// Format: { issueNumber: { itemNumber: 'never' | 'icons-only' | 'not-gallery' } }
 const restrictedItems = {
     1: {
-        3: 'never'  // Issue 1, Item 3 - never opens
+        3: 'never',  // Issue 1, Item 3 - never opens
+        4: 'not-gallery'  // Issue 1, Item 4 - opens in all views except gallery
     },
     2: {
-        // Only item 2 opens in all views (default behavior)
+        // Items 1 and 2 open in all views (default behavior - not listed)
         // Item 3 - opens only in icons view
-        1: 'never',
         3: 'icons-only',
+        // Items 4-7 never open
         4: 'never',
         5: 'never',
         6: 'never',
-        7: 'never',
-        8: 'never',
-        9: 'never',
-        10: 'never'
+        7: 'never'
     },
     3: {
         6: 'icons-only',  // Item 6 - opens only in icons view
@@ -516,15 +514,67 @@ const restrictedItems = {
         13: 'never',
         14: 'never',
         15: 'never'
+    },
+    9: {
+        // Only item 2 opens, in icons and gallery views
+        1: 'never',
+        2: 'icons-and-gallery',
+        3: 'never',
+        4: 'never',
+        5: 'never',
+        6: 'never',
+        7: 'never',
+        8: 'never',
+        9: 'never',
+        10: 'never',
+        11: 'never',
+        12: 'never'
+    },
+    10: {
+        // Nothing opens in any view
+        1: 'never',
+        2: 'never',
+        3: 'never',
+        4: 'never',
+        5: 'never',
+        6: 'never',
+        7: 'never',
+        8: 'never',
+        9: 'never',
+        10: 'never',
+        11: 'never',
+        12: 'never',
+        14: 'never'
+    },
+    8: {
+        // Only item 14 opens, and only in icons view
+        1: 'never',
+        2: 'never',
+        3: 'never',
+        4: 'never',
+        5: 'never',
+        6: 'never',
+        7: 'never',
+        8: 'never',
+        9: 'never',
+        10: 'never',
+        11: 'never',
+        12: 'never',
+        13: 'never',
+        14: 'icons-only'
     }
 };
 
 // Check if an item is restricted from opening
 function isItemRestricted(issueNumber, itemNumber) {
-    const issueRestrictions = restrictedItems[issueNumber];
+    // Convert to numbers to ensure proper matching
+    const issueNum = parseInt(issueNumber, 10);
+    const itemNum = parseInt(itemNumber, 10);
+
+    const issueRestrictions = restrictedItems[issueNum];
     if (!issueRestrictions) return false;
 
-    const restriction = issueRestrictions[itemNumber];
+    const restriction = issueRestrictions[itemNum];
     if (!restriction) return false;
 
     if (restriction === 'never') return true;
@@ -533,6 +583,18 @@ function isItemRestricted(issueNumber, itemNumber) {
         // Check current view mode - only allow in icons view
         const viewMode = typeof currentViewMode !== 'undefined' ? currentViewMode : 'icons';
         return viewMode !== 'icons';
+    }
+
+    if (restriction === 'icons-and-gallery') {
+        // Check current view mode - only allow in icons and gallery views
+        const viewMode = typeof currentViewMode !== 'undefined' ? currentViewMode : 'icons';
+        return viewMode !== 'icons' && viewMode !== 'gallery';
+    }
+
+    if (restriction === 'not-gallery') {
+        // Check current view mode - allow in all views except gallery
+        const viewMode = typeof currentViewMode !== 'undefined' ? currentViewMode : 'icons';
+        return viewMode === 'gallery';
     }
 
     return false;
@@ -545,7 +607,7 @@ const items = [
     { number: 2, title: 'The White Box', subtitle: 'Winter 1966', imageUrl: 'images/desktop/issue2.gif', size: 180, aspectRatio: 0.9 },
     { number: 3, title: 'The Pop Art Issue', subtitle: 'Fall 1966', imageUrl: 'images/desktop/issue3.gif', size: 250, aspectRatio: 1.25 },
     { number: 4, title: 'The McLuhan Issue', subtitle: 'Fall 1966', imageUrl: 'images/desktop/issue4.gif', size: 180, aspectRatio: 0.8 },
-    { number: 5, title: 'The Minimalism Issue', subtitle: 'Fall 1967', imageUrl: 'images/desktop/issue5.gif', size:140, aspectRatio: 2.0 },
+    { number: 5, title: 'The Minimalism Issue', subtitle: 'Fall 1967', imageUrl: 'images/desktop/issue5.gif', size:140, aspectRatio: 1.5 },
     { number: 6, title: 'The Performance Art Issue', subtitle: 'Fall 1967', imageUrl: 'images/desktop/issue6.gif', size: 120, aspectRatio: 0.75 },
     { number: 7, title: 'The British Issue', subtitle: 'Fall 1970', imageUrl: 'images/desktop/issue7.gif', size: 240, aspectRatio: 1.3 },
     { number: 8, title: 'The Fluxus Issue', subtitle: 'Fall 1970', imageUrl: 'images/desktop/issue8.gif', size: 150, aspectRatio: 0.85 },
@@ -654,22 +716,15 @@ const itemFiles = {
                 <div class="images-row" style="margin: 0 0 20px 0;">
                     <figure>
                         <img src="images/issue1/item2/jazz3.1.jpg" alt="John Coltrane">
-                        <figcaption><strong>JOHN COLTRANE</strong><br>"If you can hear, this music will
-make you think of a lot of weird and
-wonderful things. You might even
-become one of them"—LeRoi Jones.</figcaption>
+                        <figcaption><strong>JOHN COLTRANE</strong></figcaption>
                     </figure>
                     <figure>
                         <img src="images/issue1/item2/jazz3.2.jpg" alt="Miles Davis">
-                        <figcaption><strong>MILES DAVIS</strong><br>The most individual trumpet
-stylist in years and a great
-discoverer of talent.</figcaption>
+                        <figcaption><strong>MILES DAVIS</strong></figcaption>
                     </figure>
                     <figure>
                         <img src="images/issue1/item2/jazz3.3.jpg" alt="Horace Silver">
-                        <figcaption><strong>HORACE SILVER</strong><br>The Duke Ellington of this generation.
-Virtually all the compositions
-he performs are his own.</figcaption>
+                        <figcaption><strong>HORACE SILVER</strong></figcaption>
                     </figure>
                 </div>
 
@@ -721,19 +776,19 @@ he performs are his own.</figcaption>
                 <div class="images-grid-2x2" style="margin: 0 0 20px 0;">
                     <figure>
                         <img src="images/issue1/item2/jazz5.1.jpg" alt="Louis Armstrong">
-                        <figcaption><strong>LOUIS ARMSTRONG</strong><br>What can you say about a man who is already a legend?</figcaption>
+                        <figcaption><strong>LOUIS ARMSTRONG</strong></figcaption>
                     </figure>
                     <figure>
                         <img src="images/issue1/item2/jazz5.2.jpg" alt="Jack Teagarden">
-                        <figcaption><strong>JACK TEAGARDEN</strong><br>A great singer and trombonist, a very warm, personal musician.</figcaption>
+                        <figcaption><strong>JACK TEAGARDEN</strong></figcaption>
                     </figure>
                     <figure>
                         <img src="images/issue1/item2/jazz5.3.jpg" alt="Barney Bigard">
-                        <figcaption><strong>BARNEY BIGARD</strong><br>Important formative influence in the early Armstrong and Ellington bands.</figcaption>
+                        <figcaption><strong>BARNEY BIGARD</strong></figcaption>
                     </figure>
                     <figure>
                         <img src="images/issue1/item2/jazz5.4.jpg" alt="Dizzy Gillespie">
-                        <figcaption><strong>DIZZY GILLESPIE</strong><br>Dizzy like a fox, they call him.</figcaption>
+                        <figcaption><strong>DIZZY GILLESPIE</strong></figcaption>
                     </figure>
                 </div>
 
@@ -752,19 +807,19 @@ he performs are his own.</figcaption>
                 <div class="images-grid-2x2" style="margin: 20px 0;">
                     <figure>
                         <img src="images/issue1/item2/jazz6.1.jpg" alt="Clifford Brown">
-                        <figcaption><strong>CLIFFORD BROWN</strong><br>Genius nipped in the bud in a car accident.</figcaption>
+                        <figcaption><strong>CLIFFORD BROWN</strong></figcaption>
                     </figure>
                     <figure>
                         <img src="images/issue1/item2/jazz6.2.jpg" alt="Stan Getz">
-                        <figcaption><strong>STAN GETZ</strong><br>Tremendous virility and range of expression. One of the Jazz Greats.</figcaption>
+                        <figcaption><strong>STAN GETZ</strong></figcaption>
                     </figure>
                     <figure>
                         <img src="images/issue1/item2/jazz6.3.jpg" alt="Duke Ellington">
-                        <figcaption><strong>DUKE ELLINGTON</strong><br>Not only a great composer, but one of the great leaders of men.</figcaption>
+                        <figcaption><strong>DUKE ELLINGTON</strong></figcaption>
                     </figure>
                     <figure>
                         <img src="images/issue1/item2/jazz6.4.jpg" alt="Bill Evans">
-                        <figcaption><strong>BILL EVANS</strong><br>He should be the direction pointer for jazz.</figcaption>
+                        <figcaption><strong>BILL EVANS</strong></figcaption>
                     </figure>
                 </div>
 
@@ -1062,7 +1117,7 @@ he performs are his own.</figcaption>
                 <hr>
 
                 <h3 class="centered">A BENEDICT BUFFET:</h3>
-                <p class="centered caption">The beautiful meal in one soup.</p>
+                <p class="centered subtitle">The beautiful meal in one soup.</p>
 
                 <p>Although one of the best cooks in Aspen, Fabie Benedict maintains she hates to cook and her idea of a perfect party is an alfresco luncheon on the terrace. However, a wintry Benedict menu is apt to be this one, cooked entirely the day ahead so the hostess can swoop home from a horseback expedition, the office or whatever and serve supper for twelve—and scarcely enter the kitchen. Mrs. Benedict rarely serves canapes because they "spoil appetites for the real repast."</p>
 
@@ -1592,7 +1647,7 @@ he performs are his own.</figcaption>
             content: `<div class="letterprint-panel">
                 <div class="panel-content">
                     <header class="letterprint-letterhead">
-                        <img src="images/issue1/item8/letterhead.gif" alt="ASPEN Letterhead">
+                        <img src="images/issue1/item8/letterhead.png" alt="ASPEN Letterhead"><br>
                         <div class="letterprint-title-block">
                             <h1 class="letterprint-title">A Letter from Phyllis Johnson</h1>
                             <p class="letterprint-byline"><em>Original format: Single letter-size sheet.</em></p>
@@ -1612,9 +1667,8 @@ he performs are his own.</figcaption>
                         <p>We hope you like our idea. We're enclosing a subscription envelope in case you know someone who might make good use of it.</p>
 
                         <div class="letterprint-signature">
-                            Sincerely,<br><br>
-                            <img src="images/issue1/item8/sig.gif" alt="Phyllis Johnson signature" class="signature"><br>
-                            Phyllis Johnson
+                            Sincerely,<br>
+                            <img src="images/issue1/item8/sig.png" alt="Phyllis Johnson signature" class="signature"><br>
                         </div>
                     </article>
                 </div>
@@ -1858,50 +1912,9 @@ he performs are his own.</figcaption>
             type: 'text',
             extension: 'txt',
             panelType: 'audio-panel',
-            panelSize: { width: 460, height: 560 },
-            content: `<div class="audio-panel">
-                <div class="audio-body">
-                    <section class="audio-artist-section">
-                        <div class="artist-header">
-                            <div class="album-art-container">
-                                <img src="https://ubu.com/aspen/aspen2/images/index2illo1.gif" alt="Vinyl Record" class="audio-album-art">
-                                <div class="audio-vinyl-deco"></div>
-                            </div>
-                            <div class="artist-info">
-                                <h2 class="artist-name">Daniel Kunin</h2>
-                                <p class="album-title">performs <strong>Works by Alexander Scriabin</strong></p>
-                                <p class="album-credits">8" 33⅓ rpm Stereophonic Flexi-Disc<br>Recorded March 23, 1966 at Steinway Hall</p>
-                            </div>
-                        </div>
-                        <div class="track-list">
-                            <div class="track-item">
-                                <div class="track-info">
-                                    <span class="track-title">Introduction (narration by Faubion Bowers)</span>
-                                    <span class="track-subtitle">0:54</span>
-                                </div>
-                            </div>
-                            <div class="track-item">
-                                <div class="track-info">
-                                    <span class="track-title">Prelude E Major, Op. 11, No. 9</span>
-                                    <span class="track-subtitle">1:32</span>
-                                </div>
-                            </div>
-                            <div class="track-item">
-                                <div class="track-info">
-                                    <span class="track-title">Prelude G♭ Major, Op. 11, No. 13</span>
-                                    <span class="track-subtitle">1:10</span>
-                                </div>
-                            </div>
-                            <div class="track-item">
-                                <div class="track-info">
-                                    <span class="track-title">Prelude D♭ Major, Op. 11, No. 15</span>
-                                    <span class="track-subtitle">1:37</span>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-            </div>`,
+            panelSize: { width: 380, height: 520 },
+            panelTitle: { left: '♫ Audio', right: 'SIDE A' },
+            content: `<div class="audio-panel"><div class="audio-body"><section class="audio-artist-section"><div class="artist-header"><div class="album-art-container"><img src="https://ubu.com/aspen/aspen2/images/audio2a.gif" alt="Vinyl Record" class="audio-album-art"><div class="audio-vinyl-deco"></div></div><div class="artist-info"><h2 class="artist-name">Daniel Kunin</h2><p class="album-title"><em>performs</em> <strong>Works by Alexander Scriabin</strong></p><p class="album-credits">8" 33⅓ rpm Stereophonic Flexi-Disc<br>Recorded March 23, 1966 at Steinway Hall</p></div></div><div class="track-list"><div class="track-item" data-audio-url="https://ubu.com/media/sound/aspen/mp3/scriabinPrelIntro.mp3" data-track-title="Introduction (narration by Faubion Bowers)" data-track-duration="0:54"><div class="track-info"><span class="track-title"><em>Introduction (narration by Faubion Bowers)</em></span><span class="track-subtitle">0:54</span></div><span class="track-play-icon">▶</span></div><div class="track-item" data-audio-url="https://ubu.com/media/sound/aspen/mp3/scriabinPrel1.mp3" data-track-title="Prelude E Major, Op. 11, No. 9" data-track-duration="1:32"><div class="track-info"><span class="track-title"><em>Prelude E Major, Op. 11, No. 9</em></span><span class="track-subtitle">1:32</span></div><span class="track-play-icon">▶</span></div><div class="track-item" data-audio-url="https://ubu.com/media/sound/aspen/mp3/scriabinPrel2.mp3" data-track-title="Prelude G♭ Major, Op. 11, No. 13" data-track-duration="1:10"><div class="track-info"><span class="track-title"><em>Prelude G♭ Major, Op. 11, No. 13</em></span><span class="track-subtitle">1:10</span></div><span class="track-play-icon">▶</span></div><div class="track-item" data-audio-url="https://ubu.com/media/sound/aspen/mp3/scriabinPrel3.mp3" data-track-title="Prelude D♭ Major, Op. 11, No. 15" data-track-duration="1:37"><div class="track-info"><span class="track-title"><em>Prelude D♭ Major, Op. 11, No. 15</em></span><span class="track-subtitle">1:37</span></div><span class="track-play-icon">▶</span></div><div class="track-item" data-audio-url="https://ubu.com/media/sound/aspen/mp3/scriabinPrelAfter.mp3" data-track-title="Afterword (narration by Faubion Bowers)" data-track-duration="0:31"><div class="track-info"><span class="track-title"><em>Afterword (narration by Faubion Bowers)</em></span><span class="track-subtitle">0:31</span></div><span class="track-play-icon">▶</span></div></div></section></div></div>`,
             size: 'medium'
         },
         {
@@ -1910,38 +1923,9 @@ he performs are his own.</figcaption>
             type: 'text',
             extension: 'txt',
             panelType: 'audio-panel',
-            panelSize: { width: 460, height: 480 },
-            content: `<div class="audio-panel">
-                <div class="audio-body">
-                    <section class="audio-artist-section">
-                        <div class="artist-header">
-                            <div class="album-art-container">
-                                <img src="https://ubu.com/aspen/aspen2/images/index2illo1.gif" alt="Vinyl Record" class="audio-album-art">
-                                <div class="audio-vinyl-deco"></div>
-                            </div>
-                            <div class="artist-info">
-                                <h2 class="artist-name">Daniel Kunin</h2>
-                                <p class="album-title">performs <strong>Works by Alexander Scriabin</strong></p>
-                                <p class="album-credits">Recorded March 23, 1966 at Steinway Hall</p>
-                            </div>
-                        </div>
-                        <div class="track-list">
-                            <div class="track-item">
-                                <div class="track-info">
-                                    <span class="track-title">Introduction (narration by Faubion Bowers)</span>
-                                    <span class="track-subtitle">1:00</span>
-                                </div>
-                            </div>
-                            <div class="track-item">
-                                <div class="track-info">
-                                    <span class="track-title"><strong>Tenth Sonata, Op. 70</strong></span>
-                                    <span class="track-subtitle">12:35</span>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-            </div>`,
+            panelSize: { width: 380, height: 400 },
+            panelTitle: { left: '♫ Audio', right: 'SIDE B' },
+            content: `<div class="audio-panel"><div class="audio-body"><section class="audio-artist-section"><div class="artist-header"><div class="album-art-container"><img src="https://ubu.com/aspen/aspen2/images/audio2b.gif" alt="Vinyl Record" class="audio-album-art"><div class="audio-vinyl-deco"></div></div><div class="artist-info"><h2 class="artist-name">Daniel Kunin</h2><p class="album-title"><em>performs</em> <strong>Works by Alexander Scriabin</strong></p><p class="album-credits">Recorded March 23, 1966 at Steinway Hall</p></div></div><div class="track-list"><div class="track-item" data-audio-url="https://ubu.com/media/sound/aspen/mp3/scriabinSonataIntro.mp3" data-track-title="Introduction (narration by Faubion Bowers)" data-track-duration="1:00"><div class="track-info"><span class="track-title"><em>Introduction (narration by Faubion Bowers)</em></span><span class="track-subtitle">1:00</span></div><span class="track-play-icon">▶</span></div><div class="track-item" data-audio-url="https://ubu.com/media/sound/aspen/mp3/scriabinSonata.mp3" data-track-title="Tenth Sonata, Op. 70" data-track-duration="12:35"><div class="track-info"><span class="track-title"><em>Tenth Sonata, Op. 70</em></span><span class="track-subtitle">12:35</span></div><span class="track-play-icon">▶</span></div></div></section></div></div>`,
             size: 'medium'
         }
     ],
@@ -2888,12 +2872,11 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
     '3-8': [
         {
             id: 'powers-collection-intro',
-            name: 'Powers Collection',
+            name: "12 Paintings from the Powers' Collection",
             type: 'text',
             extension: 'txt',
             panelSize: { width: 440, height: 480 },
             content: `<div class="panel-text">
-                <h2>12 Paintings from the Powers Collection</h2>
                 <p class="byline">Annotated by Thomas Powers</p>
                 <p>Twelve cards reproducing artworks in the collection of Thomas Powers, with artist statements and collector's annotations on the reverse of each card.</p>
                 <p>This collection represents the cutting edge of 1960s art: Pop Art, Op Art, Abstract Expressionism, and Minimalism—all represented through high-quality reproductions.</p>
@@ -5985,14 +5968,33 @@ Mail to: ASPEN, 333 Sixth Avenue, New York, N.Y. 10014
     '9-2': [
         {
             id: 'thunderbolt-pagoda',
-            name: 'Thunderbolt Pagoda',
+            name: 'From The Invasion of Thunderbolt Pagoda',
             type: 'text',
-            extension: 'txt',
-            panelSize: { width: 480, height: 280 },
-            content: `<div class="panel-text small">
-                <p><strong>From The Invasion of Thunderbolt Pagoda.</strong> Color photographs by Ira Cohen and Bill Devore documenting psychedelic visual material. These mylar-warped images create hallucinatory portraits.</p>
+            extension: 'html',
+            panelSize: { width: 550, height: 750 },
+            resizable: true,
+            content: `<div class="panel-text thunderbolt-pagoda">
+                <div class="thunderbolt-header">
+                    <img src="https://ubu.com/aspen/aspen9/images/invasionTitle.gif" alt="from The Invasion of Thunderbolt Pagoda" class="thunderbolt-title-img">
+                </div>
+                <p class="thunderbolt-byline">by Ira Cohen & Bill DeVore</p>
+                <p class="thunderbolt-cast-title">Cast</p>
+                <table class="thunderbolt-cast">
+                    <tr><td>Pedro Arbol de Pera</td><td>Rosalind</td></tr>
+                    <tr><td>Hakim Kahn</td><td>Fun Fan Sheba</td></tr>
+                    <tr><td>Jack Smith</td><td>Robert LaVigne</td></tr>
+                    <tr><td>Kirk Wood</td><td>Joanne Montpetit</td></tr>
+                </table>
+                <div class="thunderbolt-gallery">
+                    <div class="thunderbolt-img-wrap"><img src="https://ubu.com/aspen/aspen9/images/invasion1.jpg"><span class="thunderbolt-caption">At the court of the Yellow Emperor, the Magoon Traveler & Lady Firefly appear in the Hall of Unconscious Magnetism.</span></div>
+                    <div class="thunderbolt-img-wrap"><img src="https://ubu.com/aspen/aspen9/images/invasion2.jpg"><span class="thunderbolt-caption">Acupuncture having failed, the Imperial Wizard sends his Astral Body to another dimension.</span></div>
+                    <div class="thunderbolt-img-wrap"><img src="https://ubu.com/aspen/aspen9/images/invasion3.jpg"><span class="thunderbolt-caption">In the Second Void ancient sorcerers tend the emanations of dreaming animals & plants that creep</span></div>
+                    <div class="thunderbolt-img-wrap"><img src="https://ubu.com/aspen/aspen9/images/invasion4.jpg"><span class="thunderbolt-caption">Queen Bone and The White Cobra are drawn by Magnetic Graphite into the Matrix of Destiny.</span></div>
+                    <div class="thunderbolt-img-wrap"><img src="https://ubu.com/aspen/aspen9/images/invasion5.jpg"><span class="thunderbolt-caption">The Spirits of the Black Stone separate Matter from Form dreaming of invisibility.</span></div>
+                    <div class="thunderbolt-img-wrap"><img src="https://ubu.com/aspen/aspen9/images/invasion6.jpg"><span class="thunderbolt-caption">Maya wakes to papayas in a ghostly light.</span></div>
+                </div>
             </div>`,
-            size: 'small'
+            size: 'large'
         }
     ],
     '9-3': [
@@ -7238,7 +7240,16 @@ function updatePaneTitleBreadcrumb(issueNumber, itemNumber, itemName) {
 
     const issueData = issueDescriptions[issueNumber];
     const issueTitle = issueData ? issueData.title.toUpperCase() : `ISSUE ${issueNumber}`;
-    const displayItemName = itemName ? `${itemNumber}. ${itemName}` : `Item ${itemNumber}`;
+
+    // Check for mobileTitle on mobile devices
+    let finalItemName = itemName;
+    if (isMobile && typeof issueContents !== 'undefined' && issueContents[issueNumber]) {
+        const itemData = issueContents[issueNumber].find(item => item.number === itemNumber);
+        if (itemData && itemData.mobileTitle) {
+            finalItemName = itemData.mobileTitle;
+        }
+    }
+    const displayItemName = finalItemName ? `${itemNumber}. ${finalItemName}` : `Item ${itemNumber}`;
 
     paneTitle.innerHTML = `
         <span class="pane-breadcrumb">
@@ -9010,7 +9021,17 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
 
         content.forEach((item, i) => {
             const folderItem = document.createElement('div');
-            folderItem.className = `folder-item clickable issue-${issueNumber}-hover`;
+
+            // Check if this item is restricted (non-clickable)
+            const isRestricted = typeof isItemRestricted === 'function' && isItemRestricted(issueNumber, item.number);
+
+            // Don't add clickable or hover classes for restricted items
+            if (isRestricted) {
+                folderItem.className = 'folder-item non-clickable';
+            } else {
+                folderItem.className = `folder-item clickable issue-${issueNumber}-hover`;
+            }
+
             folderItem.dataset.number = item.number;
             folderItem.dataset.issue = issueNumber;
             folderItem.dataset.index = i;
@@ -9077,6 +9098,11 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             // Mark items with no content as non-clickable
             if (item.noContent) {
                 folderItem.classList.add('no-content');
+                folderItem.style.cursor = 'default';
+            }
+
+            // Apply cursor styling for restricted items (keep pointer-events for dragging)
+            if (isRestricted) {
                 folderItem.style.cursor = 'default';
             }
 
@@ -10240,10 +10266,13 @@ function reorganizeAsList(container, isMainDesktop) {
     // Build items from activeItems array
     activeItems.forEach((itemData, i) => {
         try {
+            // Check if this item is restricted
+            const isRestricted = !isMainDesktop && typeof isItemRestricted === 'function' && isItemRestricted(currentIssueNumber, itemData.number);
+
             // Wrapper for the item and its potential expanded list
             // We will insert the list item, and the file list will be inserted after it
             const listItem = document.createElement('div');
-            listItem.className = 'folder-item';
+            listItem.className = isRestricted ? 'folder-item non-clickable' : 'folder-item';
             listItem.dataset.number = itemData.number;
 
             if (isMainDesktop) {
@@ -10253,7 +10282,10 @@ function reorganizeAsList(container, isMainDesktop) {
             listItem.style.animationDelay = `${i * 0.04}s`;
 
         // Minimal inline styling - let CSS handle magazine layout
-        listItem.style.cursor = 'pointer';
+        listItem.style.cursor = isRestricted ? 'default' : 'pointer';
+        if (isRestricted) {
+            listItem.style.pointerEvents = 'none';
+        }
 
         // Context-specific color only
         if (isMainDesktop) {
@@ -11105,6 +11137,13 @@ function reorganizeAsColumns(container, isMainDesktop) {
                     itemEl.dataset.iconType = contentType;
                 }
 
+                // Mark restricted items as non-clickable (desktop columns mode for issues)
+                if (typeof isItemRestricted === 'function' && isItemRestricted(issueNum, itemData.number)) {
+                    itemEl.classList.add('non-clickable');
+                    itemEl.style.cursor = 'default';
+                    itemEl.style.pointerEvents = 'none';
+                }
+
                 // Create label
                 const label = document.createElement('div');
                 label.className = 'folder-label';
@@ -11709,6 +11748,13 @@ function reorganizeAsColumns(container, isMainDesktop) {
             itemEl.dataset.iconType = contentType;
         }
 
+        // Mark restricted items as non-clickable (issue pane columns mode)
+        if (typeof isItemRestricted === 'function' && isItemRestricted(currentIssue, itemData.number)) {
+            itemEl.classList.add('non-clickable');
+            itemEl.style.cursor = 'default';
+            itemEl.style.pointerEvents = 'none';
+        }
+
         itemEl.appendChild(icon);
 
         // Add item text-use folder-label class so CSS handles the color per issue
@@ -12032,17 +12078,32 @@ function reorganizeAsGallery(container, isMainDesktop) {
     const thumbnails = document.createElement('div');
     thumbnails.className = 'gallery-thumbnails';
 
-    // Get first item data for initial display
-    const firstItemData = currentIssueItems[0];
+    // Get first NON-RESTRICTED item data for initial display
+    let firstItemData = currentIssueItems[0];
+    let firstItemIndex = 0;
+    for (let i = 0; i < currentIssueItems.length; i++) {
+        const item = currentIssueItems[i];
+        if (item && !(typeof isItemRestricted === 'function' && isItemRestricted(currentIssueNumber, item.number))) {
+            firstItemData = item;
+            firstItemIndex = i;
+            break;
+        }
+    }
 
     // Add all items to thumbnails with uniform sizing
     const thumbSize = 60; // Fixed uniform size for all thumbnails
     currentIssueItems.forEach((itemData, index) => {
         if (!itemData) return;
 
+        // Check if this item is restricted
+        const isRestricted = typeof isItemRestricted === 'function' && isItemRestricted(currentIssueNumber, itemData.number);
+
         // Create thumbnail container with fixed uniform size
         const thumbContainer = document.createElement('div');
-        thumbContainer.className = `gallery-thumbnail-item folder-item issue-${currentIssueNumber}-hover`;
+        // Don't add hover class for restricted items
+        thumbContainer.className = isRestricted
+            ? 'gallery-thumbnail-item folder-item non-clickable'
+            : `gallery-thumbnail-item folder-item issue-${currentIssueNumber}-hover`;
         thumbContainer.style.cssText = `
         width: ${thumbSize}px;
         height: ${thumbSize}px;
@@ -12050,16 +12111,18 @@ function reorganizeAsGallery(container, isMainDesktop) {
         display: flex;
         align-items: center;
         justify-content: center;
-        cursor: pointer;
+        cursor: ${isRestricted ? 'default' : 'pointer'};
         transition: all 0.2s ease;
         border-radius: 6px;
         border: 3px solid transparent;
         padding: 0;
         background: rgba(0, 0, 0, 0.3);
         overflow: hidden;
+        ${isRestricted ? 'pointer-events: none;' : ''}
         `;
 
-        if (index === 0) {
+        // Mark the first non-restricted item as active
+        if (index === firstItemIndex) {
             thumbContainer.classList.add('active');
             thumbContainer.style.borderColor = 'rgba(255, 255, 255, 0.4)';
             thumbContainer.style.background = 'rgba(255, 255, 255, 0.15)';
@@ -12089,6 +12152,11 @@ function reorganizeAsGallery(container, isMainDesktop) {
         // Click handler - single click shows item files in preview area (gallery-style navigation)
         thumbContainer.addEventListener('click', (e) => {
             e.stopPropagation();
+
+            // Check if this item is restricted from opening
+            if (typeof isItemRestricted === 'function' && isItemRestricted(currentIssueNumber, itemData.number)) {
+                return;
+            }
 
             // Update active thumbnail styling - use CSS class
             thumbnails.querySelectorAll('.gallery-thumbnail-item').forEach(t => {
@@ -12140,10 +12208,10 @@ function reorganizeAsGallery(container, isMainDesktop) {
         const firstFiles = itemFiles[firstKey] || [];
         showFilesInGalleryPreview(preview, info, firstFiles, firstItemData, currentIssueNumber);
 
-        // Mark first thumbnail as selected
-        const firstThumb = thumbnails.querySelector('.gallery-thumbnail-item');
-        if (firstThumb) {
-            firstThumb.classList.add('selected');
+        // Mark the correct thumbnail as selected (the first non-restricted item)
+        const allThumbs = thumbnails.querySelectorAll('.gallery-thumbnail-item');
+        if (allThumbs[firstItemIndex]) {
+            allThumbs[firstItemIndex].classList.add('selected');
         }
 
         // Update breadcrumb to show first item
@@ -12842,6 +12910,11 @@ function createFileElement(file, itemNumber) {
 
 // Helper function: Navigate to item and display its files with current view mode
 function navigateToItem(itemNumber) {
+    // Check if item is restricted - if so, don't navigate
+    if (typeof isItemRestricted === 'function' && isItemRestricted(currentIssueNumber, itemNumber)) {
+        return;
+    }
+
     const currentMode = currentViewMode;
 
     // Update breadcrumb with current issue theme colors
@@ -14217,6 +14290,9 @@ function attachTrackItemListeners(panel) {
             // Single click/tap behavior
             trackItem.addEventListener('click', (e) => {
                 e.stopPropagation();
+
+                // Don't trigger on player controls
+                if (e.target.closest('.inline-audio-player')) return;
 
                 // On mobile, expand inline player instead of opening separate panel
                 if (isMobile()) {
@@ -16491,11 +16567,18 @@ function deactivateScreensaver() {
     if (!screensaverActive) return;
     screensaverActive = false;
     screensaverEl.classList.remove('active');
-    
+
     // Clear all folders
     screensaverEl.innerHTML = '';
     screensaverFolders = [];
-    
+
+    // Reset background and remove any issue-specific classes
+    screensaverEl.style.background = '';
+    // Remove all issue-specific screensaver classes
+    for (let i = 1; i <= 10; i++) {
+        screensaverEl.classList.remove(`screensaver-issue-${i}`);
+    }
+
     // Cancel animation
     if (animationFrameId) {
         cancelAnimationFrame(animationFrameId);
@@ -17814,6 +17897,280 @@ document.addEventListener('DOMContentLoaded', () => {
     observer.observe(document.body, { childList: true, subtree: true });
 });
 
+/* ========================================
+   IMAGE EFFECTS
+   Applies subtle, tasteful filters to images
+   based on the current issue theme
+   ======================================== */
+
+// Effect configurations per issue - subtle and refined
+const issueImageEffects = {
+    1: {
+        // Ski/Culture - Classic black & white photography feel
+        name: 'Classic B&W',
+        css: 'grayscale(100%) contrast(1.1)',
+        grain: 0.03,
+        warmth: 0
+    },
+    2: {
+        // Minimal - Clean, slightly desaturated
+        name: 'Minimal',
+        css: 'saturate(0.85) contrast(1.05)',
+        grain: 0.02,
+        warmth: 0
+    },
+    3: {
+        // Pop Art - Slightly boosted colors
+        name: 'Pop',
+        css: 'saturate(1.2) contrast(1.1)',
+        grain: 0.02,
+        warmth: 0
+    },
+    4: {
+        // McLuhan/Media - Newspaper/print feel
+        name: 'Print',
+        css: 'grayscale(30%) contrast(1.15)',
+        grain: 0.04,
+        warmth: 0
+    },
+    5: {
+        // Psychedelic - Warm, vibrant
+        name: 'Vibrant',
+        css: 'saturate(1.15) brightness(1.02)',
+        grain: 0.02,
+        warmth: 10
+    },
+    '5-6': {
+        // Stephane Mallarme - Elegant, aged paper feel
+        name: 'Aged',
+        css: 'sepia(15%) contrast(1.05)',
+        grain: 0.03,
+        warmth: 5
+    },
+    6: {
+        // Performance - Warm documentary feel
+        name: 'Documentary',
+        css: 'sepia(10%) contrast(1.08)',
+        grain: 0.03,
+        warmth: 5
+    },
+    '6A': {
+        // Performance supplement
+        name: 'Documentary',
+        css: 'sepia(10%) contrast(1.08)',
+        grain: 0.03,
+        warmth: 5
+    },
+    7: {
+        // British - Muted, vintage
+        name: 'Vintage',
+        css: 'saturate(0.9) sepia(8%) contrast(1.05)',
+        grain: 0.03,
+        warmth: 3
+    },
+    8: {
+        // Fluxus - High contrast, stark
+        name: 'Stark',
+        css: 'contrast(1.15) saturate(0.9)',
+        grain: 0.04,
+        warmth: 0
+    },
+    9: {
+        // Salazar - Earthy, warm tones
+        name: 'Earthy',
+        css: 'sepia(12%) saturate(0.95) contrast(1.05)',
+        grain: 0.03,
+        warmth: 8
+    },
+    10: {
+        // Asia - Soft, ink-like quality
+        name: 'Ink',
+        css: 'contrast(1.1) saturate(0.85)',
+        grain: 0.02,
+        warmth: 0
+    }
+};
+
+// Track which images have been processed
+const processedImages = new WeakSet();
+
+// Get current issue number from body class
+function getCurrentIssue() {
+    const body = document.body;
+    const classes = body.className.split(' ');
+    for (const cls of classes) {
+        const match = cls.match(/^issue-(.+)-active$/);
+        if (match) {
+            return match[1]; // Returns '1', '2', '5-6', '6A', etc.
+        }
+    }
+    return null;
+}
+
+// Apply CSS filter to an image
+function applyCSSFilter(img, effect) {
+    if (!effect || !effect.css) return;
+    img.style.filter = effect.css;
+}
+
+// Add subtle grain using canvas overlay
+function addGrainOverlay(img, intensity) {
+    if (intensity <= 0) return;
+
+    // Create a canvas overlay for grain
+    const wrapper = img.parentElement;
+    if (!wrapper || wrapper.classList.contains('grain-wrapper')) return;
+
+    // Skip if image is too small
+    if (img.naturalWidth < 50 || img.naturalHeight < 50) return;
+
+    // Create wrapper if needed
+    const newWrapper = document.createElement('div');
+    newWrapper.className = 'grain-wrapper';
+    newWrapper.style.cssText = `
+        position: relative;
+        display: inline-block;
+        width: ${img.width ? img.width + 'px' : 'auto'};
+        height: ${img.height ? img.height + 'px' : 'auto'};
+    `;
+
+    // Insert wrapper
+    img.parentNode.insertBefore(newWrapper, img);
+    newWrapper.appendChild(img);
+
+    // Create grain overlay
+    const grainOverlay = document.createElement('div');
+    grainOverlay.className = 'grain-overlay';
+    grainOverlay.style.cssText = `
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        opacity: ${intensity};
+        mix-blend-mode: overlay;
+        background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)"/></svg>');
+    `;
+    newWrapper.appendChild(grainOverlay);
+}
+
+// Apply warmth adjustment (slight sepia/warm tone)
+function applyWarmth(img, amount) {
+    if (amount <= 0) return;
+
+    const currentFilter = img.style.filter || '';
+    const sepiaAmount = amount / 100;
+    img.style.filter = `${currentFilter} sepia(${sepiaAmount})`;
+}
+
+// Process a single image
+function processImage(img, effect) {
+    if (!img || !effect) return;
+    if (processedImages.has(img)) return;
+
+    // Wait for image to load if needed
+    if (!img.complete) {
+        img.addEventListener('load', () => processImage(img, effect), { once: true });
+        return;
+    }
+
+    // Skip tiny images (icons, etc.)
+    if (img.naturalWidth < 30 || img.naturalHeight < 30) return;
+
+    // Apply CSS filter
+    applyCSSFilter(img, effect);
+
+    // Apply warmth if specified
+    if (effect.warmth > 0) {
+        applyWarmth(img, effect.warmth);
+    }
+
+    // Note: Grain overlay disabled by default as it can be heavy
+    // Uncomment to enable: addGrainOverlay(img, effect.grain);
+
+    processedImages.add(img);
+}
+
+// Process all images in a container
+function processImagesInContainer(container, issueNumber) {
+    const effect = issueImageEffects[issueNumber];
+    if (!effect) return;
+
+    const images = container.querySelectorAll('img');
+    images.forEach(img => processImage(img, effect));
+}
+
+// Process images when panels are opened
+function initImageEffects() {
+    // Process images when file panels are created
+    const observer = new MutationObserver((mutations) => {
+        const issueNumber = getCurrentIssue();
+        if (!issueNumber) return;
+
+        mutations.forEach(mutation => {
+            mutation.addedNodes.forEach(node => {
+                if (node.nodeType === Node.ELEMENT_NODE) {
+                    // Check if it's a panel or contains images
+                    if (node.classList && node.classList.contains('file-panel')) {
+                        processImagesInContainer(node, issueNumber);
+                    }
+                    // Also check for images added directly
+                    if (node.tagName === 'IMG') {
+                        const effect = issueImageEffects[issueNumber];
+                        if (effect) processImage(node, effect);
+                    }
+                    // Check children
+                    const images = node.querySelectorAll ? node.querySelectorAll('img') : [];
+                    const effect = issueImageEffects[issueNumber];
+                    if (effect) {
+                        images.forEach(img => processImage(img, effect));
+                    }
+                }
+            });
+        });
+    });
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+
+    // Also process existing images when issue changes
+    document.body.addEventListener('click', () => {
+        // Small delay to let issue class update
+        setTimeout(() => {
+            const issueNumber = getCurrentIssue();
+            if (issueNumber) {
+                const issuePane = document.querySelector('.issue-pane');
+                if (issuePane) {
+                    processImagesInContainer(issuePane, issueNumber);
+                }
+            }
+        }, 100);
+    });
+}
+
+// Clear effects when issue pane closes (so they can be reapplied fresh)
+function clearImageEffects() {
+    // Remove grain wrappers
+    document.querySelectorAll('.grain-wrapper').forEach(wrapper => {
+        const img = wrapper.querySelector('img');
+        if (img) {
+            img.style.filter = '';
+            wrapper.parentNode.insertBefore(img, wrapper);
+            wrapper.remove();
+        }
+    });
+}
+
+// Make functions available globally
+window.initImageEffects = initImageEffects;
+window.clearImageEffects = clearImageEffects;
+window.issueImageEffects = issueImageEffects;
+window.processImagesInContainer = processImagesInContainer;
+window.getCurrentIssue = getCurrentIssue;
+
 // Page initialization and URL hash navigation
 
 // Initialize issue page function
@@ -18154,6 +18511,11 @@ if (typeof PAGE_MODE !== 'undefined' && PAGE_MODE === 'issue' && typeof CURRENT_
     initDesktop();
     // Check for initial hash after desktop is initialized
     handleInitialHash();
+}
+
+// Initialize image effects (applies subtle filters per issue)
+if (typeof initImageEffects === 'function') {
+    initImageEffects();
 }
 
 // ========================================

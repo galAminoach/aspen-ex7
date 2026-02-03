@@ -168,6 +168,25 @@
     margin-bottom: 1.2em !important;
 }
 
+/* Inline small font-size - keep paragraphs with inline 0.8x-0.9x em sizes small */
+.accordion-panel .panel-content p[style*="font-size: 0.8"],
+.accordion-panel .panel-content p[style*="font-size: 0.9"],
+.accordion-panel .panel-content p[style*="font-size:0.8"],
+.accordion-panel .panel-content p[style*="font-size:0.9"],
+.pane-folders-container.mode-columns .file-content-preview p[style*="font-size: 0.8"],
+.pane-folders-container.mode-columns .file-content-preview p[style*="font-size: 0.9"],
+.pane-folders-container.mode-columns .file-content-preview p[style*="font-size:0.8"],
+.pane-folders-container.mode-columns .file-content-preview p[style*="font-size:0.9"],
+.gallery-panel-display p[style*="font-size: 0.8"],
+.gallery-panel-display p[style*="font-size: 0.9"],
+.gallery-panel-display p[style*="font-size:0.8"],
+.gallery-panel-display p[style*="font-size:0.9"] {
+    font-size: 0.9rem !important;
+    opacity: 0.7 !important;
+    line-height: 1.4 !important;
+    text-align: center !important;
+}
+
 /* ----------------------------------------
    IMAGES AND FIGCAPTIONS
    ---------------------------------------- */
@@ -213,18 +232,30 @@ img {
     padding-top: 0 !important;
 } */
 
-/* Figcaption - all views */
-.accordion-panel .panel-content figcaption,
-.pane-folders-container.mode-columns .file-content-preview figcaption,
-.pane-folders-container.mode-columns .file-content-preview .images-row figure figcaption,
-.pane-folders-container.mode-columns .file-content-preview .images-grid-2x2 figure figcaption {
-    font-size: 0.85rem !important;
+/* Figcaption - row view (accordion) */
+.accordion-panel .panel-content figcaption {
+    font-size: 1.1rem !important;
     line-height: 1.35 !important;
-    margin-top: 0.3em !important;
+    margin-top: -2em !important;
     margin-bottom: 0.7em !important;
     font-style: italic !important;
-    /* opacity: 0.7 !important; */
     background: transparent !important;
+}
+
+/* Figcaption - column view */
+.pane-folders-container.mode-columns .file-content-preview figcaption{
+    font-size: 1.1rem !important;
+    line-height: 1.35 !important;
+    margin-top: -0.5em !important;
+    margin-bottom: 1.7em !important;
+    font-style: italic !important;
+    background: transparent !important;
+    padding-right: 20px;
+}
+.accordion-panel .panel-content .images-row figure figcaption,
+.accordion-panel .panel-content .images-grid-2x2 figure figcaption {
+    margin-top: 0.8em !important;
+    margin-bottom: 1.5em !important;
 }
 
 /* Gallery figcaption - larger for readability */
@@ -232,16 +263,9 @@ img {
     font-size: 1.1rem !important;
     line-height: 1.1 !important;
     margin-top: 0.3em !important;
-    margin-bottom: 0.7em !important;
+    margin-bottom: 1.5em !important;
     font-style: italic !important;
     background: transparent !important;
-}
-
-.pane-folders-container.mode-columns .file-content-preview figcaption,
-.pane-folders-container.mode-columns .file-content-preview .images-row figure figcaption,
-.pane-folders-container.mode-columns .file-content-preview .images-grid-2x2 figure figcaption{
-    font-size: 1.05rem !important;
-    padding-right: 20px;
 }
 
 
@@ -1526,18 +1550,12 @@ body:has(.issue-pane.active .pane-folders-container.mode-gallery) .floating-pane
 
 /* Columns view - file title (h3.file-title) larger */
 .pane-folders-container.mode-columns .file-content-preview h3.file-title {
-    font-size: 2.4rem !important;
+    font-size: 2rem !important;
     line-height: 1.2 !important;
     margin-bottom: 0.8em !important;
 }
 
-/* Columns view - captions larger */
-.pane-folders-container.mode-columns .file-content-preview .caption,
-.pane-folders-container.mode-columns .file-content-preview p.caption,
-.pane-folders-container.mode-columns .file-content-preview figcaption {
-    font-size: 1.4rem !important;
-    line-height: 1.4 !important;
-}
+
 
 /* === ARTIST QUOTE - Row/Column/Gallery === */
 .accordion-panel .panel-content .artist-quote,
@@ -1730,7 +1748,7 @@ body .accordion-panel .panel-content .panel-text.small p {
 .gallery-panel-display .panel-text.small p,
 body.issue-3-active .gallery-panel-display .panel-text.small p,
 .issue-3-view .gallery-panel-display .panel-text.small p {
-    font-size: 22px !important;
+    font-size: 1.75rem !important;
     line-height: 1.4 !important;
     font-weight: 400 !important;
     font-family: inherit !important;
@@ -2501,6 +2519,17 @@ body.issue-1-active .pane-folders-container.mode-columns .folder-item * {
     font-style: italic;
     opacity: 0.9;
     text-align: center;
+}
+
+.gallery-panel-display blockquote {
+    border-left: none;
+    padding-left: 0;
+    margin: 64px 0;
+    font-style: italic;
+    opacity: 0.9;
+    text-align: center;
+    font-size: 1.8rem !important;
+    line-height: 1.4 !important;
 }
 
 /* Lists */
@@ -3486,6 +3515,16 @@ body .pane-folders-container.mode-columns .letterprint-body > p:first-of-type::f
 .gallery-panel-display .letterprint-byline .author {
     text-align: center !important;
     display: block !important;
+}
+
+/* Center letterhead image in gallery view */
+.gallery-panel-display .letterprint-letterhead {
+    text-align: center !important;
+}
+
+.gallery-panel-display .letterprint-letterhead img {
+    display: block !important;
+    margin: 0 auto !important;
 }
 
 /* FORM PANELS - Layout only */
@@ -5104,4 +5143,47 @@ body.issue-6-active .column-panel .panel-content .panel-text {
     .pane-folders-container.mode-list .folder-title {
         font-size: 0.84rem !important;
     }
+}
+
+/* ========================================
+   NON-CLICKABLE ITEMS - View Mode Overrides
+   Restricted items should not appear interactive
+   ======================================== */
+
+/* List mode - non-clickable items */
+.mode-list .folder-item.non-clickable,
+.mode-list .tree-file-item.non-clickable {
+    cursor: default !important;
+}
+
+.mode-list .folder-item.non-clickable:hover,
+.mode-list .tree-file-item.non-clickable:hover {
+    background: transparent !important;
+}
+
+.mode-list .folder-item.non-clickable .folder-arrow,
+.mode-list .tree-file-item.non-clickable .file-arrow {
+    opacity: 0.3 !important;
+}
+
+/* Columns mode - non-clickable items */
+.mode-columns .folder-item.non-clickable,
+.mode-columns .pane-column-item.non-clickable {
+    cursor: default !important;
+}
+
+.mode-columns .folder-item.non-clickable:hover,
+.mode-columns .pane-column-item.non-clickable:hover {
+    background: transparent !important;
+    border-color: transparent !important;
+}
+
+/* Gallery mode - non-clickable thumbnails */
+.mode-gallery .gallery-thumbnail-item.non-clickable {
+    cursor: default !important;
+}
+
+.mode-gallery .gallery-thumbnail-item.non-clickable:hover {
+    transform: none !important;
+    box-shadow: none !important;
 }

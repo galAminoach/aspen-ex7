@@ -131,6 +131,14 @@
     margin-bottom: 0;
 }
 
+/* === SUBTITLE === */
+/* Used for taglines and subtitles that should remain readable */
+.panel-text .subtitle {
+    font-size: 1.05em;
+    font-style: italic;
+    margin-bottom: 1em;
+}
+
 /* === BYLINE === */
 /* .byline {
     font-size: 0.75rem;
@@ -266,7 +274,7 @@
 @media (max-width: 768px) {
     /* 1.4x text scaling for mobile (main body text only) */
     .panel-text {
-        padding: 15px;
+        padding: 0 15px;
         line-height: 1.35 !important;
     }
 
@@ -308,6 +316,15 @@
     .panel-text .caption,
     .panel-text figcaption,
     .panel-text .section-divider {
+        font-size: 0.85rem !important;
+        line-height: 1.4 !important;
+    }
+
+    /* Paragraphs with inline small font-size (e.g., 0.85em) - keep them small */
+    .panel-text p[style*="font-size: 0.8"],
+    .panel-text p[style*="font-size: 0.9"],
+    .panel-text p[style*="font-size:0.8"],
+    .panel-text p[style*="font-size:0.9"] {
         font-size: 0.85rem !important;
         line-height: 1.4 !important;
     }
@@ -367,6 +384,15 @@
     .panel-text figcaption,
     .panel-text .section-divider {
         font-size: 0.85rem !important;
+    }
+
+    /* Paragraphs with inline small font-size (e.g., 0.85em) - keep them small */
+    .panel-text p[style*="font-size: 0.8"],
+    .panel-text p[style*="font-size: 0.9"],
+    .panel-text p[style*="font-size:0.8"],
+    .panel-text p[style*="font-size:0.9"] {
+        font-size: 0.85rem !important;
+        line-height: 1.4 !important;
     }
 
     .panel-text p {

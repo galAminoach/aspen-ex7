@@ -829,10 +829,13 @@ function reorganizeAsList(container, isMainDesktop) {
     // Build items from activeItems array
     activeItems.forEach((itemData, i) => {
         try {
+            // Check if this item is restricted
+            const isRestricted = !isMainDesktop && typeof isItemRestricted === 'function' && isItemRestricted(currentIssueNumber, itemData.number);
+
             // Wrapper for the item and its potential expanded list
             // We will insert the list item, and the file list will be inserted after it
             const listItem = document.createElement('div');
-            listItem.className = 'folder-item';
+            listItem.className = isRestricted ? 'folder-item non-clickable' : 'folder-item';
             listItem.dataset.number = itemData.number;
 
             if (isMainDesktop) {
@@ -842,7 +845,10 @@ function reorganizeAsList(container, isMainDesktop) {
             listItem.style.animationDelay = `${i * 0.04}s`;
 
         // Minimal inline styling - let CSS handle magazine layout
-        listItem.style.cursor = 'pointer';
+        listItem.style.cursor = isRestricted ? 'default' : 'pointer';
+        if (isRestricted) {
+            listItem.style.pointerEvents = 'none';
+        }
 
         // Context-specific color only
         if (isMainDesktop) {
@@ -1694,6 +1700,13 @@ function reorganizeAsColumns(container, isMainDesktop) {
                     itemEl.dataset.iconType = contentType;
                 }
 
+                // Mark restricted items as non-clickable (desktop columns mode for issues)
+                if (typeof isItemRestricted === 'function' && isItemRestricted(issueNum, itemData.number)) {
+                    itemEl.classList.add('non-clickable');
+                    itemEl.style.cursor = 'default';
+                    itemEl.style.pointerEvents = 'none';
+                }
+
                 // Create label
                 const label = document.createElement('div');
                 label.className = 'folder-label';
@@ -2298,6 +2311,13 @@ function reorganizeAsColumns(container, isMainDesktop) {
             itemEl.dataset.iconType = contentType;
         }
 
+        // Mark restricted items as non-clickable (issue pane columns mode)
+        if (typeof isItemRestricted === 'function' && isItemRestricted(currentIssue, itemData.number)) {
+            itemEl.classList.add('non-clickable');
+            itemEl.style.cursor = 'default';
+            itemEl.style.pointerEvents = 'none';
+        }
+
         itemEl.appendChild(icon);
 
         // Add item text-use folder-label class so CSS handles the color per issue
@@ -2621,17 +2641,32 @@ function reorganizeAsGallery(container, isMainDesktop) {
     const thumbnails = document.createElement('div');
     thumbnails.className = 'gallery-thumbnails';
 
-    // Get first item data for initial display
-    const firstItemData = currentIssueItems[0];
+    // Get first NON-RESTRICTED item data for initial display
+    let firstItemData = currentIssueItems[0];
+    let firstItemIndex = 0;
+    for (let i = 0; i < currentIssueItems.length; i++) {
+        const item = currentIssueItems[i];
+        if (item && !(typeof isItemRestricted === 'function' && isItemRestricted(currentIssueNumber, item.number))) {
+            firstItemData = item;
+            firstItemIndex = i;
+            break;
+        }
+    }
 
     // Add all items to thumbnails with uniform sizing
     const thumbSize = 60; // Fixed uniform size for all thumbnails
     currentIssueItems.forEach((itemData, index) => {
         if (!itemData) return;
 
+        // Check if this item is restricted
+        const isRestricted = typeof isItemRestricted === 'function' && isItemRestricted(currentIssueNumber, itemData.number);
+
         // Create thumbnail container with fixed uniform size
         const thumbContainer = document.createElement('div');
-        thumbContainer.className = `gallery-thumbnail-item folder-item issue-${currentIssueNumber}-hover`;
+        // Don't add hover class for restricted items
+        thumbContainer.className = isRestricted
+            ? 'gallery-thumbnail-item folder-item non-clickable'
+            : `gallery-thumbnail-item folder-item issue-${currentIssueNumber}-hover`;
         thumbContainer.style.cssText = `
         width: ${thumbSize}px;
         height: ${thumbSize}px;
@@ -2639,16 +2674,18 @@ function reorganizeAsGallery(container, isMainDesktop) {
         display: flex;
         align-items: center;
         justify-content: center;
-        cursor: pointer;
+        cursor: ${isRestricted ? 'default' : 'pointer'};
         transition: all 0.2s ease;
         border-radius: 6px;
         border: 3px solid transparent;
         padding: 0;
         background: rgba(0, 0, 0, 0.3);
         overflow: hidden;
+        ${isRestricted ? 'pointer-events: none;' : ''}
         `;
 
-        if (index === 0) {
+        // Mark the first non-restricted item as active
+        if (index === firstItemIndex) {
             thumbContainer.classList.add('active');
             thumbContainer.style.borderColor = 'rgba(255, 255, 255, 0.4)';
             thumbContainer.style.background = 'rgba(255, 255, 255, 0.15)';
@@ -2678,6 +2715,11 @@ function reorganizeAsGallery(container, isMainDesktop) {
         // Click handler - single click shows item files in preview area (gallery-style navigation)
         thumbContainer.addEventListener('click', (e) => {
             e.stopPropagation();
+
+            // Check if this item is restricted from opening
+            if (typeof isItemRestricted === 'function' && isItemRestricted(currentIssueNumber, itemData.number)) {
+                return;
+            }
 
             // Update active thumbnail styling - use CSS class
             thumbnails.querySelectorAll('.gallery-thumbnail-item').forEach(t => {
@@ -2729,10 +2771,10 @@ function reorganizeAsGallery(container, isMainDesktop) {
         const firstFiles = itemFiles[firstKey] || [];
         showFilesInGalleryPreview(preview, info, firstFiles, firstItemData, currentIssueNumber);
 
-        // Mark first thumbnail as selected
-        const firstThumb = thumbnails.querySelector('.gallery-thumbnail-item');
-        if (firstThumb) {
-            firstThumb.classList.add('selected');
+        // Mark the correct thumbnail as selected (the first non-restricted item)
+        const allThumbs = thumbnails.querySelectorAll('.gallery-thumbnail-item');
+        if (allThumbs[firstItemIndex]) {
+            allThumbs[firstItemIndex].classList.add('selected');
         }
 
         // Update breadcrumb to show first item

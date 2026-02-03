@@ -576,7 +576,17 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
 
         content.forEach((item, i) => {
             const folderItem = document.createElement('div');
-            folderItem.className = `folder-item clickable issue-${issueNumber}-hover`;
+
+            // Check if this item is restricted (non-clickable)
+            const isRestricted = typeof isItemRestricted === 'function' && isItemRestricted(issueNumber, item.number);
+
+            // Don't add clickable or hover classes for restricted items
+            if (isRestricted) {
+                folderItem.className = 'folder-item non-clickable';
+            } else {
+                folderItem.className = `folder-item clickable issue-${issueNumber}-hover`;
+            }
+
             folderItem.dataset.number = item.number;
             folderItem.dataset.issue = issueNumber;
             folderItem.dataset.index = i;
@@ -643,6 +653,11 @@ function openIssuePane(issueNumber, skipHistoryPush = false) {
             // Mark items with no content as non-clickable
             if (item.noContent) {
                 folderItem.classList.add('no-content');
+                folderItem.style.cursor = 'default';
+            }
+
+            // Apply cursor styling for restricted items (keep pointer-events for dragging)
+            if (isRestricted) {
                 folderItem.style.cursor = 'default';
             }
 

@@ -1086,12 +1086,12 @@ body.issue-10-active .file-panel {
 
     /* Single panel items - taller max-height, content scrolls to end */
     .file-panel.single-panel-item {
-        max-height: 85vh !important;
+        max-height: 82vh !important;
     }
 
     /* Single panel items - content fills the taller panel */
     .file-panel.single-panel-item .panel-content {
-        max-height: calc(85vh - 50px) !important;
+        max-height: calc(82vh - 50px) !important;
     }
 
     /* Vinyl audio player - position at bottom of screen on mobile */
@@ -1189,14 +1189,14 @@ body.issue-10-active .file-panel {
         -webkit-overflow-scrolling: touch;
         overscroll-behavior: contain;
         touch-action: pan-y;
-        padding: 14px;
+        padding: 0 14px;
     }
 
     /* Text panels need breathing room */
     .file-panel:has(.long-form-panel) .panel-content,
     .file-panel:has(.panel-text) .panel-content,
     .file-panel:has(.form-panel) .panel-content {
-        padding: 16px 18px;
+        padding: 0 18px;
     }
 
     .file-panel .panel-content .panel-text {
@@ -1284,7 +1284,7 @@ body.issue-10-active .file-panel {
     }
 
     .file-panel .panel-content {
-        padding: 12px;
+        padding: 0 12px;
         flex: 1 1 auto;
         min-height: 0;
         max-height: calc(70vh - 50px);
@@ -1293,7 +1293,7 @@ body.issue-10-active .file-panel {
 
     .file-panel:has(.long-form-panel) .panel-content,
     .file-panel:has(.panel-text) .panel-content {
-        padding: 14px 12px;
+        padding: 0 12px;
     }
 
     .panel-content {

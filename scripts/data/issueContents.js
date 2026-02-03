@@ -31,7 +31,7 @@ const issueContents = {
         { number: 5, title: 'The View from<br>the Dance Floor', imageUrl: 'images/issue3/aspen-letter-item5.png?v=5', size: 130, aspectRatio: 1.0 },
         { number: 6, title: 'Peter Walker &<br>John Cale Recording', imageUrl: 'images/issue3/aspen-audio-item6.png?v=100', size: 85, aspectRatio: 1.0 },
         { number: 7, title: 'Homeward Bound:<br>The Rand House', imageUrl: 'https://www.ubu.com/aspen/aspen3/images/randHouse1.jpg', size: 120, aspectRatio: 1.0 },
-        { number: 8, title: 'Art Reproductions', imageUrl: 'https://www.ubu.com/aspen/aspen3/images/powersLichtenstein.gif', size: 160, aspectRatio: 1.0 },
+        { number: 8, title: "12 Paintings from<br>the Powers' Collection", mobileTitle: "Powers' Collection", imageUrl: 'https://www.ubu.com/aspen/aspen3/images/powersLichtenstein.gif', size: 160, aspectRatio: 1.0 },
         { number: 9, title: 'Underground Film<br>Flip Book', imageUrl: 'https://www.ubu.com/aspen/aspen3/images/flipbookImages/kiss02.gif', size: 90, aspectRatio: 1.0 },
         { number: 10, title: 'Ten Trip<br>Ticket Book', imageUrl: 'images/issue3/aspen-ticket-item10.png', size: 105, aspectRatio: 1.0 },
         { number: 11, title: 'The Plastic Exploding<br>Inevitable', imageUrl: 'https://www.ubu.com/aspen/aspen3/images/index3illo5.gif', size: 145, aspectRatio: 1.0 },
@@ -134,18 +134,18 @@ const issueContents = {
     ],
     9: [
         // PSYCHEDELIC - Organic, flowing: varied sizes with natural, dreamy variation
-        { number: 1, title: 'Dream of<br>Goeralegan', imageUrl: 'images/issue9/item1.gif', size: 165, aspectRatio: 1.1},
+        { number: 1, title: 'Dream of<br>Goeralegan', imageUrl: 'images/issue9/item1.gif', size: 165, aspectRatio: 1.1, noContent: true },
         { number: 2, title: 'From The Invasion of<br>Thunderbolt Pagoda', imageUrl: 'https://ubu.com/aspen/aspen9/images/invasion1.jpg', size: 100, aspectRatio: 1.4 },
-        { number: 3, title: 'Musical Scores<br>and Glyphs', imageUrl: 'images/issue9/item3.png', size: 145, aspectRatio: 0.75 },
-        { number: 4, title: 'Triptych', imageUrl: 'https://ubu.com/aspen/aspen9/images/triptych1.jpg', size: 120, aspectRatio: 1.4 },
-        { number: 5, title: 'Lumagraphs', imageUrl: 'images/issue9/item5.jpg', size: 90, aspectRatio: 1.1 },
-        { number: 6, title: 'Benno<br>Friedman\'s Westerns', imageUrl: 'https://ubu.com/aspen/aspen9/images/benno_02.jpg', size: 110, aspectRatio: 1.15 },
-        { number: 7, title: 'Letter to<br>Diane and Shelley', imageUrl: 'https://ubu.com/aspen/aspen9/images/vali3.jpg', size: 155, aspectRatio: 0.7 },
-        { number: 8, title: 'Poetry Sheet', imageUrl: 'https://ubu.com/aspen/aspen9/images/poetryMalanga_02.jpg', size: 85, aspectRatio: 1.3 },
-        { number: 9, title: 'The Soul of the Word', imageUrl: 'https://ubu.com/aspen/aspen9/images/soul1.gif', size: 175, aspectRatio: 0.9 },
-        { number: 10, title: 'Dream Music', imageUrl: 'https://ubu.com/aspen/aspen9/images/riley.gif', size: 105, aspectRatio: 1 },
-        { number: 11, title: 'Audio: Joyous Lake', imageUrl: 'https://ubu.com/aspen/aspen9/images/audio9a.gif', size: 150, aspectRatio: 0.9 },
-        { number: 12, title: 'Sentimental<br>Metaphrastic', imageUrl: 'https://ubu.com/aspen/aspen9/images/sentimental1.jpg', size: 75, aspectRatio: 1.1 }
+        { number: 3, title: 'Musical Scores<br>and Glyphs', imageUrl: 'images/issue9/item3.png', size: 145, aspectRatio: 0.75, noContent: true },
+        { number: 4, title: 'Triptych', imageUrl: 'https://ubu.com/aspen/aspen9/images/triptych1.jpg', size: 120, aspectRatio: 1.4, noContent: true },
+        { number: 5, title: 'Lumagraphs', imageUrl: 'images/issue9/item5.jpg', size: 90, aspectRatio: 1.1, noContent: true },
+        { number: 6, title: 'Benno<br>Friedman\'s Westerns', imageUrl: 'https://ubu.com/aspen/aspen9/images/benno_02.jpg', size: 110, aspectRatio: 1.15, noContent: true },
+        { number: 7, title: 'Letter to<br>Diane and Shelley', imageUrl: 'https://ubu.com/aspen/aspen9/images/vali3.jpg', size: 155, aspectRatio: 0.7, noContent: true },
+        { number: 8, title: 'Poetry Sheet', imageUrl: 'https://ubu.com/aspen/aspen9/images/poetryMalanga_02.jpg', size: 85, aspectRatio: 1.3, noContent: true },
+        { number: 9, title: 'The Soul of the Word', imageUrl: 'https://ubu.com/aspen/aspen9/images/soul1.gif', size: 175, aspectRatio: 0.9, noContent: true },
+        { number: 10, title: 'Dream Music', imageUrl: 'https://ubu.com/aspen/aspen9/images/riley.gif', size: 105, aspectRatio: 1, noContent: true },
+        { number: 11, title: 'Audio: Joyous Lake', imageUrl: 'https://ubu.com/aspen/aspen9/images/audio9a.gif', size: 150, aspectRatio: 0.9, noContent: true },
+        { number: 12, title: 'Sentimental<br>Metaphrastic', imageUrl: 'https://ubu.com/aspen/aspen9/images/sentimental1.jpg', size: 75, aspectRatio: 1.1, noContent: true }
     ],
     10: [
         // JAPANESE - Small, harmonious: zen-like consistency, tranquil uniform sizes
@@ -166,23 +166,21 @@ const issueContents = {
 };
 
 // Define items that should not open panels
-// Format: { issueNumber: { itemNumber: 'never' | 'icons-only' } }
+// Format: { issueNumber: { itemNumber: 'never' | 'icons-only' | 'not-gallery' } }
 const restrictedItems = {
     1: {
-        3: 'never'  // Issue 1, Item 3 - never opens
+        3: 'never',  // Issue 1, Item 3 - never opens
+        4: 'not-gallery'  // Issue 1, Item 4 - opens in all views except gallery
     },
     2: {
-        // Only item 2 opens in all views (default behavior)
+        // Items 1 and 2 open in all views (default behavior - not listed)
         // Item 3 - opens only in icons view
-        1: 'never',
         3: 'icons-only',
+        // Items 4-7 never open
         4: 'never',
         5: 'never',
         6: 'never',
-        7: 'never',
-        8: 'never',
-        9: 'never',
-        10: 'never'
+        7: 'never'
     },
     3: {
         6: 'icons-only',  // Item 6 - opens only in icons view
@@ -246,15 +244,67 @@ const restrictedItems = {
         13: 'never',
         14: 'never',
         15: 'never'
+    },
+    9: {
+        // Only item 2 opens, in icons and gallery views
+        1: 'never',
+        2: 'icons-and-gallery',
+        3: 'never',
+        4: 'never',
+        5: 'never',
+        6: 'never',
+        7: 'never',
+        8: 'never',
+        9: 'never',
+        10: 'never',
+        11: 'never',
+        12: 'never'
+    },
+    10: {
+        // Nothing opens in any view
+        1: 'never',
+        2: 'never',
+        3: 'never',
+        4: 'never',
+        5: 'never',
+        6: 'never',
+        7: 'never',
+        8: 'never',
+        9: 'never',
+        10: 'never',
+        11: 'never',
+        12: 'never',
+        14: 'never'
+    },
+    8: {
+        // Only item 14 opens, and only in icons view
+        1: 'never',
+        2: 'never',
+        3: 'never',
+        4: 'never',
+        5: 'never',
+        6: 'never',
+        7: 'never',
+        8: 'never',
+        9: 'never',
+        10: 'never',
+        11: 'never',
+        12: 'never',
+        13: 'never',
+        14: 'icons-only'
     }
 };
 
 // Check if an item is restricted from opening
 function isItemRestricted(issueNumber, itemNumber) {
-    const issueRestrictions = restrictedItems[issueNumber];
+    // Convert to numbers to ensure proper matching
+    const issueNum = parseInt(issueNumber, 10);
+    const itemNum = parseInt(itemNumber, 10);
+
+    const issueRestrictions = restrictedItems[issueNum];
     if (!issueRestrictions) return false;
 
-    const restriction = issueRestrictions[itemNumber];
+    const restriction = issueRestrictions[itemNum];
     if (!restriction) return false;
 
     if (restriction === 'never') return true;
@@ -263,6 +313,18 @@ function isItemRestricted(issueNumber, itemNumber) {
         // Check current view mode - only allow in icons view
         const viewMode = typeof currentViewMode !== 'undefined' ? currentViewMode : 'icons';
         return viewMode !== 'icons';
+    }
+
+    if (restriction === 'icons-and-gallery') {
+        // Check current view mode - only allow in icons and gallery views
+        const viewMode = typeof currentViewMode !== 'undefined' ? currentViewMode : 'icons';
+        return viewMode !== 'icons' && viewMode !== 'gallery';
+    }
+
+    if (restriction === 'not-gallery') {
+        // Check current view mode - allow in all views except gallery
+        const viewMode = typeof currentViewMode !== 'undefined' ? currentViewMode : 'icons';
+        return viewMode === 'gallery';
     }
 
     return false;

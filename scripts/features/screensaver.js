@@ -108,11 +108,18 @@ function deactivateScreensaver() {
     if (!screensaverActive) return;
     screensaverActive = false;
     screensaverEl.classList.remove('active');
-    
+
     // Clear all folders
     screensaverEl.innerHTML = '';
     screensaverFolders = [];
-    
+
+    // Reset background and remove any issue-specific classes
+    screensaverEl.style.background = '';
+    // Remove all issue-specific screensaver classes
+    for (let i = 1; i <= 10; i++) {
+        screensaverEl.classList.remove(`screensaver-issue-${i}`);
+    }
+
     // Cancel animation
     if (animationFrameId) {
         cancelAnimationFrame(animationFrameId);

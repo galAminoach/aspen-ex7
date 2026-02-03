@@ -4,7 +4,7 @@ const items = [
     { number: 2, title: 'The White Box', subtitle: 'Winter 1966', imageUrl: 'images/desktop/issue2.gif', size: 180, aspectRatio: 0.9 },
     { number: 3, title: 'The Pop Art Issue', subtitle: 'Fall 1966', imageUrl: 'images/desktop/issue3.gif', size: 250, aspectRatio: 1.25 },
     { number: 4, title: 'The McLuhan Issue', subtitle: 'Fall 1966', imageUrl: 'images/desktop/issue4.gif', size: 180, aspectRatio: 0.8 },
-    { number: 5, title: 'The Minimalism Issue', subtitle: 'Fall 1967', imageUrl: 'images/desktop/issue5.gif', size:140, aspectRatio: 2.0 },
+    { number: 5, title: 'The Minimalism Issue', subtitle: 'Fall 1967', imageUrl: 'images/desktop/issue5.gif', size:140, aspectRatio: 1.5 },
     { number: 6, title: 'The Performance Art Issue', subtitle: 'Fall 1967', imageUrl: 'images/desktop/issue6.gif', size: 120, aspectRatio: 0.75 },
     { number: 7, title: 'The British Issue', subtitle: 'Fall 1970', imageUrl: 'images/desktop/issue7.gif', size: 240, aspectRatio: 1.3 },
     { number: 8, title: 'The Fluxus Issue', subtitle: 'Fall 1970', imageUrl: 'images/desktop/issue8.gif', size: 150, aspectRatio: 0.85 },

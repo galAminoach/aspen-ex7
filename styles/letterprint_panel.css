@@ -23,10 +23,15 @@
 .letterprint-letterhead {
     /* text-align: center; */
     margin-bottom: 24px;
-    padding-bottom: 18px;
+    padding-bottom: 50px;
     /* border-bottom: 1px solid var(--theme-border, #ff00ea); */
     /* border-bottom: 1px solid #ff00ea; */
 
+}
+
+.letterprint-letterhead img {
+    display: block;
+    margin: 0 auto;
 }
 
 .letterhead-logo {
@@ -35,7 +40,7 @@
     font-weight: 900;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--theme-primary, #000000);
+    color: #000000;
     margin: 0 0 6px 0;
 }
 
@@ -52,7 +57,7 @@
 /* === TITLE BLOCK === */
 .letterprint-title-block {
     text-align: center;
-    margin: 0 0 10px 0;
+    margin: 0 0 4px 0;
 
 }
 
@@ -64,7 +69,7 @@
     letter-spacing: 0.06em;
     line-height: 1.2;
     margin: 0 0 10px 0;
-    color: var(--theme-primary, #000000);
+    color: #000000;
 
 }
 
@@ -484,8 +489,8 @@
 
 /* Handwritten X close button for letterprint - with hand-drawn circle (all issues) */
 .file-panel.letterprint-panel .panel-control-btn.close {
-    width: 16px !important;
-    height: 16px !important;
+    width: 22px !important;
+    height: 22px !important;
     background: transparent !important;
     border: 1.5px solid #222222 !important;
     box-shadow: none !important;
@@ -633,10 +638,10 @@
 @media (max-width: 768px) {
     /* Letterprint panels should have consistent height on mobile */
     .file-panel.letterprint-panel {
-        height: 65vh !important;
-        padding-bottom: 30px;
-        min-height: 65vh !important;
-        max-height: 65vh !important;
+        height: 85vh !important;
+        padding-bottom: 25px;
+        /* min-height: 83vh !important; */
+        max-height: 85vh !important;
     }
 
     /* Override fixed width for mobile */
@@ -648,9 +653,27 @@
     .file-panel.letterprint-panel > .panel-content {
         width: 100% !important;
         max-width: 100% !important;
-        max-height: none !important;
-        flex: 1;
-        overflow-y: auto !important;
+        /* max-height: calc(100% - 40px) !important; */
+        height: auto !important;
+        overflow-y: scroll !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 0 36px 36px 50px !important;
+        padding-bottom: 0 !important;
+    }
+
+    /* Ensure inner letterprint container allows full content */
+    .file-panel.letterprint-panel > .panel-content .letterprint-panel {
+        min-height: auto !important;
+        height: auto !important;
+    }
+
+    .file-panel.letterprint-panel > .panel-content .letterprint-body {
+        padding-bottom: 0 !important;
+    }
+
+    /* Larger title on mobile */
+    .file-panel.letterprint-panel .letterprint-title {
+        font-size: 1.9rem !important;
     }
 
     /* Simple shadow for mobile */
@@ -658,13 +681,30 @@
     .issue-3-view .file-panel.letterprint-panel > .panel-content {
         box-shadow: none;
     }
+
+    /* Reduce letterhead size and spacing on mobile */
+    .letterprint-letterhead {
+        padding-bottom: 20px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .file-panel.letterprint-panel .letterprint-letterhead img {
+        max-width: 120px !important;
+        height: auto !important;
+    }
+
+    /* Reduce signature size on mobile */
+    .file-panel.letterprint-panel .letterprint-signature img {
+        max-width: 100px !important;
+        height: auto !important;
+    }
 }
 
 @media (max-width: 480px) {
     .file-panel.letterprint-panel {
-        height: 60vh !important;
-        min-height: 60vh !important;
-        max-height: 60vh !important;
+        height: 83vh !important;
+        min-height: 83vh !important;
+        max-height: 83vh !important;
     }
 }
 

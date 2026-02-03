@@ -670,3 +670,125 @@ body.issue-9-active .folder-item[data-number="7"] .folder-icon::after {
     pointer-events: none;
 }
 
+/* === THUNDERBOLT PAGODA CONTENT STYLING === */
+.thunderbolt-pagoda {
+    background: #FFFFFF;
+    padding: 20px;
+    font-family: "Trebuchet MS", "Arial", "Geneva", sans-serif;
+}
+
+.thunderbolt-pagoda .thunderbolt-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.thunderbolt-pagoda .thunderbolt-title-img {
+    max-width: 200px;
+    height: auto;
+    border: 1px solid #000;
+    padding: 10px;
+    background: #FFFFFF;
+    filter: none !important;
+    animation: none !important;
+}
+
+.thunderbolt-pagoda .thunderbolt-byline {
+    text-align: center;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.thunderbolt-pagoda .thunderbolt-cast-title {
+    text-align: center;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.thunderbolt-pagoda .thunderbolt-cast {
+    margin: 0 auto 30px auto;
+    font-size: 10px;
+    border-collapse: collapse;
+}
+
+.thunderbolt-pagoda .thunderbolt-cast td {
+    padding: 2px 15px;
+}
+
+.thunderbolt-pagoda .thunderbolt-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.thunderbolt-pagoda .thunderbolt-img-wrap {
+    position: relative;
+    width: 100%;
+    cursor: pointer;
+}
+
+.thunderbolt-pagoda .thunderbolt-img-wrap img {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    filter: none !important;
+    animation: none !important;
+    display: block;
+    transition: filter 0.5s ease;
+}
+
+.thunderbolt-pagoda .thunderbolt-img-wrap:hover img {
+    filter: saturate(0.3) brightness(0.6) contrast(1.2) hue-rotate(180deg) !important;
+}
+
+.thunderbolt-pagoda .thunderbolt-caption {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    color: #00FFFF;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+    font-style: italic;
+    text-shadow:
+        0 0 10px rgba(255, 0, 255, 0.8),
+        0 0 20px rgba(0, 255, 255, 0.6),
+        2px 2px 4px rgba(0, 0, 0, 0.8);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.thunderbolt-pagoda .thunderbolt-img-wrap:hover .thunderbolt-caption {
+    opacity: 1;
+}
+
+/* Gallery mode - full width single column for thunderbolt pagoda */
+.gallery-panel-display .thunderbolt-pagoda {
+    column-count: 1 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+.gallery-panel-display .thunderbolt-pagoda .thunderbolt-gallery {
+    width: 100% !important;
+    max-width: 800px !important;
+    margin: 0 auto !important;
+}
+
+.gallery-panel-display .thunderbolt-pagoda .thunderbolt-img-wrap img {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Hide first image in gallery view */
+.gallery-panel-display .thunderbolt-pagoda .thunderbolt-gallery .thunderbolt-img-wrap:first-child {
+    display: none !important;
+}
+

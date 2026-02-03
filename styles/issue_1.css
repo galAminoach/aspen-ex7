@@ -323,6 +323,17 @@ body.issue-1-active .pane-folders-container.mode-list .folder-item.selected + .f
     background: transparent !important;
 }
 
+body.issue-1-active .letterprint-title,
+body.issue-1-active .letterprint-byline,
+body.issue-1-active .letterprint-signature {
+    color:  rgb(17, 1, 1) !important;
+}
+
+/* Ensure signature is right-aligned in Issue 1 */
+body.issue-1-active .letterprint-signature {
+    text-align: right !important;
+}
+
 /* === VIEW BUTTONS - Brutalist Black Box === */
 /* Bold white border, hard edges, mechanical feel - matches brutalist folder icons */
 body.issue-1-active .view-mode-container .view-icon-btn {
@@ -379,27 +390,42 @@ body.issue-1-active .file-panel.letterprint-panel > .panel-content {
         linear-gradient(180deg, #FFFEF5 0%, #FFF9E6 100%) !important;
 }
 
-/* Issue 1 letterprint in columns mode - subtle gray margin */
+/* Issue 1 letterprint in columns mode - transparent background, white text */
 body.issue-1-active .pane-folders-container.mode-columns .file-content-preview:has(.letterprint-panel) {
-    background:
-        /* Subtle gray margin line */
-        linear-gradient(
-            to right,
-            transparent 28px,
-            rgba(100, 100, 100, 0.25) 28px,
-            rgba(100, 100, 100, 0.25) 30px,
-            transparent 30px
-        ),
-        /* Paper grain texture */
-        repeating-linear-gradient(
-            0deg,
-            transparent,
-            transparent 2px,
-            rgba(0,0,0,0.01) 2px,
-            rgba(0,0,0,0.01) 4px
-        ),
-        /* Slight cream paper color */
-        linear-gradient(180deg, #FFFEF5 0%, #FFF9E6 100%) !important;
+    background: transparent !important;
 }
 
+/* White text for letterprint in columns mode */
+body.issue-1-active .pane-folders-container.mode-columns .letterprint-title,
+body.issue-1-active .pane-folders-container.mode-columns .letterprint-byline,
+body.issue-1-active .pane-folders-container.mode-columns .letterprint-body,
+body.issue-1-active .pane-folders-container.mode-columns .letterprint-body p,
+body.issue-1-active .pane-folders-container.mode-columns .letterprint-signature {
+    color: #FFFFFF !important;
+}
 
+/* Invert letterhead and signature images in columns view */
+body.issue-1-active .pane-folders-container.mode-columns .letterprint-letterhead img,
+body.issue-1-active .pane-folders-container.mode-columns .letterprint-signature img {
+    filter: invert(1) !important;
+}
+
+/* Invert letterhead and signature images in row/list view for dark background */
+body.issue-1-active .accordion-panel .letterprint-letterhead img {
+    filter: invert(1) !important;
+    max-width: 200px !important;
+    height: auto !important;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+body.issue-1-active .accordion-panel .letterprint-signature {
+    text-align: right !important;
+}
+
+body.issue-1-active .accordion-panel .letterprint-signature img {
+    filter: invert(1) !important;
+    max-width: 170px !important;
+    height: auto !important;
+    display: inline-block !important;
+}

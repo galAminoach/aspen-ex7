@@ -121,7 +121,16 @@ function updatePaneTitleBreadcrumb(issueNumber, itemNumber, itemName) {
 
     const issueData = issueDescriptions[issueNumber];
     const issueTitle = issueData ? issueData.title.toUpperCase() : `ISSUE ${issueNumber}`;
-    const displayItemName = itemName ? `${itemNumber}. ${itemName}` : `Item ${itemNumber}`;
+
+    // Check for mobileTitle on mobile devices
+    let finalItemName = itemName;
+    if (isMobile && typeof issueContents !== 'undefined' && issueContents[issueNumber]) {
+        const itemData = issueContents[issueNumber].find(item => item.number === itemNumber);
+        if (itemData && itemData.mobileTitle) {
+            finalItemName = itemData.mobileTitle;
+        }
+    }
+    const displayItemName = finalItemName ? `${itemNumber}. ${finalItemName}` : `Item ${itemNumber}`;
 
     paneTitle.innerHTML = `
         <span class="pane-breadcrumb">

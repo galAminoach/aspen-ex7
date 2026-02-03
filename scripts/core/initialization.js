@@ -340,6 +340,11 @@ if (typeof PAGE_MODE !== 'undefined' && PAGE_MODE === 'issue' && typeof CURRENT_
     handleInitialHash();
 }
 
+// Initialize image effects (applies subtle filters per issue)
+if (typeof initImageEffects === 'function') {
+    initImageEffects();
+}
+
 // ========================================
 // MOBILE AUDIO TRACK - Global Event Delegation
 // Handles taps on .track-item elements to expand inline player
