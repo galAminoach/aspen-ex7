@@ -914,7 +914,7 @@ body.issue-10-active .file-panel {
 /* === PANE WINDOW SIZES === */
 .pane-window.size-small {
     width: 65vw;
-    height: 55vh;
+    height: 57vh;
     min-width: 600px;
     min-height: 450px;
 }
@@ -1071,7 +1071,7 @@ body.issue-10-active .file-panel {
         max-width: 100% !important;
         min-height: auto;
         height: auto !important;
-        max-height: 55vh !important;
+        max-height: 57vh !important;
         flex-shrink: 0;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
         border-width: 2px;
@@ -1180,7 +1180,7 @@ body.issue-10-active .file-panel {
     .file-panel .panel-content {
         flex: 1 1 auto;
         min-height: 0;
-        max-height: calc(55vh - 60px);
+        max-height: calc(57vh - 60px);
         overflow-y: auto;
         overflow-x: hidden;
         -webkit-overflow-scrolling: touch;
@@ -1245,7 +1245,7 @@ body.issue-10-active .file-panel {
         width: 100% !important;
         min-width: 0 !important;
         max-width: 100% !important;
-        max-height: 55vh !important;
+        max-height: 57vh !important;
         border-width: 2px;
         margin: 0 !important;
     }
