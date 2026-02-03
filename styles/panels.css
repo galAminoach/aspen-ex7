@@ -1084,14 +1084,14 @@ body.issue-10-active .file-panel {
         margin: 0 !important;
     }
 
-    /* Single panel items - taller max-height, content scrolls to end */
+    /* Single panel items - match letterprint height, content scrolls to end */
     .file-panel.single-panel-item {
-        max-height: 85vh !important;
+        max-height: 70vh !important;
     }
 
-    /* Single panel items - content fills the taller panel */
+    /* Single panel items - content fills the panel */
     .file-panel.single-panel-item .panel-content {
-        max-height: calc(85vh - 50px) !important;
+        max-height: calc(70vh - 50px) !important;
     }
 
     /* Vinyl audio player - position at bottom of screen on mobile */
@@ -1253,13 +1253,13 @@ body.issue-10-active .file-panel {
         margin: 0 !important;
     }
 
-    /* Single panel items - nearly full screen on small mobile */
+    /* Single panel items - match letterprint height on small mobile */
     .file-panel.single-panel-item {
-        max-height: 80vh !important;
+        max-height: 70vh !important;
     }
 
     .file-panel.single-panel-item .panel-content {
-        max-height: calc(80vh - 50px) !important;
+        max-height: calc(70vh - 50px) !important;
     }
 
     .panel-header {
