@@ -3133,14 +3133,16 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
     '4-2': [
         {
             id: 'medium-massage',
-            name: 'Medium Is Massage',
+            name: 'The Medium Is the Massage',
             type: 'text',
-            extension: 'txt',
-            panelSize: { width: 460, height: 280 },
-            content: `<div class="panel-text small">
-                <p><strong>The Medium Is the Massage.</strong> Poster-sized mosaic (36 by 24 inches) from McLuhan and Quentin Fiore's work of the same title. A visual exploration of media theory concepts, examining how communication mediums shape human experience and perception.</p>
-            </div>`,
-            size: 'small'
+            extension: 'gif',
+            panelType: 'massage-poster-panel',
+            panelSize: { width: 550, height: 950 },
+            url: 'https://ubu.com/aspen/aspen4/images/massage1.gif',
+            content: `<div class="massage-poster-wrap">
+                <img class="massage-poster-img" src="https://ubu.com/aspen/aspen4/images/massage1.gif" data-front="https://ubu.com/aspen/aspen4/images/massage1.gif" data-back="https://ubu.com/aspen/aspen4/images/massage2.gif" data-side="front" alt="The Medium Is the Massage">
+                <button class="massage-flip-btn" onclick="var img=this.parentElement.querySelector('.massage-poster-img');var side=img.dataset.side==='front'?'back':'front';img.dataset.side=side;img.style.opacity='0';setTimeout(function(){img.src=img.dataset[side];img.style.opacity='1';},300);">&#x21bb; Flip Poster</button>
+            </div>`
         }
     ],
     '4-3': [

@@ -190,8 +190,8 @@ const restrictedItems = {
         11: 'never'       // Item 11 - never opens
     },
     4: {
-        // Only items 1, 7, 12 open in all views
-        2: 'never',
+        // Only items 1, 2, 7, 12 open in all views
+        2: 'icons-only',  
         3: 'never',
         4: 'never',
         5: 'never',

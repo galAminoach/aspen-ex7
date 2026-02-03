@@ -460,8 +460,8 @@ const restrictedItems = {
         11: 'never'       // Item 11 - never opens
     },
     4: {
-        // Only items 1, 7, 12 open in all views
-        2: 'never',
+        // Only items 1, 2, 7, 12 open in all views
+        2: 'icons-only',  
         3: 'never',
         4: 'never',
         5: 'never',
@@ -3771,14 +3771,16 @@ eeeeeeeeeeeeeeeeeeeeeeeeeiaeeeee</p>
     '4-2': [
         {
             id: 'medium-massage',
-            name: 'Medium Is Massage',
+            name: 'The Medium Is the Massage',
             type: 'text',
-            extension: 'txt',
-            panelSize: { width: 460, height: 280 },
-            content: `<div class="panel-text small">
-                <p><strong>The Medium Is the Massage.</strong> Poster-sized mosaic (36 by 24 inches) from McLuhan and Quentin Fiore's work of the same title. A visual exploration of media theory concepts, examining how communication mediums shape human experience and perception.</p>
-            </div>`,
-            size: 'small'
+            extension: 'gif',
+            panelType: 'massage-poster-panel',
+            panelSize: { width: 550, height: 950 },
+            url: 'https://ubu.com/aspen/aspen4/images/massage1.gif',
+            content: `<div class="massage-poster-wrap">
+                <img class="massage-poster-img" src="https://ubu.com/aspen/aspen4/images/massage1.gif" data-front="https://ubu.com/aspen/aspen4/images/massage1.gif" data-back="https://ubu.com/aspen/aspen4/images/massage2.gif" data-side="front" alt="The Medium Is the Massage">
+                <button class="massage-flip-btn" onclick="var img=this.parentElement.querySelector('.massage-poster-img');var side=img.dataset.side==='front'?'back':'front';img.dataset.side=side;img.style.opacity='0';setTimeout(function(){img.src=img.dataset[side];img.style.opacity='1';},300);">&#x21bb; Flip Poster</button>
+            </div>`
         }
     ],
     '4-3': [
@@ -10602,7 +10604,7 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
             }
 
             // Handle special types (audio, video, letterprint, small-text, long-form, etc.) - no 3-column layout
-            const nonDefaultPanelTypes = ['letterprint', 'audio-panel', 'small-text', 'long-form-panel'];
+            const nonDefaultPanelTypes = ['letterprint', 'audio-panel', 'small-text', 'long-form-panel', 'massage-poster-panel'];
             const hasNonDefaultPanel = firstFile.panelType && nonDefaultPanelTypes.some(pt => firstFile.panelType.includes(pt));
             // Also check for small text panels by size or content class
             const isSmallTextPanel = firstFile.size === 'small' || (firstFile.content && firstFile.content.includes('panel-text small'));
@@ -10611,6 +10613,7 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
                 // Centered single-column layout for non-default content
                 const contentDiv = document.createElement('div');
                 contentDiv.className = 'panel-content centered-content';
+
                 contentDiv.innerHTML = firstFile.content || '';
 
                 // Apply theme color via CSS variable
@@ -10875,7 +10878,7 @@ function openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileList
     }
 
     // Handle special types (audio, video, letterprint, series, coloring-book, etc.) - no 3-column layout
-    const nonDefaultPanelTypes = ['letterprint', 'audio-panel', 'small-text', 'series-panel', 'coloring-book-panel'];
+    const nonDefaultPanelTypes = ['letterprint', 'audio-panel', 'small-text', 'series-panel', 'coloring-book-panel', 'massage-poster-panel'];
     const hasNonDefaultPanel = file.panelType && nonDefaultPanelTypes.some(pt => file.panelType.includes(pt));
     // Also check for small text panels by size or content class
     const isSmallTextPanel = file.size === 'small' || (file.content && file.content.includes('panel-text small'));

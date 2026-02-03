@@ -1148,7 +1148,7 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
             }
 
             // Handle special types (audio, video, letterprint, small-text, long-form, etc.) - no 3-column layout
-            const nonDefaultPanelTypes = ['letterprint', 'audio-panel', 'small-text', 'long-form-panel'];
+            const nonDefaultPanelTypes = ['letterprint', 'audio-panel', 'small-text', 'long-form-panel', 'massage-poster-panel'];
             const hasNonDefaultPanel = firstFile.panelType && nonDefaultPanelTypes.some(pt => firstFile.panelType.includes(pt));
             // Also check for small text panels by size or content class
             const isSmallTextPanel = firstFile.size === 'small' || (firstFile.content && firstFile.content.includes('panel-text small'));
@@ -1157,6 +1157,7 @@ function toggleListExpansion(itemRow, itemNumber, issueNumber, itemData) {
                 // Centered single-column layout for non-default content
                 const contentDiv = document.createElement('div');
                 contentDiv.className = 'panel-content centered-content';
+
                 contentDiv.innerHTML = firstFile.content || '';
 
                 // Apply theme color via CSS variable
@@ -1421,7 +1422,7 @@ function openAccordionFilePanel(fileRow, file, itemNumber, issueNumber, fileList
     }
 
     // Handle special types (audio, video, letterprint, series, coloring-book, etc.) - no 3-column layout
-    const nonDefaultPanelTypes = ['letterprint', 'audio-panel', 'small-text', 'series-panel', 'coloring-book-panel'];
+    const nonDefaultPanelTypes = ['letterprint', 'audio-panel', 'small-text', 'series-panel', 'coloring-book-panel', 'massage-poster-panel'];
     const hasNonDefaultPanel = file.panelType && nonDefaultPanelTypes.some(pt => file.panelType.includes(pt));
     // Also check for small text panels by size or content class
     const isSmallTextPanel = file.size === 'small' || (file.content && file.content.includes('panel-text small'));

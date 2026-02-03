@@ -396,4 +396,54 @@ body.issue-4-active .screensaver .folder-icon {
     filter: contrast(1.2) brightness(1.1) saturate(0.7) sepia(0.15) hue-rotate(70deg) !important;
 }
 
+/* === ITEM 2 - THE MEDIUM IS THE MASSAGE POSTER FLIP === */
+.file-panel.massage-poster-panel {
+    border-color: #0A0A0A !important;
+    box-shadow: none !important;
+}
+
+.file-panel.massage-poster-panel .panel-header {
+    border-bottom-color: #0A0A0A !important;
+    --panel-border-color: #0A0A0A !important;
+}
+
+body.issue-4-active .file-panel.massage-poster-panel::after {
+    display: none !important;
+}
+
+.massage-poster-wrap {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    max-width: 600px;
+    padding-bottom: 28px;
+}
+
+.massage-poster-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+
+.massage-flip-btn {
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 22px;
+    background: rgba(255, 255, 255, 0.85);
+    border: none;
+    color: #0A0A0A;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.massage-flip-btn:hover {
+    opacity: 1;
+}
+
 
