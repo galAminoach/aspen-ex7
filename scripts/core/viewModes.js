@@ -2826,6 +2826,9 @@ function showFilesInGalleryPreview(preview, info, files, itemData, issueNumber) 
     }
     preview.innerHTML = '';
 
+    // Track active item number for CSS targeting
+    preview.dataset.activeItem = itemData.number;
+
     // Get theme colors
     const theme = issueThemes[issueNumber] || {};
     const themeColor = theme.primaryColor || '#0a0a0a';

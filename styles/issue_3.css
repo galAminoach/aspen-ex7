@@ -814,6 +814,22 @@ body.issue-3-active .view-mode-container .view-icon-btn.active {
     box-shadow: 2px 2px 0 #00D9FF !important;
 }
 
+/* === GALLERY VIEW - Centered & Larger Images === */
+body.issue-3-active .gallery-panel-display img {
+    display: block !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: 90% !important;
+    max-height: 85vh !important;
+}
+
+/* Item 8 (Powers' Collection) - extra large images */
+body.issue-3-active .gallery-preview[data-active-item="8"] .gallery-panel-display img {
+    max-width: 100% !important;
+    max-height: 90vh !important;
+    width: 100% !important;
+}
+
 /* === ISSUE 3 IMAGE EFFECT: Pop Art === */
 /* Saturated colors, high contrast, comic book print feel */
 body.issue-3-active img {

@@ -183,6 +183,9 @@ const restrictedItems = {
         7: 'never'
     },
     3: {
+        3: 'not-gallery', // Item 3 - opens in all views except gallery
+        4: 'not-gallery', // Item 4 - opens in all views except gallery
+        5: 'not-gallery', // Item 5 - opens in all views except gallery
         6: 'icons-only',  // Item 6 - opens only in icons view
         7: 'never',       // Item 7 - never opens
         9: 'never',       // Item 9 - never opens
