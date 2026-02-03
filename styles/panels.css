@@ -914,7 +914,7 @@ body.issue-10-active .file-panel {
 /* === PANE WINDOW SIZES === */
 .pane-window.size-small {
     width: 65vw;
-    height: 60vh;
+    height: 55vh;
     min-width: 600px;
     min-height: 450px;
 }
@@ -1074,7 +1074,7 @@ body.issue-10-active .file-panel {
         max-width: 100% !important;
         min-height: auto;
         height: auto !important;
-        max-height: 70vh !important;
+        max-height: 55vh !important;
         flex-shrink: 0;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
         border-width: 2px;
@@ -1086,12 +1086,12 @@ body.issue-10-active .file-panel {
 
     /* Single panel items - taller max-height, content scrolls to end */
     .file-panel.single-panel-item {
-        max-height: 82vh !important;
+        max-height: 75vh !important;
     }
 
     /* Single panel items - content fills the taller panel */
     .file-panel.single-panel-item .panel-content {
-        max-height: calc(82vh - 50px) !important;
+        max-height: calc(75vh - 50px) !important;
     }
 
     /* Vinyl audio player - position at bottom of screen on mobile */
@@ -1179,11 +1179,11 @@ body.issue-10-active .file-panel {
         display: none;
     }
 
-    /* Panel content - scrollable within 70vh panel */
+    /* Panel content - scrollable within 50vh panel */
     .file-panel .panel-content {
         flex: 1 1 auto;
         min-height: 0;
-        max-height: calc(60vh - 60px);
+        max-height: calc(55vh - 60px);
         overflow-y: auto;
         overflow-x: hidden;
         -webkit-overflow-scrolling: touch;
@@ -1248,9 +1248,18 @@ body.issue-10-active .file-panel {
         width: 100% !important;
         min-width: 0 !important;
         max-width: 100% !important;
-        max-height: 60vh !important;
+        max-height: 55vh !important;
         border-width: 2px;
         margin: 0 !important;
+    }
+
+    /* Single panel items - cap at same height as regular panels on small screens */
+    .file-panel.single-panel-item {
+        max-height: 55vh !important;
+    }
+
+    .file-panel.single-panel-item .panel-content {
+        max-height: calc(55vh - 50px) !important;
     }
 
     .panel-header {
