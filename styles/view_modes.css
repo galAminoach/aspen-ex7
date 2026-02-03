@@ -4046,7 +4046,7 @@ body.issue-10-active .pane-folders-container .folder-item {
 
     .pane-folders-container.mode-columns .folder-item {
         gap: 8px !important;
-        padding: 8px 6px !important;
+        padding: clamp(10px, 1.2vw, 14px) clamp(6px, 0.8vw, 12px) !important;
     }
 
     .pane-folders-container.mode-columns .folder-number {
@@ -4075,7 +4075,7 @@ body.issue-10-active .pane-folders-container .folder-item {
 
     .pane-folders-container.mode-columns .folder-item {
         gap: 6px !important;
-        padding: 6px 4px !important;
+        padding: clamp(8px, 1vw, 10px) clamp(4px, 0.6vw, 8px) !important;
     }
 
     .pane-folders-container.mode-columns .folder-number {

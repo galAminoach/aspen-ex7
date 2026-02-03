@@ -523,7 +523,7 @@ body {
 .pane-content {
     flex: 1;
     overflow-y: auto;
-    padding: 40px;
+    padding: clamp(30px, 3vw, 40px);
     /* padding-top: 0 !important; */
     position: relative;
 }
